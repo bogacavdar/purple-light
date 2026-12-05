@@ -8,6 +8,12 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.53 · 5 Aralık 2026
+
+### Godot denemesi
+- **Düzeltme · Börü'nün görevleri hiç gelmiyordu:** Godot "kamp ateşi kur" ve "ateşte yemek pişir" işlerini saymadığı için Börü'nün ilk görevi "Ateş başında nöbet" (ve onun ardındaki bütün Börü zinciri) hiç verilmiyordu. Aynı sebeple Usta'nın "Ağzı köreldi" (alet bileme) ve Nazlı'nın "Bereketli satış" görevleri de açılmıyordu. Artık kamp ateşi, pişirme, bileme ve satış web'deki gibi sayılıyor.
+- **Akış denemesi:** Godot sürümünde bütün görev zincirleri baştan sona otomatik denendi; 257 görevin 233'ü sorunsuz bitti, kalanlar oyunda yapılması gereken işlere (iz bulmak, fidan büyütmek, denizde bölge açmak) bağlı.
+
 ## Versiyon 5.52 · 5 Aralık 2026
 
 ### Godot denemesi
@@ -116,11 +122,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ### Proje
 - **Godot: bilgisayara indirilebilir oyun:** Godot sürümü artık Windows ve Linux'ta tek dosya olarak indirilip tarayıcısız oynanabiliyor.
-
-## Versiyon 5.33 · 27 Kasım 2026
-
-### Proje
-- **Godot: telefonda ve tablette oynanıyor:**
-  - Ekranın boş yerinde parmağını sürükleyince yürüyorsun; çift dokunup sürükleyince koşuyorsun. Bir şeye dokununca oraya gidip topluyor ya da konuşuyorsun.
-  - Sağda Vur, Atıl, Savuş düğmeleri; çubuk dolunca Ulti çıkıyor. Ekrandaki eylem yazısına dokununca o iş yapılıyor.
-  - Pencereler telefonda bütün ekranı kaplıyor.

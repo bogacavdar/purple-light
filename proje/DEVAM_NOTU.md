@@ -1,3 +1,6 @@
+## v5.53 (5 Aralık 2026) · Godot: görev sayaçları (B1, D4, N3 açılmıyordu)
+- Godot `gorev.gd`: DESTEK'e "campup", QC_DESTEK'e "sharp", "sold", "cook"; `ilerleme`/`satir` "campup"; `hedef` "c" yalnız balık/tuzak. Sayaçlar: kamp.gd `yak` (campset) ve `_bitir` (cook), oyun.gd `bile` (sharp), pazar.gd `sat`/`toplu_sat` (sold). Akış denemesi `_akis_test` (kanca `akistest`). Geri almak: bu commit'i `git revert` et (kayıtta `gorev.qc` alanına yeni anahtarlar eklenir, eski sürüm okumaz, zararsız).
+
 ## v5.52 (5 Aralık 2026) · Godot: elde yay
 - Godot `kademe.gd`: `_yay_ciz()` (web drawBow), `bs_t/bs_a/bs_h` (yay_at), BOWT'a ahşap rengi, `ok_ciz(..., iz)`. Test kancası `eldeyay`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
 
@@ -57,7 +60,3 @@
 ## v5.34 (27 Kasım 2026) · Godot 7b: masaüstü çıktısı
 - godot dalı: export_presets.cfg'ye Windows ve Linux (embed_pck, modify_resources kapalı), .gitignore build/windows, build/linux. Dışa aktarma şablonları (4.7.1) GitHub'dan indirildi. `godot-deneme/` web derlemesi değişmedi (yeniden derlendi). Belge 99_godot 7b. Web oyununda değişen yok.
 - Geri almak için: bu commit'i `git revert` et.
-
-## v5.33 (27 Kasım 2026) · Godot 7a: dokunmatik
-- `godot-deneme/` yeni derleme (godot dalı: yeni dokun.gd; oyuncu.gd dokunmatikte fare vuruşu kapalı, yürüyüş `dokun.yon`; boyut.gd dokunmatikte tam ekran pencere). Belge 99_godot 7a. Web oyununda değişen yok.
-- Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
