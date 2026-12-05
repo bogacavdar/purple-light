@@ -1,3 +1,6 @@
+## v5.54 (5 Aralık 2026) · Godot: grafik yenileme 1 (Çayır zemini, ağaçlar, geçişler)
+- Godot: `art/zemin2x_0..2.png` (tools/serpistir.py, tools/zemin2x.py), oyun.gd `_zemin` (zemin2x varsa karo 32 px, katman yarı ölçek, eski karolar `_buyut` ile 2 kat), yeni `scripts/gecis.gd` (çim saçağı), `art/agaclar2x/agac_{elma,armut,cam}_{0..2}.png` + `_n` (tools/nesne2x.py, mor zemin anahtarlama, yaprak rengi eskiye yakınlaştırma), agac.gd `kur(..., olcek)`, oyun.gd `_agaclar` 2x resmi tercih eder. ComfyUI iş listesi: tools/comfy_is_listesi.md. Test kancası `agac2xtest`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
+
 ## v5.53 (5 Aralık 2026) · Godot: görev sayaçları (B1, D4, N3 açılmıyordu)
 - Godot `gorev.gd`: DESTEK'e "campup", QC_DESTEK'e "sharp", "sold", "cook"; `ilerleme`/`satir` "campup"; `hedef` "c" yalnız balık/tuzak. Sayaçlar: kamp.gd `yak` (campset) ve `_bitir` (cook), oyun.gd `bile` (sharp), pazar.gd `sat`/`toplu_sat` (sold). Akış denemesi `_akis_test` (kanca `akistest`). Geri almak: bu commit'i `git revert` et (kayıtta `gorev.qc` alanına yeni anahtarlar eklenir, eski sürüm okumaz, zararsız).
 
@@ -56,7 +59,3 @@
 ## v5.35 (27 Kasım 2026) · Ekin'in hikâyesi EK3/EK5/EK8'e bağlandı (Boğaç)
 - Web: `farmer` hikâyesi (ST_ verisi, satır ~10755) ids f1–f3 → EK3/EK5/EK8, "Kızı Gül" → "Kız kardeşi Gül", Gül "Baba" yerine "Abla" der; `unlocked()` EK görevlerinin motorunu (`window.__q2.d`) da sayar. Godot: data/hikaye.json aynı. Belge 30_act1 Çiftçi Ekin › Ekin'in hikâyesi, 99_godot.
 - Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.34 (27 Kasım 2026) · Godot 7b: masaüstü çıktısı
-- godot dalı: export_presets.cfg'ye Windows ve Linux (embed_pck, modify_resources kapalı), .gitignore build/windows, build/linux. Dışa aktarma şablonları (4.7.1) GitHub'dan indirildi. `godot-deneme/` web derlemesi değişmedi (yeniden derlendi). Belge 99_godot 7b. Web oyununda değişen yok.
-- Geri almak için: bu commit'i `git revert` et.

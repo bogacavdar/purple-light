@@ -8,6 +8,16 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.54 · 5 Aralık 2026
+
+### Godot denemesi · grafik yenileme 1
+- **Çayır zemini ayrıntılı:** açık ve koyu çim ile kum iki kat ayrıntılı yeni dokularla döşendi (ComfyUI). Çimde ot öbekleri daha belirgin; dokular dikişsiz.
+- **Yumuşak geçişler:** çimle kumun buluştuğu yerde düz karo kenarı yerine çim kuma düzensiz, dişli bir saçakla taşıyor.
+- **Yeni ağaçlar:** Elma, Armut ve Çam iki kat ayrıntılı yeni çizimler (her biri üç çeşit). Kavak sırada.
+
+### Tasarım belgesi
+- Grafik yenileme kararları: daha ayrıntılı piksel sanatı (iki kat çözünürlük), kaynak ComfyUI, kahraman parçalı (22 Kasım'daki tek parça kararının yerine). Steam oyun bitince konuşulacak.
+
 ## Versiyon 5.53 · 5 Aralık 2026
 
 ### Godot denemesi
@@ -117,8 +127,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ### Proje
 - Aynı değişiklik Godot sürümünde de var.
-
-## Versiyon 5.34 · 27 Kasım 2026
-
-### Proje
-- **Godot: bilgisayara indirilebilir oyun:** Godot sürümü artık Windows ve Linux'ta tek dosya olarak indirilip tarayıcısız oynanabiliyor.
