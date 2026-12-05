@@ -1,3 +1,7 @@
+## v5.56 (5 Aralık 2026) · Godot: arayüz teması + Windows indirme
+- Godot yeni `scripts/tema.gd` (Tema.kur: varsayılan temaya katılır; node_added ile koyu düz StyleBoxFlat panelleri ahşap panoya, küçükleri `_kart_renk`e, koyu düğmeleri ortak düğmeye çevirir), `art/ui/{panel,dugme,menu_arka}.png` (ComfyUI ui_panel_a, ui_dugme_a, ui_arka_a). `kayit.gd` ana menü (arka plan, ortalı düğmeler, kısa Arena yazısı), `oyun.gd` Tema.kur + masaüstünde komut satırı test kancaları, `canta.gd` yuva stili, `basarim.gd` harita_k.yuzde, `hava.gd` tint tipi.
+- `godot-deneme/indir/PurpleLight_Windows.zip` (Windows dışa aktarımı, ~57 MB). Geri almak: bu commit'i `git revert` et (iki depoda).
+
 ## v5.55 (5 Aralık 2026) · Godot: Kavak ayrıntılı
 - Godot `art/agaclar2x/agac_kavak_{0..2}.png` + `_n` (ComfyUI "agac2x_kavakb", tools/nesne2x.py). Geri almak: bu commit'i `git revert` et.
 
@@ -54,7 +58,3 @@
 
 ## v5.37 (27 Kasım 2026) · Godot: balta dersinde El yapımı kilidi
 - Godot `el_yapimi.gd`: `_ders_parca`, `_ders_bak`, `_mavi`, `ders_k` (öğretici tz 12; web v393lock). oyun.gd test kancası `baltakilit`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.36 (27 Kasım 2026) · Godot: ekran ortası afişler ve doğma kuşakları
-- Godot: yeni `scripts/duyuru.gd` (gün/seviye/keşif afişleri; zaman.gd, envanter.gd, istasyon.gd, gorev.gd, kopru.gd, hava.gd onu çağırır). oyun.gd: `_ldepth_kur`, `BANDR`, `dogabilir()` (`_dogur_tur` her yerde sorar); test kancaları `duyurutest`, `kusaktest`. Geri almak: duyuru.gd'yi sil, çağrıları `env.mesaj`'a döndür; `dogabilir` satırını kaldır. Kayıt alanı yok.
-- Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).

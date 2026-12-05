@@ -8,6 +8,17 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.56 · 5 Aralık 2026
+
+### Godot denemesi · arayüz yenileme
+- **Bütün pencereler yeni görünüşte:** envanter, ayarlar, el yapımı, konuşma, yetenekler, pazar, karakter ve oyun içi menü artık koyu ahşap çerçeveli, perçinli, deri zeminli panolar; düğmeler ahşap tahta, başlıklar altın, yazılar krem. Kaydırma çubukları, sürgüler, sekmeler ve ipuçları da aynı renklerde.
+- **Yeni ana menü:** arka planda gece adası, tepesinden yükselen mor ışık ve kıyıdaki kamp ateşi; düğmeler ortada. Kilitli Arena düğmesi artık taşmıyor ("Arena (kilitli)").
+- **Windows'ta oyna:** oyun artık Windows için tek dosya olarak indirilebiliyor: https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
+
+### Düzeltmeler
+- Başarımlarda "keşif" ilerlemesi hata verip görünmüyordu; düzeldi.
+- İlkbaharda ekran renk tonu her karede hata veriyordu; düzeldi.
+
 ## Versiyon 5.55 · 5 Aralık 2026
 
 ### Godot denemesi · grafik yenileme
@@ -118,9 +129,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ### Godot denemesi
 - **Balta dersinde El yapımı:** Börü'nün balta dersinde sıradaki parça yapılabiliyorsa yalnızca onun satırı ve Yap düğmesi mavi yanıyor, öbür tarifler soluk ve tıklanamıyor. Malzeme eksikse pencere kendiliğinden kapanıp "Önce malzemeleri topla: …" diyor (web'deki gibi).
-
-## Versiyon 5.36 · 27 Kasım 2026
-
-### Godot denemesi
-- **Ekran ortası afişler:** yeni günün başında büyük "YENİ BİR GÜN · N. Gün" yazısı, seviye atlayınca "Seviye atladın!" afişi, ilk kez bulduğun malzeme, öğrendiğin tarif, yeni bölge, onarılan köprü ve yeni mevsim için sırayla gelen kartlar. Büyük harita ya da bir sahne açıkken çizilmezler, kapanınca gelirler.
-- **Doğma kuşakları:** Kayalık, Kül ve Mor Kristal'in girişinde güçlü canlılar artık ancak doğru seviyede çıkıyor, derinlerde her zaman; Bataklık'ta kurbağa, kurt ve timsah köprüye uzaklığa göre, Orman'da Oklu kirpi seviyeye göre doğuyor (web'deki gibi).
