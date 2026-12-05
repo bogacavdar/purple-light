@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.53"
+const SURUM := "Godot · 5.54"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -459,6 +459,8 @@ func _ready() -> void:
 				zaman.dk = 1300.0
 				ev.gir.call_deferred(ev0)
 		if q.contains("kecitest") or q.contains("evcilat") or q.contains("evcilkurt"): _evcil_test.call_deferred(q)
+		if q.contains("agac2xtest"): _agac2x_test.call_deferred()
+		if q.contains("kalantest"): _kalan_test.call_deferred()
 		if q.contains("akistest"): _akis_test.call_deferred()
 		if q.contains("eldeyay"): _yayel_test.call_deferred()
 		if q.contains("kabarttest"): _kabart_test.call_deferred()
@@ -685,25 +687,39 @@ func _yakinlik() -> void:
 ## web v425karo: Çayır çimi, orman zemini, kum ve suların karoları ComfyUI'de çizilmiş 128 px dikişsiz dokulardan gelir;
 ## bir karo dokunun dünyadaki yerine düşen parçasını alır (x mod 8, y mod 8), yan yana karolar kesintisiz birleşir.
 ## Dokusu olmayan türler (öbür biyomlar) web'in eski karo setinden (TILEC, tvar) çizilir.
+## Grafik yenileme (belge Godot › Grafik yenileme): ayrıntılı dokular `zemin2x_N.png` (256 px = 8 karo, karo başına 32 px) varsa
+## zemin iki kat çözünürlükte kurulur: karo 32 px, katman yarı ölçekte (dünyada yine 16 px); eski karo seti ve eski dokular 2 kat büyütülür.
+func _buyut(t: Texture2D, k: int) -> Texture2D:
+	if k == 1: return t
+	var im := t.get_image()
+	im.resize(im.get_width() * k, im.get_height() * k, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(im)
+
 func _zemin() -> void:
+	var cift := false
+	for k in 6:
+		if ada != 2 and ResourceLoader.exists("res://art/zemin2x_%d.png" % k): cift = true
+	var K := T * 2 if cift else T
 	var ts := TileSet.new()
-	ts.tile_size = Vector2i(T, T)
+	ts.tile_size = Vector2i(K, K)
 	var eski := TileSetAtlasSource.new()
-	eski.texture = load("res://art/ada2/karolar.png" if ada == 2 else "res://art/karolar.png")
-	eski.texture_region_size = Vector2i(T, T)
+	eski.texture = _buyut(load("res://art/ada2/karolar.png" if ada == 2 else "res://art/karolar.png"), 2 if cift else 1)
+	eski.texture_region_size = Vector2i(K, K)
 	for k in 21:
 		for v in 8:
 			eski.create_tile(Vector2i(v, k))
 	ts.add_source(eski, 0)
 	var doku := {}
 	for k in 6:
-		var yol := "res://art/zemin_%d.png" % k
-		if ada == 2 or not ResourceLoader.exists(yol):   # ComfyUI zemin dokuları yalnız ACT 1 adasında (web v425karo)
-			continue
+		if ada == 2: continue   # ComfyUI zemin dokuları yalnız ACT 1 adasında (web v425karo)
+		var tx: Texture2D = null
+		if cift and ResourceLoader.exists("res://art/zemin2x_%d.png" % k): tx = load("res://art/zemin2x_%d.png" % k)
+		elif ResourceLoader.exists("res://art/zemin_%d.png" % k): tx = _buyut(load("res://art/zemin_%d.png" % k), 2 if cift else 1)
+		if tx == null: continue
 		var src := TileSetAtlasSource.new()
-		src.texture = load(yol)
-		src.texture_region_size = Vector2i(T, T)
-		var n := int(src.texture.get_width() / T)
+		src.texture = tx
+		src.texture_region_size = Vector2i(K, K)
+		var n := int(tx.get_width() / K)
 		for y in n:
 			for x in n:
 				src.create_tile(Vector2i(x, y))
@@ -713,6 +729,7 @@ func _zemin() -> void:
 	zemin_katman = tm
 	tm.tile_set = ts
 	tm.z_index = -10
+	if cift: tm.scale = Vector2(0.5, 0.5)
 	add_child(tm)
 	for y in bh:
 		for x in bw:
@@ -727,6 +744,10 @@ func _zemin() -> void:
 	su.oyun = self
 	su.z_index = -9
 	add_child(su)
+	if ada == 1:
+		var gc := preload("res://scripts/gecis.gd").new()
+		add_child(gc)
+		gc.kur(self)
 
 ## Bataklık'ın çamur karosu (web MUD: karo seti 12)
 func camur_mu(p: Vector2) -> bool:
@@ -853,7 +874,12 @@ func _agaclar() -> void:
 		var R: Dictionary = resim[a.key]
 		var n := preload("res://scripts/agac.gd").new()
 		n.position = Vector2(a.x, a.y)
-		n.kur(load(R.file), int(R.bot), a.seed if a.has("seed") else int(a.x * 7 + a.y))
+		var y2 := str(R.file).replace("/agaclar/", "/agaclar2x/")
+		if ResourceLoader.exists(y2):   # ayrıntılı resim: tabanı resmin alt satırından 2 piksel yukarıda
+			var t2: Texture2D = load(y2)
+			n.kur(t2, t2.get_height() - 3, a.seed if a.has("seed") else int(a.x * 7 + a.y), 2)
+		else:
+			n.kur(load(R.file), int(R.bot), a.seed if a.has("seed") else int(a.x * 7 + a.y))
 		n.oyun = self
 		n.tur = a.k
 		nesneler.add_child(n)
@@ -989,6 +1015,38 @@ func _evcil_test(q: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	evcil.bin()
 	print("AT binilen=", evcil.binilen != null, " hiz=", evcil.hiz())
+
+func _agac2x_test() -> void:
+	await get_tree().create_timer(5.0).timeout
+	var hedef := "Elma"
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.search")).contains("armut"): hedef = "Armut"
+	var bd := 1e12; var bp := oyuncu.position
+	for a in agaclar:
+		if a.tur == hedef:
+			var q: float = a.position.distance_squared_to(oyuncu.position)
+			if q < bd: bd = q; bp = a.position
+	oyuncu.position = bp + Vector2(20, 14)
+	zaman.dk = 720.0
+	print("AGAC2X ", hedef, " ", bp)
+
+func _kalan_test() -> void:
+	await get_tree().create_timer(5.0).timeout
+	var ok := 0
+	for c in iz.V:
+		var p := Vector2(c.x, c.y)
+		var bos := false
+		for d in [Vector2(0, 10), Vector2(10, 0), Vector2(-10, 0), Vector2(0, -10)]:
+			if not engel(p + d): bos = true
+		if bos: ok += 1
+		else: print("KALAN iz ulaşılmaz ", c.id, " ", p, " t=", tile_at(p))
+	print("KALAN iz ", iz.V.size(), " ulaşılır ", ok)
+	for c in iz.V:
+		iz.bulunan[c.id] = true
+	print("KALAN iz sayi ", iz.sayi())
+	# fidan: dik, günleri ilerlet
+	print("KALAN fidan yerleri ", ciftlik.sap.size(), " büyüyen ", ciftlik.fidan_buyudu())
+	# deniz
+	print("KALAN deniz ph ", poyraz.ph, " bolgeler ", poyraz.ZONES.size(), " ilk ", poyraz.ZONES[0] if poyraz.ZONES.size() > 0 else null)
 
 ## Godot akış denemesi: ana ve yan kişilerin görev zincirini sırayla verir, koşulları oyunun kendi yoluyla (seviye, tanışma,
 ## biyom, eşya) sağlar, görevi bitirir; ilerleyemeyen görevi ve sebebini yazar. Sonunda bitmeyen her görev listelenir.

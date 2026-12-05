@@ -9,12 +9,14 @@ var kesim := 0
 var meyve_cd := 0.0
 var sars := 0.0
 
-func kur(tex: Texture2D, bot: int, _seed: int) -> void:
+## olcek 2: ayrıntılı (iki kat çözünürlüklü) resim; yarı ölçekte çizilir, dünyada aynı boyda durur (belge Godot › Grafik yenileme)
+func kur(tex: Texture2D, bot: int, _seed: int, olcek: int = 1) -> void:
 	spr = Sprite2D.new()
 	spr.texture = tex
 	spr.centered = false
-	w = tex.get_width()
-	spr.offset = Vector2(-floorf(w / 2.0), 6 - bot)
+	w = int(tex.get_width() / olcek)
+	spr.offset = Vector2(-floorf(tex.get_width() / 2.0), 6 * olcek - bot)
+	if olcek > 1: spr.scale = Vector2.ONE / olcek
 	add_child(spr)
 
 func _draw() -> void:
@@ -31,6 +33,6 @@ func _process(_d: float) -> void:
 		spr.position.x = sin(sars * 60.0) * 1.5 if sars > 0.0 else 0.0
 	var p: Vector2 = oyun.oyuncu.position
 	var dx := position.x - floorf(w / 2.0)
-	var dy := position.y + spr.offset.y
+	var dy := position.y + spr.offset.y * spr.scale.y
 	var see := position.y > p.y and p.x + 5 > dx + 2 and p.x - 5 < dx + w - 2 and p.y > dy + 4 and p.y - 18 < position.y + 2
 	spr.modulate.a = 0.42 if see else 1.0
