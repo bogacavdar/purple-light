@@ -8,6 +8,11 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.52 · 5 Aralık 2026
+
+### Godot denemesi
+- **Elde yay:** seçtiğin yay artık elinde görünüyor; kademesine göre boyu ve süsü değişiyor, atınca kiriş titreyip yay geri tepiyor, yeniden çekilince sıradaki ok kirişte duruyor.
+
 ## Versiyon 5.51 · 28 Kasım 2026
 
 ### Godot denemesi
@@ -119,11 +124,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
   - Ekranın boş yerinde parmağını sürükleyince yürüyorsun; çift dokunup sürükleyince koşuyorsun. Bir şeye dokununca oraya gidip topluyor ya da konuşuyorsun.
   - Sağda Vur, Atıl, Savuş düğmeleri; çubuk dolunca Ulti çıkıyor. Ekrandaki eylem yazısına dokununca o iş yapılıyor.
   - Pencereler telefonda bütün ekranı kaplıyor.
-
-## Versiyon 5.32 · 27 Kasım 2026
-
-### Proje
-- **Godot: kontroller:**
-  - Bir kişiye, kazana, çalıya ya da yerdeki eşyaya tıklayınca karakter oraya yürüyüp konuşuyor ya da topluyor.
-  - H eli boşaltıyor, Alt + Enter tam ekrana alıyor.
-  - Kemer yuvasına sağ tıklayınca o yuvaya ne gireceğini seçiyorsun; sol tık o aleti eline alıyor.

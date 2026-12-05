@@ -1,3 +1,6 @@
+## v5.52 (5 Aralık 2026) · Godot: elde yay
+- Godot `kademe.gd`: `_yay_ciz()` (web drawBow), `bs_t/bs_a/bs_h` (yay_at), BOWT'a ahşap rengi, `ok_ciz(..., iz)`. Test kancası `eldeyay`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
+
 ## v5.51 (28 Kasım 2026) · Godot: kabartmalı ışık
 - Godot: `tools/normal_uret.py` (kubbe 0,6, ayrıntı 0,25, güç 1,0) → `art/agaclar/*_n.png`, `art/dugumler/*_n.png`, `art/kahraman_n.png`; `grafik.gd` `kabart()` (CanvasTexture), `_kahraman()`, `_isik_yukseklik()` (PointLight2D height 150). Test kancası `kabarttest` (`&duz`, `&yukN`). Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
 
@@ -57,8 +60,4 @@
 
 ## v5.33 (27 Kasım 2026) · Godot 7a: dokunmatik
 - `godot-deneme/` yeni derleme (godot dalı: yeni dokun.gd; oyuncu.gd dokunmatikte fare vuruşu kapalı, yürüyüş `dokun.yon`; boyut.gd dokunmatikte tam ekran pencere). Belge 99_godot 7a. Web oyununda değişen yok.
-- Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.32 (27 Kasım 2026) · Godot Son-u: kontrol eksikleri
-- `godot-deneme/` yeni derleme (godot dalı: yeni kontrol.gd; toplama.gd `f_bas()`; oyuncu.gd sol tık `kontrol.tikla`, yürüyüş `kontrol.yon`; envanter.gd kemer yuvası sol/sağ tık; girdi/ayarlar H "eli_bosalt"; ?tiklatest). Belge 99_godot Son-u. Web oyununda değişen yok.
 - Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
