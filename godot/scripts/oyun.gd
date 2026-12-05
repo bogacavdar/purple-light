@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.51"
+const SURUM := "Godot · 5.52"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -459,6 +459,7 @@ func _ready() -> void:
 				zaman.dk = 1300.0
 				ev.gir.call_deferred(ev0)
 		if q.contains("kecitest") or q.contains("evcilat") or q.contains("evcilkurt"): _evcil_test.call_deferred(q)
+		if q.contains("eldeyay"): _yayel_test.call_deferred()
 		if q.contains("kabarttest"): _kabart_test.call_deferred()
 		if q.contains("yansitest"): _yansi_test.call_deferred()
 		if q.contains("grafiktest"): _grafik_test.call_deferred()
@@ -987,6 +988,16 @@ func _evcil_test(q: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	evcil.bin()
 	print("AT binilen=", evcil.binilen != null, " hiz=", evcil.hiz())
+
+func _yayel_test() -> void:
+	await get_tree().create_timer(5.0).timeout
+	var h := "Kadim odun yayı" if buyu.YAY.has("Kadim odun yayı") else "Basit yay"
+	env.ekle(h); env.ekle("Mor kristal ok", 10)
+	env.kemer[0] = h; env.el = 0; env.kemer_ciz()
+	oyuncu.bakis = Vector2(1, 0)
+	await get_tree().create_timer(2.0).timeout
+	print("YAYEL ", env.elde(), " bilgi ", kademe_k.bilgi(h))
+	kamera.zoom = Vector2(6, 6)
 
 func _kabart_test() -> void:
 	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.search")).contains("duz"): grafik.kabart_kapali = true

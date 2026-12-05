@@ -8,12 +8,13 @@ var halkalar: Array = []   # {p, t, r, c}
 var BEST := {}             # tür → {t, n} (kayıt: v322)
 var _bilgi := {}
 var _el_t := 0.0
+var _yay_vardi := false
 
 const MT := [["Mor kristal", 6, 0], ["Kara çelik", 5, 0], ["Çelik", 4, 0], ["Demir", 3, 0], ["Tunç", 2, 0], ["Bakır", 1, 0], ["Taş", 0, 0],
 	["Çakmaktaşı", 1, 1], ["Granit", 2, 1], ["Timsah dişi", 3, 1], ["Gümüş", 4, 1], ["Kuvars", 4, 1], ["Ejder", 5, 1], ["Ametist", 6, 1], ["Obsidyen", 6, 1]]
-const BOWT := {"Basit yay": [0, 0], "Odun yayı": [1, 0], "Sert odun yayı": [2, 0], "Sağlam odun yayı": [3, 0], "Güçlü odun yayı": [4, 0],
-	"Kor odun yayı": [5, 0], "Kadim odun yayı": [6, 0], "Kemik yay": [1, 1], "Granit yayı": [2, 1], "Timsah dişi yayı": [3, 1],
-	"Gümüş yayı": [4, 1], "Ejder yayı": [5, 1], "Ametist yayı": [6, 1]}
+const BOWT := {"Basit yay": [0, 0, "#9b6f42"], "Odun yayı": [1, 0, "#b07a45"], "Sert odun yayı": [2, 0, "#8a5a2e"], "Sağlam odun yayı": [3, 0, "#b0542e"],
+	"Güçlü odun yayı": [4, 0, "#c47a3a"], "Kor odun yayı": [5, 0, "#7a2a26"], "Kadim odun yayı": [6, 0, "#3a2a5a"], "Kemik yay": [1, 1, "#e8e0c8"],
+	"Granit yayı": [2, 1, "#d9b98a"], "Timsah dişi yayı": [3, 1, "#b8a070"], "Gümüş yayı": [4, 1, "#e8e2d0"], "Ejder yayı": [5, 1, "#5a3440"], "Ametist yayı": [6, 1, "#f0e6c0"]}
 const RGB := ["#c8c4b8", "#ffbe8c", "#ffdc78", "#ebf0fa", "#c8e6ff", "#ff6e32", "#dcaaff"]
 const SP := [["#c8c4b8", "#8d9196", "#e8e0d0"], ["#ffd0a0", "#ff9a4a", "#ffffff"], ["#ffe080", "#e8b040", "#ffffff"], ["#ffffff", "#dfe8f0", "#ffe8a0"],
 	["#ffffff", "#bfe4ff", "#8ad0ff"], ["#ff8a3a", "#ffd060", "#ff4a1a"], ["#f0d8ff", "#c080ff", "#ffffff"]]
@@ -104,7 +105,11 @@ func patla(t: int, p: Vector2) -> void:
 		halkalar.append({p = p, t = 0.0, r = 14.0, c = Color("#c88cff")})
 
 ## yay: kiriş sesi ve namludan kıvılcım
+var bs_t := -99.0     # son atış zamanı (sn)
+var bs_a := 0.0       # son atışın açısı
+var bs_h := ""        # son atılan yay
 func yay_at(h: String, a: float) -> void:
+	bs_t = Time.get_ticks_msec() / 1000.0; bs_a = a; bs_h = h
 	var I := bilgi(h)
 	if I.is_empty(): return
 	var t: int = I.t
@@ -121,14 +126,14 @@ func ok_bilgi(an: String) -> Dictionary:
 	return {t = int(ARRT.get(b, 0)), on = on}
 
 ## ok uçarken izi ve resmi (buyu.gd _draw)
-func ok_ciz(c: CanvasItem, p: Vector2, v: Vector2, A: Dictionary) -> void:
+func ok_ciz(c: CanvasItem, p: Vector2, v: Vector2, A: Dictionary, iz := true) -> void:
 	var t: int = A.t
 	var a := v.angle()
 	var d := Vector2.from_angle(a)
 	var L: float = [4, 6, 7, 8, 10, 12, 16][t]
 	var ic := Color.WHITE if A.on != "" else Color(RGB[t])
 	ic.a = 0.55 if t >= 4 else 0.35
-	c.draw_line(p - d * 7.0, p - d * (7.0 + L), ic, 1.0)
+	if iz: c.draw_line(p - d * 7.0, p - d * (7.0 + L), ic, 1.0)
 	var P: Array = ARRP[t]
 	var hw := 0.8 + t * 0.08
 	var dn := d.orthogonal()
@@ -142,7 +147,7 @@ func ok_ciz(c: CanvasItem, p: Vector2, v: Vector2, A: Dictionary) -> void:
 	if ARRG[t] != "":
 		var g := Color(ARRG[t]); g.a = 0.35
 		c.draw_circle(at.call(4, 0), 3.0 + t * 0.4, g)
-	if randf() < 0.6 * get_process_delta_time() * 60.0:
+	if iz and randf() < 0.6 * get_process_delta_time() * 60.0:
 		if A.on != "":
 			var E: Array = EFRGB[A.on]
 			oyun.parca(p - d * 6.0, Vector2(randf_range(-7, 7), -18.0 if A.on == "Alevli" else randf_range(-7, 7)), 0.3, Color(E[0]) if randf() < 0.5 else Color(E[1]))
@@ -171,13 +176,69 @@ func _process(dt: float) -> void:
 			if t == 4: oyun.parca(P + Vector2(randf_range(-3, 3), randf_range(-3, 3)), Vector2.ZERO, 0.14, Color.WHITE)
 			elif t == 5: oyun.parca(P + Vector2(randf_range(-2.5, 2.5), randf_range(-2.5, 2.5)), Vector2(randf_range(-3, 3), -16 - randf() * 10), 0.5, Color("#ff7a2a") if randf() < 0.5 else Color("#ffc040"))
 			else: oyun.parca(P + Vector2(randf_range(-3.5, 3.5), randf_range(-3.5, 3.5)), Vector2(randf_range(-3, 3), -8), 0.6, Color("#d8b0ff") if randf() < 0.5 else Color.WHITE)
-	if halkalar.is_empty(): return
+	var yay_var: bool = BOWT.has(str(h)) if h != null else false
+	if halkalar.is_empty():
+		if yay_var or _yay_vardi: queue_redraw()
+		_yay_vardi = yay_var
+		return
+	_yay_vardi = yay_var
 	for i in range(halkalar.size() - 1, -1, -1):
 		halkalar[i].t += dt
 		if halkalar[i].t > 0.35: halkalar.remove_at(i)
 	queue_redraw()
 
+## eldeki yay (web drawBow): kademesinin boyu, kalınlığı ve kavsiyle; atınca kiriş titrer ve yay geri teper, yeniden çekilince ok
+## kirişte görünür. Son atıştan 1,4 sn sonra yay yine baktığın yöne döner. Kahramanın önünde, el hizasında çizilir.
+const BOW_H := [5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5]
+const BOW_C := [1.8, 2.0, 2.3, 2.4, 2.6, 2.8, 3.0]
+const BOW_LW := [1.0, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8]
+func _yay_ciz() -> void:
+	var o = oyun.oyuncu
+	if o == null or o.atilma > 0.0 or o.bayildi or not o.spr.visible: return
+	var h: String = oyun.env.elde()
+	if not BOWT.has(h): return
+	var I := bilgi(h)
+	if I.is_empty(): return
+	var t: int = I.t
+	var wood := Color(BOWT[h][2])
+	var now := Time.get_ticks_msec() / 1000.0
+	var since := now - bs_t
+	var a: float = bs_a if (since < 1.4 and bs_h == h) else (o.bakis.angle() if o.bakis.length() > 0.01 else 0.0)
+	var cd: float = float(oyun.buyu.YAY[h].cd) if oyun.buyu.YAY.has(h) else 0.7
+	var Hh: float = BOW_H[t]; var c: float = BOW_C[t]; var lw: float = BOW_LW[t]
+	var pull := 0.0; var rec := 0.0; var nock := false
+	if since < 0.14:
+		var k := since / 0.14
+		pull = -1.3 * sin(k * PI * 3.0) * (1.0 - k); rec = 1.6 * (1.0 - k)
+	elif since > cd - 0.06 or bs_h != h:
+		nock = true; pull = 1.8
+	var P: Vector2 = o.position + Vector2(cos(a) * (5.0 - rec), -5.0 + sin(a) * (3.0 - rec))
+	draw_set_transform(P, a, Vector2.ONE)
+	var kol := PackedVector2Array()
+	for i in 11:
+		var u := i / 10.0
+		var y := lerpf(-Hh, Hh, u)
+		kol.append(Vector2(c * 2.0 * 2.0 * u * (1.0 - u), y))
+	draw_polyline(kol, Color("#1a140c"), lw + 1.4)
+	draw_polyline(kol, Color("#c890ff") if t == 6 else wood, lw)
+	if t == 2 or t >= 4:
+		for sy in [-1.0, 1.0]: draw_line(Vector2(0, sy * Hh), Vector2(1.4, sy * (Hh + 1.2)), wood, lw)
+	if t >= 1:
+		var uc := Color(RGB[t])
+		draw_rect(Rect2(-1, -Hh - 1, 2, 2), uc); draw_rect(Rect2(-1, Hh - 1, 2, 2), uc)
+	if t >= 3 or int(I.u) == 1: draw_rect(Rect2(c - 1.2, -1.6, 2.2, 3.2), Color("#e8e0d0") if t >= 3 else wood.darkened(0.3))
+	var ip := Color("#e8d0ff") if t >= 5 else Color("#f0ead8")
+	draw_polyline(PackedVector2Array([Vector2(0, -Hh), Vector2(-pull, 0), Vector2(0, Hh)]), ip, 0.9 if t >= 5 else 0.6)
+	if t == 6: draw_circle(Vector2(c, 0), Hh * 0.8, Color(0.86, 0.67, 1.0, 0.18))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if nock:
+		var A: Array = oyun.buyu._ok()
+		if not A.is_empty():
+			var d := Vector2.from_angle(a)
+			ok_ciz(self, P + d * (6.5 - pull), d, ok_bilgi(str(A[0])), false)
+
 func _draw() -> void:
+	_yay_ciz()
 	for h in halkalar:
 		if h.t < 0.0: continue
 		var k: float = h.t / 0.35
