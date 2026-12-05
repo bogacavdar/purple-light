@@ -63,6 +63,7 @@ func yak() -> bool:
 		env.mesaj("Buraya ateş yakılmaz: açık, kuru bir yer bul (ağaçtan ve sudan uzak).", true)
 		return false
 	env.eksilt("Kamp ateşi")
+	oyun.gorev.qc_ekle("campset")
 	var c := {p = sp, t = float(A.yanma), ash = 0.0, cq = [], ct = 0.0, isik = _isik(sp)}
 	camps.append(c)
 	if oyun.ses != null: oyun.ses.cal("craft")
@@ -213,6 +214,7 @@ func _bitir(F: Dictionary):
 	var it: Dictionary = F.cq.pop_front()
 	F.ct = 0.0
 	var env = oyun.env
+	oyun.gorev.qc_ekle("cook")
 	env.ekle(it.out)
 	if it.tarif:
 		var yeni: bool = not env.gorulen.has(it.out)

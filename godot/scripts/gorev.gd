@@ -6,7 +6,7 @@ extends Node
 const BAD := ["Çayır", "Orman", "Bataklık", "Kayalık Dağ", "Kül Diyarı", "Mor Kristal Vadisi"]
 const DAT := ["Çayır'a", "Orman'a", "Bataklık'a", "Kayalık Dağ'a", "Kül Diyarı'na", "Mor Kristal Vadisi'ne"]
 const ACT2_G := ["gok", "pervin", "tamer", "selin", "alara", "tuna"]   # ikinci adanın görev verenleri
-const DESTEK := ["b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun"]
+const DESTEK := ["campup", "b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun"]
 const KISI_G := {"ekin": "npc"}   # kişi türü → görev veren adı (web gidOf)
 const QHI := ["Selam %s! Bir işin mi var?", "%s, yüzünden belli, bir derdin var.", "Merhaba %s! Yardım lazım mı?"]
 
@@ -25,7 +25,7 @@ var bitenler: Array = []
 var vis: Array = []        # "!" bekleyen en çok 2 görev: [{q, g}]
 var kills := {}
 var qc := {}                # web QC: 'fish:Sazan', 'trap:Tavşan eti' sayaçları
-const QC_DESTEK := ["fish:", "trap:"]
+const QC_DESTEK := ["fish:", "trap:", "sharp", "sold", "cook"]   # web qc: balık, tuzak, bileme, satış (Vio), ateşte pişirme
 var biyomlar := {0: true}
 var dovulen := {}          # örste dövülmüş eşyalar (web forged)
 var t := 0.0
@@ -239,6 +239,10 @@ func ilerleme(p: Array) -> Array:
 		"learn": return [mini(int(p[1]), ey.bilinen.size()), int(p[1])]
 		"lv": return [mini(int(p[1]), env.sv), int(p[1])]
 		"reach": return [1 if biyomlar.has(int(p[1])) else 0, 1]
+		"campup":   # web: yanan bir kamp ateşi var ya da iş alındıktan sonra ateş yakıldı
+			var yaniyor := false
+			for c in oyun.kamp.camps: if float(c.t) > 0.0: yaniyor = true
+			return [1 if yaniyor or cval("campset") > int(b.get("c:campset", 0)) else 0, 1]
 		"sleep": return [1 if oyun.yapi.barinak_uyudu else 0, 1]
 		"place": return [1 if oyun.yapi.kurulu_mu(str(p[1])) else 0, 1]
 		"house": return [1 if oyun.yapi.ev_kurulu() else 0, 1]
@@ -283,6 +287,7 @@ func satir(p: Array) -> String:
 		"kn": return v + str(p[1]) + " tarifini kazanda öğren"
 		"lv": return "Seviye %d/%d" % [x[0], x[1]]
 		"reach": return v + DAT[int(p[1])] + " git"
+		"campup": return v + "Kamp ateşi kur"
 		"sleep": return v + "Barınakta bir gece uyu"
 		"place": return v + str(p[1]) + " kur"
 		"house": return v + "Bir ev kur"
@@ -384,6 +389,7 @@ func hedef() -> Dictionary:
 			"lv":
 				return {}
 			"c":
+				if str(p[1]) != "fish:" and str(p[1]) != "trap:": return {}
 				var al := "Olta" if str(p[1]) == "fish:" else "Tuzak"
 				var var_ := false
 				for n in env.inv:
@@ -562,6 +568,8 @@ func _baslat(q: Dictionary, g: String, kisa: bool) -> void:
 			b["c:" + p[1]] = cval(str(p[1]))
 		if p[0] == "gun":
 			b["gun"] = int(oyun.zaman.gun)
+		if p[0] == "campup":
+			b["c:campset"] = cval("campset")
 	if q.has("nq"):
 		for r in q.get("rec", []): ey.bilinen[r] = true
 	vis = []

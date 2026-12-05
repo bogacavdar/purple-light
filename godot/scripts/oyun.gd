@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.52"
+const SURUM := "Godot · 5.53"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -459,6 +459,7 @@ func _ready() -> void:
 				zaman.dk = 1300.0
 				ev.gir.call_deferred(ev0)
 		if q.contains("kecitest") or q.contains("evcilat") or q.contains("evcilkurt"): _evcil_test.call_deferred(q)
+		if q.contains("akistest"): _akis_test.call_deferred()
 		if q.contains("eldeyay"): _yayel_test.call_deferred()
 		if q.contains("kabarttest"): _kabart_test.call_deferred()
 		if q.contains("yansitest"): _yansi_test.call_deferred()
@@ -988,6 +989,109 @@ func _evcil_test(q: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	evcil.bin()
 	print("AT binilen=", evcil.binilen != null, " hiz=", evcil.hiz())
+
+## Godot akış denemesi: ana ve yan kişilerin görev zincirini sırayla verir, koşulları oyunun kendi yoluyla (seviye, tanışma,
+## biyom, eşya) sağlar, görevi bitirir; ilerleyemeyen görevi ve sebebini yazar. Sonunda bitmeyen her görev listelenir.
+func _akis_test() -> void:
+	await get_tree().create_timer(5.0).timeout
+	var G = gorev
+	var zorla := {}      # zorla sağlanan dünya koşulları: tür → sayı
+	var adim := 0
+	var takildi := {}
+	for tur in 400:
+		var secilen = null
+		for q in G.PRI:
+			if G.bitti(q.id) or q.has("filler") or G.sonraki(q.g) != q: continue
+			if takildi.has(q.id): continue
+			secilen = q; break
+		if secilen == null: break
+		var q: Dictionary = secilen
+		# koşulları sağla
+		for r in q.r:
+			if G.kosul(r): continue
+			var k := str(r[0])
+			match k:
+				"lv":
+					while env.sv < int(r[1]): env.xp_ekle(200)
+				"met": kuzen.tanis[str(r[1])] = true
+				"bio": G.biyomlar[int(r[1])] = true
+				"has": env.ekle(str(r[1][0]))
+				"tool":
+					for n in env.G.tools:
+						if env.G.tools[n].kind == r[1] and int(env.G.tools[n].tier) >= int(r[2]): env.ekle(n); break
+				"forged":
+					for n in env.G.tools:
+						if env.G.tools[n].kind == r[1]: G.dovulen[n] = true; break
+				"dull":
+					for n in env.G.tools:
+						if env.adet(n) > 0: env.dayan[n] = 1; break
+				"ekin": ciftlik.st = "home"
+				"nuri": poyraz.ph = maxi(poyraz.ph, 1)
+				_: zorla[k] = int(zorla.get(k, 0)) + 1
+		var kalan := []
+		for r in q.r: if not G.kosul(r): kalan.append(r)
+		if not kalan.is_empty():
+			print("AKIS takıldı ", q.id, " koşul ", kalan); takildi[q.id] = true; continue
+		if not G.destekli(q):
+			print("AKIS takıldı ", q.id, " desteklenmeyen ", q.p); takildi[q.id] = true; continue
+		for pp in q.p:
+			if pp[0] == "b" and not G.gordu_mu(pp[1]): env.gorulen[G.grup(pp[1])[0]] = true
+		var tg: Array = G.tarif_gerek(q)
+		for r in tg:
+			for n in (r if r is Array else [r]): G.ey.bilinen[str(n)] = true
+		if not G.acik(q):
+			print("AKIS takıldı ", q.id, " açılmıyor (tarif ", G.tarif_gerek(q), ")"); takildi[q.id] = true; continue
+		G._baslat(q, q.g, true)
+		konusma.visible = false
+		# işleri yap
+		for pp in q.p:
+			var t := str(pp[0])
+			match t:
+				"b", "h": env.ekle(G.grup(pp[1])[0], int(pp[2]))
+				"any": env.ekle(str(pp[1][0]))
+				"k": G.kills[pp[1]] = int(G.kills.get(pp[1], 0)) + int(pp[2])
+				"c":
+					var kk := str(pp[1])
+					G.qc_ekle(kk + "Sazan" if kk == "fish:" else (kk + "Tavşan eti" if kk == "trap:" else kk), int(pp[2]))
+				"learn":
+					var i := 0
+					for n in el_yapimi.R: if i < int(pp[1]): G.ey.bilinen[n] = true; i += 1
+				"kn": G.ey.bilinen[str(pp[1])] = true
+				"lv":
+					while env.sv < int(pp[1]): env.xp_ekle(200)
+				"reach": G.biyomlar[int(pp[1])] = true
+				"sleep": yapi.barinak_uyudu = true
+				"campup": G.qc_ekle("campset")
+				"rock": gecit.acik = true
+				"ship": kuzen.tanis["gemi"] = true
+				"gun": zaman.gun += 1
+				"wear":
+					env.ekle(str(pp[1])); kusam["govde"] = str(pp[1])
+				"sq":
+					if str(pp[1]) == "husnu": evcil.keci.durum = "davut"
+					else: yan.done[str(pp[1])] = true
+				"bridge": kopru.ana().fixed = true
+				"place", "house", "bed":
+					var nn := str(pp[1]) if t == "place" else "Taş ev"
+					yapi.kurulu.append({n = nn, p = oyuncu.position, yatak = (true if t == "bed" else null)})
+				"tame": evcil.PT.ever[str(pp[1])] = true
+				"fidan": zorla["fidan"] = int(zorla.get("fidan", 0)) + 1
+				"clues": zorla["clues"] = int(zorla.get("clues", 0)) + 1
+				_: zorla[t] = int(zorla.get(t, 0)) + 1
+		if not G.tamam():
+			var eks := []
+			for pp in q.p: if not G.yapildi(pp): eks.append(pp)
+			print("AKIS bitmedi ", q.id, " eksik ", eks)
+			G.aktif = null; takildi[q.id] = true; continue
+		G._bitir(true)
+		konusma.visible = false
+		adim += 1
+		await get_tree().process_frame
+	var kalan2 := []
+	for q in G.Q:
+		if not G.bitti(q.id) and not q.has("filler"): kalan2.append(q.id)
+	print("AKIS biten ", adim, " / ", G.Q.size(), " · zorla ", zorla, " · bitmeyen ", kalan2.size())
+	print("AKIS bitmeyenler ", kalan2)
 
 func _yayel_test() -> void:
 	await get_tree().create_timer(5.0).timeout
@@ -3275,6 +3379,7 @@ func bile(K: Dictionary, por) -> void:
 		return
 	env.vio_ekle(-int(b.ucret))
 	for n in b.liste: env.dayan[n] = int(env.G.tools[n].dur)
+	gorev.qc_ekle("sharp", b.liste.size())
 	env.kemer_ciz()
 	konusma.ac(K.ad, por, "[i](bileği taşında kıvılcımlar)[/i] İşte, hepsi ilk günkü gibi keskin: %s." % ", ".join(b.liste), [{t = "Teşekkürler", pri = true, kapat = true}])
 
