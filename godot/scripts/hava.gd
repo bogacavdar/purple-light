@@ -315,7 +315,7 @@ func _ekran_ciz() -> void:
 	var a: float = 0.08 if k == "bulut" else (0.16 if yagiyor() and not karl else (0.08 if karl else 0.0))
 	if kul: ekran.draw_rect(Rect2(Vector2.ZERO, V), Color(60 / 255.0, 30 / 255.0, 20 / 255.0, 0.22))
 	elif a > 0.0: ekran.draw_rect(Rect2(Vector2.ZERO, V), Color(30 / 255.0, 45 / 255.0, 70 / 255.0, a))
-	var tint: Array = [null, [255, 214, 120, 0.045], [200, 110, 40, 0.07], [225, 238, 255, 0.11]][s]
+	var tint = [null, [255, 214, 120, 0.045], [200, 110, 40, 0.07], [225, 238, 255, 0.11]][s]
 	if tint != null: ekran.draw_rect(Rect2(Vector2.ZERO, V), Color(tint[0] / 255.0, tint[1] / 255.0, tint[2] / 255.0, float(tint[3]) * (1.0 - dk * 0.6)))
 	if mor_gece() > 0: ekran.draw_rect(Rect2(Vector2.ZERO, V), Color(120 / 255.0, 40 / 255.0, 200 / 255.0, 0.10))
 	var z := maxf(1.0, roundf(V.x / 640.0))

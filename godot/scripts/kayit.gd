@@ -110,10 +110,15 @@ func _ana_kur() -> void:
 	bg.texture = g
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	if ResourceLoader.exists("res://art/ui/menu_arka.png"):   # grafik yenileme: ComfyUI başlık resmi (gece adası ve mor ışık)
+		bg.texture = load("res://art/ui/menu_arka.png")
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ana.add_child(bg)
 	var gok := Control.new()
 	gok.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	gok.visible = not ResourceLoader.exists("res://art/ui/menu_arka.png")
 	gok.draw.connect(_gok_ciz.bind(gok))
 	gok.set_process(true)
 	ana.add_child(gok)
@@ -134,7 +139,8 @@ func _ana_kur() -> void:
 	liste = VBoxContainer.new()
 	liste.add_theme_constant_override("separation", 8)
 	liste.anchor_left = 0.0; liste.anchor_top = 1.0; liste.anchor_bottom = 1.0
-	liste.offset_left = 40; liste.offset_bottom = -60; liste.offset_top = -360; liste.offset_right = 340
+	liste.anchor_left = 0.5; liste.anchor_right = 0.5
+	liste.offset_left = -160; liste.offset_bottom = -56; liste.offset_top = -330; liste.offset_right = 160
 	liste.alignment = BoxContainer.ALIGNMENT_END
 	ana.add_child(liste)
 	var ver := Label.new()
@@ -149,21 +155,17 @@ func _ana_kur() -> void:
 	ana.add_child(bilgi)
 	ana_dugmeler()
 
+## ana menü düğmesi: ortak ahşap tema (Tema), sıradaki iş (dolu) altın çerçeveli; menü vurgusu çerçeve rengini verir
 func _dugme(t: String, f: Callable, dolu := false) -> Button:
 	var b := Button.new()
-	b.text = "  " + t
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(300, 46)
-	b.add_theme_font_size_override("font_size", 20)
-	for s in ["normal", "hover", "pressed", "focus"]:
-		var st := StyleBoxFlat.new()
-		var vg := Color(Ayarlar.vurgu)
-		st.bg_color = vg.darkened(0.45) if (dolu or s == "hover") else Color(0.2, 0.1, 0.3, 0.72)
-		st.border_color = vg.lightened(0.35); st.set_border_width_all(2)
-		st.set_corner_radius_all(8)
-		if s == "hover": st.border_width_left = 6
-		b.add_theme_stylebox_override(s, st)
-	b.add_theme_color_override("font_color", Color("#FBF3FF"))
+	b.text = t
+	b.custom_minimum_size = Vector2(300, 44)
+	b.add_theme_font_size_override("font_size", 19)
+	b.clip_text = true
+	if dolu:
+		for s in ["normal", "focus"]:
+			var st: StyleBox = Tema.dugme_sb.get("hover", null)
+			if st != null: b.add_theme_stylebox_override(s, st)
 	b.pressed.connect(f)
 	return b
 
@@ -177,7 +179,7 @@ func ana_dugmeler() -> void:
 	liste.add_child(_dugme("Yeni oyun", func(): yaratici.ac(), son == ""))
 	# Arena: iyi ya da kötü son başarımı kazanılınca ya da hile modu açıkken açılır
 	var acik_ar: bool = Hile.mod or oyun.basarim.got.has("iyison") or oyun.basarim.got.has("kotuson")
-	var ab := _dugme("⚔ Arena" if acik_ar else "⚔ Arena · kilitli: oyunu bitir ya da hile modunu aç", func():
+	var ab := _dugme("Arena" if acik_ar else "Arena (kilitli)", func():
 		if not (Hile.mod or oyun.basarim.got.has("iyison") or oyun.basarim.got.has("kotuson")):
 			return
 		bekleyen = {arena = true}

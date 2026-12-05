@@ -206,7 +206,7 @@ func ilerleme(id: String) -> Array:
 		"kurt": return [int(oyun.gorev.kills.get("Kurt", 0)), 10]
 		"gorev10": return [oyun.yan.done.size(), 10]
 		"zengin": return [int(oyun.env.vio), 1000]
-		"kesif": return [int(oyun.harita.yuzde()), 50]
+		"kesif": return [int(oyun.harita_k.yuzde()), 50]
 		"iz": return [oyun.iz.sayi(), 6]
 		"ani": return [oyun.ani.mems.size(), oyun.ani.A.size()]
 		"ani1": return [mini(1, oyun.ani.mems.size()), 1]

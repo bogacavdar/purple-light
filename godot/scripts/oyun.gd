@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.55"
+const SURUM := "Godot · 5.56"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -146,6 +146,7 @@ var canli_sayac := {}
 
 func _ready() -> void:
 	Girdi.kur()
+	if Tema.tema == null: Tema.kur(get_tree().root)
 	ada = int(Kayit.bekleyen.get("ada", 1)) if not Kayit.bekleyen.is_empty() else 1
 	var dk := "res://data/ada2/" if ada == 2 else "res://data/"
 	harita = _json(dk + "harita.json")
@@ -424,8 +425,8 @@ func _ready() -> void:
 	oyuncu.add_child(kamera)
 	kamera.make_current()
 	# web derlemesinde adrese ?kurt ya da ?tavsan yazılırsa (denetim için) o canlı oyuncunun 5–7 kare yakınına konur
-	if OS.has_feature("web"):
-		var q := str(JavaScriptBridge.eval("location.search"))
+	if OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty():
+		var q := str(JavaScriptBridge.eval("location.search")) if OS.has_feature("web") else " ".join(OS.get_cmdline_user_args())
 		if q.contains("sestest"): _ses_test.call_deferred()
 		if q.contains("havatest"): _hava_test.call_deferred(q)
 		if q.contains("halattest"): _halat_test.call_deferred()
@@ -459,6 +460,7 @@ func _ready() -> void:
 				zaman.dk = 1300.0
 				ev.gir.call_deferred(ev0)
 		if q.contains("kecitest") or q.contains("evcilat") or q.contains("evcilkurt"): _evcil_test.call_deferred(q)
+		if q.contains("uigaleri"): _ui_galeri.call_deferred()
 		if q.contains("agac2xtest"): _agac2x_test.call_deferred()
 		if q.contains("kalantest"): _kalan_test.call_deferred()
 		if q.contains("akistest"): _akis_test.call_deferred()
@@ -1015,6 +1017,25 @@ func _evcil_test(q: String) -> void:
 	await get_tree().create_timer(1.0).timeout
 	evcil.bin()
 	print("AT binilen=", evcil.binilen != null, " hiz=", evcil.hiz())
+
+## arayüz galerisi: her 3 sn'de bir pencere açar (test betiği aynı aralıkla ekran görüntüsü alır)
+func _ui_galeri() -> void:
+	await get_tree().create_timer(5.0).timeout
+	var adim := [
+		func(): kayit.ana_goster(),
+		func(): kayit.ana_gizle(); env.canta.ac(),
+		func(): env.canta.visible = false; ayarlar.ac(),
+		func(): ayarlar.visible = false; el_yapimi._ac("el"),
+		func(): el_yapimi.pencere.visible = false; konusma.ac("Yaşlı Kemal", null, "Hoş geldin evlat. Bu ada seni bekliyordu.", [{t = "Tamam", pri = true, kapat = true}, {t = "Ne demek istiyorsun?"}]),
+		func(): konusma.visible = false; yetenek.ac(),
+		func(): yetenek.visible = false; pazar.ac("al", "Pazarcı Nazlı"),
+		func(): pazar.pencere.visible = false; karakter.ac(),
+		func(): karakter.visible = false; kayit.ic_ac(),
+	]
+	for i in adim.size():
+		adim[i].call()
+		print("UIGAL ", i)
+		await get_tree().create_timer(3.0).timeout
 
 func _agac2x_test() -> void:
 	await get_tree().create_timer(5.0).timeout
