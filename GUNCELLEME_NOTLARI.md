@@ -8,6 +8,11 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.55 · 5 Aralık 2026
+
+### Godot denemesi · grafik yenileme
+- **Kavak:** Çayır'ın kavakları da iki kat ayrıntılı yeni çizimlerle (üç çeşit); Çayır'ın bütün ağaçları yenilendi.
+
 ## Versiyon 5.54 · 5 Aralık 2026
 
 ### Godot denemesi · grafik yenileme 1
@@ -119,11 +124,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 ### Godot denemesi
 - **Ekran ortası afişler:** yeni günün başında büyük "YENİ BİR GÜN · N. Gün" yazısı, seviye atlayınca "Seviye atladın!" afişi, ilk kez bulduğun malzeme, öğrendiğin tarif, yeni bölge, onarılan köprü ve yeni mevsim için sırayla gelen kartlar. Büyük harita ya da bir sahne açıkken çizilmezler, kapanınca gelirler.
 - **Doğma kuşakları:** Kayalık, Kül ve Mor Kristal'in girişinde güçlü canlılar artık ancak doğru seviyede çıkıyor, derinlerde her zaman; Bataklık'ta kurbağa, kurt ve timsah köprüye uzaklığa göre, Orman'da Oklu kirpi seviyeye göre doğuyor (web'deki gibi).
-
-## Versiyon 5.35 · 27 Kasım 2026
-
-### Oynanış
-- **Ekin'in hikâyesi açılıyor:** Ekin, adaya mor ışığa kaptırdığı kız kardeşi Gül'ün peşinden gelmiş. Hikâyesinin parçaları "İlk başak", "İlk fidan" ve "Ekmek kokusu" görevleri bitince açılıyor; üçü duyulunca "Hasat gecesi" sahnesi izlenebiliyor. Önceden bu hikâye hiç açılmıyordu.
-
-### Proje
-- Aynı değişiklik Godot sürümünde de var.

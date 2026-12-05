@@ -1,3 +1,6 @@
+## v5.55 (5 Aralık 2026) · Godot: Kavak ayrıntılı
+- Godot `art/agaclar2x/agac_kavak_{0..2}.png` + `_n` (ComfyUI "agac2x_kavakb", tools/nesne2x.py). Geri almak: bu commit'i `git revert` et.
+
 ## v5.54 (5 Aralık 2026) · Godot: grafik yenileme 1 (Çayır zemini, ağaçlar, geçişler)
 - Godot: `art/zemin2x_0..2.png` (tools/serpistir.py, tools/zemin2x.py), oyun.gd `_zemin` (zemin2x varsa karo 32 px, katman yarı ölçek, eski karolar `_buyut` ile 2 kat), yeni `scripts/gecis.gd` (çim saçağı), `art/agaclar2x/agac_{elma,armut,cam}_{0..2}.png` + `_n` (tools/nesne2x.py, mor zemin anahtarlama, yaprak rengi eskiye yakınlaştırma), agac.gd `kur(..., olcek)`, oyun.gd `_agaclar` 2x resmi tercih eder. ComfyUI iş listesi: tools/comfy_is_listesi.md. Test kancası `agac2xtest`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
 
@@ -54,8 +57,4 @@
 
 ## v5.36 (27 Kasım 2026) · Godot: ekran ortası afişler ve doğma kuşakları
 - Godot: yeni `scripts/duyuru.gd` (gün/seviye/keşif afişleri; zaman.gd, envanter.gd, istasyon.gd, gorev.gd, kopru.gd, hava.gd onu çağırır). oyun.gd: `_ldepth_kur`, `BANDR`, `dogabilir()` (`_dogur_tur` her yerde sorar); test kancaları `duyurutest`, `kusaktest`. Geri almak: duyuru.gd'yi sil, çağrıları `env.mesaj`'a döndür; `dogabilir` satırını kaldır. Kayıt alanı yok.
-- Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.35 (27 Kasım 2026) · Ekin'in hikâyesi EK3/EK5/EK8'e bağlandı (Boğaç)
-- Web: `farmer` hikâyesi (ST_ verisi, satır ~10755) ids f1–f3 → EK3/EK5/EK8, "Kızı Gül" → "Kız kardeşi Gül", Gül "Baba" yerine "Abla" der; `unlocked()` EK görevlerinin motorunu (`window.__q2.d`) da sayar. Godot: data/hikaye.json aynı. Belge 30_act1 Çiftçi Ekin › Ekin'in hikâyesi, 99_godot.
 - Geri almak için: bu commit'i `git revert` et (kayıt alanı yok).
