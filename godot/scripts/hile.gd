@@ -174,6 +174,7 @@ func _arayuz() -> void:
 	pen.position = Vector2(-280, -210)
 	pen.visible = false
 	add_child(pen)
+	Boyut.sigdir(pen)
 	var v := VBoxContainer.new()
 	pen.add_child(v)
 	var bh := HBoxContainer.new()
@@ -262,7 +263,7 @@ func _ara_ciz() -> void:
 		b.icon = oyun.env.ikon_al(n)
 		b.text = n
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_font_size_override("font_size", 12)
 		var ad: String = n
 		b.pressed.connect(func():
 			oyun.env.ekle(ad, miktar)

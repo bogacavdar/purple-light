@@ -52,7 +52,7 @@ func kur(o) -> void:
 	bar.add_theme_stylebox_override("fill", fg)
 	bar.tooltip_text = "Mor mana"
 	bar_yazi = Label.new()
-	bar_yazi.add_theme_font_size_override("font_size", 9)
+	bar_yazi.add_theme_font_size_override("font_size", 10)
 	bar_yazi.position = Vector2(6, -2)
 	bar.add_child(bar_yazi)
 	var kutu: Node = o.enerji_cubugu.get_parent()

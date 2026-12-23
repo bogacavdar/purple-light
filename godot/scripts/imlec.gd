@@ -113,7 +113,7 @@ func _ipucu_kur() -> void:
 	ip_kutu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 0); v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ip_ad = Label.new(); ip_ad.add_theme_font_size_override("font_size", 14); ip_ad.add_theme_color_override("font_color", Color("#f4ecd8"))
-	ip_alt = Label.new(); ip_alt.add_theme_font_size_override("font_size", 11); ip_alt.add_theme_color_override("font_color", Color(0.957, 0.925, 0.847, 0.75))
+	ip_alt = Label.new(); ip_alt.add_theme_font_size_override("font_size", 12); ip_alt.add_theme_color_override("font_color", Color(0.957, 0.925, 0.847, 0.75))
 	v.add_child(ip_ad); v.add_child(ip_alt)
 	ip_kutu.add_child(v)
 	ip_kutu.visible = false

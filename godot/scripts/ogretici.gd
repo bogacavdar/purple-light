@@ -67,6 +67,19 @@ func acik() -> bool:
 	return tz > 0
 
 # ------------------------------------------------------------------ kişiler, konuşma
+## F, toplamadan önce (hikâye yolu kullanır)
+func once_f() -> bool:
+	return false
+
+func sade() -> bool:
+	return false
+
+func tik_hedef(_w: Vector2) -> Vector2:
+	return Vector2.INF
+
+func istem() -> String:
+	return ""
+
 func _kisi(k: String):
 	for n in oyun.kisiler:
 		if n.K.k == k: return n

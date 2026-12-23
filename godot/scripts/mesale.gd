@@ -34,7 +34,7 @@ func kur(o, mesale_veri: Dictionary) -> void:
 	cubuk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cb := StyleBoxFlat.new(); cb.bg_color = Color("#2a1a10"); var cf := StyleBoxFlat.new(); cf.bg_color = Color("#ffb84a")
 	cubuk.add_theme_stylebox_override("background", cb); cubuk.add_theme_stylebox_override("fill", cf)
-	var u := Label.new(); u.text = "\""; u.add_theme_font_size_override("font_size", 9); oyun._golge(u); u.position = Vector2(1, -3)
+	var u := Label.new(); u.text = "\""; u.add_theme_font_size_override("font_size", 10); oyun._golge(u); u.position = Vector2(1, -3)
 	c.add_child(resim); c.add_child(cubuk); c.add_child(u)
 	yuva.add_child(c)
 	oyun.hud.add_child(yuva)
@@ -43,7 +43,7 @@ func kur(o, mesale_veri: Dictionary) -> void:
 	g.width = 256; g.height = 256; g.fill = GradientTexture2D.FILL_RADIAL
 	g.fill_from = Vector2(0.5, 0.5); g.fill_to = Vector2(1.0, 0.5)
 	var gr := Gradient.new(); gr.set_color(0, Color(1, 0.86, 0.6, 1)); gr.set_color(1, Color(1, 0.7, 0.4, 0))
-	gr.add_point(0.6, Color(1, 0.8, 0.5, 0.75))
+	for a in [[0.3, 0.8], [0.6, 0.45], [0.82, 0.14]]: gr.add_point(a[0], Color(1, 0.8, 0.5, a[1]))      # kenarı yumuşak söner
 	g.gradient = gr
 	isik.texture = g
 	isik.energy = 1.1
@@ -96,11 +96,13 @@ func _process(dt: float) -> void:
 			_ciz()
 	var n = elde()
 	var lb: bool = n == null and oyun.isikci != null and oyun.isikci.lamba()
-	isik.enabled = (n != null or lb) and oyun.magara.icinde
-	if lb: isik.texture_scale = 125.0 * 2.0 / 128.0
+	var guc: float = 1.0 if oyun.magara.icinde else oyun.zaman.isik_gucu()      # dışarıda hava karardıkça güçlenir
+	isik.enabled = (n != null or lb) and guc > 0.0
+	isik.energy = 0.72 * guc
+	if lb: isik.texture_scale = 125.0 * (2.0 if oyun.magara.icinde else 1.3) / 128.0
 	if n != null:
-		isik.texture_scale = yaricap() / 128.0
-		isik.energy = 1.05 + 0.08 * sin(Time.get_ticks_msec() * 0.012)
+		isik.texture_scale = yaricap() * (1.0 if oyun.magara.icinde else 1.3) / 128.0
+		isik.energy *= 1.0 + 0.07 * sin(Time.get_ticks_msec() * 0.012)
 		var mx := float(V.sure.get(n, 170))
 		var b: float = float(yanma.get(n, mx)) - (0.0 if Hile.dayan or n == "Golem feneri" else dt * (0.75 if oyun.kesif.usta("Ateş") else 1.0) * (oyun.hava.mesale_kat() if oyun.hava != null else 1.0))
 		yanma[n] = b

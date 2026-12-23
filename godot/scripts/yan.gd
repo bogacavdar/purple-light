@@ -585,7 +585,7 @@ func _kisi_ciz(n: Node2D, q: Dictionary) -> void:
 func _fol_ciz() -> void:
 	if fol == null or float(fol.get_meta("soz_t")) <= 0.0: return
 	var s: String = fol.get_meta("soz")
-	var fnt := ThemeDB.fallback_font
+	var fnt := Tema.dunya
 	var w := fnt.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x + 8
 	var y := -42.0
 	fol.draw_rect(Rect2(-w / 2 - 1, y - 1, w + 2, 11), Color("#11170f"))
@@ -804,6 +804,7 @@ func _pencere_kur() -> void:
 	var st := StyleBoxFlat.new(); st.bg_color = Color("#1c2419"); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(12)
 	pen_kutu.add_theme_stylebox_override("panel", st)
 	pen_kat.add_child(pen_kutu)
+	Boyut.sigdir(pen_kutu)
 	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(460, 420)
 	pen_kutu.add_child(sc)
 	pen_liste = VBoxContainer.new(); pen_liste.custom_minimum_size = Vector2(440, 0)

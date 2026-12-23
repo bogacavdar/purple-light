@@ -114,7 +114,7 @@ func liste_yaz(liste: VBoxContainer) -> void:
 		t.fit_content = true
 		t.scroll_active = false
 		t.custom_minimum_size = Vector2(560, 0)
-		t.add_theme_font_size_override("normal_font_size", 11)
+		t.add_theme_font_size_override("normal_font_size", 12)
 		t.add_theme_font_size_override("bold_font_size", 12)
 		t.text = "[b]%s → %s[/b]\n%s\n[i]— %s[/i]" % [l[1], l[2], "\n".join(l[3]), l[4]]
 		liste.add_child(t)

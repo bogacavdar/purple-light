@@ -152,7 +152,7 @@ func isik(c: Vector2, r: float, renk: Color) -> void:
 	sahne.draw_texture_rect(isik_tx, Rect2(c.x - r, c.y - r, r * 2.0, r * 2.0), false, renk)
 
 func balon(x: float, y: float, s: String, koyu := false) -> void:
-	var f := ThemeDB.fallback_font
+	var f := Tema.yazi_tipi(k * get_window().content_scale_factor)
 	var w := ceilf(f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x) + 8.0
 	x = roundf(x - w / 2.0); y = roundf(y)
 	cp(x - 1, y - 1, w + 2, 12, Color("#11170f")); cp(x, y, w, 10, Color("#232d1f") if koyu else Color("#fff6e4")); cp(x + roundf(w / 2.0) - 1, y + 10, 3, 2, Color("#232d1f") if koyu else Color("#fff6e4"))

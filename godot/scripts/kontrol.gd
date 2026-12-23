@@ -47,6 +47,8 @@ func tikla(w: Vector2) -> bool:
 	return true
 
 func _hedef(w: Vector2):
+	var yol: Vector2 = oyun.ogr.tik_hedef(w)     # hikâye yolundaki parıltı ya da sandal
+	if yol != Vector2.INF: return {p = yol, r = 14.0}
 	var T = oyun.toplama
 	for d in T.dusenler:
 		if d.node.position.distance_to(w) < 10.0: return {p = d.node.position + Vector2(0, 2), r = 8.0}

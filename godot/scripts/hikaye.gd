@@ -35,6 +35,7 @@ func kur(o) -> void:
 	kat.add_child(arka)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
+	v.grow_horizontal = Control.GROW_DIRECTION_BOTH; v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	kat.add_child(v)
 	var ust := Label.new(); ust.text = "Ada halkı"; ust.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -54,7 +55,6 @@ func kur(o) -> void:
 	v.add_child(yazi)
 	dugme = Button.new(); dugme.pressed.connect(_ileri); dugme.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(dugme)
-	v.position = Vector2(-370, -270)
 
 func _bb(s: String) -> String:
 	return s.replace("<b>", "[b]").replace("</b>", "[/b]").replace("<i>", "[i]").replace("</i>", "[/i]").replace("<br>", "\n").replace("“", "\"").replace("”", "\"")
@@ -220,7 +220,7 @@ func liste_yaz(liste: VBoxContainer) -> void:
 	var not_ := Label.new()
 	not_.text = "Adadaki herkes buraya mor ışık yüzünden geldi ve ışık her birinden birini aldı. Görevlerini yaptıkça hikâyelerini anlatırlar; hepsini bitirince o geceyi görürsün."
 	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; not_.custom_minimum_size = Vector2(560, 0)
-	not_.add_theme_font_size_override("font_size", 11); not_.add_theme_color_override("font_color", Color("#b8b098"))
+	not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8b098"))
 	liste.add_child(not_)
 	for g in D.kisi:
 		var S: Dictionary = D.kisi[g]

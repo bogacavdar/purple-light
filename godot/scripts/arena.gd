@@ -276,6 +276,7 @@ func _arayuz() -> void:
 	kutu.custom_minimum_size = Vector2(920, 560)
 	kutu.position = Vector2(-460, -280)
 	pen.add_child(kutu)
+	Boyut.sigdir(kutu)
 	var dik := VBoxContainer.new()
 	kutu.add_child(dik)
 	var ust := HBoxContainer.new()
@@ -342,7 +343,7 @@ func _ciz() -> void:
 	var P = oyun.oyuncu
 	var st := Label.new()
 	st.text = "Seviye %d · Can %d · Enerji %d · Savunma %d · bütün yetenekler açık" % [sv, int(P.hp_max), int(P.st_max), oyun.savunma()]
-	st.add_theme_font_size_override("font_size", 11)
+	st.add_theme_font_size_override("font_size", 12)
 	sol.add_child(st)
 	var yg := GridContainer.new(); yg.columns = 4
 	for Y in YUVA:
@@ -372,7 +373,7 @@ func _ciz() -> void:
 			sol.add_child(gg)
 		var nt := Label.new()
 		nt.text = "Asalar ve ateşli silahlar elde olmalı; mana, mermi ve ok sınırsız."
-		nt.add_theme_font_size_override("font_size", 11)
+		nt.add_theme_font_size_override("font_size", 12)
 		sol.add_child(nt)
 	else:
 		sol.add_child(_baslik("Bu yuva için"))

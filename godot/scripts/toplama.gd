@@ -41,6 +41,7 @@ func _process(dt: float) -> void:
 func f_bas() -> void:
 	var o = oyun.oyuncu
 	if o.kilit or oyun.sahne.acik or oyun.konusma.visible or oyun.istasyon.pencere.visible or oyun.pazar.pencere.visible: return
+	if oyun.ogr.once_f(): return
 	if oyun.evcil.binilen != null: oyun.evcil.in_()
 	if oyun.balik.aktif():
 		oyun.balik.bas()

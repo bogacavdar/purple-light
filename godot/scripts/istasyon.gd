@@ -136,7 +136,7 @@ func _canta_ciz() -> void:
 	if not canta.visible: return
 	var bl := Label.new()
 	bl.text = "Çantan:"
-	bl.add_theme_font_size_override("font_size", 11)
+	bl.add_theme_font_size_override("font_size", 12)
 	canta.add_child(bl)
 	var L := []
 	for n in env.inv:
@@ -205,7 +205,7 @@ func ciz() -> void:
 		var nt := _dovemez_notu()
 		if nt != "":
 			var rl := RichTextLabel.new(); rl.bbcode_enabled = true; rl.fit_content = true; rl.text = nt
-			rl.add_theme_font_size_override("normal_font_size", 11); rl.add_theme_font_size_override("bold_font_size", 11)
+			rl.add_theme_font_size_override("normal_font_size", 12); rl.add_theme_font_size_override("bold_font_size", 12)
 			liste.add_child(rl)
 	if adlar.is_empty():
 		var l := Label.new()
@@ -251,5 +251,5 @@ func _ayrinti() -> void:
 	var e: String = ey.eksik(secili)
 	if e != "":
 		var en := Label.new(); en.text = "Eksik: " + e; en.autowrap_mode = TextServer.AUTOWRAP_WORD
-		en.add_theme_color_override("font_color", Ayarlar.eksik()); en.add_theme_font_size_override("font_size", 11)
+		en.add_theme_color_override("font_color", Ayarlar.eksik()); en.add_theme_font_size_override("font_size", 12)
 		ayrinti.add_child(en)

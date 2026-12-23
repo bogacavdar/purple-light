@@ -173,6 +173,7 @@ func _parilti(dt: float) -> void:
 		l.energy = (0.55 + 0.12 * sin(tk * 1.3 + d.position.x * 0.07)) * k
 
 class Ortam extends Node2D:
+	var hale: Texture2D
 	var P: Array = []   # {p, v, t, life, tur, c, faz}
 	func _draw() -> void:
 		var tk := Time.get_ticks_msec() / 1000.0
@@ -182,8 +183,8 @@ class Ortam extends Node2D:
 			match q.tur:
 				"bocek":
 					var b := 0.35 + 0.65 * maxf(0.0, sin(tk * 2.2 + q.faz))
-					var h := c; h.a = 0.22 * a * b
-					draw_circle(q.p, 3.0, h)
+					var h := c; h.a = 0.55 * a * b
+					draw_texture_rect(hale, Rect2(q.p - Vector2(7, 7), Vector2(14, 14)), false, h)
 					c.a = a * b
 					draw_rect(Rect2(q.p - Vector2(0.5, 0.5), Vector2(1.5, 1.5)), c)
 				"yaprak":
@@ -207,6 +208,7 @@ func _ortam_kur() -> void:
 	ortam_kat.follow_viewport_enabled = true
 	add_child(ortam_kat)
 	ortam = Ortam.new()
+	ortam.hale = isiklar[0].texture
 	ortam.z_index = 30
 	ortam_kat.add_child(ortam)
 

@@ -51,6 +51,8 @@ func _hesapla() -> Array:
 	var p: Vector2 = o.position
 	var T = oyun.toplama
 	var env = oyun.env
+	var yol: String = oyun.ogr.istem()     # hikâye yolundaki parıltı ve sandal
+	if yol != "": return ["%s · %s" % [F, yol], false]
 	if oyun.balik.aktif(): return ["%s · Oltayı çek" % F, false]
 	for d in T.dusenler:
 		if d.node.position.distance_to(p + Vector2(0, -2)) < float(T.G.pickR): return ["%s · Al: %s" % [F, d.n], false]

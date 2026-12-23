@@ -19,6 +19,18 @@ static var tema: Theme
 static var panel_sb: StyleBox
 static var kart_sb: StyleBox
 static var dugme_sb := {}
+static var dunya: FontFile     # dünyadaki yazılar: kameranın büyütmesi kadar ayrıntılı çizilir (belge Yazıların netliği)
+static var _olcekli := {}
+
+## büyütülmüş sahnede çizilen yazı için, o büyütme kadar ayrıntılı yazı tipi
+static func yazi_tipi(k: float) -> FontFile:
+	k = snappedf(maxf(1.0, k), 0.05)
+	if not _olcekli.has(k):
+		if _olcekli.size() > 6: _olcekli.clear()     # pencere sürüklenerek büyütülürken birikmesin
+		var f: FontFile = dunya.duplicate()
+		f.oversampling = k
+		_olcekli[k] = f
+	return _olcekli[k]
 
 static func _doku(yol: String, kenar: int, ic: int) -> StyleBox:
 	if not ResourceLoader.exists(yol): return null
@@ -108,10 +120,17 @@ static func _koyu(sb) -> bool:
 	return c.a > 0.55 and c.get_luminance() < 0.22 and absf(c.r - c.b) < 0.18
 
 static func _eklendi(n: Node) -> void:
-	if n is Control: (func(): _duzelt(n)).call_deferred()
+	if n is Control: _duzelt.call_deferred(n.get_instance_id())     # kare bitmeden silinen düğüm atlanır
 
-static func _duzelt(n) -> void:
-	if not is_instance_valid(n) or n.has_meta("tema_yok"): return
+static func _duzelt(kimlik: int) -> void:
+	var n = instance_from_id(kimlik)
+	if n == null: return
+	if n is Label and n.is_inside_tree() and n.get_canvas_layer_node() == null and not n.has_theme_font_override("font"):
+		n.add_theme_font_override("font", dunya)
+	# ara ölçeklerde (1,25, telefon) yarım piksele düşen harfin bir sütunu silinmesin
+	if (n is Label or n is BaseButton or n is RichTextLabel or n is LineEdit) and n.texture_filter == CanvasItem.TEXTURE_FILTER_PARENT_NODE:
+		n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if n.has_meta("tema_yok"): return
 	if n is PanelContainer or n is Panel:
 		if n.has_theme_stylebox_override("panel"):
 			var sb = n.get_theme_stylebox("panel")

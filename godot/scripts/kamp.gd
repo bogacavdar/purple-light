@@ -385,7 +385,7 @@ func _satir(cikti: String, alt: String, tur: String, ad: String, n: int) -> void
 	t.fit_content = true
 	t.scroll_active = false
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_theme_font_size_override("normal_font_size", 11)
+	t.add_theme_font_size_override("normal_font_size", 12)
 	t.add_theme_font_size_override("bold_font_size", 13)
 	var sende: int = oyun.env.adet(cikti)
 	t.text = "[b]%s[/b]%s\n%s" % [cikti, (" [color=#b57bff]· sende %d[/color]" % sende) if sende > 0 else "", alt]

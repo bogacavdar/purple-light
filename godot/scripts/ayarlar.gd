@@ -123,6 +123,7 @@ func kur(o) -> void:
 	kutu.position = Vector2(-380, -270)
 	kutu.gui_input.connect(func(_e): kutu.accept_event())
 	pen.add_child(kutu)
+	Boyut.sigdir(kutu)
 	var v := VBoxContainer.new()
 	kutu.add_child(v)
 	var bh := HBoxContainer.new()
@@ -160,15 +161,18 @@ func _baslik_dokun(e: InputEvent) -> void:
 func acik() -> bool:
 	return pen.visible
 
+var durakti := false           # açılmadan önce oyun zaten duraklı mıydı (kapanınca o hale döner)
+
 func ac() -> void:
+	if not pen.visible: durakti = get_tree().paused
 	pen.visible = true
 	get_tree().paused = true
 	_ciz()
 
 func kapat() -> void:
 	bekle = ""
+	if pen.visible: get_tree().paused = durakti
 	pen.visible = false
-	if not oyun.basta: get_tree().paused = false
 
 func _bl(t: String) -> Label:
 	var l := Label.new()
@@ -181,7 +185,7 @@ func _not(t: String) -> Label:
 	var l := Label.new()
 	l.text = t
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", 11)
+	l.add_theme_font_size_override("font_size", 12)
 	l.add_theme_color_override("font_color", Color("#b8b090"))
 	return l
 

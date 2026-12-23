@@ -30,6 +30,7 @@ var hero_tx: Texture2D
 var love_tx: Texture2D
 var dok := {}
 var t_chk := 0.0
+var tam                      # ani_sahne.gd: anıların tam ekran sahneleri
 
 func kur(o) -> void:
 	oyun = o
@@ -55,6 +56,9 @@ func kur(o) -> void:
 	add_child(kutu)
 	kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 	visible = false
+	tam = preload("res://scripts/ani_sahne.gd").new()
+	add_child(tam)
+	tam.kur(o)
 
 # ------------------------------------------------------------------ sıralar
 func _a1() -> Array:
@@ -88,7 +92,7 @@ func getir(a, ev := "") -> bool:
 
 ## web ev318: uyku, bayılma, görev
 func olay(ev: String) -> void:
-	if oyun.basta: return
+	if oyun.basta or (oyun.sakin() and oyun.ogr.acik()): return
 	if randf() > float(CH[ev]): return
 	if oyun.ada == 2:
 		var j = sonraki_mor()
@@ -145,7 +149,7 @@ func _denetle() -> void:
 		return
 	var f: int = oyun.el_yapimi.bilinen.size()
 	if son_tarif < 0: son_tarif = f
-	if f > son_tarif:
+	if f > son_tarif and not (oyun.sakin() and oyun.ogr.acik()):
 		for s in MS:
 			if son_tarif < s and f >= s: getir(sonraki_a1())
 	son_tarif = f
@@ -168,11 +172,14 @@ func izle(i: int) -> void:
 func _ac(i: int, again: bool, sonra: Callable) -> void:
 	_sonra = sonra
 	cur = {i = i, line = 0, t = 0.0, again = again}
+	oyun.oyuncu.kilit = true
+	if tam.uygun(A[i].n):
+		tam.oyna(A[i].n, _L(A[i]), _bitir)
+		return
 	hero_tx = Karakter.sayfa(oyun.gorunus)
 	love_tx = Karakter.sayfa(oyun.sevgili)
 	ad_yazi.text = A[i].n
 	visible = true
-	oyun.oyuncu.kilit = true
 	_satir()
 
 func _L(a: Dictionary) -> Array:
@@ -203,6 +210,9 @@ func _ileri() -> void:
 		cur.line += 1
 		_satir()
 		return
+	_bitir()
+
+func _bitir() -> void:
 	var i: int = cur.i
 	var again: bool = cur.again
 	cur = null
@@ -305,7 +315,7 @@ func liste_yaz(liste: VBoxContainer) -> void:
 	var not_ := Label.new()
 	not_.text = "%s ile anıların sırayla geri geliyor: kazanda yeni tarifler öğrendikçe, uykuda rüya olarak, bayılınca ya da bir görevi bitirince. Mor kıymıkları Zümrüt'e götürürsen sıradaki anı hemen döner. Her anı bir kez gelir; buradan yeniden izlersin." % (oyun.ad_sevgili if oyun.ad_sevgili != "" else "Eşin")
 	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; not_.custom_minimum_size = Vector2(560, 0)
-	not_.add_theme_font_size_override("font_size", 11); not_.add_theme_color_override("font_color", Color("#b8b098"))
+	not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8b098"))
 	liste.add_child(not_)
 	if Ayarlar.butun_sahne: _butun_sahneler(liste)
 	var a1 := _a1()
@@ -336,7 +346,8 @@ func _butun_sahneler(liste: VBoxContainer) -> void:
 		b.custom_minimum_size = Vector2(108, 74)
 		b.text = ad
 		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 10)
+		b.add_theme_font_size_override("font_size", 12)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.expand_icon = true
@@ -361,6 +372,7 @@ func _butun_sahneler(liste: VBoxContainer) -> void:
 		kutu.call(str(a.n), _kucuk(a), func(): izle(ii))
 
 func _kucuk(a: Dictionary):
+	if tam.uygun(a.n): return load("res://art/ani_sahne/%s.png" % tam.D[a.n].planlar[0].ad)
 	var L: Array = _L(a)
 	if L.is_empty(): return null
 	var p := "res://art/ani/%s.png" % str(L[0][0])
@@ -380,8 +392,15 @@ func _sira(liste: VBoxContainer, a: Dictionary, how: String) -> void:
 		var k := ""
 		if tur.has(a.n): k = " [color=#c9a0ff]· %s[/color]" % {"sleep": "rüya", "faint": "bayılma", "quest": "görev"}.get(tur[a.n], "")
 		r.text = "[b]%s[/b]%s\n[font_size=11]%s[/font_size]" % [a.n, k, ilk]
+		var tx = _kucuk(a)
+		if tx != null:
+			var kr := TextureRect.new(); kr.texture = tx; kr.custom_minimum_size = Vector2(96, 54); kr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			kr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; kr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			if tam.uygun(a.n): kr.material = tam.boyali(); tam.boya(kr.material, tam.D[a.n].planlar[0])
+			h.add_child(kr)
+			r.custom_minimum_size.x = 390
 		h.add_child(r)
-		var b := Button.new(); b.text = "İzle"; b.pressed.connect(func():
+		var b := Button.new(); b.text = "İzle"; b.size_flags_vertical = Control.SIZE_SHRINK_CENTER; b.pressed.connect(func():
 			oyun.el_yapimi.kapat()
 			izle(int(a.i)))
 		h.add_child(b)

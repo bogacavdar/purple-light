@@ -578,7 +578,7 @@ func _yemler(dt: float) -> void:
 		if P.yuruyor and Input.is_action_pressed("kos") and pd < 160.0 and urk_t <= 0.0:
 			urk_t = 2.0
 			PT.tr[f.sp] = maxi(0, int(PT.tr.get(f.sp, 0)) - 30)
-			if vahsi: a.kb = {v = (a.position - P.position).normalized() * 160.0, t = 0.35}
+			if vahsi: a.kb = {v = (a.position - P.position).normalized() * 160.0, t = 0.35, s = 0.35}
 			_yaz(a.position, "ürktü!", Color("#ffb0a0"))
 			continue
 		if vahsi and a.flash > 0.0:
@@ -672,7 +672,7 @@ func _yoldaslar(dt: float) -> void:
 			if d < 24.0 and p.atk <= 0.0:
 				p.atk = float(S.cd)
 				en.vuruldu(int(S.dmg), (en.position - n.position).normalized())
-				if S.has("grip"): en.kb = {v = Vector2.ZERO, t = 1.5}
+				if S.has("grip"): en.kb = {v = Vector2.ZERO, t = 1.5, s = 1.5}
 				if en.hp <= 0.0: continue
 			p.ht -= dt
 			if d < 26.0 and p.ht <= 0.0:
@@ -732,6 +732,7 @@ func _arayuz() -> void:
 	kat.add_child(arka); arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pen_kutu = _kutu()
 	kat.add_child(pen_kutu)
+	Boyut.sigdir(pen_kutu)
 	pen_liste = VBoxContainer.new(); pen_kutu.add_child(pen_liste)
 	ad_kutu = _kutu()
 	kat.add_child(ad_kutu)

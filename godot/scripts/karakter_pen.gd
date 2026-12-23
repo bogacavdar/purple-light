@@ -34,6 +34,7 @@ func kur(o) -> void:
 	var st := StyleBoxFlat.new(); st.bg_color = Color("#1c2419"); st.border_color = Color("#0b0f0a"); st.set_border_width_all(3); st.set_content_margin_all(12)
 	pencere.add_theme_stylebox_override("panel", st)
 	add_child(pencere)
+	Boyut.sigdir(pencere)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 16)
 	pencere.add_child(h)

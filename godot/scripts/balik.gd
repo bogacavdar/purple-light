@@ -64,7 +64,7 @@ func kur(o) -> void:
 	v.add_child(ui_yazi)
 	ui_bar = Control.new(); ui_bar.custom_minimum_size = Vector2(236, 14); ui_bar.draw.connect(_bar_ciz); ui_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(ui_bar)
-	ui_alt = Label.new(); ui_alt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; ui_alt.add_theme_font_size_override("font_size", 11); ui_alt.add_theme_color_override("font_color", Color("#b8c8d8"))
+	ui_alt = Label.new(); ui_alt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; ui_alt.add_theme_font_size_override("font_size", 12); ui_alt.add_theme_color_override("font_color", Color("#b8c8d8"))
 	v.add_child(ui_alt)
 	ui.add_child(ui_kutu)
 	ui_kutu.visible = false
@@ -547,6 +547,7 @@ func _gece_tik(dt: float) -> void:
 	for n in gece_dugum:
 		var ph := 0.5 + 0.5 * sin(saat * 2.4 + float(n.get_meta("v")) * 9.0)
 		n.modulate = Color(1, 1, 1) if ph > 0.5 else Color(0.82, 0.9, 1.0)
+		for c in n.get_children(): if c is PointLight2D: c.energy = 0.6 * oyun.zaman.isik_gucu()
 	# ateşböcekleri çayırların üstünde gezinir, gece sefalarının çevresinde toplanır
 	if bolge(P) != 2:
 		while bocek.size() < 14:
@@ -571,7 +572,7 @@ func _gece_tik(dt: float) -> void:
 func _parilti_ciz() -> void:
 	for f in bocek:
 		var r := 1.5 + 0.6 * sin(f.ph * 3.0)
-		parilti.draw_circle(f.p, r + 2.0, Color(0.9, 1.0, 0.5, 0.18))
+		if oyun.grafik.ortam != null: parilti.draw_texture_rect(oyun.grafik.ortam.hale, Rect2(f.p - Vector2.ONE * r * 5.0, Vector2.ONE * r * 10.0), false, Color(0.9, 1.0, 0.5, (0.36 + 0.18 * sin(f.ph * 3.0)) * oyun.zaman.isik_gucu()))
 		parilti.draw_rect(Rect2(f.p.round(), Vector2(1, 1)), Color(1.0, 1.0, 0.7, 0.6 + 0.4 * sin(f.ph * 3.0)))
 	if aktif():
 		var o = oyun.oyuncu

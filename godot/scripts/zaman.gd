@@ -5,6 +5,7 @@
 extends Node
 
 const GECE := Color(0.05, 0.05, 0.13)
+const AY := Color(0.24, 0.29, 0.52)     # Hikâye modunda karanlık tehlike değildir: gece ay ışığıyla aydınlıktır
 const ZIFIRI := 0.7
 
 var oyun
@@ -45,7 +46,7 @@ func _isik(p: Vector2, r: float) -> void:
 	l.texture = oyun.mesale.isik.texture
 	l.texture_scale = r / 128.0 * 1.3
 	l.color = Color(1.0, 0.75, 0.45)
-	l.energy = 1.0
+	l.energy = 0.72
 	l.position = p
 	l.enabled = false
 	oyun.add_child(l)
@@ -60,6 +61,14 @@ func karanlik() -> float:
 	if m < 360.0: return (360.0 - m) / 90.0 * D
 	return 0.0
 
+## gece ışıklarının gücü: hava karardıkça artar (aydınlıkta üst üste binip patlamaz); ay ışıklı Hikâye gecesinde daha kısıktır
+func isik_gucu() -> float:
+	return smoothstep(0.05, 0.9, karanlik()) * (0.62 if oyun.sakin() else 1.0)
+
+## altın saat: gün doğumu 05.30-08.00, gün batımı 17.30-20.10 (en kızıl 19.00)
+func altin() -> float:
+	return maxf(smoothstep(1050.0, 1135.0, dk) * (1.0 - smoothstep(1160.0, 1210.0, dk)), 0.7 * smoothstep(320.0, 370.0, dk) * (1.0 - smoothstep(390.0, 480.0, dk)))
+
 func gece_mi() -> bool:
 	return dk >= 1200.0 or dk < 360.0
 
@@ -72,7 +81,7 @@ func durdu() -> bool:
 func _process(dt: float) -> void:
 	if oyun.basta: return
 	var dur := durdu()
-	if not dur:
+	if not dur and not (oyun.sakin() and oyun.ogr.acik()):     # hikâye yolunda saati bölümler getirir
 		var b := dk
 		dk += ((840.0 / 480.0) if (dk >= 360.0 and dk < 1200.0) else (600.0 / (oyun.hava.gece_sn() if oyun.hava != null else float(A.geceSn)))) * dt
 		if dk >= 1440.0: dk -= 1440.0
@@ -85,13 +94,15 @@ func _process(dt: float) -> void:
 	_saat_yaz()
 	var k := karanlik()
 	if not oyun.magara.icinde:
-		oyun.taban_renk = Color.WHITE.lerp(GECE, k / 0.985)
+		oyun.taban_renk = Color.WHITE.lerp(AY if oyun.sakin() else GECE, k / 0.985) * Color.WHITE.lerp(Color(1.0, 0.74, 0.6), altin())
 		if Hile.gece: oyun.taban_renk = oyun.taban_renk.lerp(Color.WHITE, 0.6)
 		if oyun.ys != null and oyun.ys.ortu.modulate.a > 0.0: oyun.taban_renk = oyun.taban_renk.lerp(Color(0.86, 0.74, 1.0), oyun.ys.ortu.modulate.a * k)
 		oyun.renk_guncelle()
-	for l in isiklar: l.enabled = k > 0.05 and not oyun.magara.icinde
+	for l in isiklar:
+		l.enabled = k > 0.05 and not oyun.magara.icinde
+		l.energy = 0.72 * isik_gucu()
 	ates_dugum.queue_redraw()
-	if not dur and not oyun.ev.acik: _zifiri(dt, k)
+	if not dur and not oyun.ev.acik and not oyun.sakin(): _zifiri(dt, k)
 
 func _saat_yaz() -> void:
 	var m := int(dk)

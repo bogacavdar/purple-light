@@ -67,7 +67,7 @@ func basla() -> void:
 	oyun.kamera.reset_smoothing()
 	kemal = oyun.kisiler[0]
 	kemal.position = Vector2(A.kemalGelis.x, A.kemalGelis.y)
-	oyun.env.tokluk = 8.0
+	if not oyun.sakin(): oyun.env.tokluk = 8.0
 	await get_tree().create_timer(2.0).timeout
 	var tw := create_tween(); tw.tween_property(kart, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(func(): kart.visible = false)
@@ -139,6 +139,9 @@ func _k5(m: String) -> void:
 	_de("[b]%s[/b]… [i](Kemal bir an denize bakar.)[/i] Kaybettiğini soran çok olur evlat. Sana söz veremem; denize kimse söz veremez. Ama bir şey biliyorum: aramak isteyen önce bu adada ayakta kalmayı öğrenmeli. Gel, sana yol göstereyim." % m, "Peki, başlayalım", _son)
 
 func _son() -> void:
+	if oyun.sakin():
+		_de("Dur bakalım, yüzün kireç gibi; kim bilir kaç gündür ağzına lokma girmedi. Şuradaki çalıda [b]böğürtlen[/b] var. Git, [b]üç tane[/b] topla da gel; sofrayı birlikte kuralım.", "Böğürtlen toplayacağım", _bitti)
+		return
 	oyun.env.tokluk = 25.0
 	_de("Dur bakalım, yüzün kireç gibi; kim bilir kaç gündür ağzına lokma girmedi. Bu adada [b]ilk iş yemek bulmaktır[/b]: aç kalırsan canın hızla tükenir. Şuradaki çalıda [b]böğürtlen[/b] var. Git, [b]üç tane[/b] topla ve ye. Çalının [b]yanına git[/b] ve [b]F[/b]'ye bas; her basışta bir böğürtlen yere düşer, üstünden yürüyünce alırsın. Bir çalı üç böğürtlen verir. Ada cömerttir evlat; yeter ki yemek aramayı unutma.", "Böğürtlen toplayacağım", _bitti)
 
@@ -149,6 +152,7 @@ func _bitti() -> void:
 	kemal_hedef = Vector2(K.x, K.y)
 	oyun.ogr.basla()
 	oyun.kayit.kaydet("oto")
+	if oyun.sakin(): return
 	await get_tree().create_timer(4.0).timeout
 	oyun.env.mesaj("Gün 1")
 

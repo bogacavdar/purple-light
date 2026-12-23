@@ -145,7 +145,7 @@ func _yenir(n: String) -> bool:
 
 func _process(dt: float) -> void:
 	# web tickHunger: bir günde (720 sn) boşalır; ilk iki gün yarı hızla (günler Godot'da henüz yok: ilk günler sayılır)
-	tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * 0.5 * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
+	if not oyun.sakin(): tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * 0.5 * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
 	tok_cubuk.value = tokluk
 	if tokluk <= 0.0 and not oyun.oyuncu.bayildi:
 		aclik_hasar += dt
@@ -195,7 +195,7 @@ func _arayuz() -> void:
 	var xb := StyleBoxFlat.new(); xb.bg_color = Color("#16202a"); var xf := StyleBoxFlat.new(); xf.bg_color = Color("#6ab0e8")
 	xp_cubuk.add_theme_stylebox_override("background", xb); xp_cubuk.add_theme_stylebox_override("fill", xf)
 	sat.add_child(vio_yazi); sat.add_child(sv_yazi); sat.add_child(xp_cubuk)
-	puan_dugme = Button.new(); puan_dugme.add_theme_font_size_override("font_size", 11)
+	puan_dugme = Button.new(); puan_dugme.add_theme_font_size_override("font_size", 12)
 	puan_dugme.add_theme_color_override("font_color", Color("#ffe27a")); puan_dugme.visible = false
 	puan_dugme.pressed.connect(func(): oyun.karakter.ac())
 	sat.add_child(puan_dugme)
@@ -206,6 +206,7 @@ func _arayuz() -> void:
 	kemer_kutu.add_theme_constant_override("separation", 4)
 	hud.add_child(kemer_kutu)
 	kemer_kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 44)
+	kemer_kutu.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	# toplama çubuğu: oyuncunun üstünde değil, kemerin üstünde ortada
 	var ik := VBoxContainer.new()
 	ilerleme_yazi = Label.new()
@@ -259,7 +260,7 @@ func _yuva(n, sec: bool, sayi: int, ust_yazi: String) -> Control:
 	if sayi > 1:
 		var l := Label.new()
 		l.text = str(sayi)
-		l.add_theme_font_size_override("font_size", 11)
+		l.add_theme_font_size_override("font_size", 12)
 		oyun._golge(l)
 		l.position = Vector2(20, 20)
 		c.add_child(l)
@@ -275,7 +276,7 @@ func _yuva(n, sec: bool, sayi: int, ust_yazi: String) -> Control:
 		c.add_child(ri)
 		var r := Label.new()
 		r.text = rz.substr(1)
-		r.add_theme_font_size_override("font_size", 9)
+		r.add_theme_font_size_override("font_size", 10)
 		r.add_theme_color_override("font_color", Color("#ffd0a0") if kl else Color("#a0d8ff"))
 		oyun._golge(r)
 		r.position = Vector2(9, 23)
@@ -283,7 +284,7 @@ func _yuva(n, sec: bool, sayi: int, ust_yazi: String) -> Control:
 	if ust_yazi != "":
 		var u := Label.new()
 		u.text = ust_yazi
-		u.add_theme_font_size_override("font_size", 9)
+		u.add_theme_font_size_override("font_size", 10)
 		oyun._golge(u)
 		u.position = Vector2(1, -3)
 		c.add_child(u)
@@ -377,6 +378,7 @@ func vio_ekle(n: int) -> void:
 
 ## web gainXP: seviye eşiği need(L) (Sv 16'ya kadar 40·1,35^(L-1), sonra 3606·(1+0,06·(L-16)))
 func xp_ekle(n: int) -> void:
+	if oyun.sakin() and oyun.ogr.acik(): return
 	n = int(round(n * (1.0 + (0.35 if oyun.sk("B6") else (0.2 if oyun.sk("B5") else (0.1 if oyun.sk("B4") else 0.0))))))
 	xp += n
 	oyun.yazi(oyun.oyuncu.position + Vector2(0, -30), "+%d XP" % n, Color("#9fd0f0"), 7)

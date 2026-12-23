@@ -146,7 +146,7 @@ func _process(dt: float) -> void:
 	var Z = oyun.zaman
 	if ATK == null:
 		_yardimcilar_don(dt)
-		if oyun.basta: return
+		if oyun.basta or oyun.sakin(): return
 		if Z.gun > sira or (Z.gun == sira and Z.dk >= 1260.0):
 			sira = _serbest(Z.gun if Z.dk < 1200.0 else Z.gun + 1)   # kaçırıldı (uyuyarak geçti, geç yüklendi): sıradaki olaysız gün
 			return

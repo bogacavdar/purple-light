@@ -52,6 +52,7 @@ func kur(o) -> void:
 	pen.add_theme_stylebox_override("panel", sb)
 	pen.custom_minimum_size = Vector2(600, 0)
 	pen_kat.add_child(pen)
+	Boyut.sigdir(pen)
 	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(580, 420)
 	pen.add_child(sc)
 	pen_v = VBoxContainer.new(); pen_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL

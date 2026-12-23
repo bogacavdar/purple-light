@@ -86,7 +86,6 @@ func _patlat() -> void:
 func _ac(fx: bool) -> void:
 	if acik: return
 	acik = true
-	var tm: TileMapLayer = oyun.zemin_katman
 	var w: int = oyun.bw
 	var BR := [Color("#7fb04a"), Color("#3f7a3a"), Color("#6b7440"), Color("#8a8580"), Color("#5a3a36"), Color("#7a5aa8")]
 	var img: Image = oyun.kh_resim.texture.get_image() if oyun.kh_resim != null else null
@@ -104,14 +103,9 @@ func _ac(fx: bool) -> void:
 				break
 		if kom >= 0:
 			oyun.tvar[i] = oyun.tvar[kom]
-			var src = tm.get_cell_source_id(Vector2i(oyun.bx0 + kom % w, oyun.by0 + kom / w))
-			var ac = tm.get_cell_atlas_coords(Vector2i(oyun.bx0 + kom % w, oyun.by0 + kom / w))
-			if src > 0:
-				var n: int = int(sqrt(float(tm.tile_set.get_source(src).get_tiles_count())))
-				ac = Vector2i((oyun.bx0 + x) % n, (oyun.by0 + y) % n)
-			tm.set_cell(Vector2i(oyun.bx0 + x, oyun.by0 + y), src, ac)
 		if fx and absf(x * T + 8 - oyun.oyuncu.position.x) < 420 and absf(y * T + 8 - oyun.oyuncu.position.y) < 300 and randi() % 3 == 0:
 			for k in 3: oyun.parca(Vector2(x * T + 8, y * T + 8), Vector2(randf_range(-30, 30), -30 - randf() * 60), 0.7 + randf() * 0.9, Color("#8a8278") if k % 2 else Color("#c8c0b0"))
+	oyun.zemin.yenile()
 	if img != null and oyun.kh_resim.texture is ImageTexture: oyun.kh_resim.texture.update(img)
 	queue_redraw()
 

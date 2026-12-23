@@ -378,7 +378,7 @@ func _arayuz() -> void:
 	kart_ic.text = "BAŞARIM KAZANILDI"
 	kart_ic.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	kart_ic.add_theme_color_override("font_color", Color("#f2c84b"))
-	kart_ic.add_theme_font_size_override("font_size", 11)
+	kart_ic.add_theme_font_size_override("font_size", 12)
 	kv.add_child(kart_ic)
 	kart_ad = Label.new()
 	kart_ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -401,6 +401,7 @@ func _arayuz() -> void:
 	kutu.position = Vector2(-350, -270)
 	kutu.gui_input.connect(func(_e): kutu.accept_event())
 	pen.add_child(kutu)
+	Boyut.sigdir(kutu)
 	var dik := VBoxContainer.new()
 	kutu.add_child(dik)
 	var ust := HBoxContainer.new()

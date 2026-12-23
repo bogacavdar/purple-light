@@ -352,21 +352,30 @@ func _iz(sekil: String, v: Array, yon: Vector2, C: Vector2, reach: float) -> voi
 	if g == "gurz": renk = Color("#c8b898")
 	elif g == "topuz": renk = Color("#bfe8ff")
 	elif g == "torch": renk = Color("#ff8a3a")
+	var B = oyun.vurus
 	match sekil:
 		"arc", "patlat":
+			P._savur(P.silah_v(), yon)
+			B.yay(C, yon.angle() - float(v[1]) * P.savrulus_ters, yon.angle() + float(v[1]) * P.savrulus_ters, reach + float(v[2]), 11.0, 0.14, renk)
 			for i in 12:
 				var a := yon.angle() + (i / 11.0 - 0.5) * 2.0 * float(v[1])
 				oyun.parca(C + Vector2.from_angle(a) * (reach + float(v[2])), Vector2.from_angle(a) * 20.0, 0.2, renk)
 		"circ":
 			var R := float(v[1]) if float(v[1]) > 0.0 else reach + float(v[2])
+			P._savur(P.silah_v(), yon)
+			B.yay(C, yon.angle(), yon.angle() + TAU, R, 11.0, 0.24, renk)
 			for i in 20:
 				var a := i / 20.0 * TAU
 				oyun.parca(C + Vector2(cos(a) * R, sin(a) * R * 0.6), Vector2(cos(a), sin(a)) * 30.0, 0.3, renk)
 		"line":
 			var L := reach + float(v[2])
+			P._savur(P.silah_v(), yon)
+			B.cizgi(C, yon, L, float(v[1]) * 1.2, 0.14, renk)
 			for i in 10: oyun.parca(C + yon * (L * i / 9.0), Vector2(randf_range(-10, 10), -10), 0.25, renk)
 		"krater":
 			var mrk: Vector2 = C + yon * float(v[2])
+			P._savur(P.silah_v(), yon)
+			B.toz(mrk, float(v[1])); B.toz(mrk, float(v[1]) * 0.6)
 			for i in 16:
 				var a := i / 16.0 * TAU
 				oyun.parca(mrk + Vector2(cos(a) * float(v[1]), sin(a) * float(v[1]) * 0.5), Vector2(cos(a) * 40.0, -20.0), 0.4, Color("#8a7a60") if i % 2 else renk)

@@ -61,6 +61,7 @@ func kur(o) -> void:
 	v.add_child(alan); v.add_child(bilgi)
 	pencere.add_child(v)
 	add_child(pencere)
+	Boyut.sigdir(pencere)
 	pencere.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 	pencere.visible = false
 

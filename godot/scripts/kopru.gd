@@ -146,7 +146,7 @@ func _draw() -> void:
 			var sx := x0 - 12
 			var sy := y0 - 14
 			_r(sx, sy, 2, 16, "#5a3a1e"); _r(sx - 8, sy, 18, 9, "#c8a868"); _r(sx - 8, sy, 18, 1, "#e0c488")
-			var fnt := ThemeDB.fallback_font
+			var fnt := Tema.dunya
 			var w := fnt.get_string_size("KIRIK", HORIZONTAL_ALIGNMENT_LEFT, -1, 5).x
 			draw_string(fnt, Vector2(sx + 1 - w / 2, sy + 6.5), "KIRIK", HORIZONTAL_ALIGNMENT_LEFT, -1, 5, Color("#4a2a14"))
 

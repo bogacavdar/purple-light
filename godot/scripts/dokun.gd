@@ -64,7 +64,7 @@ func _dugme(eylem: String, yazi: String, yer: Vector2, r: float) -> Control:
 func _process(_dt: float) -> void:
 	if not etkin: return
 	var V: Vector2 = kat.get_viewport_rect().size
-	var acik: bool = not oyun.basta and not oyun.pencere_acik() and not oyun.konusma.visible and not oyun.sahne.acik
+	var acik: bool = not oyun.basta and not oyun.hud_menu.kapli() and not oyun.konusma.visible and not oyun.sahne.acik
 	kat.visible = acik
 	for k in dugme:
 		var b: Control = dugme[k]
@@ -72,8 +72,10 @@ func _process(_dt: float) -> void:
 		b.size = Vector2(r * 2.0, r * 2.0)
 		var y: Vector2 = b.get_meta("yer") * boy
 		b.position = V + y - Vector2(r, r)
+		if oyun.kh_resim != null: b.position.y += oyun.kh_resim.get_parent().offset_bottom + 10.0      # dikey ekranda harita yukarı çıkınca düğmeler de çıkar
 		if k == "kopek": b.visible = oyun.dovus != null and oyun.dovus.ulti_hazir()
 		if k == "atil": b.visible = oyun.oyuncu.bilir("S1")
+		if k == "vur" or k == "savus": b.visible = not oyun.ogr.sade()     # hikâye yolunda dövüş yok
 	# boş yere dokununca yürüyüş
 	if tam != Vector2.INF:
 		if joy_id >= 0 or oyun.oyuncu.position.distance_to(tam) < 6.0 or oyun.oyuncu.kilit: tam = Vector2.INF

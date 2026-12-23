@@ -7,6 +7,49 @@ extends RefCounted
 
 const KENAR := 7.0
 static var hafiza := {}
+static var olcekli := false
+const TEL := 480.0      # telefonda kısa kenar kaç birim sayılır
+const KAPAT_EN := 56.0  # telefonda pencerenin sağında ✕ için kalan yer
+
+## arayüz ölçeği (belge Telefonda boyut ve kapatma, Yazıların netliği): telefonda kısa kenar 480 birim, tablette ekran yoğunluğu,
+## bilgisayarda ekran yoğunluğu ya da büyük pencerede yükseklik / 860; pencere en az 960 × 600 birim kalır
+static func olcek_kur(w: Window) -> void:
+	if olcekli: return
+	olcekli = true
+	var dok := DisplayServer.is_touchscreen_available()
+	var f := func():
+		var kisa := float(mini(w.size.x, w.size.y))
+		var yogun := maxf(1.0, DisplayServer.screen_get_scale())
+		var k := kisa / TEL if kisa / yogun < TEL else yogun
+		if not dok: k = maxf(1.0, minf(snappedf(maxf(yogun, w.size.y / 860.0) - 0.12, 0.25), minf(w.size.x / 960.0, w.size.y / 600.0)))
+		if kisa > 0.0 and not is_equal_approx(k, w.content_scale_factor): w.content_scale_factor = k
+	w.size_changed.connect(f)
+	f.call()
+	w.get_tree().node_added.connect(_kaydir)
+
+## kayan listelerin içindeki düğmeler dokunuşu ve fare tekerleğini listeye de geçirir: parmak ya da fare düğmenin üstündeyken de liste kayar
+static func _kaydir(n: Node) -> void:
+	if n is ScrollContainer: n.scroll_deadzone = 10
+	elif n is Control and n.mouse_filter == Control.MOUSE_FILTER_STOP and not (n is Range or n is LineEdit or n is ColorRect):
+		var u := n.get_parent()
+		while u is Control:
+			if u is ScrollContainer:
+				n.mouse_filter = Control.MOUSE_FILTER_PASS
+				return
+			u = u.get_parent()
+
+## sabit boyutlu pencere telefonda sığmıyorsa oranı bozulmadan küçülür
+static func sigdir(p: Control) -> void:
+	if not DisplayServer.is_touchscreen_available(): return
+	var f := func():
+		if not p.is_visible_in_tree(): return
+		var V: Vector2 = p.get_viewport_rect().size
+		var s := minf(1.0, minf((V.x - 2.0 * KAPAT_EN) / p.size.x, (V.y - 12.0) / p.size.y))
+		p.pivot_offset = p.size / 2.0
+		p.scale = Vector2(s, s)
+		p.global_position = (V - p.size * s) / 2.0
+	p.visibility_changed.connect(func(): f.call_deferred())
+	p.resized.connect(func(): f.call_deferred())
 
 ## pencereyi büyütülebilir yap; ad: hatırlama anahtarı
 static func bagla(p: Control, ad: String) -> void:
@@ -15,7 +58,7 @@ static func bagla(p: Control, ad: String) -> void:
 		p.visibility_changed.connect(func():
 			if not p.visible: return
 			var V: Vector2 = p.get_viewport_rect().size
-			p.custom_minimum_size = V - Vector2(8, 8)
+			p.custom_minimum_size = V - Vector2(8 + KAPAT_EN, 62 if ad == "canta" else 8)     # envanterin altında alet kemeri görünür kalır
 			p.size = p.custom_minimum_size
 			p.position = Vector2(4, 4)
 			(func(): p.position = Vector2(4, 4)).call_deferred())

@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.56"
+const SURUM := "Godot · 5.57"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -20,7 +20,6 @@ var bw := 0
 var bh := 0
 var tiles: PackedByteArray
 var tvar: PackedByteArray
-var shore: PackedByteArray
 var agac_izgara := {}  # 32 px'lik hücre → o hücredeki ağaçlar (web: TGRID)
 var agaclar: Array = []
 var dugumler: Array = []
@@ -87,7 +86,7 @@ var atolye                  # Atölye penceresi ve üretimi (atolye.gd)
 var yan                     # yan görevler (yan.gd)
 var iz                      # eşinden kalan izler (iz.gd)
 var gecit                   # Doğu geçidi ve sıradağ (gecit.gd)
-var zemin_katman: TileMapLayer
+var zemin                   # zemin.gd: karo haritasını ekran kartında çizer
 var kopru                   # büyük nehrin köprüleri (kopru.gd)
 var camur_dedi := false
 var evcil                   # evcil hayvanlar ve Çoban Davut (evcil.gd)
@@ -118,6 +117,10 @@ var kamp                    # kamp.gd: kamp ateşi ve ateşte pişirme
 var sise                    # sise.gd: kıyıya vuran şişeler
 var yazilimci               # yazilimci.gd: gece beliren Boğaç
 var istem                   # istem.gd: F'nin ne yapacağını söyleyen eylem ipucu
+var yakin                  # yakin.gd: yalnız çevredeki ağaç ve otlar çizilir
+var golgeler               # golge.gd: güneşten ve ateşten düşen gölgeler
+var vurus                  # vurus.gd: vuruş hissi (iz, darbe yıldızı, parçalar)
+var isik_kati              # isik_kati.gd: ışık taşması, bulut gölgesi, altın saat
 var grafik                  # grafik.gd: biyom renk havası ve rüzgâr (Godot'ya özgü, durağan)
 var yunus                   # yunus.gd: açık denizde sıçrayan yunuslar (web v67)
 var kademe_k                # kademe.gd: silahların kademe kimliği (web v322tier)
@@ -146,6 +149,7 @@ var canli_sayac := {}
 
 func _ready() -> void:
 	Girdi.kur()
+	Boyut.olcek_kur(get_window())
 	if Tema.tema == null: Tema.kur(get_tree().root)
 	ada = int(Kayit.bekleyen.get("ada", 1)) if not Kayit.bekleyen.is_empty() else 1
 	var dk := "res://data/ada2/" if ada == 2 else "res://data/"
@@ -176,16 +180,18 @@ func _ready() -> void:
 	bw = int(harita.region.w); bh = int(harita.region.h)
 	tiles = Marshalls.base64_to_raw(harita.tiles)
 	tvar = Marshalls.base64_to_raw(harita.tvar)
-	shore = Marshalls.base64_to_raw(harita.shore)
 	parlama_shader = load("res://scripts/parlama.gdshader")
 	# yazı tipine yedek: ✓ ✗ ▸ gibi işaretler DejaVu'dan, sahnedeki duygu işaretleri (💧 💡 💢 ✨) küçük bir Noto Emoji parçasından
 	var yf: Font = ThemeDB.fallback_font
 	yf.fallbacks = [load("res://fonts/DejaVuSans.ttf"), load("res://fonts/emoji.ttf")]
+	Tema.dunya = yf.duplicate()
+	yf.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED     # arayüz ölçeği 1,25 ya da telefon ölçeğiyken harfler silinip kaymasın
 	_hud()
 	_zemin()
 	_kucuk_harita()
 	nesneler = Node2D.new()
 	nesneler.y_sort_enabled = true
+	nesneler.child_order_changed.connect(func(): _canli_eski = true)
 	add_child(nesneler)
 	toplama_veri = _json("res://data/toplama.json")
 	if ada == 2:
@@ -339,7 +345,7 @@ func _ready() -> void:
 	karakter = preload("res://scripts/karakter_pen.gd").new()
 	add_child(karakter)
 	karakter.kur(self)
-	ogr = preload("res://scripts/ogretici.gd").new()
+	ogr = (preload("res://scripts/hikaye_yolu.gd") if str(Kayit.bekleyen.get("zorluk", "")) == "hikaye" or _sorgu().contains("yoltest") else preload("res://scripts/ogretici.gd")).new()
 	add_child(ogr)
 	ogr.kur(self)
 	ortam = CanvasModulate.new()
@@ -380,6 +386,9 @@ func _ready() -> void:
 	duyuru = preload("res://scripts/duyuru.gd").new()
 	add_child(duyuru)
 	duyuru.kur(self)
+	vurus = preload("res://scripts/vurus.gd").new()
+	add_child(vurus)
+	vurus.kur(self)
 	kademe_k = preload("res://scripts/kademe.gd").new()
 	add_child(kademe_k)
 	kademe_k.kur(self)
@@ -389,6 +398,16 @@ func _ready() -> void:
 	grafik = preload("res://scripts/grafik.gd").new()
 	add_child(grafik)
 	grafik.kur(self)
+	yakin = preload("res://scripts/yakin.gd").new()
+	add_child(yakin)
+	yakin.kur(self)
+	golgeler = preload("res://scripts/golge.gd").new()
+	add_child(golgeler)
+	golgeler.kur(self)
+	if ogr.get("cadir") != null: golgeler.esya.append(ogr.cadir)
+	isik_kati = preload("res://scripts/isik_kati.gd").new()
+	add_child(isik_kati)
+	isik_kati.kur(self)
 	imlec = preload("res://scripts/imlec.gd").new()
 	add_child(imlec)
 	imlec.kur(self)
@@ -426,7 +445,7 @@ func _ready() -> void:
 	kamera.make_current()
 	# web derlemesinde adrese ?kurt ya da ?tavsan yazılırsa (denetim için) o canlı oyuncunun 5–7 kare yakınına konur
 	if OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty():
-		var q := str(JavaScriptBridge.eval("location.search")) if OS.has_feature("web") else " ".join(OS.get_cmdline_user_args())
+		var q := _sorgu()
 		if q.contains("sestest"): _ses_test.call_deferred()
 		if q.contains("havatest"): _hava_test.call_deferred(q)
 		if q.contains("halattest"): _halat_test.call_deferred()
@@ -492,6 +511,7 @@ func _ready() -> void:
 		if q.contains("lambatest"): _lamba_test.call_deferred()
 		if q.contains("hikayetest"): _hikaye_test.call_deferred()
 		if q.contains("gemitest"): _gemi_test.call_deferred()
+		if q.contains("yoltest"): _yol_test.call_deferred(q)
 		if q.contains("ada2test"): _ada2_test.call_deferred(q)
 		if q.contains("anitest"): _ani_test.call_deferred(q)
 		if q.contains("haritatest"): _harita_test.call_deferred(q)
@@ -683,73 +703,24 @@ func _json(p: String) -> Dictionary:
 func _yakinlik() -> void:
 	var v := get_viewport().get_visible_rect().size
 	var s := maxf(2.0, roundf(minf(v.x, v.y) / 260.0))
+	var k := get_window().content_scale_factor
+	s = roundf(s * k) / k     # bir dünya pikseli her zaman tam sayıda ekran pikseli
 	kamera.zoom = Vector2(s, s)
+	Tema.dunya.oversampling = s * k
 
 # ------------------------------------------------------------------ zemin
 ## web v425karo: Çayır çimi, orman zemini, kum ve suların karoları ComfyUI'de çizilmiş 128 px dikişsiz dokulardan gelir;
 ## bir karo dokunun dünyadaki yerine düşen parçasını alır (x mod 8, y mod 8), yan yana karolar kesintisiz birleşir.
-## Dokusu olmayan türler (öbür biyomlar) web'in eski karo setinden (TILEC, tvar) çizilir.
-## Grafik yenileme (belge Godot › Grafik yenileme): ayrıntılı dokular `zemin2x_N.png` (256 px = 8 karo, karo başına 32 px) varsa
-## zemin iki kat çözünürlükte kurulur: karo 32 px, katman yarı ölçekte (dünyada yine 16 px); eski karo seti ve eski dokular 2 kat büyütülür.
-func _buyut(t: Texture2D, k: int) -> Texture2D:
-	if k == 1: return t
-	var im := t.get_image()
-	im.resize(im.get_width() * k, im.get_height() * k, Image.INTERPOLATE_NEAREST)
-	return ImageTexture.create_from_image(im)
-
+## Dokusu olmayan türler (öbür biyomlar) web'in eski karo setinden (tvar) çizilir. Çizim: zemin.gd (belge Godot › Grafik-6).
 func _zemin() -> void:
-	var cift := false
-	for k in 6:
-		if ada != 2 and ResourceLoader.exists("res://art/zemin2x_%d.png" % k): cift = true
-	var K := T * 2 if cift else T
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(K, K)
-	var eski := TileSetAtlasSource.new()
-	eski.texture = _buyut(load("res://art/ada2/karolar.png" if ada == 2 else "res://art/karolar.png"), 2 if cift else 1)
-	eski.texture_region_size = Vector2i(K, K)
-	for k in 21:
-		for v in 8:
-			eski.create_tile(Vector2i(v, k))
-	ts.add_source(eski, 0)
-	var doku := {}
-	for k in 6:
-		if ada == 2: continue   # ComfyUI zemin dokuları yalnız ACT 1 adasında (web v425karo)
-		var tx: Texture2D = null
-		if cift and ResourceLoader.exists("res://art/zemin2x_%d.png" % k): tx = load("res://art/zemin2x_%d.png" % k)
-		elif ResourceLoader.exists("res://art/zemin_%d.png" % k): tx = _buyut(load("res://art/zemin_%d.png" % k), 2 if cift else 1)
-		if tx == null: continue
-		var src := TileSetAtlasSource.new()
-		src.texture = tx
-		src.texture_region_size = Vector2i(K, K)
-		var n := int(tx.get_width() / K)
-		for y in n:
-			for x in n:
-				src.create_tile(Vector2i(x, y))
-		ts.add_source(src, 1 + k)
-		doku[k] = n
-	var tm := TileMapLayer.new()
-	zemin_katman = tm
-	tm.tile_set = ts
-	tm.z_index = -10
-	if cift: tm.scale = Vector2(0.5, 0.5)
-	add_child(tm)
-	for y in bh:
-		for x in bw:
-			var kv := int(tvar[y * bw + x])
-			var k := kv >> 3
-			if doku.has(k):
-				var n: int = doku[k]
-				tm.set_cell(Vector2i(bx0 + x, by0 + y), 1 + k, Vector2i((bx0 + x) % n, (by0 + y) % n))
-			else:
-				tm.set_cell(Vector2i(bx0 + x, by0 + y), 0, Vector2i(kv % 8, kv / 8))
+	zemin = preload("res://scripts/zemin.gd").new()
+	zemin.z_index = -10
+	add_child(zemin)
+	zemin.kur(self)
 	var su := preload("res://scripts/su.gd").new()
 	su.oyun = self
 	su.z_index = -9
 	add_child(su)
-	if ada == 1:
-		var gc := preload("res://scripts/gecis.gd").new()
-		add_child(gc)
-		gc.kur(self)
 
 ## Bataklık'ın çamur karosu (web MUD: karo seti 12)
 func camur_mu(p: Vector2) -> bool:
@@ -805,6 +776,8 @@ func engel(p: Vector2, half: float = 5.0, canli := false) -> bool:
 			return true
 	if gecit != null and gecit.engel(p):
 		return true
+	for e in esya_engel:
+		if absf(e[0].x - p.x) < half + e[1].x and absf(e[0].y - p.y) < half + e[1].y: return true
 	if yapi != null and yapi.engel(p, half):
 		return true
 	if insa != null and insa.engel(p, half, canli):
@@ -1678,6 +1651,127 @@ func _hikaye_test() -> void:
 	for i in 4: hikaye._ileri()
 	print("HIKAYE bitti ", hikaye.gordu, " paused ", get_tree().paused)
 
+## hikâye yolunu baştan sona oynar (belge: Oyun akışı › Hikâye modu): komut satırında "-- yoltest" ya da "yoltest=ADIM"
+func _sorgu() -> String:
+	return str(JavaScriptBridge.eval("location.search")) if OS.has_feature("web") else " ".join(OS.get_cmdline_user_args())
+
+func _dovus_bak(q: String, adlar: PackedStringArray) -> void:
+	var sl := RegEx.create_from_string("silah=([^&]+)").search(q)
+	if sl != null:
+		var n := sl.get_string(1).uri_decode()
+		env.ekle(n, 1); kusam["silah"] = n
+	var L := []
+	for i in adlar.size():
+		var c = _canli_yeni(adlar[i], oyuncu.position + (Vector2(24, 0) if i == 0 else Vector2(-20 + 34 * i, -46)), 0)
+		L.append(c)
+	await get_tree().create_timer(0.5).timeout
+	var yv := RegEx.create_from_string("yavas=(\\d+)").search(q)
+	if yv != null: Engine.time_scale = 1.0 / float(yv.get_string(1))
+	while is_instance_valid(L[0]) and L[0].olu < 0.0:
+		oyuncu.st = oyuncu.st_max
+		oyuncu.vur((L[0].position - oyuncu.position).normalized())
+		print("VURUS hp %d savrulus %.2f" % [int(L[0].hp), oyuncu.savrulus])
+		await get_tree().create_timer(0.75).timeout
+	print("VURUS bitti")
+	if DisplayServer.get_name() == "headless": get_tree().quit()
+
+func _yol_test(q: String) -> void:
+	zorluk = "hikaye"
+	ad_kahraman = "Test"; ad_sevgili = "Mavi"
+	kayit.ana_gizle()
+	var y = ogr
+	y.basla()
+	var m := RegEx.create_from_string("yoltest=(\\d+)").search(q)
+	if m != null:
+		y.adim = int(m.get_string(1))
+		y._adima_gir()
+		for a in ani._a1().slice(0, y._ani_sirasi()): ani.mems[a.n] = true
+	if q.contains("yukle"):      # her adımda kaydedilmiş oyun açılınca hangi adımda, nerede başlıyor
+		for i in y.S.size():
+			ani.mems = {}
+			var d := {hikaye = i}
+			oyuncu.kilit = false; y.sefer = -1.0; y.otur.visible = false; hud.visible = true
+			y.yukle(d)
+			await get_tree().create_timer(0.05).timeout
+			var h: Vector2 = y.hedef()
+			print("YUKLE %d %s saat %d hava %s hedef %s engel %s sandal %s hud %s" % [i, y.S[i].t, int(zaman.dk), hava.k, h, h != Vector2.INF and engel(h, 3.0), y.sandal.visible, hud.visible])
+			y.adim = -1
+		get_tree().quit()
+		return
+	if q.contains("elle"):       # o adımdan elle oynamak için
+		if q.contains("ada2") and ada == 1:      # ikinci adaya bakmak için; sahne orada yeniden kurulup buraya döner
+			seyahat(2, "land"); return
+		if ada == 2: await get_tree().create_timer(1.0).timeout      # iniş yeri ve kayıtlı saat yerleşsin
+		if q.contains("normal"): zorluk = "normal"; oyuncu.dokunulmaz = 9999.0; y.adim = y.S.size()
+		if q.contains("mesale") or q.contains("magara="): env.ekle("Kaba meşale", 1); mesale.ts = "Kaba meşale"; mesale.yaniyor = true; mesale.yanma["Kaba meşale"] = 50.0
+		zaman.dk = y.saat
+		var g: Vector2 = y.hedef()
+		if g != Vector2.INF: oyuncu.position = y._bos(g + Vector2(-40, 20))
+		var sm := RegEx.create_from_string("saat=(\\d+)").search(q)      # görüntüye başka bir saatte bakmak için
+		if sm != null: zaman.dk = float(sm.get_string(1)); y.saat = zaman.dk
+		var gm := RegEx.create_from_string("magara=(\\d)").search(q)
+		if gm != null: magara.cur = magara.MAGS[int(gm.get_string(1))]; magara._yukle(magara.M.ad, "", magara._gir)
+		for ym in RegEx.create_from_string("yer=(\\d+),(\\d+)").search_all(q):      # birden çok yer verilirse 10 saniyede bir sıradakine geçer
+			oyuncu.position = y._bos(Vector2(float(ym.get_string(1)), float(ym.get_string(2))))
+			await get_tree().create_timer(10.0).timeout
+		var dv := RegEx.create_from_string("dovus=([^&]+)").search(q)      # vuruşa bakmak için: canlı adları (virgülle), silah=ad, yavas=kat
+		var sv2 := RegEx.create_from_string("sergi=([^&]+)").search(q)      # canlılara yan yana bakmak için: hepsi yerinde donuk durur
+		if sv2 != null:
+			var i := 0
+			for k in sv2.get_string(1).uri_decode().split(","):
+				var c = _canli_yeni(k, oyuncu.position + Vector2(-190 + (i % 7) * 62, -70 + (i / 7) * 62), 0)
+				if c != null: c.set_process(false); c.set_physics_process(false)
+				i += 1
+		if dv != null: await _dovus_bak(q, dv.get_string(1).uri_decode().split(","))
+		return
+	var son := -1
+	var bekle := 0.0
+	var anilar := []
+	Engine.time_scale = 6.0
+	var dm := RegEx.create_from_string("dur=(\\d+)").search(q)      # yolu parça parça denemek için
+	while y.acik() and (dm == null or y.adim < int(dm.get_string(1))):
+		await get_tree().create_timer(0.1).timeout
+		bekle += 0.1
+		if y.adim != son and y.acik():
+			son = y.adim
+			bekle = 0.0
+			var A: Dictionary = y.S[son]
+			print("YOL %d %s %s | %s | saat %d" % [son, A.t, A.get("kim", ""), A.get("b", ""), int(zaman.dk)])
+		if bekle > 60.0:
+			print("YOL TAKILDI ", son); break
+		if ani.tam.acik:
+			if ani.cur != null and not anilar.has(ani.cur.i):
+				anilar.append(ani.cur.i)
+				print("   anı ", ani.A[ani.cur.i].n)
+			elif ani.tam.bekleme: print("   bekleme ekranı")
+			ani.tam.t = maxf(ani.tam.t, 9.0); ani.tam._ileri()
+			continue
+		if konusma.visible:
+			konusma._sec(konusma.liste[0])
+			continue
+		if y.otur.visible: y._oturdu()
+		if y.sefer >= 0.0: y.sefer = maxf(y.sefer, 0.9)
+		var S: Dictionary = y.S[mini(y.adim, y.S.size() - 1)]
+		if S.t == "topla":
+			var h: Vector2 = y.hedef()
+			if h == Vector2.INF:
+				print("   HATA malzeme yok"); continue
+			if engel(h, 3.0): print("   uyarı: malzeme engelde ", h)
+			oyuncu.position = h + Vector2(0, 6)
+			toplama.f_bas()
+			await get_tree().create_timer(0.3).timeout
+			while not toplama.is_.is_empty(): await get_tree().process_frame
+			for d in toplama.dusenler.duplicate(): oyuncu.position = d.hedef; await get_tree().create_timer(0.4).timeout
+		elif S.t in ["iz", "binis", "konus", "zar", "git"]:
+			var h2: Vector2 = y.hedef()
+			var yer: Vector2 = y._bos(h2 + (Vector2(0, 14) if S.t in ["konus", "zar"] else Vector2.ZERO))
+			if yer.distance_to(h2) > 25.0: print("   uyarı: hedefe yanaşılamıyor ", h2, " ", yer)
+			oyuncu.position = yer
+			await get_tree().create_timer(0.3).timeout
+			if S.t != "git" and not konusma.visible: toplama.f_bas()
+	print("YOL bitti adim ", y.adim, "/", y.S.size(), " anı ", anilar.size(), " kayıt ", ani.mems.size(), " hud ", hud.visible, " kilit ", oyuncu.kilit, " ada ", ada)
+	get_tree().quit()
+
 func _gemi_test() -> void:
 	oyuncu.dokunulmaz = 9999.0
 	el_yapimi.bilinen["Gemi"] = true
@@ -1695,8 +1789,8 @@ func _gemi_test() -> void:
 	print("GEMI aktif ", gorev.aktif.id if gorev.aktif != null else "-", " satir ", gorev.satir(gorev.aktif.p[0]) if gorev.aktif != null else "")
 	for x in el_yapimi.R["Gemi"].i: env.ekle(str(x[0]), int(x[1]))
 	oyuncu.position = enkaz.position + Vector2(0, 16)
-	print("GEMI f ", konus_ya_da_istasyon(), " ", konusma.yazi.text.substr(0, 30))
-	konusma._sec(konusma.liste[0])
+	print("GEMI f ", konus_ya_da_istasyon(), " onay ", konusma.onay_kutu.visible)
+	konusma._onay_kapat(true)
 	await get_tree().create_timer(1.0).timeout
 	print("GEMI kuruldu ", kuzen.gemi, " tamam ", gorev.tamam())
 	oyuncu.position = gorev.kisi("denizci").position + Vector2(-14, 4)
@@ -1711,8 +1805,14 @@ func _gemi_test() -> void:
 	await get_tree().create_timer(1.0).timeout
 	print("GEMI teklif ", konusma.yazi.text.substr(0, 40))
 	konusma._sec(konusma.liste[0])
-	await get_tree().create_timer(4.0).timeout
-	print("GEMI yolculuk ", kuzen.yol_t)
+	await get_tree().create_timer(1.0).timeout
+	print("GEMI teklif sahnesi ", ani.tam.acik, " plan ", ani.tam.P.size())
+	for i in 60:
+		if not ani.tam.acik: break
+		ani.tam._ileri(); await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(2.0).timeout
+	print("GEMI sahne kapandı ", not ani.tam.acik, " yolculuk ", kuzen.yol_t)
+	get_tree().quit()
 
 func _ada2_test(q: String) -> void:
 	oyuncu.dokunulmaz = 9999.0
@@ -2716,7 +2816,7 @@ func kritik(dm: int, n: String, a) -> int:
 	if not zorla and (c <= 0.0 or randf() * 100.0 >= c): return dm
 	var ex := maxi(1, int(round(dm * (0.8 if sk("H8") else 0.5))))
 	if a != null:
-		yazi(a.position + Vector2(0, -26), "KRİTİK! -%d" % ex, Color("#ff4a3a"), 11)
+		a.set_meta("krt", true)   # vuruldu() yazıyı ve darbeyi kritik gösterir
 		for i in 10:
 			var tt := randf() * TAU
 			var sp := 60.0 + randf() * 80.0
@@ -2886,12 +2986,13 @@ func _canli_yeni(k: String, p: Vector2, pk: int):
 	nesneler.add_child(c)
 	return c
 
+var _canlilar: Array = []       # nesneler'deki canlılar; yalnız çocuk listesi değişince yeniden taranır
+var _canli_eski := true
 func canlilari_ver() -> Array:
-	var out := []
-	for c in nesneler.get_children():
-		if c.has_method("vuruldu") and c.hp > 0:
-			out.append(c)
-	return out
+	if _canli_eski:
+		_canli_eski = false
+		_canlilar = nesneler.get_children().filter(func(c): return c.has_method("vuruldu"))
+	return _canlilar.filter(func(c): return is_instance_valid(c) and c.hp > 0)
 
 # ------------------------------------------------------------------ ekrandaki yazılar ve göstergeler
 var yardim_yazi: Label
@@ -2947,7 +3048,7 @@ func _hud() -> void:
 	yardim_guncelle()
 	yardim.add_theme_font_size_override("font_size", 12)
 	_golge(yardim)
-	yardim.add_theme_font_size_override("font_size", 11)
+	yardim.add_theme_font_size_override("font_size", 12)
 	kutu.add_child(yardim)
 	yardim.position.y -= 4
 	var ver := Label.new()
@@ -3025,6 +3126,7 @@ func _kucuk_harita() -> void:
 	cer.add_theme_stylebox_override("panel", st)
 	cer.add_child(tr)
 	hud.add_child(cer)
+	cer.grow_horizontal = Control.GROW_DIRECTION_BEGIN; cer.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	cer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 	kh_nokta = ColorRect.new()
 	kh_nokta.color = Color("#ffd84a")
@@ -3077,7 +3179,7 @@ func _kisiler() -> void:
 		kisi_veri.istasyonlar.append_array(kb.istasyonlar)
 	tum.append(_json("res://data/evcil.json").davut)
 	var PZ: Dictionary = _json("res://data/poyraz.json").koy
-	tum.append({k = "trader", ad = "Gemici Poyraz", x = PZ.x, y = PZ.y, rol = "pz", resim = {f = "res://art/kisiler/kisi_poyraz_f.png", q = "res://art/kisiler/kisi_poyraz_q.png"}, portre = "res://art/kisiler/portre_poyraz.png"})
+	tum.append({k = "trader", ad = "Gemici Poyraz", x = PZ.x, y = PZ.y, rol = "pz", resim = {f = "res://art/kisiler2x/kisi_poyraz_f.png", q = "res://art/kisiler2x/kisi_poyraz_q.png"}, portre = "res://art/kisiler/portre_poyraz.png"})
 	for yq in _json("res://data/yan.json").yan:
 		if yq.id == "ekin1": tum.append({k = "k_ekin", ad = yq.name, x = yq.x, y = yq.y, rol = "ek", resim = {f = yq.resim_f, q = yq.resim_q}, portre = yq.portre})
 	if halat == null:
@@ -3136,41 +3238,65 @@ func _kisiler() -> void:
 		o.set_meta("tur", a[0])
 		o.draw.connect(_istasyon_ciz.bind(o))
 		nesneler.add_child(o)
+	for y in YAN_ESYA:
+		for k in tum:
+			if k.k != y[0]: continue
+			var o := Node2D.new()
+			o.position = Vector2(k.x, k.y) + y[2]
+			o.set_meta("tur", y[1])
+			o.draw.connect(_istasyon_ciz.bind(o))
+			nesneler.add_child(o)
+			esya_engel.append([o.position, y[3]])
 
-## Avcı Doğan'ın kamış kulübesi (web drawToygar)
+## Avcı Doğan'ın saz damlı kulübesi ve kurutma ipi (web v425esya)
 func _kulube_ciz(o: Node2D) -> void:
-	var r := func(x: float, y: float, w: float, h: float, c: String) -> void: o.draw_rect(Rect2(x, y, w, h), Color(c))
-	r.call(-14, 6, 30, 3, "#00000038")
-	for dx in [-12, -2, 8, 12]: r.call(dx, -2, 2, 10, "#4a3018")
-	r.call(-15, -6, 30, 5, "#7a5a32"); r.call(-15, -6, 30, 1, "#9a7a48")
-	for i in 8: r.call(-14 + i * 4, -16 + absf(i - 3.5) * 1.2, 3, 11 - absf(i - 3.5) * 1.2, "#a89050" if i % 2 else "#c0a860")
-	r.call(-17, -18, 34, 3, "#8a7040"); r.call(-12, -21, 24, 3, "#a08848"); r.call(-6, -24, 12, 3, "#b8a058"); r.call(-3, -9, 5, 6, "#2a1e12")
-	r.call(16, -14, 1, 10, "#4a3018"); r.call(16, -14, 8, 1, "#4a3018"); r.call(18, -13, 2, 4, "#a8b8c0"); r.call(21, -13, 2, 4, "#98a8b0")
+	_esya_ciz(o, "kulube", 9.0, 19.0)
+	for r in [[20, -14, 1, 10, "#4a3018"], [20, -14, 8, 1, "#4a3018"], [22, -13, 2, 4, "#a8b8c0"], [25, -13, 2, 4, "#98a8b0"]]:
+		o.draw_rect(Rect2(r[0], r[1], r[2], r[3]), Color(r[4]))
 
-## kazan: kara kazan, mor buhar; örs: gri örs ve kütük (web'in kendi çizimleri sonra aktarılacak)
+## kişinin eşyası: gölgesi ve ComfyUI çizimi (belge Sistemler › Kişilerin eşyaları); alt: çizimin tabanı, g: gölgenin yarı eni
+func _esya_ciz(o: Node2D, ad: String, alt: float, g: float, renk := "") -> void:
+	o.draw_set_transform(Vector2(0, alt - 2.0), 0.0, Vector2(1.0, 2.5 / g))
+	o.draw_circle(Vector2.ZERO, g, Color(0, 0, 0, 0.25))
+	o.draw_set_transform(Vector2.ZERO)
+	if not _esya_resim.has(ad): _esya_resim[ad] = load("res://art/kisi_esya/%s.png" % ad)     # tutulmazsa bellekten atılır, beyaz çizilir
+	var t: Texture2D = _esya_resim[ad] if renk == "" else _renkli_kazan(renk)
+	o.draw_texture(t, Vector2(-floorf(t.get_width() / 2.0), alt - t.get_height()))
+
+## kuzen cadıların kazanı: aynı çizim, iksiri kendi renginde
+var _esya_resim := {}
+var _kazanlar := {}
+func _renkli_kazan(renk: String) -> Texture2D:
+	if not _kazanlar.has(renk):
+		var im: Image = (load("res://art/kisi_esya/kazan.png") as Texture2D).get_image()
+		if im.is_compressed(): im.decompress()
+		im.convert(Image.FORMAT_RGBA8)
+		var c := Color(renk)
+		for y in im.get_height():
+			for x in im.get_width():
+				var q := im.get_pixel(x, y)
+				if q.a > 0.0 and q.g > 0.47 and q.g > q.r + 0.157 and q.g > q.b + 0.078:
+					var k := q.g / 0.863
+					im.set_pixel(x, y, Color(minf(1.0, c.r * k), minf(1.0, c.g * k), minf(1.0, c.b * k), q.a))
+		_kazanlar[renk] = ImageTexture.create_from_image(im)
+	return _kazanlar[renk]
+
+## kişilerin yanındaki eşyalar (tür: KISI_ESYA)
 func _istasyon_ciz(o: Node2D) -> void:
-	if o.get_meta("tur") == "kazan":
-		o.draw_circle(Vector2(0, 1), 8.0, Color(0, 0, 0, 0.25))
-		o.draw_rect(Rect2(-7, -9, 14, 9), Color("#1e1a22"))
-		o.draw_rect(Rect2(-8, -10, 16, 2), Color("#3a3240"))
-		o.draw_rect(Rect2(-6, -9, 12, 2), Color("#7a4ad8"))
-		o.draw_rect(Rect2(-5, 0, 2, 2), Color("#2a2420")); o.draw_rect(Rect2(3, 0, 2, 2), Color("#2a2420"))
-	else:
-		o.draw_rect(Rect2(-5, -4, 10, 5), Color("#5a3d22"))
-		o.draw_rect(Rect2(-7, -9, 14, 4), Color("#6a6e74"))
-		o.draw_rect(Rect2(-9, -9, 3, 2), Color("#6a6e74"))
-		o.draw_rect(Rect2(-6, -9, 12, 1), Color("#9aa0a8"))
+	var E: Array = KISI_ESYA[o.get_meta("tur")]
+	_esya_ciz(o, o.get_meta("tur"), E[0], E[1])
 
-## web'in kuzen istasyonları (kodla çizilmiş; ComfyUI ile yenilenecek): renkli kazan, ocak, örs, silah rafı, manken, tenteli tezgâh
+## çizimin tabanı, gölgesinin yarı eni
+const KISI_ESYA := {"kazan": [9.0, 10.0], "ors": [4.0, 9.0], "ocak": [4.0, 11.0], "aski": [3.0, 5.0], "tezgah": [6.0, 15.0], "kukla": [4.0, 6.0], "tezgah2": [4.0, 10.0], "kereste": [4.0, 10.0]}
+## kişinin yanında duran ve geçilmeyen eşya: kişi, çizim, kişiye göre yeri, engelin yarı eni ve yarı boyu (web)
+const YAN_ESYA := [["market", "tezgah", Vector2(-16, -2), Vector2(11, 4)], ["smith", "ocak", Vector2(-20, -2), Vector2(7, 5)], ["durmus", "aski", Vector2(26, -1), Vector2(3, 3)],
+	["alp", "kukla", Vector2(17, 0), Vector2(3, 3)], ["usta", "tezgah2", Vector2(18, 2), Vector2(10, 4)], ["usta", "kereste", Vector2(-20, -2), Vector2(10, 6)]]
+var esya_engel: Array = []     # [yer, yarı boyut]
+
+## web'in kuzen istasyonları (kazandan başkası kodla çizilmiş): ocak, örs, silah rafı, manken, tenteli tezgâh
 func _istasyon2_ciz(o: Node2D, st: Dictionary) -> void:
 	match str(st.tur):
-		"kazan":
-			var c := Color(str(st.get("renk", "#7a4ad8")))
-			o.draw_circle(Vector2(0, 1), 8.0, Color(0, 0, 0, 0.25))
-			o.draw_rect(Rect2(-7, -9, 14, 9), Color("#1e1a22"))
-			o.draw_rect(Rect2(-8, -10, 16, 2), Color("#3a3240"))
-			o.draw_rect(Rect2(-6, -9, 12, 2), c)
-			o.draw_rect(Rect2(-5, 0, 2, 2), Color("#2a2420")); o.draw_rect(Rect2(3, 0, 2, 2), Color("#2a2420"))
+		"kazan": _esya_ciz(o, "kazan", 9.0, 10.0, str(st.get("renk", "#7a4ad8")))
 		"ocak":
 			o.draw_rect(Rect2(-9, -14, 18, 15), Color("#6a625a")); o.draw_rect(Rect2(-9, -14, 18, 2), Color("#8a827a"))
 			o.draw_rect(Rect2(-5, -8, 10, 6), Color("#2a1a12")); o.draw_rect(Rect2(-4, -7, 8, 4), Color("#f2902a")); o.draw_rect(Rect2(-2, -6, 4, 2), Color("#ffd27a"))
@@ -3503,6 +3629,10 @@ func renk_guncelle() -> void:
 func sahne_rengi(c: Color) -> void:
 	sahne_renk = c
 	renk_guncelle()
+
+## hikâye modu: açlık, hasar, karanlık ve saldırı yok (belge: Oyun akışı › Hikâye modu)
+func sakin() -> bool:
+	return zorluk == "hikaye"
 
 func menu_acik() -> bool:
 	return kayit != null and kayit.ic.visible

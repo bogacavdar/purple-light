@@ -178,7 +178,7 @@ func _etki_yaz() -> void:
 	for k in pb:
 		var l := Label.new()
 		l.text = "%s %s" % [E[k].n, _sure(pb[k])]
-		l.add_theme_font_size_override("font_size", 11)
+		l.add_theme_font_size_override("font_size", 12)
 		l.add_theme_color_override("font_color", Color(str(E[k].c)))
 		l.tooltip_text = str(E[k].e)
 		l.mouse_filter = Control.MOUSE_FILTER_STOP

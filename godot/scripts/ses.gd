@@ -14,7 +14,7 @@ var amb := {}            # ad → AudioStreamPlayer
 var amb_t := 0.0
 var son := {}            # ad → son çalış (sık tekrarı kes)
 const BMUS := ["ada", "orman", "sis", "dag", "derinlik", "kristal"]
-const AMB_SES := {"swamp": 0.55, "ash": 0.6, "surf": 0.12, "rain": 0.5, "wind": 0.45}
+const AMB_SES := {"swamp": 0.55, "ash": 0.6, "surf": 0.12, "rain": 0.5, "wind": 0.45, "b5drone": 0.5}
 const ARA := {"pick": 0.06, "coin": 0.08, "hit": 0.05, "swing": 0.06, "bad": 0.25, "growl": 0.8, "ouch": 0.12, "found": 0.2}
 
 func kur(o) -> void:
@@ -78,6 +78,7 @@ func kademe(k: String, vol := 1.0) -> void:
 			return
 
 func _muzik_sec() -> String:
+	if oyun.ani != null and oyun.ani.tam.acik: return "rom"
 	if oyun.basta: return "ada"
 	if oyun.magara != null and oyun.magara.icinde: return "derinlik"
 	var b: int = maxi(0, oyun.bio_at(oyun.oyuncu.position))
@@ -111,12 +112,13 @@ func _process(dt: float) -> void:
 	var H = oyun.hava
 	var yag: bool = H != null and H.yagiyor()
 	var istek := {"swamp": acik and b2 == 2 and oyun.ada == 1, "ash": acik and b2 == 4 and oyun.ada == 1, "surf": acik and not (H != null and H.sisli()) and _deniz_yakin(),
-		"rain": acik and yag and not H.kul_firtinasi() and not H.kar_yagiyor(), "wind": acik and H != null and (H.k == "fırtına" or H.kul_firtinasi())}
+		"rain": acik and yag and not H.kul_firtinasi() and not H.kar_yagiyor(), "wind": oyun.basta or (acik and H != null and (H.k == "fırtına" or H.kul_firtinasi())), "b5drone": oyun.basta}   # ana menüde rüzgâr ve mor ışığın uğultusu
 	for k in amb:
 		var a: AudioStreamPlayer = amb[k]
 		if a.stream == null: continue
 		var hv := float(AMB_SES[k])
 		if k == "rain" and H != null and H.k == "fırtına": hv = 0.7
+		if k == "wind" and oyun.basta: hv = 0.16
 		var hedef: float = linear_to_db(hv) if istek[k] else -80.0
 		if istek[k] and not a.playing: a.play()
 		a.volume_db = lerpf(a.volume_db, hedef, 0.4)

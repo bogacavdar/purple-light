@@ -26,6 +26,14 @@ func _draw() -> void:
 func vurulma() -> void:
 	sars = 0.25
 
+## uzaktayken uyur; uyanınca meyvenin bekleme süresi geçen kadar azalır
+var _uyku := -1.0
+func uyu(u: bool, an: float) -> void:
+	if u == (_uyku >= 0.0): return
+	if not u: meyve_cd = maxf(0.0, meyve_cd - (an - _uyku))
+	_uyku = an if u else -1.0
+	set_process(not u)
+
 func _process(_d: float) -> void:
 	meyve_cd = maxf(0.0, meyve_cd - _d)
 	if sars > 0.0:

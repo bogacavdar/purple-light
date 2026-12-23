@@ -22,6 +22,7 @@ var ani_dugme: Button
 var defter := false     # kitabın Keşif defteri sayfası
 var defter_dugme: Button
 var kip := "el"        # "el": el yapımı (Tab) · "kitap": tarif kitabı (K)
+var sayfa: Array = []          # açık sayfa (kip, izler, halk, anı, defter)
 var secili := ""
 
 func kur(o) -> void:
@@ -208,6 +209,10 @@ func kapat() -> void:
 func ciz() -> void:
 	for c in liste.get_children():
 		c.queue_free()
+	var s := [kip, izler, halk, ani, defter]
+	if s != sayfa:     # başka sayfaya geçince liste baştan başlar
+		sayfa = s
+		liste.get_parent().scroll_vertical = 0
 	iz_dugme.visible = kip != "el"
 	iz_dugme.text = "Tarifler" if izler else "İzler"
 	halk_dugme.visible = kip != "el"
@@ -216,6 +221,9 @@ func ciz() -> void:
 	ani_dugme.text = "Tarifler" if ani else "Anılar %d" % oyun.ani.sayi()
 	defter_dugme.visible = kip != "el"
 	defter_dugme.text = "Tarifler" if defter else "Keşif defteri"
+	# yazı sayfaları (Keşif defteri, Anılar, Ada halkı, İzler) pencerenin tamamını kullanır
+	ayrinti.visible = kip == "el" or not (defter or ani or halk or izler)
+	liste.get_parent().custom_minimum_size.x = 280 if ayrinti.visible else 584
 	if kip != "el" and defter:
 		for c in ayrinti.get_children(): c.queue_free()
 		baslik.text = "Tarif kitabı  (K) · Keşif defteri"
@@ -256,7 +264,7 @@ func ciz() -> void:
 	for r in adlar:
 		if R[r].c != kat:
 			kat = R[r].c
-			var k := Label.new(); k.text = "— " + kat; k.add_theme_color_override("font_color", Color("#c9a24a")); k.add_theme_font_size_override("font_size", 11)
+			var k := Label.new(); k.text = "— " + kat; k.add_theme_color_override("font_color", Color("#c9a24a")); k.add_theme_font_size_override("font_size", 12)
 			liste.add_child(k)
 		var b := Button.new()
 		b.flat = true
@@ -267,7 +275,7 @@ func ciz() -> void:
 		b.add_theme_font_size_override("font_size", 12)
 		var hazir := kip == "el" and eksik(r) == ""
 		if hazir and Ayarlar.rk: b.text = "✓ " + b.text
-		b.add_theme_color_override("font_color", Ayarlar.tamam() if hazir else (Color("#e8e2cc") if bilinen.has(r) else Color("#8a8a80")))
+		b.add_theme_color_override("font_color", Ayarlar.tamam() if hazir else (Color("#e8e2cc") if bilinen.has(r) else Color("#aca899")))
 		b.pressed.connect(func(): secili = r; _ayrinti())
 		if ders_k != "":
 			if r == ders_k: _mavi(b)
@@ -291,7 +299,7 @@ func _ayrinti() -> void:
 	for t in x.t:
 		ayrinti.add_child(_ikonlu(str(t), "alet: %s %s" % [t, "✓" if env.adet(str(t)) > 0 else "(yok)"], Ayarlar.tamam() if env.adet(str(t)) > 0 else Ayarlar.eksik()))
 	var nerede := Label.new()
-	nerede.add_theme_font_size_override("font_size", 11)
+	nerede.add_theme_font_size_override("font_size", 12)
 	if x.forged:
 		nerede.text = "Örste dövülür (Demirci)."
 	elif x.place:
@@ -312,7 +320,7 @@ func _ayrinti() -> void:
 		var e := eksik(secili)
 		en.text = "Eksik: " + e if e != "" else ""
 		en.add_theme_color_override("font_color", Color("#ffb0a0"))
-		en.add_theme_font_size_override("font_size", 11)
+		en.add_theme_font_size_override("font_size", 12)
 		en.autowrap_mode = TextServer.AUTOWRAP_WORD
 		ayrinti.add_child(en)
 

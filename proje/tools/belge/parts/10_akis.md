@@ -40,8 +40,39 @@ Bu bölüm oyunu baştan sona, oyuncunun yapacağı sırayla anlatır. Ayrıntı
    - **Kehribar gözlüm (gizli):** sevdiğin kişinin göz rengini **Kehribar** seçersen bazı anılarda ona **"kehribar gözlüm"** diye seslenirsin (Boğaç: her anıya değil, bazılarına; ilk 5 ve son 5 anı hariç, aralarda); başka bir göz rengi seçenlerde bu hitap hiç yoktur. Oyunun hiçbir yerinde (seçim ekranı, ipucu, kitap, güncelleme notları) bunun izi verilmez; yalnızca anıların kendisinde duyulur. Her anıda değil, **yalnızca bazılarında**: ilk 5 ve son 5 anıda hiç geçmez, yalnızca aradaki anılarda (6–17) ve onların da dördünde geçer (hepsi senin sözlerin): Bir mesaj ("Kehribar gözlüm… Yarın yanıma sevgilim olarak gelir misin?"), Yağmurda şemsiye ("Bunu senin için aldım, kehribar gözlüm."), Kardan kalp ("Bu sana, kehribar gözlüm. Ama atmak yok!"), Şatonun önünde ("Dur, kıpırdama, kehribar gözlüm… şimdi gülümse!"). Gizli başarımı: **Kehribar gözlüm** (Başarımlar).
    - **Teklif anısı** ("Çay kıyısında söz", ACT 1'in son anısı, gece): biri erkek biri kadınsa **erkek** teklif eder (yüzük onun elindedir, diz çöker); iki erkek ya da iki kadınsa **oynadığın karakter** teklif eder.
    - **Eski kayıtlar:** sevdiğin kişinin cinsiyeti kayıtta yoksa eski kural sürer (erkek kahraman uzun kızıl saçlı bir kadını, kadın kahraman kısa kahverengi saçlı bir erkeği kaybeder).
-3. **Zorluk:** Normal ya da Zor. Zor modda tarifler kapalıdır ve kazanda "Dene" ile deneyerek bulunur (ayrıntı: "Sistemler › Gelişim › Zorluk").
+3. **Zorluk:** Hikâye, Normal ya da Zor. **Hikâye** adayı ve anıları kısa, tehlikesiz bir yolla anlatır (ayrıntı: "Hikâye modu"). Zor modda tarifler kapalıdır ve kazanda "Dene" ile deneyerek bulunur (ayrıntı: "Sistemler › Gelişim › Zorluk").
 4. **Giriş sahnesi** (gemi, fırtına, mor ışık) ve **kumsalda uyanış**: Yaşlı Kemal seni bulur, adını sorar. **İsim penceresi telefonda ve tablette:** telefonun kendi klavyesi açılmaz (yatay ekranda ikiye bölünüp pencereyi kapatıyordu); pencerenin içinde oyunun kendi **Türkçe klavyesi** çıkar: üç sıra harf (Q W E R T Y U I O P Ğ Ü · A S D F G H J K L Ş İ · Z X C V B N M Ö Ç), **Boşluk**, **Sil**, **Rastgele** ve **Tamam**. İlk harf büyük, sonrakiler küçük yazılır; en çok 14 harf. Uzun açıklama yazısı telefonda gizlenir, pencere ekrana sığar. Bilgisayarda eskisi gibi klavyeyle yazılır.
+
+## Hikâye modu
+
+(22 Aralık 2026, Boğaç onayladı.) Zorluk ekranındaki üçüncü seçenek. Aynı ada, aynı kişiler; ama baştan Çay kıyısında söz anısına kadar kısa, kesintisiz bir yol. Normal ve Zor değişmez. Godot sürümünde vardır.
+
+- **Tehlike yok:** tokluk azalmaz, hayvanlar saldırmaz, hasar alınmaz, karanlık bayıltmaz, mor saldırı gelmez. Bu, yol bittikten sonra da sürer.
+- **Saat ve hava hikâyeye bağlı:** her bölüm kendi saatini ve havasını getirir; saat kendi kendine akmaz.
+- **Öğretici yerine geçer:** sağ üstte aynı kart, aynı sarı ok. "Eğitimi geç" düğmesi yoktur. Yol sürerken ana görevler, yan işler, can / enerji / tokluk çubukları ve kare düğmeler gizlidir; saat, kart, küçük harita ve Kitap kalır. Telefonda Vur ve Savuş düğmeleri de gizlidir. Parıltıya ya da sandala tıklamak (dokunmak) oraya yürütür ve varınca etkileşir.
+- **Anılar:** ACT 1'in 21 anısı kendi sırasıyla ve kesin gelir; şans, gün ve tarif eşiği yoktur. Bir anı ya yerde bulunan bir mor parıltıdan, ya bir kişinin sözünden, ya da yapılan işten doğar. İki anı arka arkaya gelmez. XP vermez.
+- **Hikâyenin ipi:** Dursun'un eski sandalı. Kemal kaybettiğini en çok gölün karşı kıyısında duyarsın der; sandalı hazırlamak için herkes bir parça verir: Kemal kürek, Zümrüt fener, Nazlı örtü, Börü ip, Dursun sandal.
+- **Zümrüt'ün çadırı:** yalnızca bu modda, kazanının solunda deri çadır durur (açık hava sineması anısının gölgeleri onun bezine vurur).
+- **Malzeme garantisi:** istenen her şey kişinin yakınına konur (öğreticideki gibi).
+- **Kayıt:** her adımda kendiliğinden kaydedilir; yarım kalan adım baştan oynar, gelmiş anı yeniden gelmez.
+
+| Bölüm | Kim | Ne yapılır | Anılar |
+| --- | --- | --- | --- |
+| 1. Sabah | Kemal | 3 böğürtlen | Sınıfta bir doğum günü |
+| 2. Kıyı | Kemal | Kumsalda üç parıltı; üçüncüsü kürek | Voleybol, Konser |
+| 3. Ateş başı | Zümrüt | 3 dal, 3 yaprak; çırpıdan küçük bir ev; fener | Açık hava sineması, Maket ödevi |
+| 4. Mektup | Zümrüt → Nazlı | Mektubu götür, cevabı bekle; yol ayrımı | Bir mesaj, Otogarda |
+| 5. Yağmur | Nazlı | Yağmurda tezgâha 4 yaprak; örtü | Yağmurda şemsiye |
+| 6. Yan yana | Börü | Börü'yle yan yana dört durak | Bisiklet |
+| 7. Sofra | Nazlı | 4 çilek, 2 gelincik | Waffle, Peçeteden gül |
+| 8. Zar | Börü | Yolda bir teneke kutu; üç el zar; ip | Sinema biletleri, Tavla |
+| 9. Ocak | Dursun | 3 çakmaktaşı; çay | Kardan kalp, Çay kenarında kahvaltı |
+| 10. Sandal | Dursun, Kemal | 4 dal, 3 lif; Kemal'in sepeti | Doğum günü pastası, Şatonun önünde, Hamburger |
+| 11. Göle doğru | (yalnız) | Yolda parıltılar | Kaktüs, Kelebekli kolye |
+| 12. Göl | (yalnız) | Sandala bin, karşıya geç, otur | Yüzme dersi, Çay kıyısında söz |
+
+- **Son yolculuk:** göl, Dursun'un kuzeyindedir. Gün batarken kart, ok ve bütün göstergeler kaybolur; sandal ağır ağır karşıya geçer, fener yanar, su duyulur, yazı azdır. Karşı kıyıda tek düğme vardır: **Otur**. Birkaç saniye sessizlikten sonra Çay kıyısında söz başlar.
+- **Sahneden sonra:** ACT 2'ye geçilmez. İkisinin ay ışığında yan yana oturduğu resim ekranda kalır; ateş böcekleri uçar, yazı ve düğme yoktur, kendiliğinden bitmez. İlk dokunuş yalnızca küçük bir "Devam ›" gösterir, ikinci dokunuş kapatır (yanlışlıkla kapanmasın). Sonra ada gece olarak açılır; sabaha ya da biriyle konuşana kadar görev kartı, çubuklar ve kare düğmeler gelmez, tokluk doludur. İstenirse gezmeye ve ana görevlere devam edilir.
 
 ## Öğretici (13 adım)
 

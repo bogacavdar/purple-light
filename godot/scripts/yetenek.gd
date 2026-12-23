@@ -60,6 +60,7 @@ func _arayuz() -> void:
 	pencere.add_theme_stylebox_override("panel", sb)
 	pencere.custom_minimum_size = Vector2(720, 560)
 	add_child(pencere)
+	Boyut.sigdir(pencere)
 	var v := VBoxContainer.new()
 	pencere.add_child(v)
 	var ust := HBoxContainer.new()

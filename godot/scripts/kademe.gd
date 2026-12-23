@@ -243,7 +243,8 @@ func _draw() -> void:
 		if h.t < 0.0: continue
 		var k: float = h.t / 0.35
 		var c: Color = h.c; c.a = 0.8 * (1.0 - k)
-		draw_arc(h.p, float(h.r) + k * 16.0, 0, TAU, 20, c, 1.5)
+		c.a *= 0.6
+		draw_arc(h.p, float(h.r) + k * 7.0, 0, TAU, 20, c, 1.0)
 
 # ------------------------------------------------------------------ "Yeni kademe!" (web announceUp)
 func _guc(n: String) -> float:

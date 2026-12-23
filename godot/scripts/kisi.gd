@@ -7,6 +7,7 @@ var spr: Sprite2D
 var ad_yazi: Label
 var t := 0.0
 var isaret := false
+var boy := 0.0      # dünyadaki boyu (piksel)
 
 func kur(o, k: Dictionary) -> void:
 	oyun = o
@@ -30,8 +31,11 @@ func _resim(f: String, ayna: bool) -> void:
 	var tx: Texture2D = load(yol)
 	spr.texture = tx
 	spr.flip_h = ayna
-	spr.offset = Vector2(-floorf(tx.get_width() / 2.0), 4 - tx.get_height())
-	ad_yazi.position = Vector2(-ad_yazi.size.x / 2.0, 6 - tx.get_height() - 12)
+	var ol := 0.5 if yol.contains("kisiler2x") else 1.0      # iki kat ayrıntılı çizim dünyada aynı boyda durur
+	spr.scale = Vector2(ol, ol)
+	boy = tx.get_height() * ol
+	spr.offset = Vector2(-floorf(tx.get_width() / 2.0), 4.0 / ol - tx.get_height())
+	ad_yazi.position = Vector2(-ad_yazi.size.x / 2.0, 6 - boy - 12)
 
 func _draw() -> void:
 	if isaret:
@@ -42,7 +46,7 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.25))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if isaret:
-		var y: float = -float(spr.texture.get_height()) - 14.0 + round(sin(t * 4.0 + position.x) * 2.0)
+		var y: float = -boy - (25.0 if ad_yazi.visible else 14.0) + round(sin(t * 4.0 + position.x) * 2.0)
 		draw_rect(Rect2(-5, y - 2, 11, 14), Color("#1a1408"))
 		draw_rect(Rect2(-4, y - 1, 9, 12), Color("#ffd23a"))
 		draw_rect(Rect2(-1, y + 1, 3, 6), Color("#111111"))

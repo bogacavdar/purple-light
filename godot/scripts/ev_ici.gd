@@ -403,7 +403,7 @@ func _ciz() -> void:
 			if not yk.get("kapi", false):
 				var kk := str(V.esya[yk.n].k)
 				lab = ("F · Uyu" if gece() else "Yatak · gece uyunur") if kk == "bed" else "F · Lamba"
-			var fnt := ThemeDB.fallback_font
+			var fnt := Tema.dunya
 			var sw := fnt.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 			ciz.draw_string_outline(fnt, Vector2(px - sw / 2, py - 26), lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, 2, Color(0.04, 0.03, 0.02, 0.9))
 			ciz.draw_string(fnt, Vector2(px - sw / 2, py - 26), lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color("#fff2c8"))
@@ -589,7 +589,7 @@ func _serit() -> void:
 		var b := Button.new()
 		b.icon = env.ikon_al(n)
 		b.text = "%s ×%d" % [n, env.adet(n)]
-		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_font_size_override("font_size", 12)
 		if sec == n: b.add_theme_color_override("font_color", Color("#f2b84b"))
 		b.pressed.connect(_sec.bind(n))
 		serit.add_child(b)

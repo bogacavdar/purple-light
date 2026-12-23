@@ -84,6 +84,11 @@ func kur(o) -> void:
 func canli() -> bool:
 	return oyun != null and not oyun.basta and oyun.arena == null
 
+## gökyüzü ne kadar kapalı: 0 açık, 1 fırtına (gölgeler, bulut gölgesi ve altın ışık buna göre solar)
+var _kapali := 0.0
+func kapali() -> float:
+	return _kapali
+
 func mevsim() -> int:
 	return int(((maxi(1, oyun.zaman.gun) - 1) % 28) / 7)
 
@@ -223,8 +228,9 @@ func balik_agirlik(ad_: String) -> float:
 # ------------------------------------------------------------------ her kare
 func _process(dt: float) -> void:
 	if oyun == null or oyun.oyuncu == null: return
+	_kapali = move_toward(_kapali, {"bulut": 0.6, "yağmur": 0.85, "fırtına": 1.0, "sis": 0.8}.get(k, 0.0), dt * 0.25)
 	var dur: bool = oyun.basta or oyun.zaman.durdu() or get_tree().paused
-	if canli() and not dur:
+	if canli() and not dur and not (oyun.sakin() and oyun.ogr.acik()):
 		t -= dt
 		if t <= 0.0: _sonraki()
 		if flash > 0.0: flash -= dt

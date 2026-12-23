@@ -58,7 +58,8 @@ func kur(o, e) -> void:
 	sol.add_child(sekmeler)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.custom_minimum_size = Vector2(0, 380)
+	var dok := DisplayServer.is_touchscreen_available()
+	sc.custom_minimum_size = Vector2(0, 200 if dok else 380)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	liste = VBoxContainer.new()
 	liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -96,7 +97,13 @@ func kur(o, e) -> void:
 	sag.add_child(bilgi)
 	dugmeler = HBoxContainer.new()
 	sag.add_child(dugmeler)
-	gov.add_child(sag)
+	if dok:     # telefonda sağ sütun da kendi içinde kayar
+		var sk := ScrollContainer.new()
+		sk.custom_minimum_size = Vector2(320, 0)
+		sk.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sk.add_child(sag)
+		gov.add_child(sk)
+	else: gov.add_child(sag)
 	for k in YER:
 		var y := _kare(Vector2(40, 40))
 		y.position = YER[k]
@@ -218,7 +225,7 @@ func _satir(n: String) -> Control:
 	if rz != "":
 		var r := Label.new()
 		r.text = ("Hasar " if rz.begins_with("⚔") else "Savunma ") + rz.substr(1)
-		r.add_theme_font_size_override("font_size", 11)
+		r.add_theme_font_size_override("font_size", 12)
 		r.add_theme_color_override("font_color", Color("#ffd0a0") if rz.begins_with("⚔") else Color("#a0d8ff"))
 		h.add_child(r)
 	var c := Label.new()
@@ -340,7 +347,7 @@ func _figur_doldur() -> void:
 		else:
 			var l := Label.new()
 			l.text = ad
-			l.add_theme_font_size_override("font_size", 9)
+			l.add_theme_font_size_override("font_size", 10)
 			l.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

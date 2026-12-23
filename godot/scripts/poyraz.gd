@@ -171,7 +171,7 @@ func _ui() -> void:
 	deniz.visible = false
 	kat.add_child(deniz)
 	kahraman = Sprite2D.new(); kahraman.centered = false
-	poyraz_s = Sprite2D.new(); poyraz_s.centered = false; poyraz_s.texture = load("res://art/kisiler/kisi_poyraz_q.png")
+	poyraz_s = Sprite2D.new(); poyraz_s.centered = false; poyraz_s.texture = load("res://art/kisiler2x/kisi_poyraz_q.png")
 	deniz.add_child(poyraz_s); deniz.add_child(kahraman)
 	var ust := HBoxContainer.new()
 	ust.position = Vector2(10, 8)
@@ -469,7 +469,7 @@ func _deniz_ciz() -> void:
 	R.call(bx - 48, by + 6, 96, 4, Color(0, 0, 0, 0.25)); R.call(bx - 46, by - 6, 92, 12, "#7a4a28"); R.call(bx - 42, by + 6, 84, 3, "#4a2e18"); R.call(bx - 46, by - 7, 92, 2, "#a8743a")
 	R.call(bx - 50, by - 9, 8, 6, "#7a4a28"); R.call(bx + 42, by - 11, 8, 8, "#7a4a28")
 	R.call(bx - 2, by - 62, 3, 56, "#5a3d22"); R.call(bx - 26, by - 58, 40, 34, "#f2ecd8"); R.call(bx - 26, by - 46, 40, 5, "#9a5ae0" if Z.get("glow", false) else "#3a6ab0"); R.call(bx + 2, by - 68, 12, 6, "#3a6ab0")
-	poyraz_s.position = Vector2(bx - 42, by - 42) * k; poyraz_s.scale = Vector2(k, k)
+	poyraz_s.position = (Vector2(bx - 30, by - 4) - poyraz_s.texture.get_size() * Vector2(0.25, 0.5)) * k; poyraz_s.scale = Vector2(k, k) * 0.5
 	var hx := bx + 26
 	var hy := by - 6
 	if kahraman.texture != null:

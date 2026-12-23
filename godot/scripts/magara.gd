@@ -202,6 +202,37 @@ func etkiles() -> bool:
 		return true
 	return false
 
+## içerinin malzemesi ilk girişte kurulur
+func _malzeme() -> void:
+	if cur.ic.material != null: return
+	var im: Image = cur.ic.texture.get_image()
+	if im.is_compressed(): im.decompress()
+	# karonun tonu ortanca rengidir: üstündeki taş, su birikintisi ya da kor tonu bozmaz
+	var o_ := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	for y in N:
+		for x in N:
+			if G[y * N + x] == 1: o_.set_pixel(x, y, oyun.zemin.ortanca(im, x, y))
+	im = o_
+	var h := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	var z := Image.create(N, N, false, Image.FORMAT_R8)
+	for y in N:
+		for x in N:
+			if G[y * N + x] == 1: z.set_pixel(x, y, Color.WHITE)
+			var o := Color(0, 0, 0); var n := 0
+			for j in range(maxi(0, y - 2), mini(N, y + 3)):
+				for i in range(maxi(0, x - 2), mini(N, x + 3)):
+					if G[j * N + i] == 1:
+						o += im.get_pixel(i, j); n += 1
+			if n > 0: h.set_pixel(x, y, Color(o.r / n, o.g / n, o.b / n))
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://scripts/magara.gdshader")
+	m.set_shader_parameter("zemin", ImageTexture.create_from_image(z))
+	m.set_shader_parameter("ort", ImageTexture.create_from_image(im))
+	m.set_shader_parameter("hedef", ImageTexture.create_from_image(h))
+	m.set_shader_parameter("gurultu", oyun.zemin.mat.get_shader_parameter("gurultu"))
+	for a in [["duvar", "wl"], ["yuz", "face"], ["kenar", "hi"]]: m.set_shader_parameter(a[0], Color(str(M.renk[a[1]])))
+	cur.ic.material = m
+
 func _sor_gir() -> void:
 	var lv: int = oyun.env.sv
 	var ok_l := lv >= int(M.lv)
@@ -236,6 +267,7 @@ func _gir() -> void:
 	# dışarının canlıları silinir (web doEnter)
 	for c in oyun.canlilari_ver():
 		c.queue_free()
+	_malzeme()
 	ic.visible = true
 	cikis.visible = true
 	oyun.oyuncu.position = Vector2(M.baslangic.x, M.baslangic.y) + OFS
@@ -245,11 +277,11 @@ func _gir() -> void:
 	k.reset_smoothing()
 	oyun.taban_renk = KARANLIK
 	oyun.renk_guncelle()
-	_isik(Vector2(M.baslangic.x, float(M.baslangic.y) + 30.0) + OFS, 90.0, Color(0.85, 0.9, 1.0), 0.9)
+	_isik(Vector2(M.baslangic.x, float(M.baslangic.y) + 30.0) + OFS, 90.0, Color(0.85, 0.9, 1.0), 0.45)
 	_toplanirlar()
 	_harita_ac()
 	kaya.visible = true
-	_isik(kaya.position + Vector2(0, -8), 70.0, Color(1.0, 0.85, 0.55), 1.0)
+	_isik(kaya.position + Vector2(0, -8), 70.0, Color(1.0, 0.85, 0.55), 0.65)
 	var ilk := not gorulen
 	gorulen = true
 	oyun.env.mesaj("%s · %s" % [M.ad, "Mağaraya ilk kez girdin" if ilk else "Mağaradasın"])
@@ -422,7 +454,7 @@ func _cikis_ciz(cikis: Node2D) -> void:
 	cikis.draw_arc(Vector2(0, 4), 16.0 + 3.0 * sin(t * 4.0), 0, TAU, 28, Color(1, 0.85, 0.25, a), 2.0)
 	cikis.draw_rect(Rect2(-18, 14, 36, 11), Color("#3a2414"))
 	cikis.draw_rect(Rect2(-17, 15, 34, 9), Color("#ffd27a"))
-	cikis.draw_string(ThemeDB.fallback_font, Vector2(-14, 22), "ÇIKIŞ", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#3a2414"))
+	cikis.draw_string(Tema.dunya, Vector2(-14, 22), "ÇIKIŞ", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#3a2414"))
 	cikis.draw_colored_polygon(PackedVector2Array([Vector2(-4, 28), Vector2(4, 28), Vector2(0, 33)]), Color("#ffd27a"))
 
 # ------------------------------------------------------------------ mağaranın kendi haritası (yürüdükçe açılır)
@@ -550,7 +582,7 @@ func _kaya_ciz(C: Dictionary) -> void:
 	if C.durum == 0 or (C.durum == 1 and C.denedi) or C.durum == 3:
 		var y := -44.0 + roundf(sin(Time.get_ticks_msec() / 250.0) * 2.0)
 		kaya.draw_circle(Vector2(0, y + 4), 7.0, Color("#9fd8ff"))
-		kaya.draw_string(ThemeDB.fallback_font, Vector2(-3, y + 8), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#14324a"))
+		kaya.draw_string(Tema.dunya, Vector2(-3, y + 8), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#14324a"))
 
 func _yan_kart() -> void:
 	if kaya_durum == 0 or kaya_durum == 4 or oyun.sahne.acik:

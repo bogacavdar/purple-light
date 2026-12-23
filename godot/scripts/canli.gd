@@ -16,6 +16,11 @@ var step := 0.0
 var face := 1
 var mad := false
 var flash := 0.0
+var dondu := 0.0       # darbe donması
+var ezil := 0.0        # vurulunca ezilip esneme (1 → 0)
+var ezil_yon := 1.0
+var hp_g := -1.0       # can çubuğunda geriden eriyen pay
+var tozlandi := false
 var atk := 0.0
 var wind := 0.0
 var lunge := {}
@@ -68,10 +73,10 @@ func savusturuldu(yon: Vector2) -> void:
 	set_meta("pc", true)   # web v3.11: savuşturmayla sersemleyen canlıya ilk vuruş her zaman kritik
 	wind = 0.0
 	lunge = {}
-	flash = 0.15
+	flash = 0.08
 	mad = true
 	if not ders:
-		kb = {v = yon * (90.0 if boss else 170.0), t = 0.16}
+		kb = {v = yon * (90.0 if boss else 170.0), t = 0.16, s = 0.16}
 
 func _ready() -> void:
 	hp = float(D.hp)
@@ -151,6 +156,8 @@ func _draw() -> void:
 		draw_rect(Rect2(x - 1, y - 1, w + 2, 4), Color("#0b0f0a"))
 		draw_rect(Rect2(x, y, w, 2), Color("#5a2a26"))
 		var f := roundf(w * k)
+		var fg := roundf(w * clampf(hp_g / float(D.hp), 0.0, 1.0))
+		if fg > f: draw_rect(Rect2(x + f, y, fg - f, 2), Color("#fff0c8"))
 		if f > 0:
 			draw_rect(Rect2(x, y, f, 2), Color("#8fd46b") if k > 0.5 else (Color("#f2b84b") if k > 0.25 else Color("#e8775a")))
 
@@ -180,6 +187,12 @@ func _process(dt: float) -> void:
 	if has_meta("yem"):
 		if oyun.evcil.yem_hedefi(self) and olu < 0.0: return
 		remove_meta("yem")
+	if dondu > 0.0:
+		dondu -= dt
+		spr.position = Vector2(randf_range(-1.0, 1.0), 0.0) if dondu > 0.0 else Vector2.ZERO
+		return
+	if ezil > 0.0: _esne(dt)
+	if hp_g > hp: hp_g = maxf(hp, hp_g - float(D.hp) * 0.9 * dt)
 	if olu < 0.0 and not etkiler.is_empty(): _etki_isle(dt)
 	if yavas > 0.0: yavas -= dt
 	if olu >= 0.0:
@@ -196,7 +209,11 @@ func _process(dt: float) -> void:
 			if olu > 2.5:
 				queue_free()
 			return
-		# ölünce yana devrilir ve söner
+		# ölünce geriye savrulup yana devrilir ve söner
+		if not kb.is_empty(): _it(dt)
+		if olu >= 0.25 and not tozlandi:
+			tozlandi = true
+			oyun.vurus.toz(position, float(D.r) + 3.0)
 		rotation = minf(1.0, olu / 0.25) * PI / 2 * face
 		modulate.a = clampf(1.6 - olu * 1.6, 0.0, 1.0)
 		if olu > 1.0:
@@ -218,9 +235,7 @@ func _process(dt: float) -> void:
 		wind = 0.0; lunge = {}; atk = maxf(atk, 0.4); imza = {}
 		flash -= dt
 		if not kb.is_empty():
-			kb.t -= dt
-			_git(kb.v, dt)
-			if kb.t <= 0: kb = {}
+			_it(dt)
 		_gorun(false)
 		return
 	var P: Node2D = oyun.oyuncu
@@ -238,7 +253,7 @@ func _process(dt: float) -> void:
 		mad = false; wind = 0.0; lunge = {}; imza = {}; fark = -1.0
 	var tut := _tutum_var()
 	var cek := tut and _cekiniyor()
-	var saldirgan: bool = (D.temper == "saldırgan" or (D.temper == "nötr" and mad)) and not ogr and not cek
+	var saldirgan: bool = (D.temper == "saldırgan" or (D.temper == "nötr" and mad)) and not ogr and not cek and not oyun.sakin()
 	if D.temper == "nötr" and mad and d > 200.0:
 		mad = false
 	if tut:
@@ -314,10 +329,7 @@ func _process(dt: float) -> void:
 		_gorun(_imza_isle(dt, P))
 		return
 	if not kb.is_empty():
-		kb.t -= dt
-		_git(kb.v, dt)
-		if kb.t <= 0:
-			kb = {}
+		_it(dt)
 	else:
 		if D.temper == "saldırgan" and mad and not boss and (d > aggro * 2.0 or P.bayildi or P.kilit) and lunge.is_empty() and wind <= 0.0:
 			mad = false
@@ -403,15 +415,34 @@ func _process(dt: float) -> void:
 				moving = true
 	_gorun(moving)
 
+## geri kayma: hızlı başlar, yavaşlayarak durur (toplam yol v × t)
+func _it(dt: float) -> void:
+	var a: float = kb.t
+	kb.t = maxf(0.0, a - dt)
+	var s: float = kb.s
+	var f := face
+	_git(kb.v * ((a * a - kb.t * kb.t) / s / maxf(dt, 0.0001)), dt)
+	face = f
+	if kb.t <= 0.0: kb = {}
+
+func _esne(dt: float) -> void:
+	ezil = maxf(0.0, ezil - dt / 0.22)
+	var e := ezil * cos((1.0 - ezil) * 7.0)
+	spr.scale = Vector2(1.0 + 0.24 * e, 1.0 - 0.2 * e)
+	spr.rotation = 0.22 * e * ezil_yon
+
+func _parla() -> float:
+	return clampf(flash / 0.08, 0.0, 1.0) * 0.75
+
 func _gorun(moving: bool) -> void:
 	if tur_k == "ys":
 		_ys_kare()
-		mat.set_shader_parameter("flash", 1.0 if flash > 0.0 else 0.0)
+		mat.set_shader_parameter("flash", _parla())
 		queue_redraw()
 		return
 	if tur_k != "":
 		_kare(0.0, moving)
-		mat.set_shader_parameter("flash", 1.0 if flash > 0.0 else 0.0)
+		mat.set_shader_parameter("flash", _parla())
 		queue_redraw()
 		return
 	# kare seçimi: hamlede 5, yürürken 1–4, dururken 0
@@ -424,7 +455,7 @@ func _gorun(moving: bool) -> void:
 	spr.frame = mini(fr, int(D.frames) - 1)
 	spr.flip_h = face < 0
 	spr.offset.x = (-float(D.ox)) if face > 0 else (float(D.ox) - float(D.fw))
-	mat.set_shader_parameter("flash", 1.0 if flash > 0.0 else 0.0)
+	mat.set_shader_parameter("flash", _parla())
 	queue_redraw()
 
 ## Yıldızsız: dev hamlede kollarını kaldırır (3. kare), sürüngenin bacakları, ötekiler kıpırdar; gözcü havada süzülür; kovalarken gözler kırmızı
@@ -758,15 +789,24 @@ func vuruldu(dm: int, yon: Vector2) -> void:
 	if oyun.ses != null:
 		oyun.ses.cal("hit", 0.5, randf_range(0.9, 1.1))
 		oyun.ses.canli(self, "hurt")
+	var krt := has_meta("krt")
+	if krt: remove_meta("krt")
+	var son: bool = not ders and hp - dm <= 0.0
+	dondu = oyun.vurus.darbe(self, dm, yon, krt, son)
+	oyun.oyuncu.savrulus_dur = maxf(oyun.oyuncu.savrulus_dur, dondu) if oyun.oyuncu.savrulus >= 0.0 else 0.0
+	ezil = 1.0; ezil_yon = 1.0 if yon.x >= 0.0 else -1.0
+	mat.set_shader_parameter("flash", 1.0)
 	if ders:
-		flash = 0.15
+		flash = 0.08
 		return
 	if Hile.tek: dm = maxi(dm, int(ceil(hp)))
 	if oyun.arena != null and oyun.arena.serbest(self):
 		oyun.arena.verdi(dm)
+		dondu = minf(dondu, 0.05)
 		hp += dm   # arena: kimsenin canı gitmez, hasar ölçülür
+	hp_g = maxf(hp_g, hp)
 	hp -= dm
-	flash = 0.15
+	flash = 0.08
 	mad = true
 	fark = -1.0; uyari = -1.0
 	son_vur = Time.get_ticks_msec() / 1000.0
@@ -775,15 +815,15 @@ func vuruldu(dm: int, yon: Vector2) -> void:
 		kac_sans = 1 if (randf() < 0.6 and not _iri()) else 0
 		if kac_sans == 1:
 			kac_sans = 2; kacis = 4.0; kacis_g = 0.0; lunge = {}; wind = 0.0; imza = {}
-	kb = {v = yon * 140.0, t = 0.12}
+	kb = {} if (boss or _iri()) else {v = yon * 140.0, t = 0.12, s = 0.12}   # iri türler ve Reisler geri itilmez
 	lunge = {}
-	oyun.yazi(position + Vector2(0, -12), "-%d" % dm, Color.WHITE, 9)
+	if krt: oyun.efekt.hasar(position + Vector2(0, -16), "KRİTİK! -%d" % dm, Color("#ff5a3a"), 12)
+	else: oyun.efekt.hasar(position + Vector2(0, -14), "-%d" % dm, Color.WHITE, 9 if float(dm) < float(D.hp) * 0.25 else 11)
 	if hp <= 0.0:
 		hp = 0.0
 		olu = 0.0
+		if not (boss or _iri()): kb = {v = yon * 170.0, t = 0.2, s = 0.2}
 		if oyun.ses != null: oyun.ses.canli(self, "die")
-		for k in 14:
-			oyun.parca(position + Vector2(0, -4), Vector2(randf_range(-30, 30), -20 - randf() * 40), 0.6, Color("#c84a3a") if k % 2 else Color("#e8e0c8"))
 		oyun.yazi(position + Vector2(0, -26), tur + " avlandı", Color("#fff2b0"), 9)
 		# web killAnimal: düşenler ve XP
 		var tilt: float = 0.1 if (oyun.kesif != null and oyun.kesif.usta("Av ve hayvan")) else 0.0

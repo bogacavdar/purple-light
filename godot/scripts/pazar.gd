@@ -30,7 +30,7 @@ func kur(o) -> void:
 	v.add_child(ust)
 	toplu = VBoxContainer.new()
 	v.add_child(toplu)
-	var not_ := Label.new(); not_.text = "Fiyatlar sabit; çok satmak fiyatı düşürmez."; not_.add_theme_font_size_override("font_size", 11); not_.add_theme_color_override("font_color", Color("#b8ac90"))
+	var not_ := Label.new(); not_.text = "Fiyatlar sabit; çok satmak fiyatı düşürmez."; not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8ac90"))
 	v.add_child(not_)
 	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(620, 300); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	liste = VBoxContainer.new(); liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL

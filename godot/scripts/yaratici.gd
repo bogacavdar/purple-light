@@ -72,6 +72,23 @@ func _dugme(t: String, f: Callable, dolu := false) -> Button:
 	b.pressed.connect(f)
 	return b
 
+## zorluk ekranının büyük seçeneği: adı ve altında açıklaması
+func _kart(ad: String, acik: String, zorluk: String, dolu := false) -> Button:
+	var b := _dugme("", _basla.bind(zorluk), dolu)
+	b.custom_minimum_size = Vector2(0, 88)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for y in [[ad, 22, "#ffffff"], [acik, 15, "#e6d8f8"]]:
+		var l := Label.new(); l.text = y[0]; l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.add_theme_font_size_override("font_size", y[1]); l.add_theme_color_override("font_color", Color(y[2]))
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(l)
+	b.add_child(v)
+	return b
+
 func _renk(c: String, sec: bool, f: Callable) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(30, 30)
@@ -100,16 +117,14 @@ func _kur() -> void:
 	for c in alt.get_children(): c.queue_free()
 	var V := Karakter.veri()
 	if adim == 3:
-		baslik.text = "Zorluk"
+		baslik.text = "Nasıl oynayacaksın?"
 		on.visible = false
 		od.visible = false
 		not_.text = ""
-		var n := Label.new(); n.autowrap_mode = TextServer.AUTOWRAP_WORD
-		n.text = "Normal: tarifler kazanda malzemelerini gördükçe açılır.\nZor: tarifler kapalıdır, kazanda deneyerek bulunur."
-		satirlar.add_child(n)
+		satirlar.add_child(_kart("Hikâye", "Kısa ve tehlikesiz bir yol. Anılar sırayla gelir.", "hikaye", true))
+		satirlar.add_child(_kart("Normal", "Uzun oyun. Tarifler, malzemelerini gördükçe açılır.", "normal"))
+		satirlar.add_child(_kart("Zor", "Uzun oyun. Tarifler kapalıdır, kazanda deneyerek bulunur.", "zor"))
 		alt.add_child(_dugme("Geri", _zorluktan_geri))
-		alt.add_child(_dugme("Normal", _basla.bind("normal"), true))
-		alt.add_child(_dugme("Zor", _basla.bind("zor")))
 		return
 	on.visible = true
 	od.visible = true

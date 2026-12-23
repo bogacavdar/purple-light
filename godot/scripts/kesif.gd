@@ -182,7 +182,7 @@ func liste_yaz(L: VBoxContainer) -> void:
 	var not_ := Label.new()
 	not_.text = "Her kategoride tariflerin %25'i: Vio · %50'si: kalıcı ustalık · hepsi: Vio ve 100 XP"
 	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	not_.add_theme_font_size_override("font_size", 11)
+	not_.add_theme_font_size_override("font_size", 12)
 	not_.add_theme_color_override("font_color", Color("#b8b090"))
 	L.add_child(not_)
 	for c in ks:
@@ -208,7 +208,7 @@ func liste_yaz(L: VBoxContainer) -> void:
 		v.add_child(pr)
 		var u := Label.new()
 		u.text = ("Ustalık: " if lv >= 2 else "%50'de ustalık: ") + ustalik_yazi(c)
-		u.add_theme_font_size_override("font_size", 11)
+		u.add_theme_font_size_override("font_size", 12)
 		u.add_theme_color_override("font_color", Color("#9fe08a") if lv >= 2 else Color("#8a8a80"))
 		u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(u)

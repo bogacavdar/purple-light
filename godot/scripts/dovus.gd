@@ -337,12 +337,15 @@ func _ulti_vur(sekil: String, merkez: Vector2, yon: Vector2, en: float, r: float
 	var renk := Color("#f2c84b")
 	match sekil:
 		"circ":
+			oyun.vurus.yay(merkez, yon.angle(), yon.angle() + TAU, r, minf(14.0, r * 0.4), 0.22, renk)
 			for i in 18:
 				var an := i / 18.0 * TAU
 				oyun.parca(merkez + Vector2(cos(an) * r, sin(an) * r * 0.6), Vector2(cos(an), sin(an)) * 30.0, 0.35, renk)
 		"arc":
+			oyun.vurus.yay(merkez, yon.angle() - 0.9, yon.angle() + 0.9, r, 9.0, 0.12, renk)
 			for i in 8: oyun.parca(merkez + yon.rotated((i / 7.0 - 0.5) * 1.4) * r, yon * 20.0, 0.25, renk)
 		"line":
+			oyun.vurus.cizgi(merkez, yon, r, en * 1.2, 0.14, renk)
 			for i in 10: oyun.parca(merkez + yon * (r * i / 9.0), Vector2(0, -15), 0.3, renk)
 
 func kayit() -> Dictionary:

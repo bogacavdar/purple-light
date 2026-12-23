@@ -192,7 +192,7 @@ func _stil(bg: Color, kenar: Color, k := 2) -> StyleBoxFlat:
 
 func _arayuz() -> void:
 	dugme = Button.new()
-	dugme.text = "Almanak (U)"
+	dugme.text = "Almanak" if DisplayServer.is_touchscreen_available() else "Almanak (U)"
 	dugme.focus_mode = Control.FOCUS_NONE
 	dugme.add_theme_font_size_override("font_size", 13)
 	dugme.add_theme_stylebox_override("normal", _stil(Color(0.18, 0.14, 0.26, 0.9), Color("#6a5a94")))
@@ -230,6 +230,7 @@ func _arayuz() -> void:
 	kutu.position = Vector2(-450, -280)
 	kutu.gui_input.connect(func(e): kutu.accept_event())
 	pen.add_child(kutu)
+	Boyut.sigdir(kutu)
 	var dik := VBoxContainer.new()
 	kutu.add_child(dik)
 	var ust := HBoxContainer.new()
@@ -477,7 +478,8 @@ func _process(dt: float) -> void:
 	# düğmenin yeri: küçük haritanın hemen üstünde, sağa yaslı
 	if oyun.kh_resim != null:
 		var kh: Control = oyun.kh_resim.get_parent()
-		dugme.position = Vector2(kh.position.x + kh.size.x - dugme.size.x, kh.position.y - dugme.size.y - 6)
+		var kr := kh.get_global_rect()
+		dugme.position = Vector2(kr.end.x - dugme.size.x, kr.position.y - dugme.size.y - 6)
 	dugme.visible = oyun.ada == 1 and not oyun.basta and oyun.arena == null
 	var tm := Time.get_ticks_msec() / 1000.0
 	var nab := 0.5 + 0.5 * sin(tm * TAU / 1.8)

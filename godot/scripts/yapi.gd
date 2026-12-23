@@ -152,7 +152,7 @@ func _atolye_ciz(n: Node2D, o: Dictionary, w: float, h: float) -> void:
 	n.draw_rect(Rect2(x0 + 2, y0, w - 4, 3), Color("#11170f"))
 	n.draw_rect(Rect2(x0 + 3, y0 + 1, roundf((w - 6) * k), 1), Color("#8fd46b") if oyun.atolye.hazir(ws) else Color("#c9bfa3"))
 	if int(ws.out) > 0:
-		n.draw_string(ThemeDB.fallback_font, Vector2(-6, y0 - 2), "×%d" % int(ws.out), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#ffd27a"))
+		n.draw_string(Tema.dunya, Vector2(-6, y0 - 2), "×%d" % int(ws.out), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#ffd27a"))
 
 func engel(p: Vector2, half: float) -> bool:
 	for o in kurulu:

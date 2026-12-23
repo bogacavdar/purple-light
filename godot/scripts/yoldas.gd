@@ -63,7 +63,7 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 	var top := -float(D.get("top", 14)) * olcek if not D.is_empty() else -14.0
 	if etiket and ad != "":
-		var fnt := ThemeDB.fallback_font
+		var fnt := Tema.dunya
 		var w := fnt.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 6
 		draw_rect(Rect2(roundf(-w / 2), top - 16, roundf(w), 10), Color(0.07, 0.09, 0.06, 0.75))
 		draw_string(fnt, Vector2(roundf(-w / 2) + 3, top - 8), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#f2e8c8"))

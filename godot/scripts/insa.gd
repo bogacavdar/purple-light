@@ -451,10 +451,10 @@ func _ui() -> void:
 	var v := VBoxContainer.new(); p.add_child(v)
 	var h := HBoxContainer.new(); v.add_child(h)
 	var t := Label.new(); t.text = "İnşa"; t.add_theme_font_size_override("font_size", 14); t.add_theme_color_override("font_color", Color("#f2c94c")); h.add_child(t)
-	ust_yazi = Label.new(); ust_yazi.add_theme_font_size_override("font_size", 11); ust_yazi.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(ust_yazi)
+	ust_yazi = Label.new(); ust_yazi.add_theme_font_size_override("font_size", 12); ust_yazi.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(ust_yazi)
 	var b := Button.new(); b.text = "Bitti"; b.pressed.connect(kapat); h.add_child(b)
 	serit = HBoxContainer.new(); v.add_child(serit)
-	msg_yazi = Label.new(); msg_yazi.add_theme_font_size_override("font_size", 11); msg_yazi.add_theme_color_override("font_color", Color("#ffb69a")); v.add_child(msg_yazi)
+	msg_yazi = Label.new(); msg_yazi.add_theme_font_size_override("font_size", 12); msg_yazi.add_theme_color_override("font_color", Color("#ffb69a")); v.add_child(msg_yazi)
 	p.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	p.name = "kutu"
 	ui.visible = false
@@ -480,7 +480,7 @@ func _serit() -> void:
 		serit.add_child(b)
 	if not var_:
 		var l := Label.new(); l.text = "Henüz bir inşa parçan yok. Yol, çit, duvar ve kapı tariflerini kazanda öğrenip elinle yaparsın."
-		l.add_theme_font_size_override("font_size", 11); serit.add_child(l)
+		l.add_theme_font_size_override("font_size", 12); serit.add_child(l)
 	ust_yazi.text = "  Zemin %d / 2.000 · Çit ve duvar %d / %d · Fener %d / %d" % [sayi0(), sayi1(), LIM1, sayi_l(), LIML]
 	var k: Control = ui.get_node("kutu")
 	k.reset_size()

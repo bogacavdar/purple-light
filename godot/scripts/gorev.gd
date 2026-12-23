@@ -723,7 +723,7 @@ func _process(dt: float) -> void:
 	var bio: int = oyun.bio_at(oyun.oyuncu.position)
 	if bio >= 0 and not biyomlar.has(bio):
 		biyomlar[bio] = true
-		if oyun.duyuru != null: oyun.duyuru.duyur(str(BAD[bio]), "Yeni bölge keşfedildi")
+		if oyun.duyuru != null: oyun.duyuru.duyur(str((BAD if oyun.ada == 1 else oyun.yerler2.bname)[bio]), "Yeni bölge keşfedildi")
 	if fmod(t, 0.25) < dt:
 		if aktif != null and tamam():
 			if aktif.has("remote"):
@@ -753,7 +753,7 @@ func _arayuz() -> void:
 	kart.custom_minimum_size = Vector2(300, 0)
 	var v := VBoxContainer.new()
 	var h := HBoxContainer.new()
-	kart_baslik = Label.new(); kart_baslik.add_theme_font_size_override("font_size", 11); kart_baslik.add_theme_color_override("font_color", Color("#f2c94c"))
+	kart_baslik = Label.new(); kart_baslik.add_theme_font_size_override("font_size", 12); kart_baslik.add_theme_color_override("font_color", Color("#f2c94c"))
 	kart_baslik.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	kart_x = Button.new(); kart_x.text = "×"; kart_x.flat = true; kart_x.tooltip_text = "Görevi bırak"
 	kart_x.pressed.connect(_iptal_sor)
@@ -788,7 +788,7 @@ func _arayuz() -> void:
 	kh.add_child(kh_isaret)
 
 func _kart() -> void:
-	if oyun.sahne.acik or oyun.ogr.acik():
+	if oyun.sahne.acik or oyun.ogr.acik() or oyun.ogr.sade():
 		kart.visible = false
 		return
 	if oyun.ada == 2 and (aktif == null or not ACT2_G.has(str(aktif.g))):
