@@ -15,9 +15,10 @@ NOT_GN=${NOT_GN:-$MAIN/../not_gn.md}; NOT_DN=${NOT_DN:-$MAIN/../not_dn.md}
 L="Godot · $Y"
 SON="
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 cd "$PLG"
 sed -i "s/const SURUM := \"Godot · [^\"]*\"/const SURUM := \"$L\"/" godot/scripts/oyun.gd
+(cd godot && python3 tools/surum_notu.py "$NOT_GN")     # ana menüdeki Güncelleme notları penceresi
 (cd godot && mkdir -p build/web && "$GODOT" --headless --export-release "Web" build/web/index.html 2>&1 | grep -i error | head -3 || true)
 git add -A && git commit -qm "$L: $B$SON" && git push -q origin godot
 cd "$MAIN"

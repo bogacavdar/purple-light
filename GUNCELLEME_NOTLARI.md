@@ -8,6 +8,45 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.57 · 23 Aralık 2026
+
+### Godot denemesi · ana menü
+- **Ana menü web'deki gibi:** piksel PURPLE LIGHT logosu ve mor parıltısı, ay ve bulutların altında kayıklı gece adası, rastgele düşen mor ışık, sis, karanlıkta açılıp kapanan gözler ve ateş böcekleri artık Godot sürümünde de var.
+- **Düğmeler solda:** Devam et (seviyenle), Yeni oyun, Yükle, Arena ve Hakkında; altında sürüm ve Güncelleme notları. Başarımlar, Ayarlar ve Çıkış sağ üstte simge olarak duruyor.
+- **Menünün sesi:** ana menüde rüzgâr ve mor ışığın uğultusu duyuluyor.
+- **Menü vurgusu:** Ayarlar'da seçtiğin renk logonun parıltısını ve sahnenin ışıklarını boyuyor.
+
+### Godot denemesi · anılar
+- **Anılar artık tam ekran:** ACT 1'in 22 anısının hepsi yeniden çizildi; küçük pencere yerine bütün ekranı kaplayan, plan plan değişen sahnelerle oynuyor. Yazılar aynı.
+- **Anılarda siz varsınız:** seçtiğin saç ve kıyafet renkleri bütün anılarda görünüyor.
+- **Sahneler yaşıyor:** kar, yağmur, uçuşan yapraklar, güneşte parlayan tozlar, ateş böcekleri, sokak lambaları ve suyun parıltısı hareket ediyor.
+- **Kitap › Anılar:** her anının yanında küçük resmi var ve sayfa artık yarıda kesilmiyor.
+
+### Godot denemesi · düzeltme
+- Ana menüde Ayarlar'ı açıp kapatınca "Devam et" çalışmıyordu; düzeltildi.
+- **Telefonda her şey okunuyor:** yazılar, düğmeler ve pencereler telefona göre büyüdü; pencerelerin sağ üstünde ✕ var, listeler parmakla kayıyor, görev kartı ve harita pencerelerin üstüne binmiyor.
+- **Yazılar netleşti:** kişi adları, uçan sayılar, tabelalar ve balonlar artık tırtıklı değil; en küçük yazılar büyüdü, büyük ekranda arayüz de büyüyor.
+- Listelerde fare bir düğmenin üstündeyken tekerlek çalışmıyordu; düzeltildi.
+- **Ada halkının hikâyeleri** ekranın sol üstünde yarısı kesik açılıyordu; artık ortada.
+- Telefonda anı resimlerinin üstü kesilmiyor; başlar artık hep ekranda.
+- **Yeni: Hikâye.** Yeni oyunda üçüncü seçenek. Tehlikesiz, kısa bir yol; ada halkıyla birlikte eski bir sandalı hazırlarsın, anılar sırayla gelir.
+- "Nasıl oynayacaksın?" ekranı artık üç büyük kart.
+- Ada halkının yanındaki eşyalar yeni çizimlerine kavuştu: Nazlı'nın tezgâhı, Dursun'un ocağı, kazan, örsler, Börü'nün talim kuklası.
+- Görüntü yenilendi: kıyılar artık basamaklı değil, kıvrılıyor; su derinleştikçe koyulaşıyor, köpük kıyıya vuruyor. Ağaçların ve kişilerin gölgesi güneşe göre uzayıp kısalıyor, gece ateşten kaçıyor. Bulut gölgeleri, altın gün doğumu ve gün batımı eklendi. Oyun daha akıcı.
+
+### Godot denemesi · dövüş
+- **Vuruşlar artık hissediliyor:** silah gerçekten savruluyor ve arkasında iz bırakıyor, mızrak saplanıyor, ağır silah daha geniş ve yavaş geliyor. Darbe anında canavar kısacık donup eziliyor, geri savruluyor ve yapıldığı şeyden parçalar saçılıyor.
+- **Kritik ve son vuruş daha güçlü:** kritikte tek ve büyük bir yazı çıkıyor; son vuruşta canavar geriye devrilip toz kaldırıyor.
+- **Can çubuğu:** az önce giden can kısa süre açık renkte kalıyor, ne kadar vurduğun görülüyor.
+- **Sen vurulunca** ışınlanmak yerine kayarak itiliyorsun ve ekranın kenarı kısa süre kızarıyor.
+- **İri canavarlar ve Reisler** vuruşla geri itilmiyor.
+
+### Godot denemesi · yeni çizimler
+- **70 canlı yeniden çizildi:** Orman'dan Gök Rıhtımı'na kadar iki adanın canlıları. Golemler ve ejderler artık gerçekten iri; kuşlar kanat çırpıyor.
+- **Madenler ve bitkiler:** iki adanın kayaları, kristalleri ve küçük bitkileri ilk bakışta tanınıyor.
+- **Yapılar:** hep aynı kulübe resmiyle görünen 16 yapının (çömlek fırını, taş fırın, tütsühane, arı kovanı, taş çember…) kendi çizimi var.
+- **Kişiler:** Çoban Davut, Gemici Poyraz, Barbaros, pazarcılar ve ikinci adanın ustaları yeniden çizildi.
+
 ## Versiyon 5.56 · 5 Aralık 2026
 
 ### Godot denemesi · arayüz yenileme
@@ -124,8 +163,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 ### Godot denemesi
 - **Öğretici kartı küçülüyor:** öğretici kartının başlığındaki ▾ düğmesi kartı tek satıra indiriyor, ▸ yeniden açıyor; seçim hatırlanıyor. Kart küçükken yeni adım gelince başlığı kısa bir an parlıyor. Kart artık sağ üstteki düğmelerin altında kalmıyor.
 - **Görevler'de ders:** öğretici sürerken Görevler penceresinin (G) en üstünde o anki ders adımı yazıyor.
-
-## Versiyon 5.37 · 27 Kasım 2026
-
-### Godot denemesi
-- **Balta dersinde El yapımı:** Börü'nün balta dersinde sıradaki parça yapılabiliyorsa yalnızca onun satırı ve Yap düğmesi mavi yanıyor, öbür tarifler soluk ve tıklanamıyor. Malzeme eksikse pencere kendiliğinden kapanıp "Önce malzemeleri topla: …" diyor (web'deki gibi).
