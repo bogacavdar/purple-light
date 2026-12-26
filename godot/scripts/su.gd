@@ -98,7 +98,8 @@ func _yansima(vr: Rect2) -> void:
 				if is_instance_valid(d) and d.canli and d.visible and _yakin_su(d.position, 14.0): _spr(d, 0.0, renk)
 	# kahraman, kişiler ve canlılar
 	var o = oyun.oyuncu
-	if o != null and _yakin_su(o.position + Vector2(0, 5), 20.0): _spr(o.spr, 5.0, renk)
+	if oyun.ogr != null and oyun.ogr.get("sandal") != null and oyun.ogr.sandal.visible: _spr(oyun.ogr.sandal, -3.0, renk)
+	if o != null and not oyun.sandalda() and _yakin_su(o.position + Vector2(0, 5), 20.0): _spr(o.spr, 5.0, renk)
 	for n in oyun.kisiler:
 		if is_instance_valid(n) and n.visible and vr.has_point(n.position) and _yakin_su(n.position, 20.0):
 			for c in n.get_children(): if c is Sprite2D: _spr(c, 0.0, renk); break

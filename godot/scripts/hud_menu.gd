@@ -66,7 +66,7 @@ func kur(o) -> void:
 func kapli() -> bool:
 	if oyun.konusma.visible or oyun.sahne.acik or oyun.ani.cur != null: return false
 	if oyun.ayarlar.acik(): return true
-	if oyun.basta: return false
+	if oyun.tus_kapali(): return false
 	return oyun.pencere_acik() or oyun.el_yapimi.acik_mi() or oyun.harita_k.acik() or oyun.almanak.acik() or oyun.basarim.acik()
 
 func _esc() -> void:

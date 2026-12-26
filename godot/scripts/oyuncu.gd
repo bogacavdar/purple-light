@@ -126,7 +126,7 @@ func _silah_yaz() -> void:
 
 func _draw() -> void:
 	draw_set_transform(Vector2(0, 2), 0, Vector2(7, 2.5))
-	draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.28))
+	if not oyun.sandalda(): draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.28))
 	draw_set_transform(Vector2.ZERO)
 	if pr_flash > 0.0:
 		# savuşturma tuttu: oyuncunun çevresinde açılan ışık halkası
@@ -198,11 +198,12 @@ func _process(dt: float) -> void:
 		sersem -= dt
 		g = Vector2.ZERO
 	_silah_yaz()
-	if Input.is_action_just_pressed("vur") and not kilit:
+	var tus: bool = not kilit and not oyun.konusma.visible and not oyun.tus_kapali()
+	if Input.is_action_just_pressed("vur") and tus:
 		if oyun.ozel != null: oyun.ozel.bas(bakis)
 		else: vur(bakis)
 	if Input.is_action_just_released("vur") and oyun.ozel != null: oyun.ozel.birak()
-	if Input.is_action_just_pressed("atil") and not kilit and not oyun.balik.aktif():
+	if Input.is_action_just_pressed("atil") and tus and not oyun.balik.aktif():
 		_atil(g)
 	if bekleyen_vurus > 0.0:
 		bekleyen_vurus -= dt

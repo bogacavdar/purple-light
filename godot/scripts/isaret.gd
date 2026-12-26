@@ -204,7 +204,7 @@ func _process(_dt: float) -> void:
 	if oyun.basta or oyun.arena != null:
 		ok_yon = Vector2.ZERO; ok.queue_redraw()
 		return
-	if Input.is_action_just_pressed("isaret") and not get_tree().paused and not oyun.konusma.visible and not oyun.magara.icinde and not oyun.ev.acik:
+	if Input.is_action_just_pressed("isaret") and not oyun.tus_kapali() and not get_tree().paused and not oyun.konusma.visible and not oyun.magara.icinde and not oyun.ev.acik:
 		_ac()
 	ok_yon = Vector2.ZERO
 	var hp := _hedef_p()

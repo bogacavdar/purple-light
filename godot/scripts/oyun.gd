@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.57"
+const SURUM := "Godot · 5.58"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -148,6 +148,7 @@ var rng := RandomNumberGenerator.new()
 var canli_sayac := {}
 
 func _ready() -> void:
+	Kayit.eskiyi_al()
 	Girdi.kur()
 	Boyut.olcek_kur(get_window())
 	if Tema.tema == null: Tema.kur(get_tree().root)
@@ -444,8 +445,8 @@ func _ready() -> void:
 	oyuncu.add_child(kamera)
 	kamera.make_current()
 	# web derlemesinde adrese ?kurt ya da ?tavsan yazılırsa (denetim için) o canlı oyuncunun 5–7 kare yakınına konur
-	if OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty():
-		var q := _sorgu()
+	var q := _sorgu()
+	if q != "":
 		if q.contains("sestest"): _ses_test.call_deferred()
 		if q.contains("havatest"): _hava_test.call_deferred(q)
 		if q.contains("halattest"): _halat_test.call_deferred()
@@ -658,7 +659,7 @@ func _ready() -> void:
 	kayit = preload("res://scripts/kayit.gd").new()
 	hud.add_child(kayit)
 	kayit.kur(self)
-	var test := OS.has_feature("web") and str(JavaScriptBridge.eval("location.search")).length() > 1
+	var test := OS.has_feature("web") and _sorgu().length() > 1
 	var yeni := false
 	if bool(Kayit.bekleyen.get("arena", false)):
 		Kayit.bekleyen = {}
@@ -681,7 +682,7 @@ func _ready() -> void:
 	if Kayit.dogrudan or test:
 		Kayit.dogrudan = false
 		kayit.ana_gizle()
-		if yeni or (test and str(JavaScriptBridge.eval("location.search")).contains("giris")):
+		if yeni or (test and _sorgu().contains("giris")):
 			cine.oyna(zorluk == "zor", func(): uyanis.basla())
 	else:
 		kayit.ana_goster()
@@ -1653,6 +1654,7 @@ func _hikaye_test() -> void:
 
 ## hikâye yolunu baştan sona oynar (belge: Oyun akışı › Hikâye modu): komut satırında "-- yoltest" ya da "yoltest=ADIM"
 func _sorgu() -> String:
+	if not Girdi.deneme(): return ""      # yayın sürümünde adres ve komut satırı denemeleri yok
 	return str(JavaScriptBridge.eval("location.search")) if OS.has_feature("web") else " ".join(OS.get_cmdline_user_args())
 
 func _dovus_bak(q: String, adlar: PackedStringArray) -> void:
@@ -3051,13 +3053,6 @@ func _hud() -> void:
 	yardim.add_theme_font_size_override("font_size", 12)
 	kutu.add_child(yardim)
 	yardim.position.y -= 4
-	var ver := Label.new()
-	ver.text = SURUM + " · veri: " + str(harita.meta.surum)
-	ver.add_theme_font_size_override("font_size", 12)
-	_golge(ver)
-	hud.add_child(ver)
-	ver.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
-	ver.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
 func _golge(l: Label) -> void:
 	l.add_theme_color_override("font_color", Color("#fff6dc"))
@@ -3073,8 +3068,16 @@ func enerji_guncelle(v: float, mx: float, yorgun: bool) -> void:
 func sk(id: String) -> bool:
 	return yetenekler.has(id)
 
+## oyun tuşları işlemez: ana menü, giriş, uyanış, anı sahnesi ve göstergelerin gizlendiği son yolculuk; bir de konuşmayı kapatan tuşun karesi
+func tus_kapali() -> bool:
+	return basta or not hud.visible or (cine != null and cine.acik) or (uyanis != null and uyanis.acik) or (ani != null and ani.tam != null and ani.tam.acik) or konusma.az_once()
+
+## kahraman Hikâye yolundaki sandalın içinde mi (kendi gölgesi ve yansıması düşmez)
+func sandalda() -> bool:
+	return ogr != null and float(ogr.get("sefer") if ogr.get("sefer") != null else -1.0) >= 0.0
+
 func pencere_acik() -> bool:
-	return (kamp != null and kamp.acik()) or (yemek != null and yemek.acik()) or (gezgin != null and gezgin.acik()) or (ev != null and ev.acik) or (evcil != null and evcil.acik()) or (yan != null and yan.acik()) or (atolye != null and atolye.visible) or (sinan != null and sinan.visible) or (yetenek != null and yetenek.visible) or (karakter != null and karakter.visible) or sahne.acik or konusma.visible or istasyon.pencere.visible or pazar.pencere.visible or menu_acik() or env.canta.visible
+	return tus_kapali() or (kamp != null and kamp.acik()) or (yemek != null and yemek.acik()) or (gezgin != null and gezgin.acik()) or (ev != null and ev.acik) or (evcil != null and evcil.acik()) or (yan != null and yan.acik()) or (atolye != null and atolye.visible) or (sinan != null and sinan.visible) or (yetenek != null and yetenek.visible) or (karakter != null and karakter.visible) or sahne.acik or konusma.visible or istasyon.pencere.visible or pazar.pencere.visible or menu_acik() or env.canta.visible
 
 func can_guncelle(hp: float, mx: float) -> void:
 	can_cubugu.max_value = mx

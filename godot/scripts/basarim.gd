@@ -82,6 +82,7 @@ var kart_ic: Label
 var kart_ad: Label
 var kart_tr: TextureRect
 var kart_t := 0.0
+var kart_A: Array = []
 var kuyruk: Array = []
 var pen: ColorRect
 var izgara: GridContainer
@@ -282,8 +283,9 @@ func kazan(id: String) -> void:
 		for A in ACH:
 			if A[0] == id: oyun.kopek.ekle("basarim", str(A[1]))
 	degisti = true
-	for A in ACH:
-		if A[0] == id: kuyruk.append(A)
+	if oyun == null or not oyun.sakin():      # Hikâye modunda kart çıkmaz, başarım yalnız listede görünür
+		for A in ACH:
+			if A[0] == id: kuyruk.append(A)
 	_rozet()
 	_kaydet_cihaz()
 
@@ -504,6 +506,10 @@ func _rozet() -> void:
 	rozet.text = " %d " % n
 	rozet.visible = n > 0
 
+## bir anı, ara sahne ya da Hikâye adımı sürerken başarım denetlenmez, kart gelmez (belge Başarımlar)
+func _sahnede() -> bool:
+	return oyun.tus_kapali() or oyun.sahne.acik or oyun.ani.cur != null or (oyun.sakin() and oyun.ogr.acik())
+
 func _process(dt: float) -> void:
 	if oyun == null: return
 	var alm = oyun.almanak
@@ -514,19 +520,24 @@ func _process(dt: float) -> void:
 	var nab := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.8)
 	dugme.modulate = Color.WHITE.lerp(Color(1.2, 1.1, 0.8), nab) if rozet.visible else Color.WHITE
 	t_chk -= dt
-	if t_chk <= 0.0 and not get_tree().paused:
+	var sahnede := _sahnede()
+	if t_chk <= 0.0 and not get_tree().paused and not sahnede:
 		t_chk = 1.0
 		_denetle()
 		if degisti: _kaydet_cihaz()
 	# kart: 3,6 sn, hafifçe büyüyerek belirir
+	if kart.visible and sahnede:      # sahne başlarken ekrandaki kart sıraya geri döner
+		kart.visible = false
+		kuyruk.push_front(kart_A)
 	if kart.visible:
 		kart_t -= dt
 		var gec := 3.6 - kart_t
 		kart.scale = Vector2.ONE * (0.9 + 0.1 * minf(1.0, gec / 0.3))
 		kart.modulate.a = clampf(minf(gec / 0.3, kart_t / 0.3), 0.0, 1.0)
 		if kart_t <= 0.0: kart.visible = false
-	elif not kuyruk.is_empty() and not oyun.basta:
+	elif not kuyruk.is_empty() and not sahnede:
 		var A: Array = kuyruk.pop_front()
+		kart_A = A
 		kart_tr.texture = _ikon(A)
 		kart_ad.text = str(A[1])
 		kart_t = 3.6

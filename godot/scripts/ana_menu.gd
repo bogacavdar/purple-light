@@ -283,6 +283,11 @@ func dugmeler() -> void:
 	alt.add_child(n)
 	sutun.add_child(alt)
 
+## karakter yaratma açıkken menünün yazıları ve düğmeleri arkadan görünmesin
+func yazilar(ac: bool) -> void:
+	for c in [logo, kenar, parilti, sutun, simgeler, bilgi]: c.visible = ac
+	if not ac: yuva_pan.visible = false
+
 func _soldur(b: Button) -> void:
 	b.disabled = true
 	b.modulate.a = 0.45
@@ -387,7 +392,20 @@ func _kapat() -> void:
 	pen = null
 	if pen_kapat.is_valid(): pen_kapat.call()
 
+## klavye: hiçbir şey seçili değilken ok, Tab ya da Enter ilk düğmeyi seçer
+func _klavye(e: InputEvent) -> void:
+	if not e is InputEventKey or not e.pressed or pen != null or kayit.yaratici.visible or oyun.ayarlar.acik() or oyun.basarim.acik(): return
+	if get_viewport().gui_get_focus_owner() != null: return
+	for a in ["ui_down", "ui_up", "ui_left", "ui_right", "ui_focus_next", "ui_accept"]:
+		if not e.is_action_pressed(a): continue
+		for b in (yuvalar if yuva_pan.visible else sutun).get_children():
+			if b is Button and not b.disabled:
+				get_viewport().set_input_as_handled()
+				b.grab_focus()
+				return
+
 func _input(e: InputEvent) -> void:
+	if is_visible_in_tree(): _klavye(e)
 	if pen != null and is_visible_in_tree() and e.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_kapat()

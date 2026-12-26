@@ -121,7 +121,7 @@ func _kart_geri() -> void:
 	ks_k.visible = false
 
 func _sessiz() -> bool:
-	if oyun.basta: return true
+	if oyun.tus_kapali(): return true
 	if oyun.harita_k != null and oyun.harita_k.acik(): return true
 	for m in [oyun.sahne, oyun.cine, oyun.uyanis]:
 		if m != null and m.acik: return true

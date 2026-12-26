@@ -45,7 +45,7 @@ PL = {
  ("semsiye_b", [1], f"heavy rain on a city street, slim handsome {e}, wet hair, smiles while he takes a closed red umbrella from the old friendly seller of a small street kiosk with colorful umbrellas hanging, warm kiosk light, puddles"),
  ("semsiye_c", [2, 3, 4], f"medium shot, {e} holds a big red umbrella over himself and {k}, they stand very close together under it, dry, smiling at each other, heavy rain falls all around, puddles, city street")],
 "Bisiklet": [
- ("bisiklet_a", [0, 1], f"side view, {e} and {k} ride two bicycles slowly side by side on a tree-lined road, smiling at each other, golden sunlight through the leaves"),
+ ("bisiklet_a", [0, 1], f"three-quarter front view, wide shot, {e} and {k} ride two bicycles next to each other on a wide tree-lined road toward the viewer, he rides on the left lane, she rides on the right lane, a clear gap of road between the two bicycles, both of similar size, smiling, golden sunlight through the leaves"),
  ("bisiklet_b", [2], f"seen from behind, {e} and {k} ride bicycles side by side down a long tree-lined avenue into a big orange sunset, long shadows, falling leaves")],
 "Waffle": [
  ("waffle_a", [0, 1], f"cozy small cafe, window table, {e} and {k} sit opposite each other, between them a huge waffle with chocolate sauce and strawberries, she points at the strawberries with a fork, playful, two cups"),

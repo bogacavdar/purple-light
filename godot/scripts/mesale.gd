@@ -84,7 +84,7 @@ func yaricap() -> float:
 	return r * (2.0 if oyun.magara.icinde else 1.0)
 
 func _process(dt: float) -> void:
-	if Input.is_action_just_pressed("mesale") and not oyun.sahne.acik:
+	if Input.is_action_just_pressed("mesale") and not oyun.sahne.acik and not oyun.tus_kapali():
 		degistir()
 	if Input.is_action_just_pressed("recine") and not oyun.pencere_acik():
 		recine()
@@ -103,6 +103,7 @@ func _process(dt: float) -> void:
 	if n != null:
 		isik.texture_scale = yaricap() * (1.0 if oyun.magara.icinde else 1.3) / 128.0
 		isik.energy *= 1.0 + 0.07 * sin(Time.get_ticks_msec() * 0.012)
+		if not oyun.magara.icinde: isik.energy = minf(isik.energy, maxf(0.12 * guc, oyun.zaman.ISIK_TAVAN - oyun.zaman.isik_toplam(oyun.oyuncu.position)))      # ateşin yanında kısılır, beyaz leke olmaz
 		var mx := float(V.sure.get(n, 170))
 		var b: float = float(yanma.get(n, mx)) - (0.0 if Hile.dayan or n == "Golem feneri" else dt * (0.75 if oyun.kesif.usta("Ateş") else 1.0) * (oyun.hava.mesale_kat() if oyun.hava != null else 1.0))
 		yanma[n] = b

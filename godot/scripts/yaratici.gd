@@ -56,7 +56,39 @@ func ac() -> void:
 	secim = Karakter.varsayilan("e")
 	yon = 0
 	visible = true
+	kayit.ana.yazilar(false)
 	_kur()
+
+# ------------------------------------------------------------------ klavye: ilk ok, Tab ya da Enter "Devam"ı (son adımda "Hikâye"yi) seçer, oklar gezdirir
+var tusla := false
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseButton: tusla = false
+	if not is_visible_in_tree() or not (e is InputEventKey) or not e.pressed: return
+	tusla = true
+	if get_viewport().gui_get_focus_owner() != null: return
+	for a in ["ui_down", "ui_up", "ui_left", "ui_right", "ui_focus_next", "ui_accept"]:
+		if e.is_action_pressed(a):
+			get_viewport().set_input_as_handled()
+			_odak_ilk()
+			return
+
+func _odak_ilk() -> void:
+	(satirlar if adim == 3 else alt).get_child(0 if adim == 3 else 1).grab_focus()
+
+## satırlar her seçimde yeniden kurulur: klavyeyle seçilen düğme aynı yerde seçili kalır
+func _odak_yeri() -> Array:
+	var o = get_viewport().gui_get_focus_owner()
+	if not tusla or o == null or not is_ancestor_of(o): return []
+	if o.get_parent() == alt: return [-1, o.get_index()]
+	if o.get_parent() is HFlowContainer: return [o.get_parent().get_parent().get_index(), o.get_index()]
+	return []
+
+func _odak_don(y: Array, a: int) -> void:
+	if y.is_empty() or a != adim:
+		if tusla: _odak_ilk()
+		return
+	var k: Node = alt if y[0] < 0 else (satirlar.get_child(y[0]).get_child(1) if y[0] < satirlar.get_child_count() else null)
+	if k != null and y[1] < k.get_child_count(): k.get_child(y[1]).grab_focus()
 
 func _dugme(t: String, f: Callable, dolu := false) -> Button:
 	var b := Button.new()
@@ -69,8 +101,16 @@ func _dugme(t: String, f: Callable, dolu := false) -> Button:
 		st.border_color = Color("#CFA6F6"); st.set_border_width_all(2); st.set_corner_radius_all(6)
 		st.content_margin_left = 10; st.content_margin_right = 10
 		b.add_theme_stylebox_override(s, st)
+	b.add_theme_stylebox_override("focus", _halka(8))
 	b.pressed.connect(f)
 	return b
+
+## klavyeyle seçilen düğmenin çevresindeki sarı halka
+func _halka(kose: int) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.draw_center = false
+	st.border_color = Color("#ffe27a"); st.set_border_width_all(3); st.set_corner_radius_all(kose); st.set_expand_margin_all(3)
+	return st
 
 ## zorluk ekranının büyük seçeneği: adı ve altında açıklaması
 func _kart(ad: String, acik: String, zorluk: String, dolu := false) -> Button:
@@ -91,11 +131,13 @@ func _kart(ad: String, acik: String, zorluk: String, dolu := false) -> Button:
 
 func _renk(c: String, sec: bool, f: Callable) -> Button:
 	var b := Button.new()
+	b.set_meta("tema_yok", true)      # koyu renkler ahşap düğmeye dönmesin
 	b.custom_minimum_size = Vector2(30, 30)
 	for s in ["normal", "hover", "pressed", "focus"]:
 		var st := StyleBoxFlat.new(); st.bg_color = Color(c); st.set_corner_radius_all(15)
 		st.border_color = Color.WHITE if sec else (Color("#CFA6F6") if s == "hover" else Color(0, 0, 0, 0.5)); st.set_border_width_all(3 if sec else 2)
 		b.add_theme_stylebox_override(s, st)
+	b.add_theme_stylebox_override("focus", _halka(17))
 	b.pressed.connect(f)
 	return b
 
@@ -112,9 +154,18 @@ func _sec(k: String, v) -> void:
 	secim[k] = v
 	_kur()
 
+var _son_adim := 0
 func _kur() -> void:
-	for c in satirlar.get_children(): c.queue_free()
-	for c in alt.get_children(): c.queue_free()
+	var y := _odak_yeri()
+	var a := _son_adim
+	_son_adim = adim
+	for k in [satirlar, alt]:
+		for c in k.get_children():
+			k.remove_child(c); c.queue_free()
+	_doldur()
+	_odak_don(y, a)
+
+func _doldur() -> void:
 	var V := Karakter.veri()
 	if adim == 3:
 		baslik.text = "Nasıl oynayacaksın?"
@@ -181,6 +232,7 @@ func _rastgele() -> void:
 func _geri() -> void:
 	if adim == 1:
 		visible = false
+		kayit.ana.yazilar(true)
 		kayit.ana_dugmeler()
 		return
 	adim = 1

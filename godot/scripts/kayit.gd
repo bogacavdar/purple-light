@@ -28,6 +28,20 @@ func kur(o) -> void:
 	add_child(yaratici)
 	yaratici.kur(self)
 
+## 5.57'ye kadar oyunun adı "Purple Light (Godot deneme)" idi, kayıtlar da o adla duruyordu. İlk açılışta yeni klasöre kopyalanır;
+## eskiler silinmez, yeni klasörde olanın üstüne yazılmaz (belge Sistemler › Kayıt)
+static func eskiyi_al() -> void:
+	if FileAccess.file_exists("user://eski_alindi"): return
+	var kok := "/userfs" if OS.has_feature("web") else OS.get_data_dir()
+	for g in ["Godot", "godot"]:
+		var e := "%s/%s/app_userdata/Purple Light (Godot deneme)" % [kok, g]
+		if not DirAccess.dir_exists_absolute(e): continue
+		for f in DirAccess.get_files_at(e):
+			if f.ends_with(".json") and not FileAccess.file_exists("user://" + f): DirAccess.copy_absolute(e + "/" + f, "user://" + f)
+		break
+	var i := FileAccess.open("user://eski_alindi", FileAccess.WRITE)
+	if i != null: i.store_string("1")
+
 static func yol(y: String) -> String:
 	return "user://kayit_%s.json" % y
 
@@ -75,7 +89,7 @@ func _process(dt: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		if ic.visible:
 			ic.visible = false
-		elif not acik and not onceki_pencere:
+		elif not acik and not onceki_pencere and oyun.hud.visible:      # son yolculukta ve son gecede menü açılmaz
 			ic_ac()
 	onceki_pencere = acik
 

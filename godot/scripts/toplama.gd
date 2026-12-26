@@ -13,7 +13,7 @@ func _process(dt: float) -> void:
 	if o.bayildi:
 		_dur()
 		return
-	if Input.is_action_just_pressed("topla"): f_bas()
+	if Input.is_action_just_pressed("topla") and not oyun.tus_kapali(): f_bas()
 	if not is_.is_empty():
 		if o.yuruyor or (is_.tur == "dugum" and not is_.hedef.canli):
 			_dur()

@@ -99,7 +99,7 @@ func yuzde() -> int:
 func _process(dt: float) -> void:
 	if oyun == null or oyun.oyuncu == null: return
 	t += dt
-	if Input.is_action_just_pressed("harita") and not oyun.basta and not oyun.konusma.visible and (acik() or not get_tree().paused):
+	if Input.is_action_just_pressed("harita") and not oyun.tus_kapali() and not oyun.konusma.visible and (acik() or not get_tree().paused):
 		if acik(): kapat()
 		else: ac()
 	if not acik() and get_tree().paused: return

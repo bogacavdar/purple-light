@@ -14,9 +14,23 @@ var el_a: ImageTexture
 var acik = false
 var _t := 0.0
 var etkin := true
+var _kipirda := 0.0            # fare oynatılınca anı sahnesinde ok kısa süre görünür
+
+## son yolculukta, son gecede ve bekleyen resimde fare oku hiç yok; öbür anılarda yalnız fare oynayınca görünür. "Otur" düğmesi çıkınca geri gelir
+func _ok_gizle() -> bool:
+	if oyun.basta or oyun.konusma.visible: return false
+	if oyun.ani.tam.acik: return oyun.ani.tam.bekleme or not oyun.hud.visible or _kipirda <= 0.0
+	return not oyun.hud.visible and not oyun.ogr.otur.visible
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion and e.relative.length() > 0.5: _kipirda = 1.6
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func kur(o) -> void:
 	oyun = o
+	process_mode = Node.PROCESS_MODE_ALWAYS      # anı sahneleri oyunu durdurur, ok orada da gizlenir
 	etkin = not DisplayServer.is_touchscreen_available()
 	if not etkin: return
 	_ipucu_kur()
@@ -60,9 +74,13 @@ func _yap(M: Array, ac: bool) -> ImageTexture:
 
 func _process(dt: float) -> void:
 	if not etkin or oyun == null or oyun.oyuncu == null: return
+	_kipirda -= dt
+	var m := Input.MOUSE_MODE_HIDDEN if _ok_gizle() else Input.MOUSE_MODE_VISIBLE
+	if Input.mouse_mode != m: Input.mouse_mode = m
 	_t -= dt
 	if _t > 0.0: return
 	_t = 0.1
+	if get_tree().paused and not oyun.ani.tam.acik: return
 	if oyun.basta:
 		_ipucu(null)
 		if acik != null:

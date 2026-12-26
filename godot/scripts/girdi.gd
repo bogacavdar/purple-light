@@ -1,6 +1,10 @@
 ## Tuşlar ve oyun kolu (belge: Sistemler › Kontroller ve › Oyun kolu). Web'deki varsayılan tuşların aynısı.
 class_name Girdi
 
+## deneme derlemesi mi: F9 ve adres satırı / komut satırı denemeleri yalnız burada çalışır; yayında yok (export_presets.cfg › Web Deneme)
+static func deneme() -> bool:
+	return OS.is_debug_build() or OS.has_feature("deneme")
+
 static func _key(a: String, codes: Array) -> void:
 	for c in codes:
 		var e := InputEventKey.new()

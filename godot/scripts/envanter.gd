@@ -153,19 +153,20 @@ func _process(dt: float) -> void:
 			aclik_hasar = 0.0
 			oyun.oyuncu.hp = maxf(0.0, oyun.oyuncu.hp - 2.0)
 			oyun.can_guncelle(oyun.oyuncu.hp, oyun.oyuncu.hp_max)
+	var tus: bool = not oyun.konusma.visible and not oyun.tus_kapali()      # konuşmada sayılar seçenek seçer
 	for i in 5:
-		if Input.is_action_just_pressed("kemer%d" % (i + 1)):
+		if tus and Input.is_action_just_pressed("kemer%d" % (i + 1)):
 			el = -1 if el == i else i
 			kemer_ciz()
 			_el_degisti()
-	if Input.is_action_just_pressed("kemer_sonraki"):
+	if tus and Input.is_action_just_pressed("kemer_sonraki"):
 		el = (el + 1) % 5 if el < 4 else -1
 		kemer_ciz()
 		_el_degisti()
 	if Input.is_action_just_pressed("canta"):
 		if canta.visible: canta.kapat()
 		elif not oyun.pencere_acik(): canta.ac()
-	if Input.is_action_just_pressed("deneme_alet"):
+	if Girdi.deneme() and Input.is_action_just_pressed("deneme_alet"):
 		for n in ["Taş balta", "Taş kazma", "Taş kılıç"]:
 			if adet(n) == 0:
 				ekle(n)

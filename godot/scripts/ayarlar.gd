@@ -359,5 +359,5 @@ func _process(_dt: float) -> void:
 	if oyun == null: return
 	if Input.is_action_just_pressed("ayarlar") and bekle == "" and not oyun.konusma.visible:
 		if acik(): kapat()
-		elif not get_tree().paused or oyun.basta: ac()
+		elif not get_tree().paused and not oyun.tus_kapali(): ac()
 	elif acik() and bekle == "" and Input.is_action_just_pressed("ui_cancel"): kapat()

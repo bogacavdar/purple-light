@@ -69,6 +69,23 @@ func isik_gucu() -> float:
 func altin() -> float:
 	return maxf(smoothstep(1050.0, 1135.0, dk) * (1.0 - smoothstep(1160.0, 1210.0, dk)), 0.7 * smoothstep(320.0, 370.0, dk) * (1.0 - smoothstep(390.0, 480.0, dk)))
 
+## üst üste binen ışıkların toplam tavanı: ateşin yanındaki meşale kısılır (belge Godot › Grafik-10)
+const ISIK_TAVAN := 0.85
+
+## bir noktaya ateşlerden, kamp ateşlerinden ve direk fenerlerinden gelen ışığın toplamı (oyuncunun meşalesi hariç)
+func isik_toplam(p: Vector2) -> float:
+	var L: Array = isiklar.duplicate()
+	if oyun.kamp != null:
+		for c in oyun.kamp.camps: L.append(c.isik)
+	if oyun.insa != null:
+		for c in oyun.insa.LAMBA: L.append(oyun.insa.LAMBA[c].isik)
+	var n := 0.0
+	for l in L:
+		if l == null or not l.enabled: continue
+		var r: float = l.texture.get_width() * 0.5 * l.texture_scale
+		n += l.energy * clampf(1.0 - l.position.distance_to(p) / maxf(r, 1.0), 0.0, 1.0)
+	return n
+
 func gece_mi() -> bool:
 	return dk >= 1200.0 or dk < 360.0
 

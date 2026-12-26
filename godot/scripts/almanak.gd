@@ -494,7 +494,7 @@ func _process(dt: float) -> void:
 		var q: Array = siz_kuyruk.pop_front()
 		ilan.text = "%s\n%s" % [q[0], q[1]]
 		ilan_t = 3.0
-	if Input.is_action_just_pressed("almanak") and not oyun.basta and not oyun.konusma.visible:
+	if Input.is_action_just_pressed("almanak") and not oyun.tus_kapali() and not oyun.konusma.visible:
 		if acik(): kapat()
 		elif not get_tree().paused: ac()
 	elif acik() and Input.is_action_just_pressed("ui_cancel"): kapat()

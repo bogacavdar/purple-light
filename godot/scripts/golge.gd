@@ -70,7 +70,7 @@ func _ciz() -> void:
 					if a.canli: _spr(a, 0.0, a.position)
 				elif a.spr != null: _spr(a.spr, 4.0, a.position)
 	var o = oyun.oyuncu
-	if o.visible: _spr(o.spr, 3.0, o.position)
+	if o.visible and not oyun.sandalda(): _spr(o.spr, 3.0, o.position)
 	for e in esya:
 		if is_instance_valid(e) and e.visible and vr.has_point(e.position): _spr(e, 0.0, e.position)
 	for n in oyun.kisiler:

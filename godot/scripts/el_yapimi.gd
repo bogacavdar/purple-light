@@ -81,9 +81,10 @@ func _process(dt: float) -> void:
 	if ders_k != "":
 		for b in liste.get_children() + ayrinti.get_children():
 			if b is Button and b.has_meta("mavi"): b.modulate.a = 0.75 + 0.25 * sin(Time.get_ticks_msec() / 286.0)
-	if Input.is_action_just_pressed("el_yapimi"):
+	var tus: bool = pencere.visible or not (oyun.konusma.visible or oyun.tus_kapali())
+	if tus and Input.is_action_just_pressed("el_yapimi"):
 		_ac("el")
-	if Input.is_action_just_pressed("kitap"):
+	if tus and Input.is_action_just_pressed("kitap"):
 		_ac("kitap")
 	if pencere.visible and Input.is_action_just_pressed("ui_cancel"):
 		pencere.visible = false

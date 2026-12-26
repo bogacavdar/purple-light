@@ -26,7 +26,7 @@ func _process(_dt: float) -> void:
 	son_t = t
 	if oyun.basta or oyun.arena != null or oyun.cine.acik or oyun.uyanis.acik or not DisplayServer.window_is_focused(): return
 	var mn: bool = get_tree().paused and not oyun.konusma.visible
-	if not mn and oyun.pencere_acik() and not oyun.konusma.visible: mn = true
+	if not mn and oyun.pencere_acik() and not oyun.tus_kapali() and not oyun.konusma.visible: mn = true
 	if mn: menu += d
 	else: aktif += d
 	var p: Vector2 = oyun.oyuncu.position

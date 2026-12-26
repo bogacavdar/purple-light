@@ -8,6 +8,7 @@ var ad_yazi: Label
 var t := 0.0
 var isaret := false
 var boy := 0.0      # dünyadaki boyu (piksel)
+var unlem := Node2D.new()      # "!" ayrı düğümde: ateşin (z 1) üstünde kalır
 
 func kur(o, k: Dictionary) -> void:
 	oyun = o
@@ -24,6 +25,9 @@ func kur(o, k: Dictionary) -> void:
 	ad_yazi.add_theme_constant_override("outline_size", 3)
 	ad_yazi.visible = false
 	add_child(ad_yazi)
+	unlem.z_index = 2
+	unlem.draw.connect(_unlem_ciz)
+	add_child(unlem)
 	_resim("f", false)
 
 func _resim(f: String, ayna: bool) -> void:
@@ -45,12 +49,14 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, 2), 0, Vector2(7, 2.5))
 	draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.25))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+
+func _unlem_ciz() -> void:
 	if isaret:
 		var y: float = -boy - (25.0 if ad_yazi.visible else 14.0) + round(sin(t * 4.0 + position.x) * 2.0)
-		draw_rect(Rect2(-5, y - 2, 11, 14), Color("#1a1408"))
-		draw_rect(Rect2(-4, y - 1, 9, 12), Color("#ffd23a"))
-		draw_rect(Rect2(-1, y + 1, 3, 6), Color("#111111"))
-		draw_rect(Rect2(-1, y + 8, 3, 2), Color("#111111"))
+		unlem.draw_rect(Rect2(-5, y - 2, 11, 14), Color("#1a1408"))
+		unlem.draw_rect(Rect2(-4, y - 1, 9, 12), Color("#ffd23a"))
+		unlem.draw_rect(Rect2(-1, y + 1, 3, 6), Color("#111111"))
+		unlem.draw_rect(Rect2(-1, y + 8, 3, 2), Color("#111111"))
 
 func _process(dt: float) -> void:
 	t += dt
@@ -75,4 +81,5 @@ func _process(dt: float) -> void:
 		_resim("f", false)
 	isaret = oyun.gorev != null and oyun.gorev.isaret(oyun.gorev.g_of(K.k))
 	queue_redraw()
+	unlem.queue_redraw()
 	spr.position.y = -1.0 if sin(t * 2.3 + position.x) > 0.55 else 0.0

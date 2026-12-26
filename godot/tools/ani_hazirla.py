@@ -8,6 +8,22 @@ K = sys.argv[1]; K2 = sys.argv[2]; os.makedirs('art/ani_sahne', exist_ok=True)
 sys.path.insert(0, 'tools')
 from ani_planlar import PL as ANI
 from ani_maske import goz, maske
+
+def lab(im):
+    """OKLab × 100: iki rengin göze ne kadar ayrı geldiği"""
+    a = np.asarray(im).astype(np.float32) / 255; a = np.where(a > .04045, ((a + .055) / 1.055) ** 2.4, a / 12.92)
+    a = np.cbrt(a @ np.array([[.4122214708, .2119034982, .0883024619], [.5363325363, .6806995451, .2817188376], [.0514459929, .1073969566, .6299787005]]))
+    return a @ np.array([[.2104542553, 1.9779984951, .0259040371], [.7936177850, -2.4285922050, .7827717662], [-.0040720468, .4505937099, -.8086757660]]) * 100
+
+def az(im, n):
+    """n renge iner → (resim, n renkli hâl, canlı hâl). MEDIANCUT geçişleri (gece göğü) korur ama kaktüsün yeşili, tişörtün sarısı gibi az yer kaplayan
+    renkleri griye karıştırır; MAXCOVERAGE o renkleri tutar ama koyu geçişleri bozar. Yalnız rengi kayan yerler ikincisinden alınır."""
+    t = im.quantize(n, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+    u = im.quantize(256, method=Image.Quantize.MAXCOVERAGE, kmeans=2, dither=Image.Dither.NONE).convert('RGB')
+    l = lab(im); dt, du = (np.sqrt(((l - lab(x)) ** 2).sum(-1)) for x in (t, u))
+    yer = (dt > 1.6) & (du < dt); q = ndimage.binary_propagation((dt > 3.5) & yer, mask=yer, structure=np.ones((3, 3)))
+    return Image.fromarray(np.where(q[..., None], np.asarray(u), np.asarray(t))), t, u
+
 # kutular 768×432 ölçüsünde: bölüm → (x0, y0, x1, y1)
 PL = [
  dict(ad='cay', src='t1_2', m={1:(284,238,324,277),2:(270,272,322,352),3:(306,250,357,325),4:(312,286,386,366)}, ay=[936,136,72], su=[885,545,90,120], bocek=[120,330,1300,400,26], fener=[842,672]),
@@ -46,7 +62,8 @@ for p in PL:
             q = np.isin(l, 1 + np.where(boy > max(60, boy.max() * .012))[0])
         q &= mask == 0
         mask[q] = b * 50; ort[b - 1] = round(float(lum[q].mean()) if q.any() else .5, 3)
-    im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB').save(f"art/ani_sahne/{p['ad']}.png", optimize=True)
+    im, kiz_goz = goz(p['ad'], az(im, 256)[0]); im.save(f"art/ani_sahne/{p['ad']}.png", optimize=True)
+    if kiz_goz.any(): mask[kiz_goz] = 250; ort[4] = round(float((np.asarray(im)[kiz_goz] @ [.3, .59, .11]).mean() / 255), 3)
     Image.fromarray(mask).convert('RGB').save(f"art/ani_sahne/{p['ad']}_m.png", optimize=True)
     cikti.append({k: w for k, w in p.items() if k not in ('m', 'src')} | {'ort': ort})
 # yazılar: anlatımın ilk satırı "Kadehlerde"den ikiye bölünür
@@ -72,7 +89,7 @@ ETKI = {
  'voley_c': {'toz': 12},
  'voley_d': {'toz': 26, 'isik': [[660, 268, 260, '#ffb050']]},
  'konser_a': {'isik': [[700, 290, 150, '#ff60c0'], [850, 250, 180, '#ffb050'], [1000, 290, 150, '#60ffd0']]},
- 'konser_b': {'toz': 20, 'isik': [[265, 60, 130, '#ffd890'], [780, 5, 150, '#ffd890'], [1333, 60, 130, '#ffd890']]},
+ 'konser_b': {'toz': 20, 'isik': [[103, 82, 178, '#ffd890'], [809, 7, 206, '#ffd890'], [1536, 85, 178, '#ffd890']]},
  'konser_c': {'isik': [[470, 390, 200, '#ffb050']], 'bocek': [900, 420, 560, 300, 10]},
  'acikhava_a': {'isik': [[1010, 330, 330, '#e8d8ff']], 'bocek': [60, 480, 1400, 330, 18]},
  'acikhava_b': {'isik': [[510, 210, 340, '#ffe8b0']], 'bocek': [60, 440, 700, 300, 8]},
@@ -88,7 +105,7 @@ ETKI = {
  'semsiye_a': {'yagmur': 130},
  'semsiye_b': {'yagmur': 90, 'kuru': [0, 0, 620, 864], 'isik': [[477, 311, 260, '#ffb050'], [1061, 204, 110, '#ffd890']]},
  'semsiye_c': {'yagmur': 120, 'kuru': [490, 20, 690, 844]},
- 'bisiklet_a': {'yaprak': 22, 'isik': [[840, 28, 380, '#ffc060']]},
+ 'bisiklet_a': {'yaprak': 22, 'isik': [[800, 60, 380, '#ffc060']]},
  'bisiklet_b': {'yaprak': 24, 'isik': [[824, 288, 340, '#ff9040']]},
  'waffle_a': {'toz': 18},
  'waffle_b': {'isik': [[145, 75, 150, '#ffb050'], [770, 75, 150, '#ffb050'], [1394, 75, 150, '#ffb050']]},
@@ -114,19 +131,20 @@ ETKI = {
  'kolye_b': {'isik': [[170, 30, 110, '#ffd890'], [290, 30, 110, '#ffd890'], [800, 50, 110, '#ffd890'], [1325, 50, 110, '#ffd890']], 'bocek': [660, 120, 240, 300, 8]},
  'yuzme_a': {'su': [200, 250, 1100, 200]},
 }
+# boyama bölgeleri 192 renkli hâle göre ayarlandı; bu karelerde canlı hâl saçı ve kıyafeti daha eksiksiz bulur
+TAM = ('kolye_c', 'kaktus_c', 'pasta_c', 'mesaj_c', 'yuzme_b', 'kahvalti_a', 'kahvalti_b', 'kar_b', 'kar_c', 'semsiye_b', 'semsiye_c', 'kaktus_a',
+       'tavla_b', 'tavla_c', 'otogar_b', 'otogar_c', 'bisiklet_b', 'voley_a', 'voley_d', 'sinif_b')
 for ad, planlar in ANI.items():
     if not all(os.path.exists(f'{K2}/ani_{a}.png') for a, _, _ in planlar): print('eksik:', ad); continue
     D[ad] = {'planlar': []}
     for a, satir, _ in planlar:
         # hepsi aynı 512×288 piksel ızgarasına iner, oyun üç kat büyütür
         im = Image.open(f'{K2}/ani_{a}.png').convert('RGB').resize((512, 288), Image.LANCZOS)
-        # kolye_c: kelebeklerin canlı mavisi az yer kapladığı için ortalamaya karışmasın
-        az = dict(colors=256, method=Image.Quantize.MAXCOVERAGE, kmeans=2) if a == 'kolye_c' else dict(colors=192, method=Image.Quantize.MEDIANCUT)
-        im = im.quantize(dither=Image.Dither.NONE, **az).convert('RGB')
+        im, t, u = az(im, 192)
         im, kiz_goz = goz(a, im)
-        im.quantize(256).save(f'art/ani_sahne/{a}.png', optimize=True)
+        im.save(f'art/ani_sahne/{a}.png', optimize=True)
         D[ad]['planlar'].append({'ad': a, 'satir': satir, **ETKI.get(a, {})})
-        m = maske(a, im)
+        m = maske(a, goz(a, u if a in TAM else t)[0])
         if m and kiz_goz.any():
             m[0][kiz_goz] = 5; m[1][4] = round(float((np.asarray(im)[kiz_goz] @ [.3, .59, .11]).mean() / 255), 3)
         if m:

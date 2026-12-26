@@ -110,151 +110,151 @@ func _adimlar() -> Array:
 	var K := _y("ekin"); var Z := _y("witch"); var N := _y("market"); var B := _y("alp"); var D := _y("smith")
 	return [
 		# 1. Sabah
-		{t = "topla", kim = "ekin", ist = [["Böğürtlen", 3]], c = K, saat = 480.0, hava = "açık", b = "Kemal · Önce karnını doyur", y = "Kemal'in çalısından üç böğürtlen topla. Yanına gidince [b]F[/b]."},
-		{t = "konus", kim = "ekin", al = [["Böğürtlen", 3]], b = "Kemal · Sofra", y = "Böğürtlenleri Kemal'e götür; birlikte yiyeceksiniz.", L = [
+		{ad = "bogurtlen", t = "topla", kim = "ekin", ist = [["Böğürtlen", 3]], c = K, saat = 480.0, hava = "açık", b = "Kemal · Önce karnını doyur", y = "Kemal'in çalısından üç böğürtlen topla. Yanına gidince [b]F[/b]."},
+		{ad = "kemal_sofra", t = "konus", kim = "ekin", al = [["Böğürtlen", 3]], b = "Kemal · Sofra", y = "Böğürtlenleri Kemal'e götür; birlikte yiyeceksiniz.", L = [
 			["Otur şöyle. Üç tane toplamışsın: biri sana, biri bana…", "Üçüncüsü?"],
 			["Üçüncüsü gelmeyene. Bu sofrada ona hep bir yer vardır, evlat.", "(Böğürtlenin tadı ağzına yayılıyor. Bir pasta… bir sınıf…)"]]},
-		{t = "ani"},
-		{t = "konus", kim = "ekin", b = "Kemal · Neydi o?", y = "Gözlerin daldı. Kemal'e anlat.", L = [
+		{ad = "ani_1", t = "ani"},
+		{ad = "kemal_neydi", t = "konus", kim = "ekin", b = "Kemal · Neydi o?", y = "Gözlerin daldı. Kemal'e anlat.", L = [
 			["Bir an buradan gittin. Ne gördün?", "Bir sınıf. O gülümsüyordu."],
 			["Demek geri geliyorlar. Mor ışık onu aldı, sende kalan hatıraları da dağıttı; ada onları parça parça saklar.", "Hepsini bulabilir miyim?"],
 			["Kuzeyde küçük bir göl var. Ay doğunca karşı kıyısında insan, kaybettiğini yanında duyar. Ben hiç geçemedim: sandal ister, cesaret ister.", "Bir sandal lazım."],
 			["Dursun'da eski bir tane vardı. Ama kürekleri bizim kumsala vurmuştu. Git bak; kumda [b]mor parlayan[/b] ne görürsen eğil, al.", "Bakacağım"]]},
 		# 2. Kıyı
-		{t = "iz", p = Vector2(1262, 4068), saat = 540.0, b = "Kumsal · Mor parıltılar (1/3)", y = "Kumsalda parlayan şeyi bul. Ok yolu gösteriyor.", L = [
+		{ad = "iz_top", t = "iz", p = Vector2(1262, 4068), saat = 540.0, b = "Kumsal · Mor parıltılar (1/3)", y = "Kumsalda parlayan şeyi bul. Ok yolu gösteriyor.", L = [
 			["Kuma gömülü, yarısı sönmüş bir top. Eline alınca içindeki hava bir iç çekiş gibi boşalıyor.", "Topu havaya at"]]},
-		{t = "ani"},
-		{t = "iz", p = Vector2(1500, 4120), b = "Kumsal · Mor parıltılar (2/3)", y = "Doğuya doğru yürü. Orada bir şey daha parlıyor.", L = [
+		{ad = "ani_2", t = "ani"},
+		{ad = "iz_tahta", t = "iz", p = Vector2(1500, 4120), b = "Kumsal · Mor parıltılar (2/3)", y = "Doğuya doğru yürü. Orada bir şey daha parlıyor.", L = [
 			["Bir geminin adını taşıyan kırık bir tahta. Harfler silinmiş; yalnızca bir kalp çizilmiş, içinde iki harf.", "Tahtayı kumun üstüne bırak"],
 			["(Bu harfleri tanıyorsun. Biri senin.)", "Yürümeye devam et"]]},
-		{t = "iz", p = Vector2(1720, 4170), b = "Kumsal · Mor parıltılar (3/3)", y = "Kumsalın ucunda son bir parıltı var.", L = [
+		{ad = "iz_kurek", t = "iz", p = Vector2(1720, 4170), b = "Kumsal · Mor parıltılar (3/3)", y = "Kumsalın ucunda son bir parıltı var.", L = [
 			["Dalgaların bıraktığı bir çift kürek! Birinin sapına renkli bir kumaş bileklik düğümlenmiş; üstünde silik bir yazı: [i]Yaz Konseri[/i].", "Bilekliği çöz"]]},
-		{t = "ani"},
-		{t = "konus", kim = "ekin", saat = 600.0, b = "Kemal · Kürekler", y = "Kürekleri Kemal'e göster.", L = [
+		{ad = "ani_3", t = "ani"},
+		{ad = "kemal_kurek", t = "konus", kim = "ekin", saat = 600.0, b = "Kemal · Kürekler", y = "Kürekleri Kemal'e göster.", L = [
 			["Bizim gemininkiler bunlar… Kırk yıl sonra yine kıyıdalar.", "Kürekler bende kalsın mı?"],
 			["Senindir. Saliha da bir kürek tutardı, inatçıydı. Şimdi [b]Zümrüt[/b]'e git: gece suda ışıksız olmaz, fener ondadır.", "Teşekkür ederim Kemal"]]},
 		# 3. Ateş başı
-		{t = "konus", kim = "witch", b = "Zümrüt · Fener", y = "Kuzeye, ormanın kıyısındaki Cadı Zümrüt'e git.", L = [
+		{ad = "zumrut_fener", t = "konus", kim = "witch", b = "Zümrüt · Fener", y = "Kuzeye, ormanın kıyısındaki Cadı Zümrüt'e git.", L = [
 			["Kumsalın yeni misafiri! Ben [b]Zümrüt[/b]. Fener mi? Vereceğim; ama önce biraz otur, üşümüşsün.", "Ateşi ben yakayım"],
 			["O zaman bana üç dal, üç yaprak. Ateş, onu yakanı tanır.", "Hemen getiriyorum"]]},
-		{t = "topla", kim = "witch", ist = [["Dal", 3], ["Yaprak", 3]], c = Z, b = "Zümrüt · Ateş için", y = "Kazanın çevresinden topla."},
-		{t = "konus", kim = "witch", al = [["Dal", 3], ["Yaprak", 3]], saat = 690.0, b = "Zümrüt · Ateşi yak", y = "Dalları ve yaprakları Zümrüt'e ver.", L = [
+		{ad = "ates_topla", t = "topla", kim = "witch", ist = [["Dal", 3], ["Yaprak", 3]], c = Z, b = "Zümrüt · Ateş için", y = "Kazanın çevresinden topla."},
+		{ad = "zumrut_ates", t = "konus", kim = "witch", al = [["Dal", 3], ["Yaprak", 3]], saat = 690.0, b = "Zümrüt · Ateşi yak", y = "Dalları ve yaprakları Zümrüt'e ver.", L = [
 			["Bak, gölgeler çadırın bezine vurdu. Kardeşim Ayşen buna “perde” derdi. Kim boş yere otursa ona film anlatırdı.", "Bezdeki gölgeleri izle"]]},
-		{t = "ani"},
-		{t = "konus", kim = "witch", b = "Zümrüt · Çırpıdan ev", y = "Zümrüt elinde küçük çırpılarla bekliyor.", L = [
+		{ad = "ani_4", t = "ani"},
+		{ad = "zumrut_ev", t = "konus", kim = "witch", b = "Zümrüt · Çırpıdan ev", y = "Zümrüt elinde küçük çırpılarla bekliyor.", L = [
 			["Yanında boş bir yer kalmış, öyle mi? Boş yer kötü değildir. Birinin gelmesini istediğini gösterir.", "O da beni bekliyormuş"],
 			["Şu artan çırpılara bak. Ayşen'le her kış bunlardan küçük bir ev yapardık. Ben duvarları tutarım, çatıyı sen koy. Titretme!", "Çatıyı yavaşça bırak"],
 			["…Duruyor! İki kişi tutunca duruyor işte.", "(Ellerin bunu daha önce yapmıştı.)"]]},
-		{t = "ani"},
+		{ad = "ani_5", t = "ani"},
 		# 4. Mektup
-		{t = "konus", kim = "witch", saat = 750.0, b = "Zümrüt · Fener", y = "Zümrüt feneri hazırladı.", L = [
+		{ad = "zumrut_mektup", t = "konus", kim = "witch", saat = 750.0, b = "Zümrüt · Fener", y = "Zümrüt feneri hazırladı.", L = [
 			["Al fenerini. İçindeki ışık ateş böceklerinindir; üfleme, darılırlar.", "Sana ne borçluyum?"],
 			["Bir mektup götür: [b]Nazlı[/b]'ya. Bir de sakın hemen dönme; cevabını bekle. Mektup yazmak kolaydır, cevabını beklemek zordur.", "Mektubu al"]]},
-		{t = "konus", kim = "market", b = "Nazlı · Mektup", y = "Mektubu kuzeydoğudaki Pazarcı Nazlı'ya götür.", L = [
+		{ad = "nazli_mektup", t = "konus", kim = "market", b = "Nazlı · Mektup", y = "Mektubu kuzeydoğudaki Pazarcı Nazlı'ya götür.", L = [
 			["Zümrüt'ten mektup mu? Ver bakayım. Ben [b]Nazlı[/b].", "Cevabını bekleyeceğim"],
 			["Bekle o zaman…\n\n. . .", "Bekle"],
 			["Hâlâ yazıyorum…\n\n. . .", "(İçin içine sığmıyor. Bu bekleyişi tanıyorsun.)"]]},
-		{t = "ani"},
-		{t = "konus", kim = "market", b = "Nazlı · Cevap", y = "Nazlı'nın cevabı hazır.", L = [
+		{ad = "ani_6", t = "ani"},
+		{ad = "nazli_cevap", t = "konus", kim = "market", b = "Nazlı · Cevap", y = "Nazlı'nın cevabı hazır.", L = [
 			["Cevabım tek satır: “Bu akşam gel, çay içelim.” Bu kadar beklediğine değdi mi?", "Değer. Hep değer."],
 			["Yol ayrımındaki kutuya bırak; Zümrüt oradan alır. Giderken tabelaya da bak, dün gece mor mor parlıyordu.", "Bırakırım"]]},
-		{t = "iz", p = N.lerp(Z, 0.4), b = "Yol ayrımı", y = "Cevabı yol ayrımına bırak. Orada bir parıltı var.", L = [
+		{ad = "iz_peron", t = "iz", p = N.lerp(Z, 0.4), b = "Yol ayrımı", y = "Cevabı yol ayrımına bırak. Orada bir parıltı var.", L = [
 			["Eski bir tabela. Üstündeki yer adları silinmiş; altında tek bir kelime kalmış: [i]PERON[/i].", "Mektubu bırak, elini tabelaya koy"]]},
-		{t = "ani"},
+		{ad = "ani_7", t = "ani"},
 		# 5. Yağmur
-		{t = "konus", kim = "market", saat = 800.0, hava = "yağmur", b = "Nazlı · Yağmur!", y = "Yağmur bastırdı! Nazlı'nın tezgâhına koş!", L = [
+		{ad = "nazli_yagmur", t = "konus", kim = "market", saat = 800.0, hava = "yağmur", b = "Nazlı · Yağmur!", y = "Yağmur bastırdı! Nazlı'nın tezgâhına koş!", L = [
 			["Kumaşlarım! Hepsi ıslanacak! Koş, bana dört tane büyük yaprak bul!", "Koşuyorum!"]]},
-		{t = "topla", kim = "market", ist = [["Yaprak", 4]], c = N, b = "Nazlı · Yağmur!", y = "Tezgâhın çevresinden dört yaprak topla."},
-		{t = "konus", kim = "market", al = [["Yaprak", 4]], b = "Nazlı · Tezgâhı ört", y = "Yaprakları Nazlı'ya yetiştir.", L = [
+		{ad = "yaprak_topla", t = "topla", kim = "market", ist = [["Yaprak", 4]], c = N, b = "Nazlı · Yağmur!", y = "Tezgâhın çevresinden dört yaprak topla."},
+		{ad = "nazli_tezgah", t = "konus", kim = "market", al = [["Yaprak", 4]], b = "Nazlı · Tezgâhı ört", y = "Yaprakları Nazlı'ya yetiştir.", L = [
 			["Şuraya, şuraya da! Oldu. Kumaşlar kuru… ama sen sırılsıklamsın!", "Önemli değil"],
 			["Kendini hiç düşünmüyorsun. Gel, sen de altına gir; ikimiz de sığarız.", "(Yağmurun sesi. Aynı örtünün altında iki kişi…)"]]},
-		{t = "ani"},
-		{t = "konus", kim = "market", saat = 850.0, hava = "açık", b = "Nazlı · Örtü", y = "Yağmur dindi. Nazlı sana bir şey vermek istiyor.", L = [
+		{ad = "ani_8", t = "ani"},
+		{ad = "nazli_ortu", t = "konus", kim = "market", saat = 850.0, hava = "açık", b = "Nazlı · Örtü", y = "Yağmur dindi. Nazlı sana bir şey vermek istiyor.", L = [
 			["Bak, dindi bile. Bu kuru örtü senin. Suyun kıyısı serin olur; hem örtüyü tek kişilik katlamadım.", "Kaç kişilik katladın?"],
 			["Güldürme beni. Haydi, [b]Börü[/b]'ye uğra; sağlam ip ondadır. Canı sıkılıyordur, biraz yürüt onu.", "Olur"]]},
 		# 6. Yan yana
-		{t = "konus", kim = "alp", b = "Börü · İp", y = "Doğudaki Savaşçı Börü'ye git.", L = [
+		{ad = "boru_ip", t = "konus", kim = "alp", b = "Börü · İp", y = "Doğudaki Savaşçı Börü'ye git.", L = [
 			["Ben [b]Börü[/b]. İp mi? Var. Ama önce nöbet turumu bitireceğim. Tek başına tur çok uzun sürüyor.", "Birlikte yürüyelim"],
 			["Yarış değil ha! Yan yana. Ağabeyim Kaan'la hep öyle yürürdük.", "Yan yana"]]},
-		{t = "git", p = B + Vector2(250, -150), esli = "alp", b = "Börü'yle yan yana (1/4)", y = "Oku izle. Börü yanında yürüyor."},
-		{t = "git", p = B + Vector2(400, 60), esli = "alp", b = "Börü'yle yan yana (2/4)", y = "Acele etme; ağır ağır.", balon = "Bu ağaçlar… iki yanda, upuzun…"},
-		{t = "git", p = B + Vector2(210, 230), esli = "alp", b = "Börü'yle yan yana (3/4)", y = "Biraz daha."},
-		{t = "git", p = B + Vector2(24, 20), esli = "alp", b = "Börü'yle yan yana (4/4)", y = "Tur bitiyor.", balon = "Bitmese keşke."},
-		{t = "konus", kim = "alp", b = "Börü · Tur bitti", y = "Börü'yle konuş.", L = [
+		{ad = "yuru_1", t = "git", p = B + Vector2(250, -150), esli = "alp", b = "Börü'yle yan yana (1/4)", y = "Oku izle. Börü yanında yürüyor."},
+		{ad = "yuru_2", t = "git", p = B + Vector2(400, 60), esli = "alp", b = "Börü'yle yan yana (2/4)", y = "Acele etme; ağır ağır.", balon = "Bu ağaçlar… iki yanda, upuzun…"},
+		{ad = "yuru_3", t = "git", p = B + Vector2(210, 230), esli = "alp", b = "Börü'yle yan yana (3/4)", y = "Biraz daha."},
+		{ad = "yuru_4", t = "git", p = B + Vector2(24, 20), esli = "alp", b = "Börü'yle yan yana (4/4)", y = "Tur bitiyor.", balon = "Bitmese keşke."},
+		{ad = "boru_tur", t = "konus", kim = "alp", b = "Börü · Tur bitti", y = "Börü'yle konuş.", L = [
 			["Bitti bile. Yan yana yürüyünce yol kısalıyor. Tuhaf, değil mi?", "Bir tur daha atalım mı?"]]},
-		{t = "ani"},
-		{t = "konus", kim = "alp", saat = 900.0, b = "Börü · Karnım aç", y = "Börü bir şey söyleyecek.", L = [
+		{ad = "ani_9", t = "ani"},
+		{ad = "boru_ac", t = "konus", kim = "alp", saat = 900.0, b = "Börü · Karnım aç", y = "Börü bir şey söyleyecek.", L = [
 			["Yine daldın gittin. İpi akşama hazırlarım. Karnım aç; Nazlı'dan bir tatlı kapıp gelsene.", "Nazlı'ya sorarım"]]},
 		# 7. Sofra
-		{t = "konus", kim = "market", b = "Nazlı · Tatlı", y = "Nazlı'dan Börü için tatlı iste.", L = [
+		{ad = "nazli_tatli", t = "konus", kim = "market", b = "Nazlı · Tatlı", y = "Nazlı'dan Börü için tatlı iste.", L = [
 			["Börü'ye tatlı mı? Yaparım! Bana dört çilek getir. Bir de iki gelincik: sofra çiçeksiz olmaz.", "Çilekler ve gelincikler"]]},
-		{t = "topla", kim = "market", ist = [["Çilek", 4], ["Gelincik", 2]], c = N, b = "Nazlı · Sofra", y = "Tezgâhın çevresinde bul."},
-		{t = "konus", kim = "market", al = [["Çilek", 4], ["Gelincik", 2]], b = "Nazlı · Sofra kuruluyor", y = "Topladıklarını Nazlı'ya ver.", L = [
+		{ad = "sofra_topla", t = "topla", kim = "market", ist = [["Çilek", 4], ["Gelincik", 2]], c = N, b = "Nazlı · Sofra", y = "Tezgâhın çevresinde bul."},
+		{ad = "nazli_sofra", t = "konus", kim = "market", al = [["Çilek", 4], ["Gelincik", 2]], b = "Nazlı · Sofra kuruluyor", y = "Topladıklarını Nazlı'ya ver.", L = [
 			["Mis gibi! Hamur sıcak, üstüne çilekleri dizdim. Yarısı senin, yarısı Börü'nün. Çilekleri sakın bitirme!", "Bir lokma al"]]},
-		{t = "ani"},
-		{t = "konus", kim = "market", b = "Nazlı · Gelincikler", y = "Gelincikler hâlâ masada.", L = [
+		{ad = "ani_10", t = "ani"},
+		{ad = "nazli_gelincik", t = "konus", kim = "market", b = "Nazlı · Gelincikler", y = "Gelincikler hâlâ masada.", L = [
 			["Kendi kendine gülüyorsun. Burnunda da çikolata mı var, ne? Yok yok, şaka.", "Onunkinde vardı"],
 			["Şu gelinciklerin haline bak; rüzgâr yaprağını dağıtmış. Eline bir peçete al da yenisini yap bari.", "Peçeteyi katla, bük, kıvır"]]},
-		{t = "ani"},
+		{ad = "ani_11", t = "ani"},
 		# 8. Zar
-		{t = "iz", p = N.lerp(B, 0.55), saat = 960.0, b = "Börü'ye giderken", y = "Yolda, otların arasında bir şey parlıyor.", L = [
+		{ad = "iz_kutu", t = "iz", p = N.lerp(B, 0.55), saat = 960.0, b = "Börü'ye giderken", y = "Yolda, otların arasında bir şey parlıyor.", L = [
 			["Paslı bir teneke kutu. Kapağı sıkışmış; içinde bir şeyler hışırdıyor.", "Kapağı aç"],
 			["Küçük kâğıtlar. Her birinin üstünde bir tarih. Biri hepsini tek tek saklamış.", "Birini eline al"]]},
-		{t = "ani"},
-		{t = "konus", kim = "alp", b = "Börü · Bir el atalım", y = "Tatlıyı Börü'ye götür.", L = [
+		{ad = "ani_12", t = "ani"},
+		{ad = "boru_el", t = "konus", kim = "alp", b = "Börü · Bir el atalım", y = "Tatlıyı Börü'ye götür.", L = [
 			["Tatlı! Sen iyi bir dostsun. Gel, bir el zar atalım. Söyleyeyim: bu adada beni kimse yenemez.", "Beni de kimse yenemez"]]},
-		{t = "zar", kim = "alp", b = "Börü · Zar", y = "Üç el. Börü'nün yanına otur."},
-		{t = "ani"},
-		{t = "konus", kim = "alp", saat = 1000.0, b = "Börü · İp", y = "Börü ipi getirdi.", L = [
+		{ad = "zar", t = "zar", kim = "alp", b = "Börü · Zar", y = "Üç el. Börü'nün yanına otur."},
+		{ad = "ani_13", t = "ani"},
+		{ad = "boru_ipi", t = "konus", kim = "alp", saat = 1000.0, b = "Börü · İp", y = "Börü ipi getirdi.", L = [
 			["Suratını asma! Kaybetmek de güzeldir, karşındaki gülüyorsa.", "O çok gülmüştü"],
 			["Al ipini. Sandalı kıyıya iyi bağla; ama onu bulunca kendini bağlama, koş yanına. Ben bir kere kaçtım. Sen kaçma.", "Kaçmayacağım"],
 			["[b]Dursun[/b] kuzeyde, ocağının başında. Selam söyle.", "Söylerim"]]},
 		# 9. Ocak
-		{t = "konus", kim = "smith", b = "Dursun · Eski sandal", y = "Kuzeydeki Demirci Dursun'a git.", L = [
+		{ad = "dursun_sandal", t = "konus", kim = "smith", b = "Dursun · Eski sandal", y = "Kuzeydeki Demirci Dursun'a git.", L = [
 			["Sandal mı? Babamındı. Yıllardır suya inmedi… Verirdim ama ocak söndü sönecek; tahtayı ısıtmadan bükemem.", "Ocağı yakarız"],
 			["Üç çakmaktaşı getir. Soğuktur onlar, avucunu yakar gibi üşütür.", "Getiriyorum"]]},
-		{t = "topla", kim = "smith", ist = [["Çakmaktaşı", 3]], c = D, b = "Dursun · Ocak", y = "Demirhanenin çevresinden topla."},
-		{t = "konus", kim = "smith", al = [["Çakmaktaşı", 3]], b = "Dursun · Ocak", y = "Taşları Dursun'a ver.", L = [
+		{ad = "cakmak_topla", t = "topla", kim = "smith", ist = [["Çakmaktaşı", 3]], c = D, b = "Dursun · Ocak", y = "Demirhanenin çevresinden topla."},
+		{ad = "dursun_ocak", t = "konus", kim = "smith", al = [["Çakmaktaşı", 3]], b = "Dursun · Ocak", y = "Taşları Dursun'a ver.", L = [
 			["Şuna bak, biri kalp gibi çıkmış. Ocağa atmaya kıyamam bunu, sende kalsın.", "Taşı avucunda tut"],
 			["Buz gibi, değil mi?", "(Buz gibi. Kar gibi. Avucunda, kalp biçiminde…)"]]},
-		{t = "ani"},
-		{t = "konus", kim = "smith", saat = 1020.0, b = "Dursun · Çay", y = "Ocak yandı. Dursun çay koydu.", L = [
+		{ad = "ani_14", t = "ani"},
+		{ad = "dursun_cay", t = "konus", kim = "smith", saat = 1020.0, b = "Dursun · Çay", y = "Ocak yandı. Dursun çay koydu.", L = [
 			["Ocak yandı. Tahta ısınana kadar çay içilir; bu işin kuralı budur. Buyur.", "Bardağı iki elinle tut"],
 			["Babam suyun kıyısında içerdi. “Çay, suyu dinlerken güzeldir” derdi.", "(Suyun sesi. Sıcak poğaça kokusu…)"]]},
-		{t = "ani"},
+		{ad = "ani_15", t = "ani"},
 		# 10. Sandal
-		{t = "konus", kim = "smith", b = "Dursun · Son parçalar", y = "Tahta ısındı. Dursun'la konuş.", L = [
+		{ad = "dursun_parca", t = "konus", kim = "smith", b = "Dursun · Son parçalar", y = "Tahta ısındı. Dursun'la konuş.", L = [
 			["Tahta yumuşadı. Dört dal, üç lif: birini kaburga yaparız, öbürüyle dikeriz. Sonra bu sandal seni deniz olsa taşır.", "Toplayıp geliyorum"]]},
-		{t = "topla", kim = "smith", ist = [["Dal", 4], ["Lif", 3]], c = D, b = "Dursun · Son parçalar", y = "Demirhanenin çevresinden topla."},
-		{t = "konus", kim = "smith", al = [["Dal", 4], ["Lif", 3]], saat = 1060.0, b = "Dursun · Sandal", y = "Parçaları Dursun'a ver.", L = [
+		{ad = "parca_topla", t = "topla", kim = "smith", ist = [["Dal", 4], ["Lif", 3]], c = D, b = "Dursun · Son parçalar", y = "Demirhanenin çevresinden topla."},
+		{ad = "dursun_bitti", t = "konus", kim = "smith", al = [["Dal", 4], ["Lif", 3]], saat = 1060.0, b = "Dursun · Sandal", y = "Parçaları Dursun'a ver.", L = [
 			["Tut şuradan. Çek… Bir daha… Oldu!", "Çok güzel oldu"],
 			["Bak, babam burnuna bir bayrak dikeceğim yer bile bırakmış; küçükken bunu korsan gemisi sanırdım. Kemal de seni arıyordu. Elinde bir sepet, üstünde bir mum. Bugün ne günü ki?", "Kemal'e bakayım"]]},
-		{t = "konus", kim = "ekin", yer = Vector2(-46, 30), b = "Kemal · Sepet", y = "Kemal sepetiyle Dursun'un yanına kadar gelmiş.", L = [
+		{ad = "kemal_sepet", t = "konus", kim = "ekin", yer = Vector2(-46, 30), b = "Kemal · Sepet", y = "Kemal sepetiyle Dursun'un yanına kadar gelmiş.", L = [
 			["Buldum seni! Kıyıya vurduğun gün, yeniden doğduğun gündür dedim; küçük bir şey yaptım. Üfle bakalım.", "Mumu üfle"]]},
-		{t = "ani"},
-		{t = "konus", kim = "smith", b = "Dursun · Korsan gemisi", y = "Dursun sandalın bayrağını bitirdi.", L = [
+		{ad = "ani_16", t = "ani"},
+		{ad = "dursun_bayrak", t = "konus", kim = "smith", b = "Dursun · Korsan gemisi", y = "Dursun sandalın bayrağını bitirdi.", L = [
 			["Bayrağı da diktim! Bir uzaktan bak hele: göl, sandal, arkada tepeler. Resim gibi.", "Kıpırdama… böyle kalsın"]]},
-		{t = "ani"},
-		{t = "konus", kim = "ekin", yer = Vector2(-46, 30), saat = 1080.0, b = "Kemal · Yol azığı", y = "Yola çıkmadan Kemal'le konuş.", L = [
+		{ad = "ani_17", t = "ani"},
+		{ad = "kemal_azik", t = "konus", kim = "ekin", yer = Vector2(-46, 30), saat = 1080.0, b = "Kemal · Yol azığı", y = "Yola çıkmadan Kemal'le konuş.", L = [
 			["Sandalı göle indirdik bile. Yol azığın da bu: iki dilim ekmek. Ben birini yerim diye almıştım ama doydum…", "Yarısını sen ye"],
 			["Hep böyle midir senin sofran? Yarısı birine kalır.", "Hep böyleydi"]]},
-		{t = "ani"},
-		{t = "konus", kim = "ekin", yer = Vector2(-46, 30), b = "Kemal · Veda", y = "Kemal gölün yolunu gösterecek.", L = [
+		{ad = "ani_18", t = "ani"},
+		{ad = "kemal_veda", t = "konus", kim = "ekin", yer = Vector2(-46, 30), b = "Kemal · Veda", y = "Kemal gölün yolunu gösterecek.", L = [
 			["Göl kuzeyde. Kürekler, fener, örtü, ip: herkesten bir parça götürüyorsun. Yalnız geçmiyorsun yani.", "Sen gelmiyor musun?"],
 			["O kıyı bu gece senin. Git evlat. Onu bulursan… elini bırakma.", "Bırakmam"]]},
 		# 11. Göle doğru
-		{t = "iz", p = D.lerp(BATI, 0.4), saat = 1100.0, b = "Göl yolunda", y = "Hava kızarıyor. Kuzeye yürü; yolda bir parıltı var.", L = [
+		{ad = "iz_kaktus", t = "iz", p = D.lerp(BATI, 0.4), saat = 1100.0, b = "Göl yolunda", y = "Hava kızarıyor. Kuzeye yürü; yolda bir parıltı var.", L = [
 			["İki taşın arasında, minicik, dikenli, inatçı bir bitki. Kimse sulamamış. Yine de çiçek açmış.", "Çiçeğine dokun"]]},
-		{t = "ani"},
-		{t = "iz", p = D.lerp(BATI, 0.82), saat = 1120.0, b = "Göl yolunda", y = "Göle az kaldı. Kıyıya yakın bir şey daha parlıyor.", L = [
+		{ad = "ani_19", t = "ani"},
+		{ad = "iz_kolye", t = "iz", p = D.lerp(BATI, 0.82), saat = 1120.0, b = "Göl yolunda", y = "Göle az kaldı. Kıyıya yakın bir şey daha parlıyor.", L = [
 			["Çimenlerin arasında ince bir zincir. Ucunda beş küçük lacivert kelebek.", "Kolyeyi avucuna al"]]},
-		{t = "ani"},
+		{ad = "ani_20", t = "ani"},
 		# 12. Göl
-		{t = "binis", p = BATI, saat = 1140.0, b = "Göl", y = "Sandal seni bekliyor. Yanına git ve %s." % ("ona dokun" if DisplayServer.is_touchscreen_available() else "[b]F[/b]'ye bas"), L = [
+		{ad = "binis", t = "binis", p = BATI, saat = 1140.0, b = "Göl", y = "Sandal seni bekliyor. Yanına git ve %s." % ("ona dokun" if DisplayServer.is_touchscreen_available() else "[b]F[/b]'ye bas"), L = [
 			["Su karanlık ve serin. Sandal hafifçe sallanıyor; bir an korkuyorsun.", "“Bırakmam. Ben buradayım.”"]]},
-		{t = "ani"},
-		{t = "sefer", saat = 1200.0, sus = true},
-		{t = "son", saat = 1200.0, sus = true}]
+		{ad = "ani_21", t = "ani"},
+		{ad = "sefer", t = "sefer", saat = 1290.0, sus = true},
+		{ad = "son", t = "son", saat = 1290.0, sus = true}]
 
 # ------------------------------------------------------------------ yol
 func basla() -> void:
@@ -426,19 +426,45 @@ func satti(_a: Array) -> void: pass
 func dovuldu(_r: String) -> void: pass
 func gec() -> void: pass
 
+## Kayıt adımın adını tutar: araya adım girse de eski kayıt doğru sahneden sürer. Adımların adı bir daha değişmez, yeni adıma yeni ad verilir.
+## 5.57'ye kadar kayıtta sıra numarası vardı; o numaralar bu donmuş sıradan çevrilir (liste uzatılmaz, sırası değiştirilmez).
+const SIRA_557 := [
+	"bogurtlen", "kemal_sofra", "ani_1", "kemal_neydi", "iz_top", "ani_2", "iz_tahta", "iz_kurek", "ani_3", "kemal_kurek",
+	"zumrut_fener", "ates_topla", "zumrut_ates", "ani_4", "zumrut_ev", "ani_5", "zumrut_mektup", "nazli_mektup", "ani_6", "nazli_cevap",
+	"iz_peron", "ani_7", "nazli_yagmur", "yaprak_topla", "nazli_tezgah", "ani_8", "nazli_ortu", "boru_ip", "yuru_1", "yuru_2",
+	"yuru_3", "yuru_4", "boru_tur", "ani_9", "boru_ac", "nazli_tatli", "sofra_topla", "nazli_sofra", "ani_10", "nazli_gelincik",
+	"ani_11", "iz_kutu", "ani_12", "boru_el", "zar", "ani_13", "boru_ipi", "dursun_sandal", "cakmak_topla", "dursun_ocak",
+	"ani_14", "dursun_cay", "ani_15", "dursun_parca", "parca_topla", "dursun_bitti", "kemal_sepet", "ani_16", "dursun_bayrak", "ani_17",
+	"kemal_azik", "ani_18", "kemal_veda", "iz_kaktus", "ani_19", "iz_kolye", "ani_20", "binis", "ani_21", "sefer",
+	"son"]
+
 func kayit() -> Dictionary:
-	return {hikaye = adim}
+	if adim < 0: return {hikaye = ""}
+	return {hikaye = str(S[adim].ad) if adim < S.size() else "bitti", sira = adim}
 
 func yukle(d: Dictionary) -> void:
-	adim = int(d.get("hikaye", -1))
+	adim = _adim_bul(d)
 	_yuklendi.call_deferred()
+
+func _adim_bul(d: Dictionary) -> int:
+	var k = d.get("hikaye", "")
+	if not k is String:
+		var n := int(k)
+		if n < 0: return -1
+		if n >= SIRA_557.size(): return S.size()
+		k = SIRA_557[n]
+	if k == "": return -1
+	if k == "bitti": return S.size()
+	for i in S.size():
+		if S[i].ad == k: return i
+	return clampi(int(d.get("sira", 0)), 0, S.size() - 1)      # adım kaldırılmışsa en yakın yer
 
 func _yuklendi() -> void:
 	if acik():
 		if S[adim].t == "sefer": oyun.oyuncu.position = BATI
 		oyun.zaman.dk = saat
 		_adima_gir()
-		oyun.zaman.dk = saat
+		oyun.zaman.dk = saat if S[adim].t != "sefer" else 1140.0      # yolculuk akşamüstü başlar, gece biter
 
 # ------------------------------------------------------------------ her an
 func _process(dt: float) -> void:
@@ -449,12 +475,15 @@ func _process(dt: float) -> void:
 	if parla > 0.0:
 		parla -= dt
 		kart_baslik.modulate = Color(1, 1, 1).lerp(Color(1.6, 1.6, 1.2), absf(sin(parla * 6.0))) if parla > 0.0 else Color.WHITE
-	if not oyun.zaman.durdu(): oyun.zaman.dk = move_toward(oyun.zaman.dk, saat, SAAT_HIZ * dt)
+	if not oyun.zaman.durdu(): oyun.zaman.dk = move_toward(oyun.zaman.dk, saat, (SAAT_HIZ if sefer < 0.0 else 150.0 / (YOL_SN * 0.8)) * dt)
 	if parilti.visible:
 		parilti.queue_redraw()
 		if randf() < 0.08: oyun.parca(parilti.position + Vector2(randf_range(-6, 6), -4), Vector2(0, -14), 0.8, Color(0.78, 0.59, 1, 0.8))
 	_esli_yuru(dt)
 	_sefer_yuru(dt)
+	if fener.enabled:      # kıyının yanında kısılır: kum ve çimen beyazlamaz
+		var kiyi := 1.0 if sefer < 0.0 else 1.0 - smoothstep(0.0, 0.25, sefer) + smoothstep(0.6, 0.95, sefer)
+		fener.energy = (0.9 + 0.1 * sin(t * 7.0)) * (0.25 + 0.75 * oyun.zaman.isik_gucu()) * (1.0 - 0.4 * kiyi)
 	if fmod(t, 0.25) >= dt or mesgul: return
 	var A: Dictionary = S[adim]
 	var P: Vector2 = oyun.oyuncu.position
@@ -520,6 +549,7 @@ func _sahne_kur(tur: String) -> void:
 		oyun.oyuncu.position = _bos(DOGU)
 		oyun.oyuncu.bak(Vector2(0, 1))
 		_otur_sor()
+	oyun.oyuncu.queue_redraw()
 
 func _sefer_yuru(dt: float) -> void:
 	if sefer < 0.0 or get_tree().paused: return
@@ -527,8 +557,7 @@ func _sefer_yuru(dt: float) -> void:
 	var k := smoothstep(0.0, 1.0, clampf(sefer, 0.0, 1.0))
 	sandal.position = SU0.lerp(SU1, k) + Vector2(0, sin(t * 1.7) * 1.2)
 	sandal.rotation = sin(t * 1.3) * 0.02
-	fener.energy = (0.9 + 0.1 * sin(t * 7.0)) * (0.25 + 0.75 * oyun.zaman.isik_gucu())
-	oyun.oyuncu.position = sandal.position + Vector2(-3, -3)
+	oyun.oyuncu.position = sandal.position + Vector2(-3, -6)      # ayak ucu teknenin altından taşmasın
 	oyun.oyuncu.bak(Vector2(1, 0))
 	if randf() < 0.12: oyun.parca(sandal.position + Vector2(-26, randf_range(-2, 3)), Vector2(-6, 0), 1.2, Color(0.75, 0.9, 1.0, 0.5))
 	if dusunce < DUSUNCE.size() and sefer >= DUSUNCE[dusunce][0]:
@@ -547,7 +576,15 @@ func _otur_sor() -> void:
 	await get_tree().create_timer(1.6).timeout
 	otur.visible = true
 
+## "Otur" klavyeyle de basılır: F (kolda A), Enter, Boşluk
+func _input(e: InputEvent) -> void:
+	if not otur.visible or e.is_echo() or not e.is_pressed(): return
+	if e.is_action_pressed("topla") or (e is InputEventKey and e.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]):
+		get_viewport().set_input_as_handled()
+		_oturdu()
+
 func _oturdu() -> void:
+	if not otur.visible: return
 	otur.visible = false
 	var tw := create_tween()
 	tw.tween_interval(2.2)

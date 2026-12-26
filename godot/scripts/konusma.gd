@@ -138,11 +138,13 @@ func ac(kim: String, por, metin: String, secs: Array = []) -> void:
 			b.tooltip_text = "Vio yetmiyor"
 		secenekler.add_child(b)
 	visible = true
+	acildi = Time.get_ticks_msec()
 	kutu.reset_size()
 	kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 70)
 
 func _sec(s) -> void:
 	visible = false
+	kapandi = Engine.get_process_frames()
 	if s.has("f"):
 		s.f.call()
 
@@ -169,6 +171,37 @@ func _dis(e: InputEvent) -> void:
 	var k: Control = onay_kutu if onay_kutu.visible else kutu
 	if e is InputEventMouseButton and e.pressed and not k.get_global_rect().has_point(e.position):
 		_cik()
+
+## konuşmayı kapatan tuş aynı karede oyuna da geçmesin (F yeniden konuşturmasın, Boşluk atılmasın, sayı kemeri değiştirmesin)
+var kapandi := -9
+var acildi := 0
+func az_once() -> bool:
+	return Engine.get_process_frames() - kapandi <= 1
+
+## klavyeyle ilerleme: tek seçenek, sarı seçenek, "Anladım"; hiçbiri yoksa ilk açık seçenek
+func _ilk() -> Variant:
+	var L := liste.filter(func(x): return not x.get("soluk", false))
+	if L.is_empty(): return null
+	for k in ["pri", "kapat"]:
+		for x in L:
+			if x.get(k, false): return x
+	return L[0]
+
+## F (kolda A), Enter ve Boşluk ilerletir, sayı tuşları sıradaki seçeneği seçer (belge Sistemler › Konuşma penceresi)
+func _input(e: InputEvent) -> void:
+	if not visible or onay_kutu.visible or not is_visible_in_tree() or e.is_echo() or not e.is_pressed(): return
+	if e is InputEventKey and (e.alt_pressed or e.ctrl_pressed or e.meta_pressed): return
+	var s = null
+	if e.is_action_pressed("topla") or (e is InputEventKey and e.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]):
+		if Time.get_ticks_msec() - acildi > 150: s = _ilk()
+	elif e is InputEventKey:
+		var n := int(e.physical_keycode) - KEY_1
+		if n < 0 or n > 8: n = int(e.physical_keycode) - KEY_KP_1
+		if n < 0 or n > 8: return
+		if n < liste.size() and not liste[n].get("soluk", false): s = liste[n]
+	else: return
+	get_viewport().set_input_as_handled()
+	if s != null: _sec(s)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if visible and onay_kutu.visible and e is InputEventKey and e.pressed and (e.keycode == KEY_ENTER or e.keycode == KEY_KP_ENTER):

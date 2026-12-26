@@ -54,8 +54,38 @@ func kur(o) -> void:
 	add_child(ad_kutu)
 	ad_kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 
+# ------------------------------------------------------------------ göstergeler uyanışta gizlidir, ilk adımdan sonra yavaşça açılır (belge Açılış 4)
+var gizli := {}           # düğüm → [görünecek mi, saydamlık]
+var gizle := false
+var acilma := -1.0        # 0…1 açılış; -1 bekliyor
+var bekleme := 0.0
+
+func _gostergeler(dt: float) -> void:
+	if not gizle: return
+	if not acik and acilma < 0.0:
+		bekleme += dt
+		if (oyun.oyuncu.yuruyor and not oyun.konusma.visible) or bekleme > 5.0: acilma = 0.0
+	for c in oyun.hud.get_children():
+		if not c is CanvasItem or c in [self, oyun.cine, oyun.konusma, oyun.kayit, oyun.sahne, oyun.balon_yazi]: continue
+		if acilma < 0.0:
+			if not gizli.has(c): gizli[c] = [false, c.modulate.a]
+			if c.visible:
+				gizli[c] = [true, c.modulate.a]
+				c.visible = false
+			continue
+		if not gizli.has(c): continue
+		if acilma == 0.0 and gizli[c][0]: c.visible = true
+		c.modulate.a = gizli[c][1] * smoothstep(0.0, 1.0, acilma)
+	if acilma >= 1.0:
+		gizle = false
+		gizli.clear()
+	elif acilma >= 0.0: acilma = minf(1.0, acilma + dt / 1.4) if acilma > 0.0 else 0.001
+
 func basla() -> void:
 	acik = true
+	gizle = true; acilma = -1.0; bekleme = 0.0
+	process_priority = 100      # göstergeler kendi işini bitirdikten sonra
+	_gostergeler(0.0)
 	kart.visible = true
 	kart.modulate.a = 1.0
 	t = 0.0
@@ -73,6 +103,7 @@ func basla() -> void:
 	tw.tween_callback(func(): kart.visible = false)
 
 func _process(dt: float) -> void:
+	_gostergeler(dt)
 	if not acik: return
 	_kemal_yuru(dt)
 	if kart.visible or oyun.konusma.visible or ad_kutu.visible: return
