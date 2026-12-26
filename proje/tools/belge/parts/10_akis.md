@@ -54,7 +54,10 @@ Bu bölüm oyunu baştan sona, oyuncunun yapacağı sırayla anlatır. Ayrıntı
 - **Hikâyenin ipi:** Dursun'un eski sandalı. Kemal kaybettiğini en çok gölün karşı kıyısında duyarsın der; sandalı hazırlamak için herkes bir parça verir: Kemal kürek, Zümrüt fener, Nazlı örtü, Börü ip, Dursun sandal.
 - **Zümrüt'ün çadırı:** yalnızca bu modda, kazanının solunda deri çadır durur (açık hava sineması anısının gölgeleri onun bezine vurur).
 - **Malzeme garantisi:** istenen her şey kişinin yakınına konur (öğreticideki gibi).
-- **Kayıt:** her adımda kendiliğinden kaydedilir; yarım kalan adım baştan oynar, gelmiş anı yeniden gelmez.
+- **Kayıt:** her adımda kendiliğinden kaydedilir; yarım kalan adım baştan oynar, gelmiş anı yeniden gelmez. Kayıtta adımın **adı** durur, sıra numarası değil: yola yeni bir adım eklense de eski kayıt doğru sahneden sürer. Adımların adı değişmez.
+- **Uyanışta ekran boştur:** Kemal'le konuşma bitene ve ilk adım atılana kadar hiçbir gösterge, harita ve düğme görünmez; ilk adımdan sonra yaklaşık bir buçuk saniyede yavaşça belirir (kıpırdamadan 5 saniye beklenirse de). Bu, Normal ve Zor'da da böyledir.
+- **Fare gerekmez:** ana menüden son kareye kadar her şey klavyeyle yapılabilir (menü ve karakter yaratma: oklar, Tab, Enter; konuşma ve anılar: F, Enter ya da Boşluk; **Otur**: aynı tuşlar).
+- **Başarım kartı çıkmaz:** bu modda kazanılan başarım yalnız Başarımlar listesinde görünür.
 
 | Bölüm | Kim | Ne yapılır | Anılar |
 | --- | --- | --- | --- |
@@ -71,7 +74,7 @@ Bu bölüm oyunu baştan sona, oyuncunun yapacağı sırayla anlatır. Ayrıntı
 | 11. Göle doğru | (yalnız) | Yolda parıltılar | Kaktüs, Kelebekli kolye |
 | 12. Göl | (yalnız) | Sandala bin, karşıya geç, otur | Yüzme dersi, Çay kıyısında söz |
 
-- **Son yolculuk:** göl, Dursun'un kuzeyindedir. Gün batarken kart, ok ve bütün göstergeler kaybolur; sandal ağır ağır karşıya geçer, fener yanar, su duyulur, yazı azdır. Karşı kıyıda tek düğme vardır: **Otur**. Birkaç saniye sessizlikten sonra Çay kıyısında söz başlar.
+- **Son yolculuk:** göl, Dursun'un kuzeyindedir. Gün batarken kart, ok ve bütün göstergeler, fare oku ve ipucu kutusu kaybolur, menü ve pencere tuşları işlemez; sandal ağır ağır karşıya geçerken hava kararır, karşı kıyıya **gece** (21.30) varılır. Fener yanar, kıyıya yaklaşınca kısılır (kum ve çimen beyazlamaz); suya yalnız sandalın yansıması düşer. Su duyulur, yazı azdır. Karşı kıyıda tek düğme vardır: **Otur**. Birkaç saniye sessizlikten sonra Çay kıyısında söz başlar.
 - **Sahneden sonra:** ACT 2'ye geçilmez. İkisinin ay ışığında yan yana oturduğu resim ekranda kalır; ateş böcekleri uçar, yazı ve düğme yoktur, kendiliğinden bitmez. İlk dokunuş yalnızca küçük bir "Devam ›" gösterir, ikinci dokunuş kapatır (yanlışlıkla kapanmasın). Sonra ada gece olarak açılır; sabaha ya da biriyle konuşana kadar görev kartı, çubuklar ve kare düğmeler gelmez, tokluk doludur. İstenirse gezmeye ve ana görevlere devam edilir.
 
 ## Öğretici (13 adım)

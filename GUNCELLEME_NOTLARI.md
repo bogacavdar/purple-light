@@ -8,6 +8,39 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.58 · 27 Aralık 2026
+
+Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.github.io/purple-light/godot-deneme/ · Windows için https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
+
+### Hikâye modu
+- **Son yolculuk artık gerçekten gece:** kayık kıyıdan ayrılırken hava kararıyor, karşı kıyıya ay ışığında varıyorsun. Fener kıyıda kumu beyazlatmıyor.
+- **Sahnede yalnız sahne var:** son yolculukta ve anılarda gösterge, ipucu kutusu, fare oku ve başarım kartı görünmüyor. Kazandığın başarım Başarımlar listesinde.
+- **Uyanış sessiz açılıyor:** kumsalda gözünü açtığında ekranda hiçbir gösterge yok; ilk adımından sonra yavaşça beliriyorlar.
+- **Kayıt daha sağlam:** Hikâye modunda kaldığın yer, sonraki sürümlerde yeni sahne eklense de kaymıyor.
+
+### Arayüz
+- **Klavyeyle konuşma:** F, Enter ve Boşluk konuşmayı ilerletiyor, sayı tuşları seçenek seçiyor. Ana menü ve karakter yaratma da ok tuşları ve Enter ile geziliyor.
+- Konuşurken sayı tuşları arkada kemeri değiştirmiyor.
+- Ana menüde oyun tuşları (I, C, K, O...) pencere açmıyor.
+- Karakter yaratmada koyu renkler artık gerçek renginde; menü yazıları arkadan görünmüyor.
+
+### Görsel
+- Ateşin yanında yanan meşale yüzleri ve kumu yakmıyor.
+- **Sekiz anı karesi düzeltildi:** Konser, Yağmurda şemsiye, Bisiklet, Sinema biletleri, Doğum günü pastası, Kaktüs ve Kelebekli kolye. Bisiklette artık yan yana sürüyorsunuz, pasta her karede aynı, kolyenin beş kelebeği zincirinde duruyor.
+- **Anılar çizildiği renklerde:** bazı karelerde solan canlı renkler geri geldi. En çok kaktüste, şemsiye anısında ve kıyafetlerde fark ediliyor.
+- **Gözler seçtiğin renkte:** üç karede sevgilinin gözleri başka renkteydi; artık karakter yaratmada seçtiğin göz rengine uyuyor.
+- Kayıktayken suya yalnız kayığın yansıması düşüyor.
+- Kişilerin başındaki "!" ateşin önünde duruyor.
+
+### Kayıtlar
+- **Oyunun adı artık yalnız Purple Light.** Eski kayıtların, ayarların ve başarımların ilk açılışta kendiliğinden yeni klasöre kopyalanıyor; eskileri silinmiyor.
+
+### Tasarım belgesi
+- Hikâye modunun akışı, klavyeyle oynama, anı karelerinin tutarlılığı ve renkleri, sahnelerde bekleyen başarım kartı, kayıt klasörü ve ateş başındaki ışık sınırı belgeye işlendi.
+
+### Proje
+- Deneme tuşu ve adresten açılan denemeler yayın sürümünden çıktı; yalnız deneme derlemesinde çalışıyor.
+
 ## Versiyon 5.57 · 23 Aralık 2026
 
 ### Godot denemesi · ana menü
@@ -157,9 +190,3 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 - **Silahların kademesi hissediliyor:** kılıç, çekiç, topuz, mızrak, balta, kazma ve yayın her kademesinin kendi savuruş, vuruş ve kiriş sesi var; yüksek kademede vuruş kıvılcımları çoğalıyor, Demir'den sonra halka çıkıyor, Çelik ve üstü silah elde parlıyor.
 - **Oklar:** her ok kendi kademesinin resmi ve iziyle uçuyor; etkili oklar kendi renginde iz bırakıyor.
 - **"Yeni kademe!":** bir silah türünde ilk kez daha iyisini alınca kart ne kadar güçlü ya da hızlı olduğunu ve öncekini yazıyor, kısa bir kutlama çıkıyor.
-
-## Versiyon 5.38 · 27 Kasım 2026
-
-### Godot denemesi
-- **Öğretici kartı küçülüyor:** öğretici kartının başlığındaki ▾ düğmesi kartı tek satıra indiriyor, ▸ yeniden açıyor; seçim hatırlanıyor. Kart küçükken yeni adım gelince başlığı kısa bir an parlıyor. Kart artık sağ üstteki düğmelerin altında kalmıyor.
-- **Görevler'de ders:** öğretici sürerken Görevler penceresinin (G) en üstünde o anki ders adımı yazıyor.
