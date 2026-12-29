@@ -49,14 +49,14 @@ const ACH := [
 	["agactum", "Oduncu", "İki adadaki her ağaç türünden en az birini kes.", "Taş balta"],
 	["canlitum", "Avcıların avcısı", "İki adadaki her canlı türünden en az birini öldür.", "Kürk yelek"],
 	["dusentum", "Ganimet avcısı", "Canlılardan düşebilecek her eşyayı en az bir kez elde et.", "Tavşan derisi"],
-	["hile", "Oyunlardaki gibi", "Ana menüde \"cheat\" yazdın: hile modu açıldı.", "Mor pusula"],
+	["hile", "Oyunlardaki gibi", "Hile modunu açtın.", "Mor pusula"],
 	["klon", "Mor ışıkta o", "Gece beliren sevdiğin kişiyi 5 farklı gecede gördün.", "Gece zambağı"],
 	["gorunmez", "Görünmezlik iksiri", "Zümrüt'ün sabrını üç kez taşırdın.", "Mor yosun"],
 	["konuk", "Konuk", "Mor ışığın konuklarına dokunmadın.", "Mor kıymık"],
 	["deniz", "Denizde yürüyen", "Denizin üstünde yürüdün.", "Mor yosun"],
 	["kehribar", "Kehribar gözlüm", "Sevdiğin kişiyi kehribar gözlü yarat ve ACT 1'i tamamla.", "Kehribar kolye"],
 	["platin", "Platin", "Bütün başarımları kazan.", "*platin"]]
-const NOPLAT := ["platin", "kehribar", "deniz"]
+const NOPLAT := ["platin", "kehribar", "deniz", "kotuson"]      # kotuson: kötü son yazılınca çıkar
 const GIZLI := ["iz", "ani", "ejder", "levent", "roket", "act2", "iyison", "kotuson", "hile", "kaya", "kopru", "kehribar", "deniz", "klon", "gorunmez", "konuk"]
 
 var got := {}            # id → true (cihaz)
@@ -205,7 +205,7 @@ func ilerleme(id: String) -> Array:
 		"lvl25": return [int(oyun.env.sv), 25]
 		"balik": return [_fish(), 10]
 		"kurt": return [int(oyun.gorev.kills.get("Kurt", 0)), 10]
-		"gorev10": return [oyun.yan.done.size(), 10]
+		"gorev10": return [oyun.yan.sayim()[0].size(), 10]
 		"zengin": return [int(oyun.env.vio), 1000]
 		"kesif": return [int(oyun.harita_k.yuzde()), 50]
 		"iz": return [oyun.iz.sayi(), 6]
@@ -525,8 +525,8 @@ func _process(dt: float) -> void:
 		t_chk = 1.0
 		_denetle()
 		if degisti: _kaydet_cihaz()
-	# kart: 3,6 sn, hafifçe büyüyerek belirir
-	if kart.visible and sahnede:      # sahne başlarken ekrandaki kart sıraya geri döner
+	# kart: 3,6 sn, hafifçe büyüyerek belirir; öteki duyurularla aynı sıradadır (duyuru.gd)
+	if kart.visible and (sahnede or oyun.duyuru._sessiz()):      # sahne, harita ya da dövüş başlarken ekrandaki kart sıraya geri döner
 		kart.visible = false
 		kuyruk.push_front(kart_A)
 	if kart.visible:
@@ -535,7 +535,7 @@ func _process(dt: float) -> void:
 		kart.scale = Vector2.ONE * (0.9 + 0.1 * minf(1.0, gec / 0.3))
 		kart.modulate.a = clampf(minf(gec / 0.3, kart_t / 0.3), 0.0, 1.0)
 		if kart_t <= 0.0: kart.visible = false
-	elif not kuyruk.is_empty() and not sahnede:
+	elif not kuyruk.is_empty() and not sahnede and oyun.duyuru.basarim_sirasi():
 		var A: Array = kuyruk.pop_front()
 		kart_A = A
 		kart_tr.texture = _ikon(A)

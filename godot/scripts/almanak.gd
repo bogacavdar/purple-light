@@ -9,6 +9,8 @@ const BIO_DOSYA := ["cayir", "orman", "bataklik", "kayalik", "kul", "kristal"]
 const BAD := ["Çayır", "Orman", "Bataklık", "Kayalık Dağ", "Kül Diyarı", "Mor Kristal Vadisi"]
 const SU := [["Çayır · Orman", 0], ["Bataklık · Kayalık Dağ", 1], ["Kül Diyarı · Mor Kristal Vadisi", 2]]
 const HUY_R := {"zararsız": "#8fe86a", "nötr": "#ffd23a", "saldırgan": "#ff6a5a"}
+const SEF_YAZI := {"Yankı Kraliçesi": ["Çığlık · nefes çeker, ses halkası yayılır: taklayla içinden geç ya da kayanın ardına gir (kırmızı)",
+	"Dalış · gölgesi seni izler; durunca savuştur, yere düşer (sarı)", "Yankılar · yalnız gerçeğinin gölgesi vardır"]}
 const IMZA_YAZI := {"tekme": "Tekme · 0,45 sn hazırlanır, ×1,1 hasar ve itme, sonra geri sıçrar (sarı)",
 	"vurkac": "Vur-kaç · her ısırıktan sonra geri çekilir",
 	"hucum": "Geri çekilip hücum · 0,5 sn geri adım, 1 sn düz hücum ×1,3",
@@ -34,9 +36,6 @@ var sol: VBoxContainer
 var izgara: GridContainer
 var alt_yazi: Label
 var sayfa := ""
-var ilan: Label
-var ilan_t := 0.0
-var siz_kuyruk: Array = []
 
 func kur(o) -> void:
 	oyun = o
@@ -180,8 +179,9 @@ func _karti_var(k: String) -> bool:
 		if C.canlilar.has(k): return true
 	return false
 
+## ortadaki yazı: öteki keşif kartlarıyla aynı yerde ve aynı sırada (duyuru.gd)
 func _ilan(a: String, b: String) -> void:
-	siz_kuyruk.append([a, b])
+	if oyun.duyuru != null: oyun.duyuru.duyur(a, b)
 
 # ------------------------------------------------------------------ arayüz
 func _stil(bg: Color, kenar: Color, k := 2) -> StyleBoxFlat:
@@ -206,16 +206,6 @@ func _arayuz() -> void:
 	rozet.position = Vector2(-10, -12)
 	rozet.visible = false
 	dugme.add_child(rozet)
-	ilan = Label.new()
-	ilan.add_theme_font_size_override("font_size", 22)
-	ilan.add_theme_color_override("font_color", Color("#fff2b0"))
-	ilan.add_theme_color_override("font_outline_color", Color("#1a1408"))
-	ilan.add_theme_constant_override("outline_size", 6)
-	ilan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ilan.set_anchors_preset(Control.PRESET_CENTER)
-	ilan.position = Vector2(-320, -120); ilan.size = Vector2(640, 60)
-	ilan.modulate.a = 0.0
-	oyun.hud.add_child(ilan)
 	pen = ColorRect.new()
 	pen.color = Color(0.03, 0.02, 0.06, 0.72)
 	pen.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -453,6 +443,7 @@ func _degerler(k: String, D: Dictionary) -> String:
 	if fx != null: s += "\nEtki: %s · saniyede ~%.1f can, %.0f sn" % [str(fx[0]), float(fx[1]), float(fx[2])]
 	for t in CANLI.IMZA:
 		if CANLI.IMZA[t].has(k): s += "\nÖzel hamle: " + IMZA_YAZI[t]
+	for x in SEF_YAZI.get(k, []): s += "\nÖzel hamle: " + x
 	if D.get("pack", null) != null: s += "\nSürüyle gezer"
 	var dr := []
 	for x in D.get("drops", []): dr.append(str(x.n))
@@ -473,7 +464,7 @@ func _rozet() -> void:
 	rozet.text = " %d " % n
 	rozet.visible = n > 0
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
 	if oyun == null: return
 	# düğmenin yeri: küçük haritanın hemen üstünde, sağa yaslı
 	if oyun.kh_resim != null:
@@ -487,13 +478,6 @@ func _process(dt: float) -> void:
 	elif rozet.visible: dugme.modulate = Color(1, 1, 1).lerp(Color(1.15, 1.05, 1.3), nab)
 	else: dugme.modulate = Color.WHITE
 	rozet.scale = Vector2.ONE * (1.0 + 0.08 * nab)
-	if ilan_t > 0.0:
-		ilan_t -= dt
-		ilan.modulate.a = clampf(ilan_t, 0.0, 1.0)
-	elif not siz_kuyruk.is_empty() and not get_tree().paused:
-		var q: Array = siz_kuyruk.pop_front()
-		ilan.text = "%s\n%s" % [q[0], q[1]]
-		ilan_t = 3.0
 	if Input.is_action_just_pressed("almanak") and not oyun.tus_kapali() and not oyun.konusma.visible:
 		if acik(): kapat()
 		elif not get_tree().paused: ac()

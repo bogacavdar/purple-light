@@ -6,7 +6,7 @@ extends Node
 const BAD := ["Çayır", "Orman", "Bataklık", "Kayalık Dağ", "Kül Diyarı", "Mor Kristal Vadisi"]
 const DAT := ["Çayır'a", "Orman'a", "Bataklık'a", "Kayalık Dağ'a", "Kül Diyarı'na", "Mor Kristal Vadisi'ne"]
 const ACT2_G := ["gok", "pervin", "tamer", "selin", "alara", "tuna"]   # ikinci adanın görev verenleri
-const DESTEK := ["campup", "b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun"]
+const DESTEK := ["campup", "b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun", "is"]
 const KISI_G := {"ekin": "npc"}   # kişi türü → görev veren adı (web gidOf)
 const QHI := ["Selam %s! Bir işin mi var?", "%s, yüzünden belli, bir derdin var.", "Merhaba %s! Yardım lazım mı?"]
 
@@ -30,6 +30,7 @@ var biyomlar := {0: true}
 var dovulen := {}          # örste dövülmüş eşyalar (web forged)
 var t := 0.0
 var bolge_anahtar := ""
+var bolge_is := {}         # boyanmakta olan sarı bölge: {sec, img, y}
 var gorulen_dersler: Array = []
 var ders = null            # {k, i}
 var ders_kart: PanelContainer
@@ -225,10 +226,20 @@ func acik(q: Dictionary) -> bool:   # web unlocked: koşullar + malzemeler gör�
 func verilebilir(q) -> bool:
 	return q != null and not bitti(q.id) and aktif == null and acik(q)
 
+## "çantanda olsun" denen aletin aynı işi gören, aynı ya da daha iyi kademesi de sayılır
+func _aletler(n: String) -> int:
+	var T: Dictionary = env.G.tools
+	if not T.has(n): return env.adet(n)
+	var s := 0
+	for m in env.inv:
+		if T.has(m) and str(T[m].kind) == str(T[n].kind) and int(T[m].tier) >= int(T[n].tier): s += env.adet(m)
+	return s
+
 func ilerleme(p: Array) -> Array:
 	match str(p[0]):
-		"b": return [mini(int(p[2]), sahip(p[1])), int(p[2])]
-		"h": return [mini(int(p[2]), env.adet(p[1])), int(p[2])]
+		"b": return [mini(int(p[2]), oyun.isler.sayilan(str(p[1]), sahip(p[1])) if oyun.isler != null else sahip(p[1])), int(p[2])]
+		"is": return [1 if oyun.isler.tamam(str(p[1])) else 0, 1]      # elle yapılan iş (isler.gd)
+		"h": return [mini(int(p[2]), _aletler(str(p[1])) if p.size() > 3 and str(p[3]) == "yap" else env.adet(p[1])), int(p[2])]
 		"any":
 			for n in p[1]:
 				if env.adet(n) > 0 or giyili(n): return [1, 1]
@@ -279,6 +290,7 @@ func satir(p: Array) -> String:
 	var v := "✓ " if ok_ else ""
 	match str(p[0]):
 		"b": return "%d/%d %s" % [x[0], x[1], p[1]]
+		"is": return oyun.isler.kart(str(p[1]))
 		"h": return v + str(p[1]) + ("" if ok_ else (" (dövdür)" if p.size() > 3 and p[3] == "döv" else " (yap)"))
 		"any": return v + (str(p[2]) if p.size() > 2 else " ya da ".join(p[1])) + ("" if ok_ else (" (yap)" if p.size() > 3 and p[3] == "yap" else " (dövdür)"))
 		"k": return "%d/%d %s avı" % [x[0], x[1], p[1]]
@@ -351,6 +363,8 @@ func hedef() -> Dictionary:
 		var g: String = q.g
 		var n = kisi(g)
 		return {kisi = n, ad = ad(g)} if n != null else {}
+	var eli: Dictionary = oyun.isler.hedef()      # elle yapılan işin sıradaki adımı
+	if not eli.is_empty(): return eli
 	for p in q.p:
 		if yapildi(p): continue
 		match str(p[0]):
@@ -406,6 +420,7 @@ func nerede() -> String:
 		var a := []
 		for x in h.bios: a.append(BAD[int(x)])
 		return "%s: %s · haritada sarı bölge" % [h.item, ", ".join(a)]
+	if h.has("daire"): return "%s · haritada sarı daire" % h.ad
 	if h.has("kisi") or h.has("nokta"): return str(h.ad)
 	if h.has("yer"): return str(h.yer)
 	return ""
@@ -573,6 +588,7 @@ func _baslat(q: Dictionary, g: String, kisa: bool) -> void:
 	if q.has("nq"):
 		for r in q.get("rec", []): ey.bilinen[r] = true
 	vis = []
+	oyun.isler.basla(str(q.id))
 	var hazir := tamam()
 	var wh := "" if hazir else nerede()
 	var metin: String = ("[b]Görev: %s[/b]" % q.t) if kisa else _bb(q.say)
@@ -609,6 +625,7 @@ func _iptal_sor() -> void:
 
 func _iptal() -> void:
 	var q: Dictionary = aktif
+	oyun.isler.vazgec()
 	aktif = null
 	b = {}
 	env.mesaj("Görev bırakıldı: %s.%s" % [q.t, "" if q.has("filler") else " " + ad(q.g) + " yine bekliyor."], true)
@@ -620,7 +637,7 @@ func _bitir(yakin: bool) -> void:
 	if q == null or not tamam(): return
 	for p in q.p:
 		if p[0] == "b":
-			var need := int(p[2])
+			var need: int = int(p[2]) - oyun.isler.kullanilan(str(q.id), str(p[1]))      # işte kullanılan zaten çantadan çıktı
 			for m in grup(p[1]):
 				var al := mini(need, env.adet(m))
 				if al > 0: env.eksilt(m, al)
@@ -629,6 +646,7 @@ func _bitir(yakin: bool) -> void:
 	aktif = null
 	b = {}
 	if not q.has("filler") and not bitti(q.id): bitenler.append(q.id)
+	oyun.isler.bitir()
 	if int(q.get("c", 0)) > 0: env.vio_ekle(int(q.c))
 	if int(q.get("x", 0)) > 0: env.xp_ekle(int(q.x))
 	for r in q.get("rew", []):
@@ -637,7 +655,10 @@ func _bitir(yakin: bool) -> void:
 	var od := _odul(q)
 	var metin: String = _bb(q.thx) + "\n[font_size=12]Görev tamamlandı%s[/font_size]" % ((" · " + od) if od != "" else "")
 	var g: String = q.g
+	var sahnede: bool = yakin and not q.has("filler")
 	get_tree().create_timer(0.2 if yakin else 0.9).timeout.connect(func():
+		while oyun.sahne.acik: await get_tree().create_timer(0.2).timeout      # olay sahnesi bitsin
+		if sahnede and oyun.sahne.tesekkur(kisi(g), str(q.thx), od): return
 		if not oyun.konusma.visible:
 			oyun.konusma.ac(ad(g), portre(g), metin, [{t = "Ne demek", pri = true, kapat = true}]))
 	yenile()
@@ -661,12 +682,16 @@ func ders_gerek(k: String) -> bool:
 	if k == "forge" and not dovulen.is_empty(): return false
 	return true
 
+## web metinlerinde toplama tuşu E'dir; burada F (E savuşturur), vurmak Q ya da sol tık
+static func tuslu(s: String) -> String:
+	return s.replace("yanında E'ye bas: vurursun", "Q'ya bas: vurursun").replace("E'ye", "F'ye").replace(" E ile", " F ile").replace("kapısında E:", "kapısında F:").replace("suya dön, E)", "suya dön, F)")
+
 func ders_goster(k: String, i: int) -> void:
 	var D: Dictionary = V.dersler[k]
 	ders = {k = k, i = i}
 	var st: Array = D.s[i]
 	ders_baslik.text = "Yeni ders · %d / %d · %s" % [i + 1, D.s.size(), D.t]
-	var tx: String = _bb(str(st[0])).replace("E'ye", "F'ye").replace(" E ile", " F ile").replace("(ya da ona dokun)", "")
+	var tx: String = tuslu(_bb(str(st[0]))).replace("(ya da ona dokun)", "")
 	ders_yazi.text = tx
 	ders_ileri.text = "Devam" if i < D.s.size() - 1 else "Anladım"
 
@@ -736,6 +761,7 @@ func _process(dt: float) -> void:
 			yenile()
 		_kart()
 		_bolge()
+	if not bolge_is.is_empty(): _bolge_boya(dt)
 	_ok_ciz()
 	if kh_bolge: kh_bolge.modulate.a = 0.45 + 0.25 * sin(t * 3.0)
 	if kh_isaret:
@@ -777,12 +803,12 @@ func _arayuz() -> void:
 	kh_bolge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	kh_bolge.stretch_mode = TextureRect.STRETCH_SCALE
 	kh_bolge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	kh_bolge.size = kh.size
+	kh_bolge.size = kh.custom_minimum_size      # kh.size burada henüz dokunun boyudur: bölge üç kat büyük çiziliyordu
 	kh_bolge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kh.add_child(kh_bolge)
 	kh.move_child(kh_bolge, 0)
 	kh_isaret = Control.new()
-	kh_isaret.size = kh.size
+	kh_isaret.size = kh.custom_minimum_size
 	kh_isaret.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kh_isaret.draw.connect(_kh_isaret_ciz)
 	kh.add_child(kh_isaret)
@@ -868,7 +894,8 @@ func _ok_ciz() -> void:
 	ok_yon = Vector2.ZERO
 	var h := hedef()
 	var p := Vector2.INF
-	if oyun.ogr.acik(): p = oyun.ogr.hedef()
+	if oyun.uyanis.sus_t > 0.0: pass      # anıdan dönünce ok da susar
+	elif oyun.ogr.acik(): p = oyun.ogr.hedef()
 	elif h.has("kisi") and h.kisi != null: p = h.kisi.position
 	elif h.has("nokta"): p = h.nokta
 	if p != Vector2.INF:
@@ -892,20 +919,32 @@ func _bolge() -> void:
 	var key := ",".join(bs)
 	if key == bolge_anahtar: return
 	bolge_anahtar = key
-	if bs.is_empty():
-		kh_bolge.texture = null
-		return
+	kh_bolge.texture = null
+	bolge_is = {}
+	if bs.is_empty(): return
+	var sec := PackedByteArray()
+	sec.resize(256)
+	for x in bs: sec[int(x)] = 1
+	bolge_is = {sec = sec, img = Image.create(oyun.bw, oyun.bh, false, Image.FORMAT_RGBA8), y = 0}
+
+## sarı bölge her karede birkaç satır boyanır (bütün harita bir karede 0,1 sn sürüyordu: görev adımı değişince oyun takılırdı)
+func _bolge_boya(dt: float) -> void:
 	var w: int = oyun.bw
-	var hh: int = oyun.bh
-	var img := Image.create(w, hh, false, Image.FORMAT_RGBA8)
-	var set_ := {}
-	for x in bs: set_[int(x)] = true
-	for y in hh:
+	var bas := int(bolge_is.y)
+	var son := mini(bas + clampi(int(dt * 900.0), 14, 70), int(oyun.bh))      # yavaş makinede kare başına daha çok satır: hep 1 sn'den kısa
+	var karo: PackedByteArray = oyun.tiles
+	var bio: PackedByteArray = oyun.bio_arr
+	var sec: PackedByteArray = bolge_is.sec
+	var img: Image = bolge_is.img
+	var c := Color(1.0, 0.86, 0.2, 0.8)
+	for y in range(bas, son):
+		var i := y * w
 		for x in w:
-			var i := y * w + x
-			if oyun.tiles[i] < 3 and set_.has(int(oyun.bio_arr[i])):
-				img.set_pixel(x, y, Color(1.0, 0.86, 0.2, 0.8))
+			if karo[i + x] < 3 and sec[bio[i + x]] == 1: img.set_pixel(x, y, c)
+	bolge_is.y = son
+	if son < int(oyun.bh): return
 	kh_bolge.texture = ImageTexture.create_from_image(img)
+	bolge_is = {}
 
 func _kh_isaret_ciz() -> void:
 	var k: float = oyun.kh_olcek

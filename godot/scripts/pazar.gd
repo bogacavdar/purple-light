@@ -63,9 +63,9 @@ func _input(e: InputEvent) -> void:
 func taban(n: String) -> float:
 	return float(P.esya[n].f) if P.esya.has(n) else 0.0
 
-## web sellMult: Usta tüccar I/II (+%50/+%60), "hepsini sat"ta Toptancı +%5; hepsi birlikte en çok 2,3 kat
+## web sellMult: Usta tüccar I/II (+%50/+%60), Değerli işçilik I/II (tarifle yapılan eşyada +%15/+%30), "hepsini sat"ta Toptancı +%5; hepsi birlikte en çok 2,3 kat
 func fiyat(n: String, toplu := false) -> float:
-	var m: float = 1.0 + (0.6 if oyun.sk("E2") else (0.5 if oyun.sk("E1") else 0.0)) + (0.05 if toplu and oyun.sk("T4") else 0.0) + (oyun.kesif.satis_ek(n) if oyun.kesif != null else 0.0)
+	var m: float = 1.0 + (0.6 if oyun.sk("E2") else (0.5 if oyun.sk("E1") else 0.0)) + ((0.3 if oyun.sk("Z6") else (0.15 if oyun.sk("Z4") else 0.0)) if ey.R.has(n) else 0.0) + (0.05 if toplu and oyun.sk("T4") else 0.0) + (oyun.kesif.satis_ek(n) if oyun.kesif != null else 0.0)
 	return taban(n) * minf(2.3, m * oyun.stat("trade"))
 
 ## Şanslı müşteri: her satışta %5 (II'de %12) ihtimalle çift ödeme

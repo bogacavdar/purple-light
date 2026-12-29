@@ -62,19 +62,14 @@ func _bb(s: String) -> String:
 func _bitti(id: String) -> bool:
 	return oyun.gorev.bitti(id) or (oyun.yan != null and oyun.yan.done.has(id))
 
-## kaç parça açıldı (Kemal: bitirdiği ana görev sayısı 2, 4, 6 … olunca)
+## kaç parça açıldı (Kemal: ilk beş görevinin her biri bir parça, beşincisi son iki parça)
 func acik(g: String) -> int:
 	var S: Dictionary = D.kisi[g]
-	if g == "npc":
-		var n := 0
-		for id in oyun.gorev.bitenler:
-			var q = oyun.gorev.QI.get(id, null)
-			if q != null and q.g == "npc": n += 1
-		var c := 0
-		for a in S.at:
-			if n >= int(a): c += 1
-		return c
 	var c := 0
+	if g == "npc":
+		for id in ["E1", "E2", "E3", "E4", "E5"]:
+			if _bitti(id): c += 1
+		return mini(S.F.size(), c + (1 if c >= 5 else 0))
 	for id in S.ids:
 		if _bitti(str(id)): c += 1
 	return c
@@ -148,6 +143,7 @@ func _satir() -> void:
 	yazi.text = "[center]" + _bb(str(cur.sc.L[cur.line])) + "[/center]"
 	dugme.text = "Devam" if cur.line < cur.sc.L.size() - 1 else "Kapat"
 	cur.t = 0.0
+	if oyun.ses != null and int(cur.line) == (3 if cur.sahne == "aile" else 2): oyun.ses.cal("magic", 0.45, 0.6)      # mor ışığın indiği an
 
 func _kare(s: String, i: int, k: int) -> Texture2D:
 	var key := "%s_%d_%d" % [s, i, k]
@@ -164,7 +160,7 @@ func _process(dt: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if cur == null or not (e is InputEventKey) or not e.pressed or e.echo: return
 	get_viewport().set_input_as_handled()
-	if e.keycode in [KEY_ENTER, KEY_SPACE, KEY_E]: _ileri()
+	if e.keycode in [KEY_ENTER, KEY_SPACE, KEY_F, KEY_E]: _ileri()
 	elif e.keycode == KEY_ESCAPE: _atla()
 
 ## dışına basmak / Esc = sonuna kadar izlemiş say (web skipSc)

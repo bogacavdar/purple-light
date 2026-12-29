@@ -1,5 +1,5 @@
 ## Bir canlı: web tickAnimals / drawAnimal (ART yolu). Tavşan (zararsız) yaklaşınca kaçar; Kurt (saldırgan) görünce kovalar,
-## önünde durur, "!" ile atılır ve ısırır. Resim v436cayir'den: kare 0 duruş, 1–4 yürüyüş, 5 hamle; sağa bakar, sola giderken aynalanır.
+## önünde durur, "!" ile hazırlanıp atılır ve ısırır. Resim v436cayir'den: kare 0 duruş, 1–4 yürüyüş, 5 hamle; sağa bakar, sola giderken aynalanır.
 extends Node2D
 
 var oyun
@@ -22,7 +22,8 @@ var ezil_yon := 1.0
 var hp_g := -1.0       # can çubuğunda geriden eriyen pay
 var tozlandi := false
 var atk := 0.0
-var wind := 0.0
+var wind := 0.0          # saldırıya hazırlığın kalanı
+var wind_s := 0.3        # hazırlığın bütün süresi (işaret buna göre dolar)
 var lunge := {}
 var kb := {}
 var hedef := Vector2.ZERO
@@ -31,6 +32,7 @@ var olu := -1.0
 var tur_k := ""        # mağara canlıları: "w" önden yarasa, "t" üstten kertenkele/örümcek (web v436cayir)
 var boss := false
 var cvb := false        # mağaranın boss'u (yan görev çağırır)
+var sef = null           # boss'un kendi dövüşü (sef_kralice.gd)
 var etkiler := {}        # silah ve ok etkileri: yanık, zehir, kanama (web weapon fx) → {t, n, dps, kat}
 var imza := {}          # imza hamlesi (belge İmza hamleleri ve sürü taktiği): {tip, faz, t, ...}
 var imza_t := 3.0
@@ -77,6 +79,7 @@ func savusturuldu(yon: Vector2) -> void:
 	mad = true
 	if not ders:
 		kb = {v = yon * (90.0 if boss else 170.0), t = 0.16, s = 0.16}
+	if sef != null: sef.savusturuldu()
 
 func _ready() -> void:
 	hp = float(D.hp)
@@ -114,16 +117,18 @@ func _draw() -> void:
 		for i in 5:
 			var k := 1.0 - i / 5.0
 			draw_circle(Vector2(0, cy), R * k, Color(0.75, 0.3, 1.0, (0.08 + 0.05 * pl) * (1.0 - k * 0.6)))
-	if boss and olu < 0.0:
+	if boss and olu < 0.0 and sef == null:
 		var pp := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 250.0 + position.x)
 		for r in [16.0, 11.0, 6.0]:
 			draw_circle(Vector2(0, -8), r, Color(0.7, 0.29, 1.0, (0.1 + 0.06 * pp) * (1.0 - r / 20.0)))
 	if olu >= 0.0:
 		return
-	var sh := float(D.shadow)
-	draw_set_transform(Vector2(0, 1.5), 0, Vector2(sh * 0.5, maxf(1.5, sh * 0.12)))
-	draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.22))
-	draw_set_transform(Vector2.ZERO)
+	if sef != null: sef.golge_ciz()
+	else:
+		var sh := float(D.shadow)
+		draw_set_transform(Vector2(0, 1.5), 0, Vector2(sh * 0.5, maxf(1.5, sh * 0.12)))
+		draw_circle(Vector2.ZERO, 1.0, Color(0, 0, 0, 0.22))
+		draw_set_transform(Vector2.ZERO)
 	var top := -float(D.top)
 	if sersem > 0.0:
 		# sersem: başının üstünde dönen yıldızlar
@@ -133,21 +138,11 @@ func _draw() -> void:
 			var c := Color("#ffe070") if i % 2 else Color("#fff8c8")
 			draw_rect(Rect2(cos(a) * 7.0 - 1.0, top - 6.0 + sin(a) * 2.5 - 1.0, 3, 3), c)
 			draw_rect(Rect2(cos(a) * 7.0, top - 6.0 + sin(a) * 2.5, 1, 1), Color.WHITE)
-	elif wind > 0.0:
-		# ünlem: saldırı geliyor; rengi darbenin rengi (beyaz, sarı savuşturulur; kırmızı savuşturulamaz)
-		var hg := top - 10.0
-		var c: Color = RENK[renk]
-		var nn := 2 if renk == "r" else 1
-		for i in nn:
-			var ox := (3.0 if i else -3.0) if nn > 1 else 0.0
-			draw_rect(Rect2(-2 + ox, hg - 1, 5, 9), Color("#11170f"))
-			draw_rect(Rect2(-1 + ox, hg, 3, 5), c)
-			draw_rect(Rect2(-1 + ox, hg + 6, 3, 2), c)
-	elif mad and D.temper != "zararsız":
+	elif mad and D.temper != "zararsız" and isaret().is_empty() and (sef == null or not sef.gizli()):
 		var b := roundf(sin(Time.get_ticks_msec() / 125.0))
 		draw_rect(Rect2(-1, top - 9 + b, 2, 5), Color("#ff4a2a"))
 		draw_rect(Rect2(-1, top - 3 + b, 2, 1), Color("#ff4a2a"))
-	if hp < float(D.hp):
+	if hp < float(D.hp) and (sef == null or not sef.gizli()):
 		# web hpBar: boş kısmı görünen can çubuğu
 		var w := roundf(maxf(14.0, minf(32.0, float(D.fw) * 0.7)))
 		var k := clampf(hp / float(D.hp), 0.0, 1.0)
@@ -189,14 +184,17 @@ func _process(dt: float) -> void:
 		remove_meta("yem")
 	if dondu > 0.0:
 		dondu -= dt
-		spr.position = Vector2(randf_range(-1.0, 1.0), 0.0) if dondu > 0.0 else Vector2.ZERO
+		spr.position = poz_yer + (Vector2(randf_range(-1.0, 1.0), 0.0) if dondu > 0.0 else Vector2.ZERO)
 		return
-	if ezil > 0.0: _esne(dt)
+	_poz(dt)
+	if sef != null: sef.poz()
 	if hp_g > hp: hp_g = maxf(hp, hp_g - float(D.hp) * 0.9 * dt)
 	if olu < 0.0 and not etkiler.is_empty(): _etki_isle(dt)
 	if yavas > 0.0: yavas -= dt
 	if olu >= 0.0:
+		if olu == 0.0: queue_redraw()   # can çubuğu, "!" ve ayaktaki gölge leşte kalmaz (belge: Ölüm pozu)
 		olu += dt
+		flash -= dt; mat.set_shader_parameter("flash", _parla())   # son vuruşun beyazı söner, leş kendi rengiyle görünür
 		if tur_k == "ys":
 			# Yıldızsız: mor ışıkla göğe çekilir gibi solar
 			modulate.a = clampf(1.0 - olu * 2.0, 0.0, 1.0)
@@ -219,6 +217,7 @@ func _process(dt: float) -> void:
 		if olu > 1.0:
 			queue_free()
 		return
+	if sef != null and sef.isle(dt): return
 	if donuk > 0.0:
 		donuk -= dt
 		flash -= dt
@@ -254,6 +253,7 @@ func _process(dt: float) -> void:
 	var tut := _tutum_var()
 	var cek := tut and _cekiniyor()
 	var saldirgan: bool = (D.temper == "saldırgan" or (D.temper == "nötr" and mad)) and not ogr and not cek and not oyun.sakin()
+	if not saldirgan and imza.is_empty(): wind = 0.0; lunge = {}
 	if D.temper == "nötr" and mad and d > 200.0:
 		mad = false
 	if tut:
@@ -329,6 +329,7 @@ func _process(dt: float) -> void:
 		_gorun(_imza_isle(dt, P))
 		return
 	if not kb.is_empty():
+		if wind > 0.0: wind = maxf(0.001, wind - dt * 0.4)   # hazırlanırken vurulursa hazırlığı geri kayarken yavaşlar, baştan başlamaz
 		_it(dt)
 	else:
 		if D.temper == "saldırgan" and mad and not boss and (d > aggro * 2.0 or P.bayildi or P.kilit) and lunge.is_empty() and wind <= 0.0:
@@ -351,7 +352,7 @@ func _process(dt: float) -> void:
 					if wind <= 0.0:
 						oyun.atis.at(self)
 						if _imza_tur() == "vurkac": imza = {tip = "geri", t = 0.35, v = -dv / d * 200.0}
-				elif imza_t <= 0.0 and _imza_basla(P, dv, d): pass
+				elif imza_t <= 0.0 and not _sira_dolu() and _imza_basla(P, dv, d): pass
 				else:
 					var rg := float(R.range)
 					if d > rg * 0.8:
@@ -359,7 +360,7 @@ func _process(dt: float) -> void:
 					elif d < rg * 0.4:
 						_git(-dv / d * float(D.spd) * 0.8, dt); moving = true
 					if d < rg and atk <= 0.0:
-						wind = 0.6
+						wind = 0.6; wind_s = 0.6
 						atk = float(R.cd)
 						renk = "n"
 						hedef = P.position + Vector2(0, -4)
@@ -378,15 +379,7 @@ func _process(dt: float) -> void:
 				elif lunge.t <= 0:
 					lunge = {}
 			elif wind > 0.0:
-				wind -= dt
-				if wind <= 0.0:
-					# atılma oyuncunun şimdi durduğu yere gider, sonra çizgisini korur
-					hedef = P.position
-					var e := hedef - position
-					var el := maxf(e.length(), 1.0)
-					var sp := minf(300.0, (el + 12.0) / 0.3)
-					lunge = {v = e / el * sp, t = 0.3, hit = false}
-					oyun.yazi(position + Vector2(0, -float(D.r) - 14.0), "!", RENK[renk] if renk != "n" else Color("#ff3b30"), 14)
+				_hazirlan(P, dv, d, dt)
 			else:
 				var cs: float = float(D.cs) if D.cs != null else float(D.spd)
 				var hn := _suru_yeri(P)
@@ -397,14 +390,17 @@ func _process(dt: float) -> void:
 				elif d > maxf(14.0, float(D.r) + 10.0):
 					_git(dv / d * cs, dt)
 					moving = true
-				if imza_t <= 0.0 and _imza_basla(P, dv, d): pass
-				elif d < float(D.reach) and atk <= 0.0:
-					wind = 0.1
+				if imza_t <= 0.0 and not _sira_dolu() and _imza_basla(P, dv, d): pass
+				elif d < float(D.reach) and atk <= 0.0 and not _sira_dolu():
+					wind_s = UYARI_IRI if (boss or has_meta("reis") or _iri()) else UYARI
+					wind = wind_s
+					hedef = P.position
 					renk = _zar()
 					atk = float(D.wind) + 0.9
 					face = 1 if dv.x > 0 else -1
 		else:
 			st = "wander"
+			wind = 0.0; lunge = {}
 			t -= dt
 			if t <= 0.0:
 				t = 1.5 + randf() * 2.5
@@ -425,11 +421,74 @@ func _it(dt: float) -> void:
 	face = f
 	if kb.t <= 0.0: kb = {}
 
-func _esne(dt: float) -> void:
+# ------------------------------------------------------------------ saldırı: önce uyarır, sonra atılır (belge Sistemler › Canavarlar nasıl savaşır, 27 Aralık 2026, Boğaç)
+const UYARI := 0.3       # sıradan canlının hazırlığı (sn)
+const UYARI_IRI := 0.5   # Reisler, boss'lar, iri türler
+const GERI := 8.0        # hazırlanırken çekildiği adım (px)
+const KILIT := 0.1       # atılmadan bu kadar önce nişanı sabitler: "!" görününce atılan takla yetişsin
+const KILIT_IRI := 0.16
+
+## hazırlık: küçük bir adım geri çekilir, sana bakar, sonra nişan aldığı yere atılır ve çizgisini korur
+func _hazirlan(P: Node2D, dv: Vector2, d: float, dt: float) -> void:
+	var a := 1.0 - clampf((wind_s - wind) / 0.18, 0.0, 1.0)
+	wind -= dt
+	var b := 1.0 - clampf((wind_s - wind) / 0.18, 0.0, 1.0)
+	if a > b: _git(-dv / d * (GERI * (a * a - b * b) / maxf(dt, 0.0001)), dt)
+	if absf(dv.x) > 3.0: face = 1 if dv.x > 0 else -1
+	if wind > (KILIT_IRI if wind_s >= UYARI_IRI else KILIT): hedef = P.position
+	if wind > 0.0: return
+	var e := hedef - position
+	var el := maxf(e.length(), 1.0)
+	lunge = {v = e / el * minf(300.0, (el + 12.0) / 0.3), t = 0.3, hit = false}
+	for i in 5: oyun.parca(position + Vector2(randf_range(-4, 4), 0), -lunge.v * randf_range(0.1, 0.25) + Vector2(0, -12), 0.3, Color("#c8b898"))
+
+## başının üstündeki işaret: [doluluk 0–1, renk, başlayalı kaç sn]; saldırmıyorsa boş. Dolduğu an atılır ya da vurur
+func isaret() -> Array:
+	if olu >= 0.0 or sersem > 0.0 or donuk > 0.0: return []
+	if sef != null and not sef.isaret().is_empty(): return sef.isaret()
+	if not imza.is_empty():
+		var s := float(imza.get("s", 0.0))
+		if s <= 0.0 or (int(imza.get("faz", 1)) != 0 and not ["pence", "gomul"].has(str(imza.tip))): return []
+		return [clampf(1.0 - float(imza.t) / s, 0.0, 1.0), str(imza.get("renk", "y")), s - float(imza.t)]
+	if wind > 0.0: return [clampf(1.0 - wind / wind_s, 0.0, 1.0), renk, wind_s - wind]
+	if not lunge.is_empty(): return [1.0, renk, wind_s]
+	return []
+
+# gövdenin duruşu: hazırlanırken çömelip başını geri çeker, atılırken uzar, başını sana çevirir, vurulunca esner
+var vur_t := 0.0         # imza hamlesinin vurduğu an: kısacık hamle karesi
+var cok := 0.0           # çömelme (0 → 1)
+var uza := 0.0           # uzama (0 → 1)
+var don := 0.0           # başını sana çeviren dönüş (radyan)
+var poz_yer := Vector2.ZERO
+
+func _poz(dt: float) -> void:
+	vur_t = maxf(0.0, vur_t - dt)
 	ezil = maxf(0.0, ezil - dt / 0.22)
 	var e := ezil * cos((1.0 - ezil) * 7.0)
-	spr.scale = Vector2(1.0 + 0.24 * e, 1.0 - 0.2 * e)
-	spr.rotation = 0.22 * e * ezil_yon
+	var haz: bool = wind > 0.0 and olu < 0.0
+	var at: bool = (not lunge.is_empty() or vur_t > 0.0) and olu < 0.0
+	cok = move_toward(cok, 1.0 if haz else 0.0, dt / (0.1 if haz else 0.05))
+	uza = move_toward(uza, 1.0 if at else 0.0, dt / (0.04 if at else 0.12))
+	var duz: bool = boss or tur_k != "" or has_meta("reis")   # önden ya da üstten çizilenler ve Reisler dönmez
+	if not duz and kb.is_empty():
+		var y := _bas_yonu()
+		if absf(y.x) > 3.0: face = 1 if y.x > 0.0 else -1
+		var h := 0.0 if y == Vector2.ZERO else clampf((y * face).angle(), -PI / 2.0, PI / 2.0)
+		don = move_toward(don, h, dt * (60.0 if not lunge.is_empty() else (14.0 if y != Vector2.ZERO else 8.0)))
+	var p := Vector2(0, -maxf(3.0, float(D.r) * 0.9))
+	poz_yer = p - p.rotated(don)
+	spr.position = poz_yer
+	spr.rotation = don + 0.22 * e * ezil_yon - (0.0 if duz else 0.22 * cok * face)
+	spr.scale = Vector2(1.0 + 0.24 * e + 0.07 * cok + 0.12 * uza, 1.0 - 0.2 * e - 0.11 * cok - 0.08 * uza)
+
+## başının bakacağı yön; saldırı menziline girince sana, atılırken gittiği yere (belge: önce başını çevirir)
+func _bas_yonu() -> Vector2:
+	if olu >= 0.0 or sersem > 0.0 or donuk > 0.0 or not imza.is_empty(): return Vector2.ZERO
+	if lunge.has("v"): return lunge.v
+	var y: Vector2 = oyun.oyuncu.position - position
+	if wind > 0.0 or not lunge.is_empty(): return y
+	if (ders or st == "chase") and D.temper != "zararsız" and D.get("ranged", null) == null and av == null and y.length() < float(D.reach) + 24.0: return y
+	return Vector2.ZERO
 
 func _parla() -> float:
 	return clampf(flash / 0.08, 0.0, 1.0) * 0.75
@@ -447,8 +506,10 @@ func _gorun(moving: bool) -> void:
 		return
 	# kare seçimi: hamlede 5, yürürken 1–4, dururken 0
 	var fr := 0
-	if wind > 0.0 or not lunge.is_empty():
+	if not lunge.is_empty() or vur_t > 0.0:
 		fr = 5
+	elif wind > 0.0:
+		fr = 0
 	elif moving:
 		var hz := 10.0 if st == "wander" else 18.0
 		fr = 1 + (int(floor(step * hz / PI)) % 4)
@@ -487,7 +548,11 @@ func _kare(_dt: float, moving: bool) -> void:
 		var ph := sin(tm * 14.0 + position.x * 0.37)
 		if olu >= 0.0:
 			fr = 6
+			if sef != null: row = 2   # tacı düşmüş leş
 			top = -fh + 4.0 - (1.0 - minf(1.0, olu / 0.4)) * 12.0
+		elif sef != null and sef.dusuk:
+			fr = 6
+			top = -fh + 4.0
 		else:
 			fr = 1 if ph > 0.45 else (3 if ph < -0.45 else 2)
 			top = -fh - (6.0 if fh > 40.0 else 8.0) + sin(tm * 3.0 + position.x * 0.1) * 2.0
@@ -516,19 +581,54 @@ func _imza_tur() -> String:
 		if IMZA[k].has(tur): return k
 	return ""
 
-## sürü: sana en yakın kurt önünden oyalar, öbürleri öndekinin karşı tarafına (46 px + gövde) dolaşır
+## sürü: sana en yakın kurt önünden oyalar, öbürleri öndekinin karşı tarafına (46 px + gövde) dolaşır; tek kurt tam arkana,
+## daha çoğu yelpaze gibi iki yana açılır (web flank: en çok 0,9 radyan). Yer, duruş sırasına göre verilir, kurtlar yer değiştirip durmaz.
 func _suru_yeri(P: Node2D) -> Vector2:
 	if not KURT.has(tur): return Vector2.INF
+	var suru := []
 	var on = null
 	var bd := 1e9
 	for c in oyun.canlilari_ver():
-		if not KURT.has(c.tur) or c.olu >= 0.0 or not (c.mad or c.st == "chase"): continue
+		if not KURT.has(c.tur) or c.olu >= 0.0 or c.has_meta("evcil") or not (c.mad or c.st == "chase"): continue
+		suru.append(c)
 		var dd: float = c.position.distance_to(P.position)
 		if dd < bd:
 			bd = dd; on = c
 	if on == null or on == self: return Vector2.INF
-	var y: Vector2 = (P.position - on.position).normalized()
-	return P.position + y * (46.0 + float(D.r))
+	var eks: float = (P.position - on.position).angle()
+	var ben := angle_difference(eks, (position - P.position).angle())
+	var n := 0
+	var sira := 0
+	for c in suru:
+		if c == on: continue
+		n += 1
+		if c != self and angle_difference(eks, (c.position - P.position).angle()) < ben: sira += 1
+	var ac := 0.0 if n < 2 else lerpf(-0.9, 0.9, float(sira) / (n - 1))
+	return P.position + Vector2.from_angle(eks + ac) * (46.0 + float(D.r))
+
+## sürü sırayla saldırır: 6. seviyeden önce aynı anda 1, sonra 2 (web packBusy); imza hamlesi de saldırıdır, geri çekilme değildir
+func _sira_dolu() -> bool:
+	var pk := int(get_meta("pk", 0))
+	if pk == 0: return false
+	var n := 0
+	for c in oyun.canlilari_ver():
+		if c != self and int(c.get_meta("pk", 0)) == pk and (c.wind > 0.0 or not c.lunge.is_empty() or str(c.imza.get("tip", "geri")) != "geri"): n += 1
+	return n >= (1 if oyun.env.sv < 6 else 2)
+
+## kovalayan canlılar birbirinin üstüne binmez: yan yana gövde genişliği, alt alta onun yarısı kadar açılırlar
+func _aralan(P: Node2D, dt: float) -> void:
+	if st != "chase" or position.distance_squared_to(P.position) > 22500.0: return
+	for c in oyun.canlilari_ver():
+		if c == self or c.st != "chase" or c.olu >= 0.0 or not c.lunge.is_empty() or not c.imza.is_empty() or c.has_meta("evcil"): continue
+		var m: float = (float(D.fw) * scale.x + float(c.D.fw) * c.scale.x) * 0.4
+		var f: Vector2 = position - c.position
+		var dv := Vector2(f.x, f.y * 2.0)
+		var d := dv.length()
+		if d >= m: continue
+		if d < 0.5: dv = Vector2.from_angle(randf() * TAU)
+		var it: Vector2 = dv.normalized() * (m - d) * 0.5 * minf(1.0, dt * 14.0)
+		var q := position + Vector2(it.x, it.y * 0.5)
+		if not oyun.engel(q, 5.0, true): position = q
 
 func _imza_basla(P: Node2D, dv: Vector2, d: float) -> bool:
 	var k := _imza_tur()
@@ -550,8 +650,11 @@ func _imza_basla(P: Node2D, dv: Vector2, d: float) -> bool:
 		"yuvarlan": imza = {tip = k, faz = 0, t = 0.4, renk = "y", y = y}
 		"kuyruk": imza = {tip = k, faz = 0, t = 0.55, renk = "y"}
 		"igne": imza = {tip = k, faz = 0, t = 0.5, renk = "r", y = y}
-	oyun.yazi(position + Vector2(0, -float(D.r) - 14.0), "!", RENK.get(imza.renk, Color.WHITE), 14)
+	imza.s = imza.t
 	return true
+
+func _yuz(y: Vector2) -> void:
+	if absf(y.x) > 0.05: face = 1 if y.x > 0.0 else -1
 
 func _vur_oyuncu(P: Node2D, m: float, rk: String, it: float = 0.0, fx = null) -> void:
 	if oyun.insa.arada(position, P.position): return
@@ -566,7 +669,8 @@ func _imza_isle(dt: float, P: Node2D) -> bool:
 	var d := maxf(1.0, dv.length())
 	var r := float(D.r)
 	var hareket := false
-	wind = 0.1 if int(I.get("faz", 1)) == 0 else 0.0
+	var f0 := int(I.get("faz", 1))
+	wind = 0.1 if f0 == 0 else 0.0
 	match str(I.tip):
 		"geri":
 			_git(I.v, dt); hareket = true
@@ -577,10 +681,12 @@ func _imza_isle(dt: float, P: Node2D) -> bool:
 				I.faz = 1; I.t = 0.25; I.v = -dv / d * 200.0
 			elif I.faz == 1:
 				_git(I.v, dt); hareket = true
+				_yuz(dv)
 				if I.t <= 0.0: imza = {}
 		"hucum":
 			if I.faz == 0:
 				_git(-I.y * 30.0, dt); hareket = true
+				_yuz(I.y)   # geri adımda sırtını dönmez
 				if randf() < dt * 20.0: oyun.parca(position + Vector2(randf_range(-4, 4), 0), Vector2(randf_range(-20, 20), -10), 0.3, Color("#b8a888"))
 				if I.t <= 0.0: I.faz = 1; I.t = 1.0; I.y = dv / d
 			else:
@@ -591,8 +697,7 @@ func _imza_isle(dt: float, P: Node2D) -> bool:
 		"pence":
 			if I.faz == 0 and I.t <= 0.0:
 				if d <= r + 34.0 and dv.normalized().dot(I.y) > 0.2: _vur_oyuncu(P, 1.0, "y")
-				I.faz = 1; I.t = 0.4
-				oyun.yazi(position + Vector2(0, -r - 14.0), "!", RENK["r"], 14)
+				I.faz = 1; I.t = 0.4; I.s = 0.4; I.renk = "r"
 			elif I.faz == 1 and I.t <= 0.0:
 				if d <= r + 34.0 and dv.normalized().dot(I.y) > 0.2: _vur_oyuncu(P, 1.4, "r")
 				imza = {}
@@ -612,7 +717,7 @@ func _imza_isle(dt: float, P: Node2D) -> bool:
 			if I.faz == 0:
 				_git(dv / d * float(D.spd) * 1.4, dt); hareket = true
 				if I.t <= 0.0 or d < 20.0:
-					I.faz = 1; I.t = 0.3; I.p = P.position
+					I.faz = 1; I.t = 0.3; I.s = 0.3; I.p = P.position
 			elif I.t <= 0.0:
 				if P.position.distance_to(I.p) <= r + 18.0: _vur_oyuncu(P, 1.5, "r")
 				modulate.a = 1.0
@@ -637,6 +742,7 @@ func _imza_isle(dt: float, P: Node2D) -> bool:
 				var tt := q.dot(I.y)
 				if tt > -4.0 and tt < r + 50.0 and absf(q.cross(I.y)) < 10.0: _vur_oyuncu(P, 1.4, "r", 0.0, D.get("fx", ["zehir", 3.0, 5.0]))
 				imza = {}
+	if (f0 == 0 and (imza.is_empty() or int(I.get("faz", 1)) != 0)) or (f0 == 1 and imza.is_empty() and ["pence", "gomul"].has(str(I.tip))): vur_t = 0.18
 	if imza.is_empty(): wind = 0.0; modulate.a = 1.0
 	queue_redraw()
 	return hareket
@@ -666,7 +772,7 @@ const AVLAR := {"Kurt": ["Tavşan", "Keklik", "Bıldırcın", "Sincap"], "Batakl
 
 ## Reisler, boss'lar, Yıldızsızlar, ders/öğretici canavarları, yan görev canavarları ve evciller bu davranışların dışında
 func _tutum_var() -> bool:
-	return not (boss or ders or ogr or tur_k == "ys" or has_meta("reis") or has_meta("ys") or has_meta("ders") or has_meta("sq") or has_meta("evcil"))
+	return not (boss or ders or ogr or tur_k == "ys" or has_meta("reis") or has_meta("ys") or has_meta("ders") or has_meta("sq") or has_meta("isg") or has_meta("evcil"))
 
 func _iri() -> bool:
 	var k := tur.to_lower()
@@ -786,6 +892,7 @@ func _etki_isle(dt: float) -> void:
 func vuruldu(dm: int, yon: Vector2) -> void:
 	if olu >= 0.0:
 		return
+	if sef != null and not sef.vurulur(): return
 	if oyun.ses != null:
 		oyun.ses.cal("hit", 0.5, randf_range(0.9, 1.1))
 		oyun.ses.canli(self, "hurt")
@@ -841,6 +948,7 @@ func vuruldu(dm: int, yon: Vector2) -> void:
 		if int(D.get("xp", 0)) > 0:
 			oyun.env.xp_ekle(int(D.xp))
 		oyun.canli_oldu(tur, self)
+	if sef != null: sef.vuruldu()
 
 ## meşalenin kendisiyle vurulan canavar tutuşur (web v228-mesale): 4 sn, Kaba meşale ~1,5 sn'de 1, Meşale saniyede 1; Golem feneri tutuşturmaz
 func mesale_yak(t: String) -> void:
@@ -854,13 +962,15 @@ func mesale_yak(t: String) -> void:
 
 ## bir canavar asla oyuncunun içinde durmaz, kendi boyu kadar dışarı itilir (web v404ara; zararsızlar, atılanlar, dersler hariç)
 var _w0 := 0.0
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
 	if wind > 0.0 and _w0 <= 0.0 and olu < 0.0 and oyun.ses != null: oyun.ses.canli(self, "atk")
 	_w0 = wind
 	_sinir()
 	if olu >= 0.0 or ders or ogr or not lunge.is_empty() or not imza.is_empty() or str(D.get("temper", "")) == "zararsız" or has_meta("evcil"): return
+	if sef != null and (sef.havada() or sersem > 0.0): return
 	var P = oyun.oyuncu
 	if P == null: return
+	_aralan(P, dt)
 	var m: float = float(D.r) * scale.x + 6.0
 	var dv: Vector2 = position - P.position
 	var d := dv.length()
@@ -871,6 +981,70 @@ func _physics_process(_dt: float) -> void:
 
 func spr_sol() -> bool:
 	return randf() < 0.5
+
+# ------------------------------------------------------------------ çizimin kapladığı kutu (belge Sistemler › Canlının her yeri sayılır)
+## silah canlının neresine değerse değsin vurur: ölçü ayağının dairesi değil, o anki resminin dolu kısmıdır (baş, boynuz, kuyruk dahil)
+static var _kutular := {}
+
+## o anki karenin dolu kısmı, resmin kendi düzleminde; her tür bir kez ölçülür, ölçülemezse boş döner
+func _kutu() -> Rect2:
+	if spr.texture == null: return Rect2()
+	var fw: int = spr.texture.get_width() / spr.hframes
+	var fh: int = spr.texture.get_height() / spr.vframes
+	if not _kutular.has(tur):
+		var L := []
+		var im: Image = spr.texture.get_image()
+		if im != null and im.is_compressed(): im.decompress()
+		for i in spr.hframes * spr.vframes:
+			L.append(Rect2() if im == null else Rect2(im.get_region(Rect2i((i % spr.hframes) * fw, (i / spr.hframes) * fh, fw, fh)).get_used_rect()))
+		_kutular[tur] = L
+	var k: Rect2 = _kutular[tur][spr.frame]
+	if k.size.x <= 0.0: return k
+	if spr.flip_h: k.position.x = fw - k.end.x
+	k.position += spr.offset
+	return k
+
+## p noktasına çizimin en yakın yeri
+func en_yakin(p: Vector2) -> Vector2:
+	var k := _kutu()
+	if k.size.x <= 0.0:
+		var m := position + Vector2(0, -minf(8.0, float(D.r)))
+		return m + (p - m).limit_length(float(D.r) * scale.x)
+	var T := transform * spr.transform
+	return T * (T.affine_inverse() * p).clamp(k.position, k.end)
+
+## çizimin ortası
+func govde() -> Vector2:
+	var k := _kutu()
+	if k.size.x <= 0.0: return position + Vector2(0, -minf(8.0, float(D.r)))
+	return transform * spr.transform * k.get_center()
+
+## C'den f yönüne açılan yay (iki yanına `yarim` radyan, `R` menzil) çizimin herhangi bir yerine değiyor mu (web v4.04)
+func yay_deger(C: Vector2, f: Vector2, yarim: float, R: float) -> bool:
+	var e := en_yakin(C) - C
+	if e.length() > R: return false
+	if absf(f.angle_to(e)) <= yarim: return true
+	var k := _kutu()
+	if k.size.x <= 0.0: return false
+	k = k.grow(2.0)
+	var T := (transform * spr.transform).affine_inverse()
+	var c := T * C
+	for i in 19:
+		var u := T.basis_xform(f.rotated(lerpf(-yarim, yarim, i / 18.0)))
+		var rr := 4.0
+		while rr <= R:
+			if k.has_point(c + u * rr): return true
+			rr += 3.0
+	return false
+
+## C'den f yönüne `L` boyunda, iki yanına `en` kalınlığında çizgi değiyor mu
+func cizgi_deger(C: Vector2, f: Vector2, en: float, L: float) -> bool:
+	var rr := 0.0
+	while rr <= L:
+		var p := C + f * rr
+		if en_yakin(p).distance_to(p) <= en: return true
+		rr += 4.0
+	return false
 
 ## her canlı kendi biyomunda kalır (web v283): ilk durduğu biyom; sınırı geçecek adım geri alınır, kovalama sınırda biter.
 ## Mağarada, arenada, derslerde, Yıldızsızlarda ve evcillerde yok.

@@ -184,7 +184,7 @@ func _process(_dt: float) -> void:
 			h.offset_bottom = alt
 	sag.visible = not oyun.basta and not ort
 	var sade: bool = oyun.ogr.sade()     # hikâye yolunda can, açlık, yetenek yok: saat, kart ve Kitap kalır
-	kare.visible = not oyun.basta and not sade
+	kare.visible = not oyun.basta and not sade and not (oyun.ev != null and oyun.ev.acik and oyun.ev.duzen)     # Döşe kipinde oda bütün ekranı kullanır
 	for c in [oyun.can_cubugu, oyun.enerji_cubugu, oyun.env.tok_cubuk, oyun.env.vio_yazi.get_parent()]: c.visible = not sade
 	sag.reset_size()
 	var w := 0.0

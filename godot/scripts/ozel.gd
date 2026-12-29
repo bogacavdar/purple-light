@@ -102,10 +102,19 @@ const M := {
 		"dash": {n = "Kayarak atış", ammo = 3, a = [[0.9, -0.2, 0.0], [0.9, 0.0, 0.0], [0.9, 0.2, 0.0]]},
 		"cdc": {n = "Şarjör boşaltma", ammo = 5, a = [[0.9, 0.0, 0.0], [0.9, 0.05, 0.08], [0.9, -0.05, 0.16], [0.9, 0.03, 0.24], [0.9, -0.03, 0.32]]}}}
 
+var isr: Node2D          # saldırı işaretleri: gece ve mağara karanlığından etkilenmeyen katta
+
 func kur(o) -> void:
 	oyun = o
 	P = o.oyuncu
 	z_index = 5
+	var kat := CanvasLayer.new()
+	kat.layer = 0
+	kat.follow_viewport_enabled = true
+	add_child(kat)
+	isr = Node2D.new()
+	kat.add_child(isr)
+	isr.draw.connect(_isaretler)
 
 static func simdi() -> float:
 	return Time.get_ticks_msec() / 1000.0
@@ -138,6 +147,7 @@ func acik(tur: String) -> bool:
 
 ## vuruş tuşuna basıldı (web pointerdown / Q)
 func bas(d: Vector2) -> void:
+	if oyun.isler != null and oyun.isler.vurus(d): return      # görevde vurmak gereken yer (M4)
 	var t := simdi()
 	var takla: bool = P.atilma > 0.0
 	var sonra := t - takla_bit
@@ -218,30 +228,48 @@ func _process(dt: float) -> void:
 			var a := i / 14.0 * TAU
 			oyun.parca(P.position + Vector2(cos(a) * 12.0, -6.0 + sin(a) * 9.0), Vector2(cos(a) * 20.0, sin(a) * 14.0), 0.35, Color("#ffe7a0"))
 	queue_redraw()
+	isr.queue_redraw()
 
-func _draw() -> void:
+func _isaretler() -> void:
 	# arkadan uyarı: arkanda ya da ekran dışında saldırıya hazırlanan canlının yönünde küçük, yanıp sönen ok (rengi saldırının rengi)
 	var C0: Vector2 = P.position + Vector2(0, -6)
-	if int(simdi() * 6.0) % 2 == 0:
-		for c in oyun.canlilari_ver():
-			if c.olu >= 0.0: continue
-			var haz: bool = c.wind > 0.0 or (not c.imza.is_empty() and int(c.imza.get("faz", 1)) == 0)
-			if not haz: continue
-			var q: Vector2 = c.position - P.position
-			if q.length() > 420.0: continue
-			if q.normalized().dot(P.bakis.normalized()) > -0.2 and q.length() < 300.0: continue
-			var rk: String = str(c.imza.get("renk", c.renk)) if not c.imza.is_empty() else str(c.renk)
-			var col: Color = Color("#ffffff") if rk == "n" else (Color("#ffd028") if rk == "y" else Color("#ff3a2a"))
-			var y := q.normalized()
-			var u := C0 + y * 18.0
-			var n := Vector2(-y.y, y.x)
-			draw_colored_polygon(PackedVector2Array([u + y * 6.0, u - y * 2.0 + n * 4.0, u - y * 2.0 - n * 4.0]), col)
+	for c in oyun.canlilari_ver():
+		var I: Array = c.isaret()
+		if I.is_empty(): continue
+		var q: Vector2 = c.position - P.position
+		if q.length() > 420.0: continue
+		var col: Color = c.RENK[I[1]]
+		_isaret(c, float(I[0]), col, 2 if I[1] == "r" else 1, float(I[2]))
+		if q.normalized().dot(P.bakis.normalized()) > -0.2 and q.length() < 300.0: continue
+		if float(I[0]) < 1.0 and int(float(I[2]) * 6.0) % 2 == 1: continue
+		var y := q.normalized()
+		var u := C0 + y * 18.0
+		var n := Vector2(-y.y, y.x)
+		isr.draw_colored_polygon(PackedVector2Array([u + y * 6.0, u - y * 2.0 + n * 4.0, u - y * 2.0 - n * 4.0]), col)
+
+func _draw() -> void:
 	# basılı tutarken halka dolar
 	if tut != null and acik("charged"):
 		var k := clampf((simdi() - tut.t0 - HOLD0) / FULL, 0.0, 1.0)
 		if k > 0.0:
 			var c: Vector2 = P.position + Vector2(0, -6)
 			draw_arc(c, 13.0, -PI / 2, -PI / 2 + TAU * k, 24, Color("#ffe7a0") if k >= 1.0 else Color(1, 0.9, 0.6, 0.7), 2.0)
+
+## saldırı işareti: can çubuğunun üstünde büyük "!" (kırmızıda "!!"), belirirken büyüyüp oturur, alttan yukarı dolar; dolduğu an canavar atılır
+func _isaret(c, k: float, col: Color, kac: int, gecen: float) -> void:
+	var b := 1.0 + 0.8 * pow(1.0 - clampf(gecen / 0.1, 0.0, 1.0), 2.0)
+	var s := clampf(c.scale.x, 1.0, 1.4) * b
+	isr.draw_set_transform(c.position + Vector2(0, (-float(c.D.top) - 7.0) * c.scale.y) if c.sef == null else c.sef.isaret_yer(), 0.0, Vector2(s, s))
+	for i in kac:
+		var x := -2.0 if kac == 1 else (-6.0 if i == 0 else 2.0)
+		# üstü geniş, altı dar gövde ve nokta
+		var G := [Rect2(x, -16.0, 4.0, 7.0), Rect2(x + 1.0, -9.0, 2.0, 3.0), Rect2(x, -4.0, 4.0, 3.0)]
+		for g: Rect2 in G: isr.draw_rect(g.grow(1.0), Color("#11170f"))
+		for g: Rect2 in G:
+			isr.draw_rect(g, col.darkened(0.62))
+			var u := maxf(g.position.y, -1.0 - 15.0 * k)
+			if u < g.end.y: isr.draw_rect(Rect2(g.position.x, u, g.size.x, g.end.y - u), col)
+	isr.draw_set_transform(Vector2.ZERO)
 
 # ------------------------------------------------------------------ hamleyi oynat
 func hamle(tur: String, d: Vector2) -> float:
@@ -304,24 +332,26 @@ func _alan(g: String, v: Array, yon: Vector2, once: Dictionary) -> void:
 	var dm := maxi(1, int(round(_taban() * m)))
 	var vurulan := []
 	for a in oyun.canlilari_ver():
-		if a.olu >= 0.0 or once.has(a): continue
+		if a.olu >= 0.0 or once.has(a) or P.duvarda(a): continue
 		var r: float = float(a.D.r) * (a.scale.x if a.scale.x > 0 else 1.0)
 		var q: Vector2 = a.position + Vector2(0, -6) - C
 		var dist := q.length()
 		var ok := false
 		match sekil:
+			# ayak dairesi ya da çizimin herhangi bir yeri: mızrağın ucu atın başına değerse vurur (belge, 9 Kasım 2026, Boğaç)
 			"arc", "patlat":
 				var R := reach + float(v[2])
-				ok = dist <= R + r + 3.0 and (dist < r + 6.0 or absf(yon.angle_to(q)) <= float(v[1]))
+				ok = (dist <= R + r + 3.0 and (dist < r + 6.0 or absf(yon.angle_to(q)) <= float(v[1]))) or a.yay_deger(C, yon, float(v[1]), R)
 			"circ":
-				ok = dist <= (float(v[1]) if float(v[1]) > 0.0 else reach + float(v[2])) + r
+				var R := float(v[1]) if float(v[1]) > 0.0 else reach + float(v[2])
+				ok = dist <= R + r or a.en_yakin(C).distance_to(C) <= R
 			"line":
 				var L := reach + float(v[2])
 				var tt := q.dot(yon)
-				ok = tt >= -r and tt <= L + r and absf(q.cross(yon)) <= float(v[1]) + r
+				ok = (tt >= -r and tt <= L + r and absf(q.cross(yon)) <= float(v[1]) + r) or a.cizgi_deger(C, yon, float(v[1]), L)
 			"krater":
 				var mrk: Vector2 = C + yon * float(v[2])
-				ok = (a.position + Vector2(0, -6)).distance_to(mrk) <= float(v[1]) + r
+				ok = (a.position + Vector2(0, -6)).distance_to(mrk) <= float(v[1]) + r or a.en_yakin(mrk).distance_to(mrk) <= float(v[1])
 			"yakin":
 				ok = dist <= float(v[1]) + r and vurulan.is_empty()
 		if not ok: continue

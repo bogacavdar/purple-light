@@ -59,12 +59,22 @@ var gizli := {}           # düğüm → [görünecek mi, saydamlık]
 var gizle := false
 var acilma := -1.0        # 0…1 açılış; -1 bekliyor
 var bekleme := 0.0
+var sus_t := 0.0          # anıdan dönünce ekran bu kadar boş kalır (ani.gd)
+
+func sus(sn: float) -> void:
+	if gizle: return
+	gizle = true; acilma = -1.0; sus_t = sn
+	process_priority = 100
+	_gostergeler(0.0)
 
 func _gostergeler(dt: float) -> void:
 	if not gizle: return
 	if not acik and acilma < 0.0:
 		bekleme += dt
-		if (oyun.oyuncu.yuruyor and not oyun.konusma.visible) or bekleme > 5.0: acilma = 0.0
+		if sus_t > 0.0:
+			sus_t -= dt
+			if sus_t <= 0.0 or oyun.ani._tehlike(): sus_t = 0.0; acilma = 0.0
+		elif (oyun.oyuncu.yuruyor and not oyun.konusma.visible) or bekleme > 5.0: acilma = 0.0
 	for c in oyun.hud.get_children():
 		if not c is CanvasItem or c in [self, oyun.cine, oyun.konusma, oyun.kayit, oyun.sahne, oyun.balon_yazi]: continue
 		if acilma < 0.0:
@@ -83,7 +93,7 @@ func _gostergeler(dt: float) -> void:
 
 func basla() -> void:
 	acik = true
-	gizle = true; acilma = -1.0; bekleme = 0.0
+	gizle = true; acilma = -1.0; bekleme = 0.0; sus_t = 0.0
 	process_priority = 100      # göstergeler kendi işini bitirdikten sonra
 	_gostergeler(0.0)
 	kart.visible = true

@@ -2,7 +2,7 @@
 ## Bütün sayılar ve resimler web oyunundan otomatik dökülür (godot/tools/disa_aktar.js → data/*.json, art/*.png).
 extends Node2D
 
-const SURUM := "Godot · 5.58"
+const SURUM := "Godot · 5.59"
 
 var harita: Dictionary
 var ada := 1               # 1 = Yıldızsız Ada, 2 = ACT 2'nin adası (yonca ada); bir anda bellekte tek ada (web ISLE)
@@ -84,6 +84,7 @@ var yapi                    # kurulan yapılar ve evler (yapi.gd)
 var sinan                   # Usta Sinan'ın sipariş pencereleri (sinan.gd)
 var atolye                  # Atölye penceresi ve üretimi (atolye.gd)
 var yan                     # yan görevler (yan.gd)
+var isler                   # ana görevlerin elle yapılan işleri (isler.gd)
 var iz                      # eşinden kalan izler (iz.gd)
 var gecit                   # Doğu geçidi ve sıradağ (gecit.gd)
 var zemin                   # zemin.gd: karo haritasını ekran kartında çizer
@@ -333,6 +334,9 @@ func _ready() -> void:
 	yan = preload("res://scripts/yan.gd").new()
 	add_child(yan)
 	yan.kur(self)
+	isler = preload("res://scripts/isler.gd").new()
+	add_child(isler)
+	isler.kur(self)
 	ev = preload("res://scripts/ev_ici.gd").new()
 	add_child(ev)
 	move_child(ev, hud.get_index())
@@ -458,6 +462,7 @@ func _ready() -> void:
 		if q.contains("devtest"): _dev_test.call_deferred()
 		if q.contains("rozettest"): _rozet_test.call_deferred()
 		if q.contains("istemtest"): _istem_test.call_deferred()
+		if q.contains("istest="): isler.onizle.call_deferred(q)
 		if q.contains("tiklatest"): _tikla_test.call_deferred()
 		if q.contains("kurt"):
 			_canli_koy_yakin("Kurt", 6.0)
@@ -1050,14 +1055,18 @@ func _akis_test() -> void:
 	var G = gorev
 	var zorla := {}      # zorla sağlanan dünya koşulları: tür → sayı
 	var adim := 0
+	var adim0 := 0
 	var takildi := {}
-	for tur in 400:
+	for tur in 600:
 		var secilen = null
 		for q in G.PRI:
 			if G.bitti(q.id) or q.has("filler") or G.sonraki(q.g) != q: continue
 			if takildi.has(q.id): continue
 			secilen = q; break
-		if secilen == null: break
+		if secilen == null:
+			if takildi.is_empty() or adim == adim0: break
+			adim0 = adim; takildi = {}      # başka birinin görevini bekleyenler: ilerleme oldukça yeniden bakılır
+			continue
 		var q: Dictionary = secilen
 		# koşulları sağla
 		for r in q.r:
@@ -1080,6 +1089,12 @@ func _akis_test() -> void:
 						if env.adet(n) > 0: env.dayan[n] = 1; break
 				"ekin": ciftlik.st = "home"
 				"nuri": poyraz.ph = maxi(poyraz.ph, 1)
+				"sea":      # bölgenin seviyesi ve oltası; tekneyi G4 onarır
+					var z: Dictionary = poyraz.ZONES[int(r[1]) - 1]
+					while env.sv < int(z.lv): env.xp_ekle(200)
+					if env.adet(str(z.rod)) == 0: env.ekle(str(z.rod))
+					await get_tree().create_timer(0.3).timeout
+				"q": pass      # başka bir görev: sırası gelince biter
 				_: zorla[k] = int(zorla.get(k, 0)) + 1
 		var kalan := []
 		for r in q.r: if not G.kosul(r): kalan.append(r)
@@ -1118,6 +1133,7 @@ func _akis_test() -> void:
 				"rock": gecit.acik = true
 				"ship": kuzen.tanis["gemi"] = true
 				"gun": zaman.gun += 1
+				"is": isler.hizli()
 				"wear":
 					env.ekle(str(pp[1])); kusam["govde"] = str(pp[1])
 				"sq":
@@ -1126,10 +1142,26 @@ func _akis_test() -> void:
 				"bridge": kopru.ana().fixed = true
 				"place", "house", "bed":
 					var nn := str(pp[1]) if t == "place" else "Taş ev"
-					yapi.kurulu.append({n = nn, p = oyuncu.position, yatak = (true if t == "bed" else null)})
+					oyuncu.position = Vector2(5400, 1720)
+					if insa.V.parca.has(nn):      # çit, duvar, yol: yapı kipinin parçaları
+						env.ekle(nn)
+						var c0: Vector2i = insa.karo(oyuncu.position)
+						for i in 100:
+							if insa.var_mi(nn): break
+							insa.koy(c0 + Vector2i(i % 10 - 5, i / 10 - 5), nn, true)
+					else: yapi.kurulu.append({n = nn, tx = int(oyuncu.position.x / T) + 2 + 5 * (yapi.kurulu.size() % 8), ty = int(oyuncu.position.y / T) + 4, rot = 0, yatak = ("Hasır yatak" if t == "bed" else null)})
 				"tame": evcil.PT.ever[str(pp[1])] = true
-				"fidan": zorla["fidan"] = int(zorla.get("fidan", 0)) + 1
-				"clues": zorla["clues"] = int(zorla.get("clues", 0)) + 1
+				"fidan":      # Ekin'in adasında dikilir, üç gün beklenir
+					if env.adet("Elma fidanı") == 0: env.ekle("Elma fidanı")
+					oyuncu.position = ciftlik.fidan_yeri(0)
+					if not ciftlik.etkiles(): print("AKIS fidan dikilemedi")
+					zaman.gun += 3
+					await get_tree().create_timer(0.3).timeout
+				"clues":      # izlerin yanına gidilip F ile okunur
+					for c in iz.V:
+						oyuncu.position = Vector2(c.x, c.y + 8)
+						if not iz.f(): print("AKIS iz okunamadı ", c.id)
+						konusma.visible = false
 				_: zorla[t] = int(zorla.get(t, 0)) + 1
 		if not G.tamam():
 			var eks := []
@@ -1657,6 +1689,37 @@ func _sorgu() -> String:
 	if not Girdi.deneme(): return ""      # yayın sürümünde adres ve komut satırı denemeleri yok
 	return str(JavaScriptBridge.eval("location.search")) if OS.has_feature("web") else " ".join(OS.get_cmdline_user_args())
 
+func _sef_bak(q: String) -> void:
+	env.sv = 10; oyuncu.kilit = false
+	for k in ["P0", "K1", "S1"]: yetenekler[k] = true
+	var s := RegEx.create_from_string("silah=([^&]+)").search(q)
+	var ad := s.get_string(1).uri_decode() if s != null else "Çakmaktaşı kılıç"
+	env.ekle(ad, 1); kusam["silah"] = ad
+	mesale.yanma["Kaba meşale"] = 5000.0
+	oyuncu.position = magara.kaya.position + Vector2(-34, 74)
+	oyuncu.dokunulmaz = -1.0
+	magara._boss_cagir()
+	for c in canlilari_ver():
+		if not c.cvb: continue
+		if q.contains("evre2"): c.hp = float(c.D.hp) * 0.5
+		if q.contains("faz=bitis"):
+			while c.sef.faz != "": await get_tree().process_frame
+			Engine.time_scale = 0.35
+			c.hp = 1.0; c.vuruldu(18, Vector2.RIGHT)
+			return
+		for f in ["nefes", "yuksel", "yanki"]:      # tek hamleye bakmak için: faz=…, ağır çekimde, art arda
+			if not q.contains("faz=" + f): continue
+			oyuncu.dokunulmaz = 1e6
+			while c.sef.faz != "": await get_tree().process_frame
+			Engine.time_scale = 0.35
+			while is_instance_valid(c):
+				if c.sef.faz == "" and c.sersem <= 0.0:
+					if f == "yuksel": c.sef._faz("yuksel")
+					else:
+						c.sef.sonra = "yanki" if f == "yanki" else ""
+						c.sef._nefes(0.8)
+				await get_tree().process_frame
+
 func _dovus_bak(q: String, adlar: PackedStringArray) -> void:
 	var sl := RegEx.create_from_string("silah=([^&]+)").search(q)
 	if sl != null:
@@ -1691,7 +1754,9 @@ func _yol_test(q: String) -> void:
 	if q.contains("yukle"):      # her adımda kaydedilmiş oyun açılınca hangi adımda, nerede başlıyor
 		for i in y.S.size():
 			ani.mems = {}
-			var d := {hikaye = i}
+			y.adim = i
+			for a in ani._a1().slice(0, y._ani_sirasi()): ani.mems[a.n] = true
+			var d := {hikaye = str(y.S[i].ad)}
 			oyuncu.kilit = false; y.sefer = -1.0; y.otur.visible = false; hud.visible = true
 			y.yukle(d)
 			await get_tree().create_timer(0.05).timeout
@@ -1713,6 +1778,9 @@ func _yol_test(q: String) -> void:
 		if sm != null: zaman.dk = float(sm.get_string(1)); y.saat = zaman.dk
 		var gm := RegEx.create_from_string("magara=(\\d)").search(q)
 		if gm != null: magara.cur = magara.MAGS[int(gm.get_string(1))]; magara._yukle(magara.M.ad, "", magara._gir)
+		if gm != null and q.contains("sef"):      # doğrudan boss dövüşü: sef, silah=ad, evre2 (canı yarıda başlar)
+			while not magara.icinde: await get_tree().process_frame
+			await _sef_bak(q)
 		for ym in RegEx.create_from_string("yer=(\\d+),(\\d+)").search_all(q):      # birden çok yer verilirse 10 saniyede bir sıradakine geçer
 			oyuncu.position = y._bos(Vector2(float(ym.get_string(1)), float(ym.get_string(2))))
 			await get_tree().create_timer(10.0).timeout
@@ -1753,7 +1821,7 @@ func _yol_test(q: String) -> void:
 			continue
 		if y.otur.visible: y._oturdu()
 		if y.sefer >= 0.0: y.sefer = maxf(y.sefer, 0.9)
-		var S: Dictionary = y.S[mini(y.adim, y.S.size() - 1)]
+		var S: Dictionary = y._su_an() if y.acik() else y.S[-1]
 		if S.t == "topla":
 			var h: Vector2 = y.hedef()
 			if h == Vector2.INF:
@@ -1762,7 +1830,8 @@ func _yol_test(q: String) -> void:
 			oyuncu.position = h + Vector2(0, 6)
 			toplama.f_bas()
 			await get_tree().create_timer(0.3).timeout
-			while not toplama.is_.is_empty(): await get_tree().process_frame
+			while not toplama.is_.is_empty() and not ani.tam.acik: await get_tree().process_frame
+			if ani.tam.acik: continue
 			for d in toplama.dusenler.duplicate(): oyuncu.position = d.hedef; await get_tree().create_timer(0.4).timeout
 		elif S.t in ["iz", "binis", "konus", "zar", "git"]:
 			var h2: Vector2 = y.hedef()
@@ -2329,7 +2398,7 @@ func _alm_test(q: String) -> void:
 	gorev.biyomlar[1] = true
 	reis.bd["Tavşan"] = true
 	await get_tree().create_timer(0.5).timeout
-	print("ALM av sonrası yeni ", almanak.yeni_sayisi(), " ilk_goster ", almanak.ilk_goster, " kuyruk ", almanak.siz_kuyruk.size())
+	print("ALM av sonrası yeni ", almanak.yeni_sayisi(), " ilk_goster ", almanak.ilk_goster, " kuyruk ", duyuru.kuyruk.size())
 	await get_tree().create_timer(2.0).timeout
 	almanak.ac()
 	print("ALM açık sayfa ", almanak.sayfa, " kart ", almanak.izgara.get_child_count(), " sol ", almanak.sol.get_child_count())
@@ -2676,6 +2745,29 @@ func _ani_test(q: String) -> void:
 		konusma._cik(); await get_tree().create_timer(0.2).timeout
 	ad_sevgili = "Elif"; ad_kahraman = "Can"
 	var x0: int = env.xp if "xp" in env else 0
+	if q.contains("gelis"):      # ACT 1 boyunca anılar ne zaman geliyor: görevler sırayla biter, seviye eşit artar, her görev 25 dakika sürer
+		kayit.ana_gizle(); ogr.tz = 0; hud.visible = true
+		await get_tree().create_timer(1.0).timeout
+		print("GELIS basta ", basta, " konusma ", konusma.visible, " cine ", cine.acik, " uyanis ", uyanis.acik, " duraklı ", get_tree().paused, " ev ", ev.acik, " sahne ", sahne.acik)
+		var son := 0.0
+		var n := 0
+		for i in ani.ZINCIR.size():
+			gorev.bitenler.append(ani.ZINCIR[i])
+			env.sv = 1 + int(35.0 * (i + 1) / ani.ZINCIR.size())
+			for sn in 1500:
+				son += 1.0
+				ani._gez()
+				if not ani.kuyruk.is_empty():
+					ani.kuyruk.clear(); n += 1
+					print("GELIS %d. anı, %d. görevden sonra (%s), %d dk, sv %d, %s" % [n, i + 1, ani.ZINCIR[i], int(son / 60), env.sv, ani.tur.values()[-1]])
+		print("GELIS toplam ", n, " kalan ", ani.sonraki_a1() != null, " bos ", ani._bos(), " tus ", tus_kapali(), " tehlike ", ani._tehlike())
+		ani.mems.erase("Yüzme dersi")
+		ani.teklif_once(func(): print("GELIS söz bitti ", ani.mems.size()); get_tree().quit())
+		while true:
+			await get_tree().create_timer(0.3).timeout
+			if ani.tam.acik:
+				if ani.cur != null: print("GELIS oynuyor ", ani.A[ani.cur.i].n)
+				ani.tam.t = 9.0; ani.tam._ileri()
 	ani.getir(ani.sonraki_a1(), "quest")
 	await get_tree().create_timer(1.5).timeout
 	print("ANI açık ", ani.visible, " ", ani.ad_yazi.text, " | ", ani.metin.text.substr(0, 60), " | ", ani.dugme.text)
@@ -2831,6 +2923,7 @@ func canli_oldu(k: String, c = null) -> void:
 		ys.oldu(c)
 		return
 	if yan != null and yan.oldu(c): return
+	if isler != null and isler.oldu(c): return
 	if reis != null: reis.oldu(k, c)
 	if c != null and c.ogr: ogr.yengec_oldu()
 	if gorev: gorev.av(k)
@@ -3003,9 +3096,9 @@ var yardim_yazi: Label
 func yardim_guncelle() -> void:
 	if yardim_yazi == null: return
 	var t := func(a): return Ayarlar.tus_adi(a).split(", ")[0]
-	yardim_yazi.text = "%s%s%s%s / oklar: yürü · %s: koş · %s ya da sol tık: vur · %s: atıl · Sağ tık ya da %s: savuştur (basılı: gard) · %s: topla · %s: ye · %s: çanta · %s: el yapımı · %s: tarif kitabı · %s: yetenekler · 1–5: kemer · G: görevler · %s: karakter · %s: inşa · %s: bin · %s: köpekler · %s: harita · %s: işaret · %s: almanak · %s: ayarlar\nKol: sol çubuk yürü · L3 koş · X ya da RT vur · B atıl · LT savuştur · A topla · LB ye · Y kemer · Back çanta · Start el yapımı" % [
+	yardim_yazi.text = "%s%s%s%s / oklar: yürü · %s: koş · %s ya da sol tık: vur · %s: atıl · Sağ tık ya da %s: savuştur (basılı: gard) · %s: topla · %s: ye · %s: çanta · %s: el yapımı · %s: tarif kitabı · %s: yetenekler · %s: kemer · G: görevler · %s: karakter · %s: inşa · %s: bin · %s: köpekler · %s: harita · %s: işaret · %s: almanak · %s: ayarlar\nKol: sol çubuk yürü · L3 koş · X ya da RT vur · B atıl · LT savuştur · A topla · LB ye · Y kemer · Back çanta · Start el yapımı" % [
 		t.call("yukari"), t.call("sol"), t.call("asagi"), t.call("sag"), t.call("kos"), t.call("vur"), t.call("atil"), t.call("savus"), t.call("topla"), t.call("ye"), t.call("canta"),
-		t.call("el_yapimi"), t.call("kitap"), t.call("yetenek"), t.call("karakter"), t.call("insa"), t.call("bin"), t.call("kopek"), t.call("harita"), t.call("isaret"), t.call("almanak"), t.call("ayarlar")]
+		t.call("el_yapimi"), t.call("kitap"), t.call("yetenek"), env.kemer_tuslari() if env != null else "1–5", t.call("karakter"), t.call("insa"), t.call("bin"), t.call("kopek"), t.call("harita"), t.call("isaret"), t.call("almanak"), t.call("ayarlar")]
 
 func _hud() -> void:
 	hud = CanvasLayer.new()
@@ -3564,8 +3657,8 @@ func _konus(n) -> void:
 			konusma.ac(K.ad, por, "Hoş geldin! Silah, zırh, takı ve aletler dışında her şeyi alırım; eline geçmiş doğal malzemeleri ve tarifini bildiğin eşyaları da satarım.", [{t = "Pazara bak", pri = true, f = func(): pazar.ac()}, {t = "Sonra", kapat = true}])
 		"alp":
 			_konus_alp(K, por)
-		_:
-			konusma.ac(K.ad, por, SELAM.get(K.k, "Merhaba!"))
+		_:      # Kemal: veda seçeneği olmadan hikâye seçeneği eklenmez (hikaye.gd ekle)
+			konusma.ac(K.ad, por, SELAM.get(K.k, "Merhaba!"), [{t = "Hoşça kal", kapat = true}])
 
 ## bileme (belge Aletler › dayanıklılık): Dursun körelmiş aletleri yeniler; her biri değerinin onda biri (web GT.sharp ≈ satış değeri × 2,2 / 10)
 func bileme() -> Dictionary:
@@ -3651,7 +3744,7 @@ func _physics_process(dt: float) -> void:
 	_dogur(dt)
 	if balon_t > 0.0:
 		balon_t -= dt
-		var s: Vector2 = get_viewport().get_canvas_transform() * (oyuncu.position + Vector2(0, -40))
+		var s: Vector2 = ev.bas_ustu() if ev != null and ev.acik else get_viewport().get_canvas_transform() * (oyuncu.position + Vector2(0, -40))
 		balon_yazi.position = s - Vector2(balon_yazi.size.x / 2.0, balon_yazi.size.y)
 		if balon_t <= 0.0: balon_yazi.visible = false
 	# çantanın üstüne yürüyünce her şey geri gelir
@@ -3685,6 +3778,7 @@ func bayil(sebep: String) -> void:
 	oyuncu.rotation = PI / 2
 	var gece := sebep == "gece"
 	var kayip := 0.0 if zaman.ilk_gece() else (0.1 if env.adet("Deri çanta") > 0 else (0.15 if env.adet("Kenevir torba") > 0 else 0.2))   # Deri çanta %10, Kenevir torba %15
+	var torba := "Deri çantan" if env.adet("Deri çanta") > 0 else ("Kenevir torban" if env.adet("Kenevir torba") > 0 else "")
 	var yer: Vector2 = oyuncu.position
 	if magara.icinde: yer = Vector2(magara.M.kapi.x, float(magara.M.kapi.y) + 30.0)
 	var m := {p = yer, inv = {}, vio = 0}
@@ -3727,7 +3821,9 @@ func bayil(sebep: String) -> void:
 		ne = "Kıyıda baygın yatıyordun evlat, dalgalar seni yine bana getirdi."
 	if cantali:
 		ne += " Çantan ve Vio'ların [b]düştüğün yerde[/b] kaldı; git, kalanını geri al."
-		if gitti > 0 or lv > 0: ne += " Bir kısmı çoktan gitmiş (%%20%s)." % ((", %d Vio" % lv) if lv > 0 else "")
+		if gitti > 0 or lv > 0:
+			var pay := "%%%d%s" % [roundi(kayip * 100.0), (", %d Vio" % lv) if lv > 0 else ""]
+			ne += (" %s sağlam çıkmış, az şey gitmiş (%s)." % [torba, pay]) if torba != "" else (" Bir kısmı çoktan gitmiş (%s)." % pay)
 	if kayip == 0.0: ne += " Neyse ki çantana kimse dokunmamış; ama bir dahaki gece bu kadar şanslı olmayabilirsin."
 	var K: Dictionary = toplama_veri.kisiler[0]
 	konusma.ac(K.ad, load(K.portre), ne, [{t = ("Öğrendim, öğrendim…" if gece and not ilk_gece_bayilma else ("Gidip alacağım" if cantali else "Anladım")), pri = true, kapat = true}])
@@ -3751,13 +3847,13 @@ func _durum_al() -> Dictionary:
 	for m in mezarlar: mz.append({x = m.p.x, y = m.p.y, inv = m.inv, vio = m.vio})
 	return {
 		oyuncu = {x = p.x, y = p.y, hp = oyuncu.hp},
-		env = {inv = env.inv, kemer = env.kemer, el = env.el, tokluk = env.tokluk, dayan = env.dayan, gorulen = env.gorulen.keys(), vio = env.vio, xp = env.xp, sv = env.sv},
+		env = {inv = env.inv, kemer = env.kemer, el = env.el, tokluk = env.tokluk, dayan = env.dayan, gorulen = env.gorulen.keys(), vio = env.vio, xp = env.xp, sv = env.sv, aclik_dedi = env.aclik_dedi},
 		tarifler = el_yapimi.bilinen.keys(), verilen = el_yapimi.verilen.keys(), ogretici = ogr.kayit(),
 		gorev = {aktif = ak, b = G.b, bitenler = G.bitenler, kills = G.kills, qc = G.qc, biyomlar = G.biyomlar.keys(), dovulen = G.dovulen.keys(), dersler = G.gorulen_dersler},
 		mesale = {ts = mesale.ts, yaniyor = mesale.yaniyor, yanma = mesale.yanma},
 		magara = magara.kayit(), magaralar = magara.kayit2(),
 		zaman_oyun = {dk = zaman.dk, gun = zaman.gun, mesale_verildi = zaman.mesale_verildi, ilk_bayilma = ilk_gece_bayilma},
-		yetenekler = ders.kayit_yetenek(), dl_agac = dl_agac, kuzen = kuzen.tanis.keys(), kusam = kusam, puan = puan, puan_ders = puan_ders, yapi = yapi.kayit(), insa = insa.kayit(), evcil = evcil.kayit(), kopru = kopru.kayit(), gecit = gecit.kayit(), kesif = harita_k.kayit(), buyu = buyu.kayit(), ys = ys.kayit(), alm = almanak.kayit(), bsr = basarim.kayit(), kdef = kesif.kayit(), gizli = gizli.kayit(), ist = ist.kayit(), hava = hava.kayit(), usume = soguk.kayit(), yemek = yemek.kayit(), kamp = kamp.kayit(), sise = sise.kayit(), v330dev = yazilimci.kayit(), dlog = kopek.kayit(), v322 = kademe_k.kayit(), halat = halat.kayit(), tlsm = tilsimlar.keys(), isr = isaret.kayit(), ani = ani.kayit(), reis = reis.kayit(), dovus = dovus.kayit(), balik = balik.kayit(), ciftlik = ciftlik.kayit(), poyraz = poyraz.kayit(), gezgin = gezgin.kayit(), isikci = isikci.kayit(), hikaye = hikaye.kayit(), izler = iz.kayit(), yan = yan.kayit(), camur_dedi = camur_dedi,
+		yetenekler = ders.kayit_yetenek(), dl_agac = dl_agac, kuzen = kuzen.tanis.keys(), kusam = kusam, puan = puan, puan_ders = puan_ders, yapi = yapi.kayit(), insa = insa.kayit(), evcil = evcil.kayit(), kopru = kopru.kayit(), gecit = gecit.kayit(), kesif = harita_k.kayit(), buyu = buyu.kayit(), ys = ys.kayit(), alm = almanak.kayit(), bsr = basarim.kayit(), kdef = kesif.kayit(), gizli = gizli.kayit(), isler = isler.kayit(), ist = ist.kayit(), hava = hava.kayit(), usume = soguk.kayit(), yemek = yemek.kayit(), kamp = kamp.kayit(), sise = sise.kayit(), v330dev = yazilimci.kayit(), dlog = kopek.kayit(), v322 = kademe_k.kayit(), halat = halat.kayit(), tlsm = tilsimlar.keys(), isr = isaret.kayit(), ani = ani.kayit(), reis = reis.kayit(), dovus = dovus.kayit(), balik = balik.kayit(), ciftlik = ciftlik.kayit(), poyraz = poyraz.kayit(), gezgin = gezgin.kayit(), isikci = isikci.kayit(), hikaye = hikaye.kayit(), izler = iz.kayit(), yan = yan.kayit(), camur_dedi = camur_dedi,
 		mezarlar = mz, kahraman = gorunus, sevgili = sevgili, zorluk = zorluk, adlar = {kahraman = ad_kahraman, sevgili = ad_sevgili}}
 
 ## iki ada: kaydın üst düzeyi hep Yıldızsız Ada'nın yerel durumudur, ikinci adanınki "ada2"de durur (web: d.i2); ada = şu an nerede
@@ -3827,9 +3923,10 @@ func durum_yukle(d: Dictionary) -> void:
 	env.inv = {}
 	for k in e.get("inv", {}): env.inv[k] = int(e.inv[k])
 	var km: Array = e.get("kemer", [])
-	for i in mini(5, km.size()): env.kemer[i] = km[i]
+	env.kemer.resize(clampi(km.size(), 5, 12)); env.kemer.fill(null)     # boyunu yetenekler yüklenince kemer_boyu düzeltir
+	for i in mini(env.kemer.size(), km.size()): env.kemer[i] = km[i]
 	env.el = int(e.get("el", -1))
-	env.tokluk = float(e.get("tokluk", env.tokluk))
+	env.tokluk = float(e.get("tokluk", env.tokluk)); env.aclik_dedi = bool(e.get("aclik_dedi", false))
 	env.dayan = {}
 	for k in e.get("dayan", {}): env.dayan[k] = float(e.dayan[k])
 	env.gorulen = {}
@@ -3924,6 +4021,7 @@ func durum_yukle(d: Dictionary) -> void:
 	hikaye.yukle(d.get("hikaye", {}))
 	iz.yukle(d.get("izler", []))
 	yan.yukle(d.get("yan", {}))
+	isler.yukle(d.get("isler", {}))
 	camur_dedi = bool(d.get("camur_dedi", false))
 	insa.yukle(d.get("insa", {}))
 	oyuncu.yetenek_uygula()

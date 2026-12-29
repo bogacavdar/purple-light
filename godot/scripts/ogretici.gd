@@ -69,6 +69,8 @@ func acik() -> bool:
 # ------------------------------------------------------------------ kişiler, konuşma
 ## F, toplamadan önce (hikâye yolu kullanır)
 func once_f() -> bool:
+	# Zümrüt'le henüz konuşulmadı: kazanın başında F onu konuşturur (boş kazan penceresi açılmaz)
+	if tz == 3 and oyun.oyuncu.position.distance_to(_kazan()) < 30.0: return konus("witch")
 	return false
 
 func sade() -> bool:
@@ -201,7 +203,8 @@ func hedef() -> Vector2:
 		return p
 	var k := ""
 	match tz:
-		3, 4, 7: return _kazan()
+		3: k = "witch"
+		4, 7: return _kazan()
 		9, 10: k = "market"
 		11: k = "" if ftut == 2 else "alp"
 		13: k = "" if balta_tut else "smith"

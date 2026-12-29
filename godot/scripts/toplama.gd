@@ -8,7 +8,34 @@ var G: Dictionary
 var is_ := {}          # süren iş: {tur, hedef, ad, sure, t, alet}
 var dusenler: Array = []
 
+## Keskin göz (web sk H5): ekrandaki çakmaktaşı ve böğürtlen çalıları yavaş yavaş parlar
+var _par_hep: Array = []      # adadaki bütün çakmaktaşı ve böğürtlenler
+var _par_n := -1
+var _par: Array = []          # ekrandakiler
+var _par_t := 0.0
+
+func _parla(dt: float) -> void:
+	if not oyun.sk("H5"): return
+	_par_t -= dt
+	if _par_t <= 0.0:
+		_par_t = 0.3
+		if _par_n != oyun.dugumler.size():
+			_par_n = oyun.dugumler.size()
+			_par_hep = oyun.dugumler.filter(func(d): return is_instance_valid(d) and d.ad in ["Çakmaktaşı", "Böğürtlen"])
+		var vs: Vector2 = get_viewport_rect().size / oyun.kamera.zoom
+		var vr := Rect2(oyun.kamera.get_screen_center_position() - vs / 2.0, vs).grow(24.0)
+		for d in _par:
+			if is_instance_valid(d): d.sonuk()
+		_par.clear()
+		for d in _par_hep:
+			if is_instance_valid(d) and d.canli and vr.has_point(d.position):
+				_par.append(d)
+	var t := Time.get_ticks_msec() / 1000.0
+	for d in _par:
+		if is_instance_valid(d): d.isilda(sin(t * 3.0 + d.position.x))
+
 func _process(dt: float) -> void:
+	_parla(dt)
 	var o = oyun.oyuncu
 	if o.bayildi:
 		_dur()
@@ -45,7 +72,7 @@ func f_bas() -> void:
 	if oyun.evcil.binilen != null: oyun.evcil.in_()
 	if oyun.balik.aktif():
 		oyun.balik.bas()
-	elif not _yerdekileri_al() and not oyun.portal.etkiles() and not oyun.magara.etkiles() and not oyun.balik.etkiles() and not oyun.ciftlik.etkiles():
+	elif not _yerdekileri_al() and not oyun.isler.etkiles() and not oyun.portal.etkiles() and not oyun.magara.etkiles() and not oyun.balik.etkiles() and not oyun.ciftlik.etkiles():
 		_basla()
 
 func _dur() -> void:
@@ -64,6 +91,7 @@ func _yerdekileri_al() -> bool:
 func _al(d) -> void:
 	var ilk: bool = not env.gorulen.has(d.n)
 	env.ekle(d.n)
+	if oyun.isler != null: oyun.isler.alindi(str(d.n))
 	if oyun.ses != null: oyun.ses.cal("found" if ilk else "pick", 0.8)
 	oyun.yazi(d.node.position + Vector2(0, -8), "+1 " + d.n, Color("#fff2b0"), 7)
 	if not ilk: env.topla_bildir(d.n)
@@ -113,7 +141,7 @@ func _basla() -> void:
 	var en = null
 	var bd: float = float(G.reach) * (1.5 if oyun.sk("H4") else 1.0)
 	for d in oyun.dugumler:
-		if not d.canli:
+		if not d.canli or float(d.get_meta("kap", 0.0)) > 0.0:      # kapalı gece sefası koparılmaz (Z4)
 			continue
 		var A: Dictionary = G.nodes.get(d.ad, {})
 		var mine: bool = A.get("mine", false)
@@ -141,7 +169,7 @@ func _basla() -> void:
 	if oyun.konus_ya_da_istasyon():
 		return
 	if ag2 != null and tur != "axe":
-		env.mesaj("Ağaç kesmek için elinde balta olmalı (1–5 ile seç)", true)
+		env.mesaj("Ağaç kesmek için elinde balta olmalı (%s ile seç)" % env.kemer_tuslari(), true)
 
 ## web: toplama süresi Çevik eller I–III ile kısalır; Oduncu odunu, Taşçı taş türlerini, Su taşıyıcı suyu yarı sürede toplar
 const TASLAR := ["Taş", "Çakmaktaşı", "Nehir çakılı", "Kum", "Nehir kili"]
@@ -203,6 +231,7 @@ func _bitir2(g: Dictionary) -> void:
 		var d = g.hedef
 		var A: Dictionary = G.nodes[d.ad]
 		if oyun.basarim != null: oyun.basarim.topladi(str(d.ad))
+		if oyun.isler != null: oyun.isler.toplandi(d)
 		if oyun.ist != null: oyun.ist.toplanan += 1
 		if A.mine:
 			d.kalan -= 1

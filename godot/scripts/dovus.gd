@@ -219,12 +219,13 @@ func _process(dt: float) -> void:
 		if t <= 0.0 and saldirir:
 			ph = "wind"; t = 0.6
 			c.renk = "n" if randf() < 0.7 else "y"
-			oyun.yazi(c.position + Vector2(0, -26), "!", Color.WHITE if c.renk == "n" else Color("#ffd23a"), 16)
+			c.wind_s = 0.6
 		elif t <= 0.0:
 			t = 1.0
 	elif ph == "wind":
 		c.position = h + Vector2(randf_range(-1.5, 1.5), randf_range(-1, 1))
 		t -= dt
+		c.wind = maxf(0.0, t)
 		if t <= 0.0:
 			c.position = h
 			ph = "lunge"; t = 0.3; ls = Time.get_ticks_msec() / 1000.0; l0 = h

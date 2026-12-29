@@ -18,6 +18,7 @@ var isin := {}             # mor ışık: {t, p}
 var saat_yazi: Label
 var isiklar: Array = []    # [PointLight2D]
 var ates_dugum: Node2D
+var atesler: Array = []      # kişilerin ateşleri, her biri kendi yerinde
 var uyari_gunu := 0
 
 func kur(o) -> void:
@@ -33,6 +34,10 @@ func kur(o) -> void:
 	ates_dugum.draw.connect(_ates_ciz)
 	ates_dugum.z_index = 1
 	oyun.add_child(ates_dugum)
+	# her ateş kendi yerinde sıralanır: önünde duran kahramanın üstüne binmez
+	_ates_kur(Vector2(float(A.kamp.x) + 16.0, float(A.kamp.y) + 2.0))
+	for f in A.ates:
+		if float(f.x) > -9000.0: _ates_kur(Vector2(f.x, f.y))
 	_isik(Vector2(float(A.kamp.x) + 16.0, float(A.kamp.y) + 2.0), float(A.isik.kamp))
 	_isik(Vector2(A.ocak.x, float(A.ocak.y) - 6.0), float(A.isik.ocak))
 	_isik(Vector2(A.kazan.x, A.kazan.y), float(A.isik.kazan))
@@ -119,6 +124,9 @@ func _process(dt: float) -> void:
 		l.enabled = k > 0.05 and not oyun.magara.icinde
 		l.energy = 0.72 * isik_gucu()
 	ates_dugum.queue_redraw()
+	for n in atesler:
+		n.visible = absf(n.position.x - oyun.oyuncu.position.x) < 600.0 and absf(n.position.y - oyun.oyuncu.position.y) < 400.0
+		if n.visible: n.queue_redraw()
 	if not dur and not oyun.ev.acik and not oyun.sakin(): _zifiri(dt, k)
 
 func _saat_yaz() -> void:
@@ -131,6 +139,8 @@ func isikta(p: Vector2) -> bool:
 	if oyun.yemek != null and oyun.yemek.var_mi("göz"): return true   # Gece gözü
 	if oyun.ys != null and oyun.ys.aktif(): return true   # saldırıda bütün ada mor ışıkla aydınlık
 	if oyun.gizli != null and oyun.gizli.yildizli() and not oyun.magara.icinde: return true   # 100. gecede yıldız ışığı
+	if oyun.isler != null and oyun.isler.fener_isikta(p): return true      # vadi yolunun ve pruvanın fenerleri (NM2, L8)
+	if oyun.isler != null and oyun.isler.korur(): return true   # iksirin açtığı göz (SA7), çakmağın kıvılcımı (KA8)
 	if oyun.mesale.elde() != null: return true
 	if oyun.isikci != null and oyun.isikci.lamba(): return true
 	if oyun.insa.fener_isiginda(p): return true
@@ -186,20 +196,51 @@ func _zifiri(dt: float, k: float) -> void:
 		oyun.can_guncelle(0.0, P.hp_max)
 		oyun.yazi(P.position + Vector2(0, -26), "-%d" % int(ceil(P.hp_max)), Color("#d07aff"), 14)
 
-func _ates_ciz() -> void:
+func _ates_kur(p: Vector2) -> void:
+	var n := Node2D.new()
+	n.position = p + Vector2(0, 2)
+	var i := atesler.size()
+	n.draw.connect(func(): _bir_ates_ciz(n, i))
+	oyun.nesneler.add_child(n)
+	atesler.append(n)
+
+## sonradan yanan ateş (FI2: yamaç yolunun ocakları): kişilerinki gibi ışık verir, korur, üstünde yemek pişer
+func ates_ekle(p: Vector2) -> void:
+	for f in A.ates: if Vector2(f.x, f.y).distance_to(p) < 4.0: return
+	A.ates.append({x = p.x, y = p.y})
+	_ates_kur(p)
+	_isik(p + Vector2(0, -3), float(A.isik.ates))
+	if oyun.kamp != null: oyun.kamp.kisi_ates.append({p = p, cq = [], ct = 0.0, kisi = true})
+
+func ates_sil(p: Vector2) -> void:
+	for f in A.ates.duplicate(): if Vector2(f.x, f.y).distance_to(p) < 4.0: A.ates.erase(f)
+	for n in atesler.duplicate():
+		if n.position.distance_to(p + Vector2(0, 2)) < 4.0:
+			atesler.erase(n)
+			n.queue_free()
+	for l in isiklar.duplicate():
+		if l.position.distance_to(p + Vector2(0, -3)) < 4.0:
+			isiklar.erase(l)
+			l.queue_free()
+	if oyun.kamp != null:
+		for F in oyun.kamp.kisi_ates.duplicate(): if F.p.distance_to(p) < 4.0: oyun.kamp.kisi_ates.erase(F)
+
+## bir kişinin ateşi mavi yanar (SA2: Safir'in ateşindeki turba gazı)
+func ates_mavi(p: Vector2, v: bool) -> void:
+	for n in atesler: if n.position.distance_to(p) < 8.0: n.set_meta("mavi", v)
+	for l in isiklar: if l.position.distance_to(p) < 8.0: l.color = Color(0.45, 0.68, 1.0) if v else Color(1.0, 0.75, 0.45)
+
+func _bir_ates_ciz(n: Node2D, i: int) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
-	var L := [Vector2(float(A.kamp.x) + 16.0, float(A.kamp.y) + 2.0)]
-	for f in A.ates:
-		if float(f.x) > -9000.0: L.append(Vector2(f.x, f.y))
-	var P: Vector2 = oyun.oyuncu.position
-	for i in L.size():
-		var p: Vector2 = L[i]
-		if absf(p.x - P.x) > 600.0 or absf(p.y - P.y) > 400.0: continue
-		var px := func(x: float, y: float, w: float, h: float, c: Color): ates_dugum.draw_rect(Rect2(p.x + x, p.y + y, w, h), c)
-		px.call(-6, 1, 12, 3, Color("#5a3d22")); px.call(-5, 0, 3, 2, Color("#7a5430")); px.call(2, 0, 3, 2, Color("#7a5430"))
-		for j in 5: px.call(-7 + j * 3, 3, 2, 1, Color("#6a6a70"))
-		var fl := roundf(sin(t * 12.0 + i))
-		px.call(-2, -5 + fl, 5, 5, Color("#e8502a")); px.call(-1, -7 + fl, 3, 4, Color("#f2a03a")); px.call(0, -8, 1, 2, Color("#ffe29b"))
+	var px := func(x: float, y: float, w: float, h: float, c: Color): n.draw_rect(Rect2(x, y - 2.0, w, h), c)
+	px.call(-6, 1, 12, 3, Color("#5a3d22")); px.call(-5, 0, 3, 2, Color("#7a5430")); px.call(2, 0, 3, 2, Color("#7a5430"))
+	for j in 5: px.call(-7 + j * 3, 3, 2, 1, Color("#6a6a70"))
+	var fl := roundf(sin(t * 12.0 + i))
+	var R := ["#e8502a", "#f2a03a", "#ffe29b"]
+	if n.has_meta("mavi") and n.get_meta("mavi"): R = ["#2a56e0", "#5aa2ff", "#e4f4ff"]
+	px.call(-2, -5 + fl, 5, 5, Color(R[0])); px.call(-1, -7 + fl, 3, 4, Color(R[1])); px.call(0, -8, 1, 2, Color(R[2]))
+
+func _ates_ciz() -> void:
 	# mor ışık iniyor
 	if not isin.is_empty():
 		var k: float = clampf(isin.t / 0.4, 0.0, 1.0)

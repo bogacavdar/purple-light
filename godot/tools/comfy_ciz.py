@@ -26,7 +26,7 @@ bekle = {}
 while isler or bekle:
     while isler and len(bekle) < 2:
         i = isler.pop(0)
-        bekle[json.loads(al('/prompt', {'prompt': akis(i), 'front': True}))['prompt_id']] = i['ad']
+        bekle[json.loads(al('/prompt', {'prompt': akis(i)}))['prompt_id']] = i['ad']
     time.sleep(2)
     for p in list(bekle):
         h = json.loads(al('/history/' + p)).get(p)

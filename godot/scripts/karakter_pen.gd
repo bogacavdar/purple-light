@@ -124,7 +124,7 @@ func ciz() -> void:
 	# --- özellikler
 	var need: int = int(S.env.G.xpNeed[mini(S.env.sv - 1, S.env.G.xpNeed.size() - 1)])
 	sag.add_child(_lbl("%sSeviye %d" % [(S.ad_kahraman + " · ") if S.ad_kahraman != "" else "", S.env.sv], 18, Color("#f2c94c")))
-	sag.add_child(_lbl("%d / %d XP · sonraki seviyeye %d XP" % [S.env.xp, need, need - S.env.xp], 12, Color("#b8ac90")))
+	sag.add_child(_lbl("En yüksek seviye" if need <= 0 else "%d / %d XP · sonraki seviyeye %d XP" % [S.env.xp, need, need - S.env.xp], 12, Color("#b8ac90")))
 	var bos: int = S.puan_bos()
 	if bos > 0:
 		var p := PanelContainer.new()

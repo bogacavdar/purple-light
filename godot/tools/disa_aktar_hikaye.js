@@ -2,6 +2,7 @@
 // Çalıştır (pl-godot kökünden):  OYUN=<html> NODE_PATH=/opt/node-tools/node_modules node godot/tools/disa_aktar_hikaye.js
 // Ne yazar: data/hikaye.json (kişi başına kaybettiği, hangi görevlerle açıldığı, parçalar, sahne adı ve satırları),
 // art/hikaye/<sahne>_<satır>_<kare>.png (her sahne satırı için oyunun kendi çiziminden 5 kare, 0,35 sn arayla)
+// Kemal'in parça koşulu web'de bir işlevdir, buraya boş ({}) yazılır; Godot'ta hikaye.gd acik("npc") ilk beş görevine bakar.
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..','..');

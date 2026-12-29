@@ -24,6 +24,7 @@ var gy := -99
 var mv = null              # taşınan eşya
 var msg := ""
 var msg_t := 0.0
+var ust_y := 0.0          # odanın üst sınırı; 0: daha ölçülmedi
 var tex := {}
 var t := 0.0
 var uyku := false
@@ -124,6 +125,7 @@ func gir(ev: Dictionary) -> void:
 	w = int(sz[0]); h = int(sz[1])
 	px = floorf(w / 2.0) * 16 + 8; py = WALL + h * 16 - 6
 	hedef = null; duzen = false; sec = ""; mv = null; gx = -99; menu.visible = false
+	ust_y = 0.0
 	if not ev.oda.seen:
 		ev.oda.seen = true
 		if not _cantadakiler().is_empty(): duzen = true
@@ -135,7 +137,8 @@ func gir(ev: Dictionary) -> void:
 	var yb := false
 	for n in _cantadakiler():
 		if str(V.esya[n].k) == "bed": yb = true
-	if yatagi(ev) == null and yb: _say("Yatağın envanterinde: Döşe ile içeri yerleştir.")
+	if duzen: _say("")      # Döşe zaten açık, ne yapılacağını şerit yazıyor
+	elif yatagi(ev) == null and yb: _say("Yatağın envanterinde: Döşe ile içeri yerleştir.")
 	elif _its().is_empty(): _say("%s bomboş. Usta Sinan'ın yaptığı eşyaları Döşe ile yerleştir." % ev.n)
 	else: _say("")
 	_ui()
@@ -184,6 +187,7 @@ func cik() -> void:
 	kat.visible = false
 	menu.visible = false
 	env.kemer_kutu.visible = true
+	env.bildirim.offset_left = 0; env.bildirim.offset_right = 0; env.bildirim.offset_top = 40; env.bildirim.offset_bottom = 40
 	oyun.oyuncu.kilit = false
 	if oyun.kh_resim: oyun.kh_resim.get_parent().visible = true
 	o = null
@@ -262,13 +266,14 @@ func _islem() -> void:
 		await oyun.yapi._uyu(o)
 		uyku = false
 	elif k == "lamp":
-		_say("Lamba yanıyor: bu gece mor ışık içeri giremez." if gece() else "Gece yakılır; içerideyken mor ışıktan korur.")
+		_say("Lamba yanıyor: oda sıcacık oldu." if gece() else "Gece yakılır; odayı aydınlatır.")
 
 # ------------------------------------------------------------------ döngü
 func _process(dt: float) -> void:
 	if not acik: return
 	t += dt
 	oyun.oyuncu.kilit = true
+	if ust_y > 0.0: _ust_yer(dt)
 	if msg_t > 0.0:
 		msg_t -= dt
 		if msg_t <= 0.0: _say("")
@@ -307,7 +312,7 @@ func olcek() -> float:
 
 func _alan() -> Vector2:
 	var vs := get_viewport().get_visible_rect().size
-	var top := ust.position.y + ust.size.y + 6
+	var top := ust_y if ust_y > 0.0 else ust.position.y + ust.size.y + 6.0
 	var alt := (serit_kutu.size.y + 6) if duzen else 70.0
 	return Vector2(top, maxf(60.0, vs.y - top - alt - 6))
 
@@ -316,6 +321,10 @@ func koken() -> Vector2:
 	var k := olcek()
 	var a := _alan()
 	return Vector2(roundf((vs.x - w * 16 * k) / 2.0), roundf(a.x + (a.y - (h * 16 + WALL + 10) * k) / 2.0))
+
+## düşünce balonunun yeri: odadaki kahramanın ve üstündeki "F · …" yazısının hemen üstü
+func bas_ustu() -> Vector2:
+	return koken() + Vector2(px, py - 34.0) * olcek()
 
 func _r(x: float, y: float, rw: float, rh: float, c: Color) -> void:
 	ciz.draw_rect(Rect2(x, y, rw, rh), c)
@@ -362,18 +371,20 @@ func _ciz() -> void:
 	for v in vis:
 		if v[1] == null: _kahraman()
 		else: ciz.draw_texture(_tx(v[1].n), Vector2(v[1].x * 16, WALL + v[1].y * 16 - 16))
-	# ışık: gece lamba yoksa oda kararır, lamba çevresini aydınlatır
+	# ışık: gece lambasız oda loş (eşyalar seçilir), lamba odayı aydınlatır; Döşe kipinde oda hep görünür
 	if dusk > 0.05:
 		var lambalar: Array = []
 		for it in _its():
 			if str(V.esya[it.n].k) == "lamp": lambalar.append(it)
-		_r(-4, -4, W + 8, WALL + H + 14, Color(0.03, 0.02, 0.055, minf(0.86, dusk * (0.55 if not lambalar.is_empty() else 0.95))))
+		_r(-4, -4, W + 8, WALL + H + 14, Color(0.03, 0.02, 0.055, minf(0.25 if duzen else 1.0, dusk * (0.42 if not lambalar.is_empty() else 0.66))))
 		for it in lambalar:
 			var f := _fp(it)
 			var lx: float = (it.x + f.x / 2.0) * 16
 			var ly: float = 16.0 if str(V.esya[it.n].L) == "wall" else WALL + (it.y + 0.4) * 16
 			var r: float = 46.0 + sin(t * 6 + it.x) * 2
-			ciz.draw_texture_rect(parlak, Rect2(lx - r, ly - r, r * 2, r * 2), false)
+			var R := Rect2(lx - r, ly - r, r * 2, r * 2)      # halka duvarın dışına taşmaz
+			var K := R.intersection(Rect2(-4, -4, W + 8, WALL + H + 14))
+			ciz.draw_texture_rect_region(parlak, K, Rect2((K.position - R.position) * 32.0 / r, K.size * 32.0 / r))
 		if lambalar.is_empty() and gec:
 			var a := 0.25 + 0.15 * sin(t * 3)
 			for wx in range(1, w - 1, 3): _r(wx * 16 + 3, 7, 10, 12, Color(0.54, 0.29, 1, a))
@@ -595,14 +606,47 @@ func _serit() -> void:
 		serit.add_child(b)
 	_yerles.call_deferred()
 
-func _yerles() -> void:
+## Üst çubuk, uyarı ve oyunun kendi mesajları: görev kartı açıksa onun soluna kayar, oraya sığmayan kartın altına iner. Oda hepsinin altından başlar,
+## yazı kalkınca yumuşakça yukarı gelir (belge Sistemler › Ev içinde ekran).
+func _ust_yer(dt: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
+	var sol: float = oyun.can_cubugu.get_global_rect().end.x + 10.0
+	var sag := vs.x - 8.0
+	var kalt := 0.0
+	for K in [oyun.gorev.kart, oyun.ogr.kart]:
+		if K == null or not K.is_visible_in_tree(): continue
+		var r: Rect2 = K.get_global_rect()
+		if r.position.x < vs.x * 0.5: continue
+		sag = minf(sag, r.position.x - 8.0)
+		kalt = maxf(kalt, r.end.y)
+	ust.position = Vector2(floorf(maxf(8.0, minf((vs.x - ust.size.x) / 2.0, sag - ust.size.x))), 10)
+	var yer := func(en: float, y: float) -> Vector2:
+		var x := minf((vs.x - en) / 2.0, sag - en)
+		return (Vector2(x, y) if x >= sol else Vector2(maxf(8.0, (vs.x - en) / 2.0), maxf(y, kalt + 4.0))).floor()
+	msg_kutu.position = yer.call(msg_kutu.size.x, ust.position.y + ust.size.y + 4.0)
+	var h: float = (msg_kutu if msg_kutu.visible else ust).get_rect().end.y + 6.0
+	var B: Control = env.bildirim
+	if B.get_child_count() > 0:
+		var bb := B.get_combined_minimum_size()
+		var p: Vector2 = yer.call(bb.x, h)
+		B.offset_left = p.x + bb.x / 2.0 - vs.x / 2.0; B.offset_right = B.offset_left
+		B.offset_top = p.y; B.offset_bottom = p.y
+		h = p.y + bb.y + 6.0
+	ust_y = h if ust_y <= 0.0 else move_toward(ust_y, h, dt * 240.0)
+
+func _yerles() -> void:
 	ust.reset_size()
-	ust.position = Vector2(floorf((vs.x - ust.size.x) / 2.0), 10)
 	msg_kutu.reset_size()
-	msg_kutu.position = Vector2(floorf((vs.x - msg_kutu.size.x) / 2.0), ust.position.y + ust.size.y + 4)
+	_ust_yer(0.0)
+	var vs := get_viewport().get_visible_rect().size
+	var en: float = vs.x - serit_kutu.get_theme_stylebox("panel").get_minimum_size().x
+	if serit_yazi.custom_minimum_size.x != en:      # yazı kendi genişliğini almadan ölçülünce şerit bütün ekranı kaplıyordu
+		serit_yazi.custom_minimum_size = Vector2(en, 0)
+		serit_yazi.size = Vector2(en, 0)
+		serit_kutu.modulate.a = 0.0
+		for i in 2: await get_tree().process_frame
+		serit_kutu.modulate.a = 1.0
 	serit_kutu.custom_minimum_size = Vector2(vs.x, 0)
-	serit_yazi.custom_minimum_size = Vector2(vs.x - 20, 0)
 	serit_kutu.reset_size()
 	serit_kutu.position = Vector2(0, vs.y - serit_kutu.size.y)
 

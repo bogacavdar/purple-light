@@ -94,6 +94,11 @@ func _dovemez_notu() -> String:
 	for kim in by: a.append("%s → [b]%s[/b]" % [", ".join(by[kim]), kim])
 	return "[b]%s[/b] bunları dövemez: %s" % [u.ad, " · ".join(a)]
 
+## öğreticinin baltasından işçilik alınmaz: o ana kadar yalnız 3 Vio kazanılmıştır (belge ACT 1 › Yeni mekanik dersleri)
+func iscilik(r: String) -> int:
+	if oyun.ogr.tz == 13 and r == "Taş balta": return 0
+	return int(env.G.iscilik.get(r, 0))
+
 func _islem() -> void:
 	var r := secili
 	var m: String = ey.eksik(r)
@@ -101,18 +106,19 @@ func _islem() -> void:
 		env.mesaj("Eksik: " + m, true)
 		return
 	if kip == "kazan":
-		for p in ey.R[r].i:
-			env.eksilt(str(p[0]), int(p[1]))
+		if r != "Gemi":      # geminin malzemesi yalnız enkazda harcanır (belge ACT 1 › L5)
+			for p in ey.R[r].i:
+				env.eksilt(str(p[0]), int(p[1]))
 		ey.bilinen[r] = true
 		if oyun.ses != null: oyun.ses.cal("found")
 		env.xp_ekle(int(env.G.ogrenXP) + (10 if oyun.sk("Z8") else 0))
 		oyun.ogr.ogrendi(r)
 		var x: Dictionary = ey.R[r]
-		var nerde := "Malzemelerini topla, Usta Sinan kurar." if x.place else ("Malzemelerini topla, örste dövülür." if x.forged else ("Malzemelerini topla, bir ateşin başında (F) pişirirsin." if oyun.kamp != null and oyun.kamp.ates_mi(r) else "Malzemelerin olduğunda Tab ile yaparsın."))
+		var nerde := "Malzemeler sende kaldı; gemi kurulurken lazım olacak, sakla." if r == "Gemi" else "Malzemelerini topla, Usta Sinan kurar." if x.place else ("Malzemelerini topla, örste dövülür." if x.forged else ("Malzemelerini topla, bir ateşin başında (F) pişirirsin." if oyun.kamp != null and oyun.kamp.ates_mi(r) else "Malzemelerin olduğunda Tab ile yaparsın."))
 		if oyun.duyuru != null: oyun.duyuru.duyur(r, "Yeni tarif öğrendin")
 		env.mesaj(nerde)
 	else:
-		var fee := int(env.G.iscilik.get(r, 0))
+		var fee := iscilik(r)
 		if env.vio < fee:
 			env.mesaj("İşçilik %d Vio; %d Vio eksik." % [fee, fee - env.vio], true)
 			return
@@ -124,7 +130,8 @@ func _islem() -> void:
 		if oyun.ses != null: oyun.ses.cal("clank")
 		oyun.gorev.dovulen[r] = true
 		oyun.ogr.dovuldu(r)
-		env.mesaj("Dövüldü: %s · işçilik %d Vio" % [r, fee])
+		var geri: String = ey.tutumlu(ey.R[r].i)
+		env.mesaj("Dövüldü: %s · işçilik %d Vio%s" % [r, fee, " · 1 %s geri geldi" % geri if geri != "" else ""])
 	secili = ""
 	ciz()
 
@@ -242,9 +249,9 @@ func _ayrinti() -> void:
 		ayrinti.add_child(ey._ikonlu(str(t), "alet: %s %s" % [t, "✓" if env.adet(str(t)) > 0 else "(yok)"], Ayarlar.tamam() if env.adet(str(t)) > 0 else Ayarlar.eksik()))
 	var b := Button.new()
 	if kip == "kazan":
-		b.text = "Öğren (malzemeler kazana gider · +%d XP)" % int(env.G.ogrenXP)
+		b.text = "Öğren (malzemeler %s · +%d XP)" % ["sende kalır" if secili == "Gemi" else "kazana gider", int(env.G.ogrenXP)]
 	else:
-		b.text = "Döv (işçilik %d Vio)" % int(env.G.iscilik.get(secili, 0))
+		b.text = "Döv (işçilik %d Vio)" % iscilik(secili)
 	b.disabled = ey.eksik(secili) != ""
 	b.pressed.connect(_islem)
 	ayrinti.add_child(b)

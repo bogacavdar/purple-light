@@ -10,7 +10,7 @@ const VURGU := [["Mor", "#B57BFF"], ["Pembe", "#FF7AD9"], ["Mavi", "#7AC8FF"], [
 const ETIKET := {"yukari": "Yukarı", "asagi": "Aşağı", "sol": "Sol", "sag": "Sağ", "kos": "Koş", "vur": "Vur", "atil": "Atıl", "savus": "Savuştur / gard",
 	"topla": "Topla / konuş", "ye": "Ye", "canta": "Çanta", "el_yapimi": "El yapımı", "kitap": "Tarif kitabı", "yetenek": "Yetenekler", "karakter": "Karakter",
 	"insa": "İnşa", "bin": "Bin / in", "kopek": "Ulti / köpekler", "harita": "Harita", "isaret": "İşaret koy", "almanak": "Almanak", "kamp": "Kamp ateşi yak", "recine": "Reçine sür", "eli_bosalt": "Eli boşalt", "mesale": "Meşale", "kemer1": "Kemer 1",
-	"kemer2": "Kemer 2", "kemer3": "Kemer 3", "kemer4": "Kemer 4", "kemer5": "Kemer 5", "ayarlar": "Ayarlar"}
+	"kemer2": "Kemer 2", "kemer3": "Kemer 3", "kemer4": "Kemer 4", "kemer5": "Kemer 5", "kemer6": "Kemer 6", "kemer7": "Kemer 7", "kemer8": "Kemer 8", "kemer9": "Kemer 9", "kemer10": "Kemer 10", "ayarlar": "Ayarlar"}
 
 static var V := {}
 static var yuklendi := false
@@ -81,11 +81,24 @@ static func tuslari_uygula() -> void:
 			e.physical_keycode = int(k)
 			InputMap.action_add_event(a, e)
 
+## tuşun klavyede yazan adı. Windows'ta oyuncunun klavye düzeninden okunur; tarayıcıda ve telefonda Türkçe Q sayılır
+const TUS := {KEY_SPACE: "Boşluk", KEY_ESCAPE: "Esc", KEY_LEFT: "Sol ok", KEY_RIGHT: "Sağ ok", KEY_UP: "Yukarı ok", KEY_DOWN: "Aşağı ok", KEY_QUOTELEFT: "`", KEY_QUOTEDBL: "\"",
+	KEY_COMMA: "Virgül", KEY_PERIOD: "Nokta", KEY_MINUS: "-", KEY_EQUAL: "=", KEY_PLUS: "+", KEY_ASTERISK: "*", KEY_SLASH: "/", KEY_BACKSLASH: "\\", KEY_SEMICOLON: ";", KEY_APOSTROPHE: "'", KEY_LESS: "<",
+	KEY_BRACKETLEFT: "[", KEY_BRACKETRIGHT: "]", KEY_CAPSLOCK: "Caps Lock", KEY_BACKSPACE: "Geri sil", KEY_PAGEUP: "Page Up", KEY_PAGEDOWN: "Page Down"}
+const TUS_TR := {KEY_QUOTELEFT: "\"", KEY_MINUS: "*", KEY_EQUAL: "-", KEY_BRACKETLEFT: "Ğ", KEY_BRACKETRIGHT: "Ü", KEY_SEMICOLON: "Ş", KEY_APOSTROPHE: "İ", KEY_BACKSLASH: "Virgül", KEY_COMMA: "Ö", KEY_PERIOD: "Ç", KEY_SLASH: "Nokta"}
+
+static func _tus(fiziksel: int, k: int) -> String:
+	if fiziksel == 0: return TUS.get(k, OS.get_keycode_string(k))
+	if DisplayServer.get_name() == "Windows":
+		k = DisplayServer.keyboard_get_label_from_physical(fiziksel)
+		return TUS.get(k, OS.get_keycode_string(k))
+	return TUS_TR.get(fiziksel, TUS.get(fiziksel, OS.get_keycode_string(fiziksel)))
+
 static func tus_adi(a: String) -> String:
 	var L := []
 	if not InputMap.has_action(a): return "-"
 	for e in InputMap.action_get_events(a):
-		if e is InputEventKey: L.append(OS.get_keycode_string(e.physical_keycode if e.physical_keycode != 0 else e.keycode))
+		if e is InputEventKey: L.append(_tus(e.physical_keycode, e.keycode))
 	return ", ".join(L) if L.size() > 0 else "-"
 
 # ------------------------------------------------------------------ titreşim: hasar alınca kol (ve telefon) titrer, hasarla güçlenir

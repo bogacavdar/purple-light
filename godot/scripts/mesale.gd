@@ -123,7 +123,7 @@ func _process(dt: float) -> void:
 				yaniyor = ts != null and yaniyor
 		_ciz()
 	var k: Control = env.kemer_kutu
-	yuva.position = k.position - Vector2(48, 0)
+	yuva.position = k.position + Vector2(-48.0, k.size.y - 40.0)     # kemer iki sıraysa alt sıranın solunda
 
 func _ciz() -> void:
 	var st := StyleBoxFlat.new()

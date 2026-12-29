@@ -98,8 +98,10 @@ func ye(n: String) -> bool:
 			oyun.balon("Midem kalktı…" if kotu.has("bulantı") else "Başım dönüyor…", 2.4))
 	if int(P.cig) == 1 and randf() < (0.05 if oyun.sk("C14") else (0.14 if oyun.sk("C7") else 0.35)):
 		get_tree().create_timer(0.4).timeout.connect(func():
-			O.hp = maxf(1.0, O.hp - 4.0)
-			oyun.yazi(O.position + Vector2(0, -26), "-4", Color("#ff6a5a"), 9)
+			var z: float = 4.0 * O.deri_carpani()
+			O.hp = maxf(1.0, O.hp - z)
+			oyun.can_guncelle(O.hp, O.hp_max)
+			oyun.yazi(O.position + Vector2(0, -26), "-%d" % maxi(1, int(round(z))), Color("#ff6a5a"), 9)
 			env.mesaj("Çiğ et midene dokundu; pişirmek daha iyi", true))
 	if not KN.has(n):
 		KN[n] = true

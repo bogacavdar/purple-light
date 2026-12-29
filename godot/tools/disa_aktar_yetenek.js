@@ -1,5 +1,6 @@
 // Web oyunundan yetenek ağacını çıkarır: SKT (üç ağaç, 90 yetenek), SKICO (SVG yol ikonları), SKTREES (renkler), LVREQ, SKHOW.
 // Kullanım (pl-godot kökünden): OYUN=/tmp/oyun_src.html node godot/tools/disa_aktar_yetenek.js
+// DİKKAT: yetenek açıklamaları 5.59'da data/yetenek.json içinde düzeltildi (belge 92_yetenekler). Yeniden çalıştırırsan web'deki eski açıklamalar geri gelir.
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const src=fs.readFileSync(process.env.OYUN,'utf8');
 const grab=(re)=>{const m=src.match(re);if(!m)throw new Error('yok: '+re);return m[0]};

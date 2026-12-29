@@ -838,6 +838,19 @@ func _etiket(t: String, boy := 13, renk := Color("#e8f0d8")) -> RichTextLabel:
 	l.text = t
 	return l
 
+## [biten yan görevlerin adları, toplam]: adadakiler, Işıkçı'nın takası ve altı mağaranınkiler (belge: 43; Ekin'in ilk görevi ana görevdir, sayılmaz)
+func sayim() -> Array:
+	var biten: Array = []
+	var n := 0
+	for q in Q:
+		if q.get("main", 0): continue
+		n += 1
+		if done.has(q.id): biten.append(q.title)
+	for C in oyun.magara.MAGS:
+		n += 1
+		if int(C.durum) == 4: biten.append(C.M.kaya.yan.title)
+	return [biten, n]
+
 func _pencere_yaz() -> void:
 	for c in pen_liste.get_children():
 		pen_liste.remove_child(c); c.queue_free()
@@ -876,10 +889,9 @@ func _pencere_yaz() -> void:
 		b2.pressed.connect(_birak_dugme.bind(a))
 		h.add_child(b2)
 		pen_liste.add_child(h)
-	var biten: Array = []
-	for q in Q:
-		if done.has(q.id): biten.append(q.title)
-	pen_liste.add_child(_etiket("Bitirdiklerin: %d/%d%s" % [biten.size(), Q.size(), (" · " + ", ".join(biten)) if not biten.is_empty() else ""], 12, Color("#a8b898")))
+	var say := sayim()
+	var biten: Array = say[0]
+	pen_liste.add_child(_etiket("Bitirdiklerin: %d/%d%s" % [biten.size(), int(say[1]), (" · " + ", ".join(biten)) if not biten.is_empty() else ""], 12, Color("#a8b898")))
 	var k := Button.new(); k.text = "Kapat"; k.pressed.connect(kapat); pen_liste.add_child(k)
 	pen_kutu.reset_size()
 	var vs := get_viewport().get_visible_rect().size

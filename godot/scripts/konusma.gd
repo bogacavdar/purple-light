@@ -7,7 +7,7 @@ var kutu: PanelContainer
 var portre: TextureRect
 var ad: Label
 var yazi: RichTextLabel
-var secenekler: HBoxContainer
+var secenekler: VBoxContainer      # seçenek sıraları; çoğu konuşmada tek sıra
 var liste: Array = []   # [{t, f, pri}]
 # onay kutusu (web confirmBox #q2cf): ortada krem kâğıt kutu, arkası hafif karartılı; Enter = evet, Esc ve dışına basmak = Vazgeç
 var onay_kat: ColorRect
@@ -39,7 +39,7 @@ func kur(o) -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ad = Label.new(); ad.add_theme_color_override("font_color", Color("#f2c94c")); oyun._golge(ad)
 	yazi = RichTextLabel.new(); yazi.bbcode_enabled = true; yazi.fit_content = true; yazi.scroll_active = false; yazi.custom_minimum_size = Vector2(440, 0)
-	secenekler = HBoxContainer.new()
+	secenekler = VBoxContainer.new()
 	secenekler.add_theme_constant_override("separation", 8)
 	v.add_child(ad); v.add_child(yazi); v.add_child(secenekler)
 	h.add_child(v)
@@ -128,6 +128,9 @@ func ac(kim: String, por, metin: String, secs: Array = []) -> void:
 	yazi.text = metin.replace("<b>", "[b]").replace("</b>", "[/b]").replace("<i>", "[i]").replace("</i>", "[/i]").replace("<br>", "\n")
 	for c in secenekler.get_children():
 		c.queue_free()
+	var sira: HBoxContainer = null
+	var en := 0.0
+	var sinir := maxf(440.0, get_viewport_rect().size.x - 180.0)
 	for s in secs:
 		var b := Button.new()
 		b.text = s.t
@@ -136,11 +139,24 @@ func ac(kim: String, por, metin: String, secs: Array = []) -> void:
 			b.disabled = true
 			b.modulate.a = 0.45
 			b.tooltip_text = "Vio yetmiyor"
-		secenekler.add_child(b)
+		if sira == null: sira = _sira()
+		sira.add_child(b)
+		var bw := b.get_combined_minimum_size().x + 8.0
+		if en > 0.0 and en + bw > sinir:
+			sira.remove_child(b)
+			sira = _sira(); en = 0.0
+			sira.add_child(b)
+		en += bw
 	visible = true
 	acildi = Time.get_ticks_msec()
 	kutu.reset_size()
 	kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 70)
+
+func _sira() -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	secenekler.add_child(h)
+	return h
 
 func _sec(s) -> void:
 	visible = false

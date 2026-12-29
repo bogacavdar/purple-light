@@ -218,8 +218,7 @@ func _process(dt: float) -> void:
 		if t <= 0.0:
 			ph = "wind"; t = 0.08; w_start = now(); atk_t = now()
 			c.renk = "r" if mod == "dodge" else c._zar()
-			c.wind = 0.08
-			oyun.yazi(c.position + Vector2(0, -22), "!", Color("#ff3b30") if mod == "dodge" else preload("res://scripts/canli.gd").RENK[c.renk], 16)
+			c.wind = 0.08; c.wind_s = 0.08
 	elif ph == "wind":
 		c.ders_yuru = false
 		c.position = h + Vector2(randf_range(-1.5, 1.5), randf_range(-1, 1))

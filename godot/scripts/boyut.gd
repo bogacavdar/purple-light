@@ -58,7 +58,7 @@ static func bagla(p: Control, ad: String) -> void:
 		p.visibility_changed.connect(func():
 			if not p.visible: return
 			var V: Vector2 = p.get_viewport_rect().size
-			p.custom_minimum_size = V - Vector2(8 + KAPAT_EN, 62 if ad == "canta" else 8)     # envanterin altında alet kemeri görünür kalır
+			p.custom_minimum_size = V - Vector2(8.0 + KAPAT_EN, float(p.env.kemer_kutu.size.y) + 22.0 if ad == "canta" else 8.0)     # envanterin altında alet kemeri görünür kalır
 			p.size = p.custom_minimum_size
 			p.position = Vector2(4, 4)
 			(func(): p.position = Vector2(4, 4)).call_deferred())

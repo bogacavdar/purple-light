@@ -220,6 +220,7 @@ func _bitir(F: Dictionary):
 		var yeni: bool = not env.gorulen.has(it.out)
 		env.xp_ekle(12 if yeni else 2)
 		if oyun.ist != null: oyun.ist.yapilan += 1
+		oyun.el_yapimi.zanaat(str(it.out), it.used)
 	else:
 		env.xp_ekle(1)
 	if not F.has("kisi"): F.t = maxf(0.0, F.t - 4.0)

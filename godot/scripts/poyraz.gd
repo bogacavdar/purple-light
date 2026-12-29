@@ -319,7 +319,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if not denizde: return
 	get_viewport().set_input_as_handled()
-	if e.keycode == KEY_E or e.keycode == KEY_SPACE or e.keycode == KEY_ENTER: bas()
+	if e.keycode in [KEY_F, KEY_E, KEY_SPACE, KEY_ENTER]: bas()
 	elif e.keycode == KEY_ESCAPE: harita_ac()
 
 # ------------------------------------------------------------------ denizde balık
@@ -410,7 +410,7 @@ func _yaz() -> void:
 	d_yazi.add_theme_color_override("font_color", Color("#ffd84a") if f != null and f.st == "bite" else Color("#eaf4ff"))
 	d_bar.visible = f != null and f.st == "reel"
 	d_dugme.text = "Olta at" if f == null else ("Bekle…" if f.st == "wait" else ("Çek!" if f.st == "bite" else "Şimdi!"))
-	d_ipucu.text = "E ya da Boşluk: oltayı at" if f == null else ("Şamandıra dalınca hemen bas" if f.st == "wait" else ("Kaçırırsan balık gider" if f.st == "reel" else ""))
+	d_ipucu.text = "F ya da Boşluk: oltayı at" if f == null else ("Şamandıra dalınca hemen bas" if f.st == "wait" else ("Kaçırırsan balık gider" if f.st == "reel" else ""))
 	d_bar.queue_redraw()
 
 func _bar_ciz() -> void:
@@ -509,11 +509,23 @@ func _tekne_ciz() -> void:
 	var P := func(dx: float, dy: float, w: float, h: float, c) -> void:
 		tekne.draw_rect(Rect2((dx if fyon > 0 else -dx - w), dy + bob, w, h), Color(c))
 	if ph == 1:
-		tekne.draw_set_transform(Vector2.ZERO, -0.18 * fyon)
+		var delik: int = oyun.isler.asama("G3")      # tıkanan delik; 4: taşlar da yerinde
+		var yuzer: bool = delik >= 4
+		if yuzer: bob = roundf(sin(t * 1.6) * 1.2)
+		tekne.draw_set_transform(Vector2.ZERO, 0.0 if yuzer else (-0.18 + 0.03 * delik) * fyon)
 		tekne.draw_rect(Rect2(-28, 3, 56, 5), Color(0.04, 0.12, 0.2, 0.35))
 		P.call(-26, -8, 52, 11, "#6a4325"); P.call(-24, 3, 46, 3, "#4a2e18"); P.call(-26, -9, 52, 2, "#8a5a2e")
-		P.call(-6, -6, 3, 9, "#2a1a10"); P.call(4, -7, 5, 10, "#2a1a10"); P.call(-1, -30, 3, 22, "#5a3d22"); P.call(-1, -34, 3, 4, "#3a2a16")
-		P.call(2, -28, 12, 8, "#e8dcc0"); P.call(6, -24, 6, 6, "#d0c4a8"); P.call(10, -26, 3, 2, "#b0a488")
+		for i in 3:      # üç delik; tıkanan reçineyle parlar
+			var x: float = [-16.0, -5.0, 6.0][i]
+			if i < delik: P.call(x, -5, 4, 6, "#c8843a"); P.call(x, -5, 4, 1, "#f0b860")
+			else: P.call(x, -6, 4, 9, "#2a1a10")
+		if delik < 3: P.call(-22, -9 - (3 - delik), 44, 3 - delik, "#4a90c8"); P.call(-22, -9 - (3 - delik), 44, 1, "#9ad8ff")      # içindeki su
+		P.call(-1, -30, 3, 22, "#5a3d22"); P.call(-1, -34, 3, 4, "#3a2a16")
+		if oyun.isler.asama("G2") >= 5:      # yamalı yelken direkte
+			P.call(-13, -31, 26, 19, "#f2ecd8"); P.call(-13, -24, 26, 3, "#3a6ab0"); P.call(-13, -31, 26, 1, "#ffffff")
+			P.call(-10, -29, 5, 4, "#d8bc82"); P.call(4, -28, 5, 4, "#d8bc82"); P.call(-3, -19, 6, 4, "#d8bc82")
+		elif oyun.isler.asama("G2") == 0 and not (oyun.isler.q == "G2"):
+			P.call(2, -28, 12, 8, "#e8dcc0"); P.call(6, -24, 6, 6, "#d0c4a8"); P.call(10, -26, 3, 2, "#b0a488")
 		for i in 4: P.call(-30 + i * 7, 6 + (i % 2), 5, 2, "#8a5a2e")
 		tekne.draw_set_transform(Vector2.ZERO, 0.0)
 	else:

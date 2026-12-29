@@ -67,20 +67,21 @@ func f() -> bool:
 	return true
 
 func _patlat() -> void:
-	oyun.balon("Kulaklarımı tıkasam iyi olur…", 1.4)
-	await get_tree().create_timer(1.3).timeout
-	if acik or env.adet("Kaya patlatıcı") < 2: return
+	if acik or env.adet("Kaya patlatıcı") < 2 or oyun.sahne.acik: return
 	env.eksilt("Kaya patlatıcı", 2)
+	oyun.sahne.film(null, [{w = "p", t = "Kulaklarımı tıkasam iyi olur…"}, {kam = Vector2(cx, cy), sn = 1.0, dur = 0.5},
+		{f = _patladi, sfx = "crash", vol = 1.0, sn = 0.35}, {f = _coktu, sn = 1.6}, {don = 0.9}, {w = "p", t = "Vay be!"}])
+
+func _patladi() -> void:
 	for i in 70:
 		var a = randf() * TAU
 		var s = 40.0 + randf() * 120.0
 		oyun.parca(Vector2(cx + randf_range(-30, 30), cy), Vector2(cos(a) * s, sin(a) * s - 60), 0.6 + randf() * 0.8, Color("#8a8278") if i % 3 else (Color("#ffb040") if i % 2 else Color.WHITE))
-	await get_tree().create_timer(0.35).timeout
+
+func _coktu() -> void:
 	_ac(true)
 	env.mesaj("Sıradağ çöktü · Sınır kalktı: %s ve %s · Ölümcül" % (["Kül Diyarı", "Mor Kristal Vadisi"] if oyun.ada == 1 else [oyun.yerler2.bname[4], oyun.yerler2.bname[5]]))
 	oyun.gorev.yenile()
-	await get_tree().create_timer(0.9).timeout
-	oyun.balon("Vay be!", 2.4)
 
 ## web setRidge: dağ karoları çevresinin zeminine döner
 func _ac(fx: bool) -> void:

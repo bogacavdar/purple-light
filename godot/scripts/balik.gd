@@ -217,7 +217,7 @@ func _basla(w: Vector2) -> void:
 	fish = {st = "wait", t = 0.0, need = (2.0 + randf() * 4.0) * (1.15 if oyun.zaman.gece_mi() else 1.0) * oyun.hava.balik_kat(), p = w, tool = tool, from = oyun.oyuncu.position, catch = _roll(w), miss = 0, pos = 0.0, dir = 1.0, z0 = 0.0, z1 = 0.0, spd = 0.0}
 	for k in 6: oyun.parca(w, Vector2(randf_range(-20, 20), -15 - randf() * 15), 0.4, Color("#cfe8ff"))
 	if oyun.gizli != null: oyun.gizli.olta(w)
-	_ipucu("fish1", "Şamandıra dalınca hemen E (ya da Boşluk) bas; sonra ibre yeşil alandayken bir daha bas.")
+	_ipucu("fish1", "Şamandıra dalınca hemen F'ye (ya da Boşluk'a) bas; sonra ibre yeşil alandayken bir daha bas.")
 	_ui()
 
 func _dur(neden: String) -> void:
@@ -469,7 +469,7 @@ func _r(n) -> float:
 func koruyor(p: Vector2) -> bool:
 	if not gece_acik(): return false
 	for n in gece_dugum:
-		if n.canli and n.position.distance_to(p) < _r(n) * 0.85: return true
+		if n.canli and float(n.get_meta("kap", 0.0)) <= 0.0 and n.position.distance_to(p) < _r(n) * 0.85: return true
 	return false
 
 func _bitki_doku(sefa: bool) -> ImageTexture:
@@ -547,7 +547,9 @@ func _gece_tik(dt: float) -> void:
 	for n in gece_dugum:
 		var ph := 0.5 + 0.5 * sin(saat * 2.4 + float(n.get_meta("v")) * 9.0)
 		n.modulate = Color(1, 1, 1) if ph > 0.5 else Color(0.82, 0.9, 1.0)
-		for c in n.get_children(): if c is PointLight2D: c.energy = 0.6 * oyun.zaman.isik_gucu()
+		var kapali: bool = float(n.get_meta("kap", 0.0)) > 0.0
+		if kapali: n.modulate = Color(0.42, 0.42, 0.55)
+		for c in n.get_children(): if c is PointLight2D: c.energy = 0.0 if kapali else 0.6 * oyun.zaman.isik_gucu()
 	# ateşböcekleri çayırların üstünde gezinir, gece sefalarının çevresinde toplanır
 	if bolge(P) != 2:
 		while bocek.size() < 14:

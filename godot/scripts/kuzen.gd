@@ -107,7 +107,7 @@ func _barbaros(n) -> void:
 	if not tanis.has("denizci"):
 		tanis["denizci"] = true
 		_soyle(n, "[i](enkazın yanında, ıslak, yorgun bir adam)[/i] Kara… Toprak mı bu? Ah, başım. Ben [b]Barbaros[/b], denizciyim. Altı yıldır ada ada dolaşıp birini arıyorum. Dün gece gökten mor bir ışık indi, deniz kaynadı; gemim kayalara bindi. Kim olursan ol, yardım edersen sana borçlu kalırım.",
-			[{t = "Kimi arıyorsun?", f = func(): _soyle(n, "Kızımı. [b]Meltem[/b]. Mor ışık onu altı yıl önce güverteden aldı. Seni de bir şey buraya getirmiş, gözlerinden belli.", [{t = "Hoşça kal", kapat = true}, {t = "Tamam", pri = true}])}, {t = "Hoşça kal", kapat = true}])
+			[{t = "Kimi arıyorsun?", f = func(): _soyle(n, "Kızımı. [b]Meltem[/b]. Mor ışık onu altı yıl önce güverteden aldı. Seni de bir şey buraya getirmiş, gözlerinden belli.", [{t = "Hoşça kal", pri = true, kapat = true}])}, {t = "Hoşça kal", kapat = true}])
 		return
 	if oyun.gorev.bitti("L5"):
 		if not oyun.hikaye.gordu.get("denizci", false):
@@ -120,7 +120,7 @@ func _barbaros(n) -> void:
 		return
 	dz_t += 1
 	var L := ["Rüzgâr dönüyor; denizci bunu kokusundan bilir.", "Enkazdan kurtardığım tek şey bu fener. Meltem'in feneri.", "Bu kıyı tuhaf: kumu kristal, gecesi mor."]
-	_soyle(n, L[randi() % 3], [{t = "Hoşça kal", kapat = true}, {t = "Tamam", pri = true}])
+	_soyle(n, L[randi() % 3], [{t = "Hoşça kal", pri = true, kapat = true}])
 
 # ------------------------------------------------------------------ ACT 1'in sonu: yeni gemi ve deniz yolculuğu (web v75 shipAct, offerVoyage, voyage)
 var gemi: bool:
@@ -161,11 +161,21 @@ func enkaz_f() -> bool:
 		oyun.env.mesaj("Gemi için: " + " · ".join(L), true)
 		return true
 	oyun.konusma.onay("[b]Barbaros'un enkazı[/b]\n8 kalas, 4 halat, 3 demir levha, 6 hasır ve 2 kristal ipek enkaza konacak. Gemi kurulsun mu?", func():
+		if tanis.has("gemi") or not _gemi_var() or oyun.sahne.acik: return
 		for x in oyun.el_yapimi.R["Gemi"].i: oyun.env.eksilt(str(x[0]), int(x[1]))
-		tanis["gemi"] = true
-		for i in 30: oyun.parca(oyun.enkaz.position + Vector2(randf_range(-30, 30), 0), Vector2(randf_range(-25, 25), -30 - randf() * 50), 0.9, Color("#c89458") if i % 2 else Color("#ffe29b"))
-		oyun.balon("İşte ACT 1'in sonu… ya da başlangıcı.", 3.6), "Kur")
+		var A := [{kara = true, sn = 0.9}]
+		for k in 4: A.append({sfx = "clank", perde = 0.88 + k * 0.06, sn = 0.45})
+		A.append_array([{f = _gemi_kuruldu, sn = 0.3}, {f = _gemiye_bak, sn = 0.3}, {sfx = "creak", kara = false, sn = 1.0}, {sfx = "splash", sn = 1.8}, {don = 0.9}, {w = "p", t = "İşte ACT 1'in sonu… ya da başlangıcı."}])
+		oyun.sahne.film(null, A), "Kur")
 	return true
+
+func _gemi_kuruldu() -> void:
+	tanis["gemi"] = true
+
+## gemi yeni yerine _dz_tik'te geçer; kamera ondan sonra bakar
+func _gemiye_bak() -> void:
+	for i in 30: oyun.parca(oyun.enkaz.position + Vector2(randf_range(-30, 30), 0), Vector2(randf_range(-25, 25), -30 - randf() * 50), 0.9, Color("#c89458") if i % 2 else Color("#ffe29b"))
+	if oyun.sahne.acik: oyun.sahne._kamera(oyun.enkaz.position + Vector2(0, -16), 0.3)
 
 func yolculuk(tekrar: bool) -> void:
 	if yol_t >= 0.0: return
@@ -191,6 +201,9 @@ func yolculuk(tekrar: bool) -> void:
 		yol.add_child(yol_kart)
 	yol_tekrar = tekrar
 	yol_t = 0.0
+	if oyun.ses != null:
+		oyun.ses.cal("creak", 0.6)
+		oyun.ses.cal("splash", 0.5, 0.8)
 	yol_kart.visible = false
 	yol_r.visible = true
 	yol_y.text = ""

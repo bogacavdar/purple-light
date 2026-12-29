@@ -1,8 +1,10 @@
 extends CanvasLayer
 ## Ekranın ortasındaki büyük yazılar (web daybanner / lvlup / discover; belge Sistemler › Ekrandaki duyurular):
 ## Gün afişi "YENİ BİR GÜN · N. Gün" (3,6 sn), seviye afişi "Seviye atladın!" (3 sn) ve sırayla gelen keşif kartları
-## ("Yeni malzeme bulundu", "Yeni tarif öğrendin", bölge, köprü…; her biri 2,4 sn). Sıra: önce gün, sonra seviye, sonra kartlar.
-## Gün afişi bir pencere açıkken bekler (seviye ve kartlar beklemez). Büyük harita ya da bir hikâye sahnesi açıkken hiçbiri çizilmez; ekrandakiler iner, kapanınca yeniden gelir.
+## ("Yeni malzeme bulundu", "Yeni tarif öğrendin", "Almanağa eklendi", bölge, köprü…; her biri 2,4 sn). Hepsi tek sırada, ekranda aynı anda yalnız biri:
+## önce gün, sonra seviye, sonra kartlar, en son başarım kartı (basarim.gd çizer, sırasını basarim_sirasi ile sorar).
+## Gün afişi bir pencere açıkken bekler (seviye ve kartlar beklemez). Büyük harita, Döşe kipi, bir hikâye sahnesi ya da dövüş varken hiçbiri çizilmez;
+## ekrandakiler iner, engel kalkınca yeniden gelir.
 
 var oyun
 var gun_k: VBoxContainer
@@ -22,6 +24,10 @@ var sv_bekle := 0
 var kuyruk: Array = []
 var ks_cur = null
 var ara := 0.0
+var dovus := false      # dövüş sürüyor: yazılar bekler, düşmanın önüne binmez
+var dovus_t := 0.0      # tehlike geçince beklenen süre
+var dovus_ara := 0.0
+const DOVUS_SON := 1.0
 const GUN_S := 3.6
 const SV_S := 3.0
 const KS_S := 2.4
@@ -120,22 +126,42 @@ func _kart_geri() -> void:
 	ks_t = -1.0
 	ks_k.visible = false
 
+## dövüş: son 3 sn'de vurulduysan ya da 170 px içinde seni kovalayan varsa (balik.gd saldiri_altinda); saniyede 5 kez bakılır
+func _dovus_bak(dt: float) -> void:
+	dovus_ara -= dt
+	if dovus_ara > 0.0: return
+	dovus_ara = 0.2
+	if oyun.balik != null and oyun.balik.saldiri_altinda(): dovus_t = DOVUS_SON
+	else: dovus_t -= 0.2
+	dovus = dovus_t > 0.0
+
+## başarım kartının sırası mı: ekranda ve sırada başka yazı, açık harita, sahne ya da dövüş yoksa
+func basarim_sirasi() -> bool:
+	return not _sessiz() and gun_t < 0.0 and sv_t < 0.0 and ks_t < 0.0 and gun_bekle == 0 and sv_bekle == 0 and kuyruk.is_empty()
+
+## seviye afişi göründü mü (ilk seviye dersi bunu bekler)
+func seviye_gorundu() -> bool:
+	return sv_bekle == 0 and (sv_t < 0.0 or sv_t >= 1.2)
+
 func _sessiz() -> bool:
-	if oyun.tus_kapali(): return true
+	if dovus or oyun.tus_kapali(): return true
 	if oyun.harita_k != null and oyun.harita_k.acik(): return true
+	if oyun.ev != null and oyun.ev.acik and oyun.ev.duzen: return true
 	for m in [oyun.sahne, oyun.cine, oyun.uyanis]:
 		if m != null and m.acik: return true
 	return false
 
 func _process(dt: float) -> void:
 	if oyun == null: return
+	_dovus_bak(dt)
 	if _sessiz():
 		if gun_t >= 0.0: gun_bekle = gun_no; gun_t = -1.0; gun_k.visible = false
 		if sv_t >= 0.0: sv_bekle = sv_no; sv_t = -1.0; sv_k.visible = false
 		_kart_geri()
 		return
 	var vs := get_viewport().get_visible_rect().size
-	if gun_bekle > 0 and gun_t < 0.0 and not oyun.zaman.durdu():
+	var dolu: bool = oyun.basarim != null and oyun.basarim.kart != null and oyun.basarim.kart.visible     # başarım kartı ekranda
+	if gun_bekle > 0 and gun_t < 0.0 and sv_t < 0.0 and ks_t < 0.0 and not dolu and not oyun.zaman.durdu():
 		gun_no = gun_bekle; gun_bekle = 0
 		gun_n.text = "%d. Gün" % gun_no
 		gun_t = 0.0
@@ -148,7 +174,7 @@ func _process(dt: float) -> void:
 		var dy := lerpf(20.0, 0.0, clampf(f / 0.15, 0.0, 1.0)) if f < 0.75 else lerpf(0.0, -18.0, (f - 0.75) / 0.25)
 		_yerles(gun_k, vs, 0.22, dy, 1.0)
 		if f >= 1.0: gun_t = -1.0; gun_k.visible = false
-	if sv_bekle > 0 and sv_t < 0.0 and gun_t < 0.0:
+	if sv_bekle > 0 and sv_t < 0.0 and gun_t < 0.0 and not dolu:
 		sv_no = sv_bekle; sv_bekle = 0
 		sv_n.text = "Seviye %d" % sv_no
 		sv_t = 0.0
@@ -162,7 +188,7 @@ func _process(dt: float) -> void:
 		sv_k.modulate.a = clampf(f / 0.12, 0.0, 1.0) if f < 0.8 else clampf((1.0 - f) / 0.2, 0.0, 1.0)
 		_yerles(sv_k, vs, 0.38, 0.0 if f < 0.8 else lerpf(0.0, -24.0, (f - 0.8) / 0.2), sc)
 		if f >= 1.0: sv_t = -1.0; sv_k.visible = false
-	if ks_t < 0.0 and gun_t < 0.0 and sv_t < 0.0 and sv_bekle == 0 and not kuyruk.is_empty():
+	if ks_t < 0.0 and gun_t < 0.0 and sv_t < 0.0 and sv_bekle == 0 and not dolu and not kuyruk.is_empty():
 		ara -= dt
 		if ara <= 0.0:
 			ks_cur = kuyruk.pop_front()

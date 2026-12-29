@@ -285,8 +285,8 @@ func eline_al(n: String) -> void:
 	if i < 0: i = env.kemer.find(null)
 	if i < 0:
 		var ch: Array = []
-		for j in 5:
-			var jj := j
+		for j in env.kemer.size():
+			var jj: int = j
 			ch.append({t = "%d: %s" % [j + 1, env.kemer[j]], f = func():
 				env.kemer[jj] = n
 				_el_sec(jj)})
@@ -381,7 +381,7 @@ func _secili_yaz() -> void:
 	var a: Array = ["[b]%s[/b] ×%d" % [n, env.adet(n)]]
 	var ey: String = oyun.esya_yazi(n) if oyun.yuva_of(n) != "" or oyun.kusanma.silah.has(n) else ""
 	if ey != "": a.append(ey)
-	if env.G.tools.has(n): a.append(str(env.G.tools[n].get("use", "")))
+	if env.G.tools.has(n): a.append(oyun.gorev.tuslu(str(env.G.tools[n].get("use", ""))))
 	if oyun.pazar != null and oyun.pazar.taban(n) > 0: a.append("Değeri %d Vio" % int(oyun.pazar.taban(n)))
 	bilgi.text = "\n".join(a)
 	var t := tur(n)

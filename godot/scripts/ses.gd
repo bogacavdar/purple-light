@@ -62,6 +62,24 @@ func cal(k: String, vol := 1.0, perde := 1.0) -> void:
 			p.play()
 			return
 
+## art/ses altındaki bir dosya, istenen perdede (boss sesleri)
+func dosya(yol: String, vol := 1.0, perde := 1.0) -> void:
+	if not tampon.has(yol):
+		var st = load("res://art/ses/%s.ogg" % yol)
+		if st == null: return
+		tampon[yol] = st
+	for p in havuz:
+		if not p.playing:
+			p.stream = tampon[yol]
+			p.volume_db = linear_to_db(maxf(0.001, vol))
+			p.pitch_scale = perde
+			p.play()
+			return
+
+var sus_t := 0.0         # müzik bu kadar sn susar, sonra yavaşça döner
+func sustur(sn: float) -> void:
+	sus_t = sn
+
 ## silah kademesinin ses katmanı (art/ses/kademe; web v322tier SW/HT/TW)
 func kademe(k: String, vol := 1.0) -> void:
 	var kk := "kademe/" + k
@@ -103,6 +121,10 @@ func _process(dt: float) -> void:
 		tw.tween_property(yeni, "volume_db", 0.0, 3.0)
 		tw.tween_property(eski, "volume_db", -60.0, 3.0)
 		tw.chain().tween_callback(func(): eski.stop())
+	if sus_t > 0.0:
+		sus_t -= dt
+		var mb := AudioServer.get_bus_index("Muzik")
+		if mb >= 0: AudioServer.set_bus_volume_db(mb, move_toward(AudioServer.get_bus_volume_db(mb), -60.0, dt * 90.0))
 	# ortam döngüleri
 	amb_t -= dt
 	if amb_t > 0.0: return
@@ -126,7 +148,7 @@ func _process(dt: float) -> void:
 	# bataklıkta ve külde müzik kısılır
 	var ml := 0.45 if (acik and b2 == 4) else (0.7 if (acik and b2 == 2) else 1.0)
 	var mi := AudioServer.get_bus_index("Muzik")
-	if mi >= 0:
+	if mi >= 0 and sus_t <= 0.0:
 		var taban := linear_to_db(maxf(0.0001, Ayarlar.muzik / 100.0))
 		AudioServer.set_bus_volume_db(mi, lerpf(AudioServer.get_bus_volume_db(mi), taban + linear_to_db(ml), 0.2))
 

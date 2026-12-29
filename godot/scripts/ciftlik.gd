@@ -268,7 +268,7 @@ func _tohum() -> String:
 func _ipucu(kind: String, ad: String, yok: String) -> String:
 	for n in env.inv:
 		if env.adet(n) > 0 and env.G.tools.has(n) and env.G.tools[n].kind == kind:
-			return "%s eline al (1–5 ile seç)" % n
+			return "%s eline al (%s ile seç)" % [n, env.kemer_tuslari()]
 	return yok
 
 ## web farmPrompt: ne yapılabilir ya da neden yapılamaz
@@ -389,6 +389,9 @@ func _process(dt: float) -> void:
 			if adada(c.position) and not c.boss: c.queue_free()
 	# tavuklar
 	for h in tavuk:
+		if h.get("tut", false):      # görevde (EK7) tavuğu isler.gd yürütür
+			h.n.position = h.p
+			continue
 		h.a += 0.01 * (sin(oyun.balik.saat * 0.7 + h.p.x) + 0.3)
 		var np: Vector2 = h.p + Vector2(cos(h.a) * 0.25, sin(h.a) * 0.18)
 		if adada(np) and not oyun.engel(np, 3.0): h.p = np
@@ -398,7 +401,9 @@ func _process(dt: float) -> void:
 	for k in dugumler:
 		var n: Node2D = dugumler[k]
 		if k == "kayik": n.position = kayik(); n.visible = st == "home"
-		elif k == "korkuluk": n.visible = oyun.gorev.bitti("EK4")
+		elif k == "korkuluk":
+			n.visible = oyun.isler.asama("EK4") >= 1
+			n.position = oyun.isler.korkuluk_yeri(P(8, -7))
 		if yakin or k == "kayik": n.queue_redraw()
 	if yakin: tarla.queue_redraw()
 

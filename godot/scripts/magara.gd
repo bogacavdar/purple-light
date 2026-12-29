@@ -170,6 +170,18 @@ func zemin(p: Vector2) -> bool:
 	if c.x < 0 or c.y < 0 or c.x >= N or c.y >= N: return false
 	return G[c.y * N + c.x] != 0
 
+## iki nokta arasında mağara duvarı var mı: duvarın ardındaki canlıya vurulmaz (belge Mağaralar, 10 Kasım 2026, Boğaç)
+func duvar_arada(a: Vector2, b: Vector2) -> bool:
+	if not icinde: return false
+	var p := a + Vector2(0, -4)
+	var q := b + Vector2(0, -4)
+	var d := p.distance_to(q)
+	var t := 4.0
+	while t < d - 3.0:
+		if not zemin(p.lerp(q, t / d)): return true
+		t += 3.0
+	return false
+
 func engel(p: Vector2, half: float) -> bool:
 	for d in [Vector2(-half, -half), Vector2(half, -half), Vector2(-half, half), Vector2(half, half)]:
 		if not zemin(p + d): return true
@@ -281,7 +293,8 @@ func _gir() -> void:
 	_toplanirlar()
 	_harita_ac()
 	kaya.visible = true
-	_isik(kaya.position + Vector2(0, -8), 70.0, Color(1.0, 0.85, 0.55), 0.65)
+	fener = _isik(kaya.position + Vector2(0, -8), 70.0, Color(1.0, 0.85, 0.55), 0.65)
+	damla_t = 1.5; damla_ara = Vector2(2.0, 5.0)
 	var ilk := not gorulen
 	gorulen = true
 	oyun.env.mesaj("%s · %s" % [M.ad, "Mağaraya ilk kez girdin" if ilk else "Mağaradasın"])
@@ -290,6 +303,10 @@ func _cik(sessiz: bool = false, yerinde: bool = false) -> void:
 	if not icinde: return
 	icinde = false
 	karanlik = 0.0
+	if kaya_durum == 2:      # boss yenilmeden çıkıldı (bayılma, sönen meşale, kapı): boss gider, kişi onu yeniden çağırabilir
+		kaya_denedi = true
+		kaya_durum = 1
+		oyun.env.mesaj("Yan görev bitti sayılmadı: %s yine bekliyor." % M.kaya.yan.name, true)
 	for c in oyun.canlilari_ver():
 		c.queue_free()
 	for d in ic_dugumler:
@@ -322,6 +339,54 @@ func _isik(p: Vector2, r: float, c: Color, e: float) -> PointLight2D:
 	oyun.add_child(l)
 	isiklar.append(l)
 	return l
+
+## Kaya'nın feneri: Yankı Kraliçesi dövüşünde mavi yanar, kısılır, yeniden parlar
+var fener: PointLight2D
+const FENER_MAVI := Color("#3f8cff")
+var _fener_tw: Tween
+func fener_ayar(r: Color, yari: float, e: float, sn: float) -> void:
+	if fener == null or not is_instance_valid(fener): return
+	if _fener_tw != null: _fener_tw.kill()
+	_fener_tw = fener.create_tween().set_parallel(true)
+	_fener_tw.tween_property(fener, "color", r, sn)
+	_fener_tw.tween_property(fener, "texture_scale", yari / 128.0, sn)
+	_fener_tw.tween_property(fener, "energy", e, sn)
+
+## Yankı Mağarası'nda su damlaları; Kraliçe çağrılınca susar
+var damla_t := 1.5
+var damla_ara := Vector2(2.0, 5.0)
+func _damla(dt: float) -> void:
+	if M.id != "c0" or kaya_durum == 2 or oyun.ses == null: return
+	damla_t -= dt
+	if damla_t > 0.0: return
+	damla_t = randf_range(damla_ara.x, damla_ara.y)
+	damla_ara = damla_ara.move_toward(Vector2(2.0, 5.0), 0.5)
+	oyun.ses.cal("damla", randf_range(0.16, 0.5), randf_range(0.82, 1.18))
+
+## Kraliçe yenildi: tacı düşer, müzik susar, bir süre sonra yalnız damlalar
+func kralice_oldu(c) -> void:
+	fener_ayar(Color("#9fd0ff"), 130.0, 0.6, 2.0)
+	if oyun.ses != null: oyun.ses.sustur(9.0)
+	damla_t = 2.0; damla_ara = Vector2(0.9, 1.6)
+	var s := Sprite2D.new()
+	s.texture = load("res://art/magara/kralice_tac.png")
+	s.scale = c.scale
+	var y: Vector2 = c.position + Vector2(0, 6)
+	s.position = y + Vector2(0, -80)
+	oyun.nesneler.add_child(s)
+	ic_dugumler.append(s)
+	var yon := 1.0 if oyun.oyuncu.position.x < c.position.x else -1.0
+	var tw := s.create_tween()
+	var x := y.x
+	for v in [[-80.0, 0.0, 0.45, 26.0], [-22.0, 0.0, 0.3, 12.0], [-8.0, 0.0, 0.2, 5.0]]:
+		var x0 := x
+		x += float(v[3]) * yon
+		if float(v[0]) > -80.0:
+			tw.tween_method(func(k: float): s.position = Vector2(lerpf(x0, x0 + float(v[3]) * yon, k), y.y + float(v[0]) * 4.0 * k * (1.0 - k)); s.rotation += 0.05 * yon, 0.0, 1.0, float(v[2]))
+		else:
+			tw.tween_method(func(k: float): s.position = Vector2(lerpf(x0, x0 + float(v[3]) * yon, k), y.y - 80.0 * (1.0 - k * k)); s.rotation = k * 2.0 * yon, 0.0, 1.0, float(v[2]))
+		tw.tween_callback(func(): if oyun.ses != null: oyun.ses.cal("coin", 0.6 * float(v[3]) / 26.0, 0.8))
+	tw.tween_property(s, "rotation", 0.0, 0.15)
 
 # ------------------------------------------------------------------ mağarada toplananlar: duvar diplerinde, her girişte yeniden dizilir
 func _toplanirlar() -> void:
@@ -401,6 +466,7 @@ func _process(dt: float) -> void:
 				break
 	_yan_kart()
 	if not icinde: return
+	_damla(dt)
 	kaya.queue_redraw()
 	dogum_t -= dt
 	if dogum_t <= 0.0:
@@ -408,13 +474,9 @@ func _process(dt: float) -> void:
 		_dogur()
 	cikis.queue_redraw()
 	if oyun.oyuncu.bayildi:
-		if kaya_durum == 2:
-			kaya_denedi = true
-			kaya_durum = 1
-			oyun.env.mesaj("Yan görev bitti sayılmadı: %s yine bekliyor." % M.kaya.yan.name, true)
 		_cik(true, true)
 		return
-	if oyun.mesale.elde() != null:
+	if oyun.mesale.elde() != null or oyun.sahne.acik:
 		karanlik = 0.0
 	elif not yukleme.visible:
 		if karanlik <= 0.0:
@@ -647,14 +709,75 @@ func _boss_cagir() -> void:
 	var k: String = M.boss
 	for c in oyun.canlilari_ver():
 		if c.tur == k: return
-	var p := Vector2(M.dip.x, float(M.dip.y) + 56.0) + OFS
+	var p := _boss_yeri(Vector2(M.dip.x, float(M.dip.y) + 56.0) + OFS)
 	if not zemin(p): p = Vector2(M.dip.x, float(M.dip.y) + 24.0) + OFS
+	var ilk := not kaya_denedi
+	var hiza := p + Vector2(0, -20)
+	var isik: Array = []
+	var A := [{kam = hiza, sn = 1.3 if ilk else 0.8}, {sfx = "growl", vol = 0.5, perde = 0.7, f = func(): isik.append(_boss_isigi(p)), sn = 0.6 if ilk else 0.2},
+		{f = _boss_gel.bind(k, p), sn = 0.5, sfx = "growl", vol = 1.0, perde = 0.55}]
+	if ilk: A.append({kart = [k, M.ad], sn = 2.4})
+	A.append({don = 0.7})
+	if not oyun.sahne.film(null, A, func(): _boss_basla(k, isik)):
+		_boss_gel(k, p)
+		_boss_basla(k, isik)
+
+## boss oyuncunun üstünde belirmez: 80–110 piksel ötede, arada duvar olmayan açık bir yer
+func _boss_yeri(p: Vector2) -> Vector2:
+	var P: Vector2 = oyun.oyuncu.position
+	if p.distance_to(P) >= 90.0: return p
+	var en := p
+	var bd := 1e9
+	for r in [110.0, 95.0, 80.0]:
+		for k in 24:
+			var y := Vector2.from_angle(k * TAU / 24.0)
+			var q: Vector2 = P + y * r
+			var acik := true
+			for s in range(12, int(r) + 25, 6):
+				if oyun.engel(P + y * float(s), 6.0): acik = false; break
+			if not acik or oyun.engel(q, 11.0) or q.distance_to(kaya.position) < 60.0: continue
+			if q.distance_to(p) < bd:
+				bd = q.distance_to(p)
+				en = q
+		if bd < 1e9: break
+	return en
+
+func _boss_isigi(p: Vector2) -> PointLight2D:
+	var l := _isik(p + Vector2(0, -14), 150.0, Color(0.86, 0.78, 1.0), 0.0)
+	create_tween().tween_property(l, "energy", 0.75, 0.5)
+	return l
+
+func _boss_bul(k: String):
+	for c in oyun.canlilari_ver():
+		if c.tur == k and is_instance_valid(c) and not c.is_queued_for_deletion() and c.olu < 0.0: return c
+	return null
+
+## sahne bitti: ışık söner, boss saldırıya geçer
+func _boss_basla(k: String, isik: Array) -> void:
+	for l in isik:
+		if l == null or not is_instance_valid(l): continue
+		isiklar.erase(l)
+		var tw := create_tween()
+		tw.tween_property(l, "energy", 0.0, 1.2)
+		tw.tween_callback(l.queue_free)
+	var c = _boss_bul(k)
+	if c == null: return
+	c.mad = true
+	c.st = "chase"
+
+func _boss_gel(k: String, p: Vector2) -> void:
+	if not icinde or _boss_bul(k) != null: return
 	var c = _canli(k, p)
 	c.cvb = true
 	c.mad = true
 	c.st = "chase"
-	if M.id == "c0": c.scale = Vector2(2.4, 2.4)
 	oyun.almanak.boss_gordu(k)
+	if M.id == "c0":
+		c.scale = Vector2(1.3, 1.3)   # kanat açıklığı oyuncu boyunun iki katı (belge Mağaralar, 22 Kasım 2026)
+		preload("res://scripts/sef_kralice.gd").new().kur(oyun, c)
+		fener_ayar(FENER_MAVI, 250.0, 1.3, 0.8)
+		oyun.env.mesaj("%s · Mağaranın boss'u!" % k, true)
+		return
 	for i in 26:
 		oyun.parca(p + Vector2(0, -10), Vector2(randf_range(-45, 45), -20 - randf() * 60), 0.8, Color("#b44aff") if i % 2 else Color.WHITE)
 	oyun.env.mesaj("%s · Mağaranın boss'u!" % k, true)

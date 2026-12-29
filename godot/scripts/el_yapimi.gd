@@ -114,6 +114,23 @@ func eksik(r: String) -> String:
 			out.append("alet: " + str(t))
 	return ", ".join(out)
 
+## Tutumlu usta I–III (%10/20/30 + şans): kullanılan malzemelerden biri elde kalır; kalanın adını verir (web v47Craft, örste 3637)
+func tutumlu(malz: Array) -> String:
+	var k: float = 0.3 if oyun.sk("Z5") else (0.2 if oyun.sk("Z2") else (0.1 if oyun.sk("Z1") else 0.0))
+	if k <= 0.0 or malz.is_empty() or randf() >= k + float(oyun.stat("luck")): return ""
+	var n := str(malz[randi() % malz.size()][0])
+	env.ekle(n)
+	return n
+
+## elde yapılan ve ateşte pişen: Tutumlu usta, sonra Usta işi I–II (%5/%12 + şans, alet hariç: bir tane daha)
+func zanaat(r: String, malz: Array) -> void:
+	var g := tutumlu(malz)
+	if g != "": env.mesaj("Tutumlu usta: 1 %s elinde kaldı" % g)
+	var k: float = 0.12 if oyun.sk("Z7") else (0.05 if oyun.sk("Z3") else 0.0)
+	if k > 0.0 and not env.G.tools.has(r) and randf() < k + float(oyun.stat("luck")):
+		env.ekle(r)
+		env.mesaj("Usta işi: bir %s daha!" % r)
+
 func yap(r: String) -> void:
 	if not bilinen.has(r) or not elde_yapilir(r):
 		return
@@ -128,6 +145,7 @@ func yap(r: String) -> void:
 	if oyun.ist != null: oyun.ist.yapilan += 1
 	if oyun.ses != null: oyun.ses.cal("craft")
 	env.mesaj("Yapıldı: " + r + (" ×%d" % yld if yld > 1 else ""))
+	zanaat(r, R[r].i)
 	oyun.ogr.yapti(r)
 	ciz()
 

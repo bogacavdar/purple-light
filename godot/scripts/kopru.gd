@@ -93,13 +93,28 @@ func _baltan_var() -> bool:
 	return false
 
 func _onar(b: Dictionary) -> void:
-	if b.fixed or odun() < ODUN: return
+	if b.fixed or b.has("isleniyor") or odun() < ODUN: return
 	_harca(ODUN)
+	var P: Vector2 = oyun.oyuncu.position
+	var orta := Vector2(b.cx, b.cy)
+	var A := [{kam = P.lerp(orta, 0.8), sn = 0.9}]
+	for k in 3: A.append({sfx = "clank", perde = 0.9 + k * 0.08, sn = 0.42, f = _cekic.bind(orta + Vector2((k - 1) * 14.0, 0))})
+	A.append({f = _onarildi.bind(b), sn = 1.1, sfx = "craft"})
+	if b.main: A.append({kam = orta + Vector2(signf(orta.x - P.x) * 170.0, 0), sn = 1.5, dur = 1.3})
+	A.append({don = 0.8})
+	A.append({w = "p", t = "Aa, sandığımdan kolaymış!" if b.main else "Bir kısayol daha. Ayaklarım teşekkür eder."})
+	b.isleniyor = true
+	if not oyun.sahne.film(null, A): _onarildi(b)
+
+func _cekic(p: Vector2) -> void:
+	for k in 7: oyun.parca(p, Vector2(randf_range(-26, 26), -20 - randf() * 30), 0.5, Color("#ffe29b") if k % 2 else Color("#c89458"))
+
+func _onarildi(b: Dictionary) -> void:
+	if b.fixed: return
 	b.fixed = true
 	for k in 30: oyun.parca(Vector2(b.cx + randf_range(-40, 40), b.cy), Vector2(randf_range(-20, 20), -30 - randf() * 40), 0.8, Color("#c89458") if k % 2 else Color("#ffe29b"))
 	if b.main: oyun.duyuru.duyur("Köprü onarıldı", "Karşı yaka: %s · %s" % _karsi())
 	else: oyun.duyuru.duyur("Kısayol köprüsü onarıldı", "Nehrin öbür ucuna giden yol kısaldı")
-	oyun.balon("Aa, sandığımdan kolaymış!" if b.main else "Bir kısayol daha. Ayaklarım teşekkür eder.", 3.0)
 	queue_redraw()
 	oyun.gorev.yenile()
 

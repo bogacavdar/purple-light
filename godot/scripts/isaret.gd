@@ -160,7 +160,7 @@ func ciz(c: Control, o: Vector2, s: float, boy: float, buyuk: bool) -> void:
 	for k in oyun.yapi.kurulu:
 		var p := o + Vector2((float(k.tx) + 0.5) * T, (float(k.ty) + 0.5) * T) / T * s
 		var ev: bool = oyun.ev.V.oda.has(str(k.n))
-		var yt: bool = bool(k.get("yatak", false)) or str(k.n).to_lower().contains("yatak")
+		var yt: bool = k.get("yatak", null) != null or str(k.n).to_lower().contains("yatak")
 		if ev: c.draw_rect(Rect2(p - Vector2(3, 3) * boy / 10.0, Vector2(6, 6) * boy / 10.0), Color("#a0703a"))
 		elif yt: c.draw_rect(Rect2(p - Vector2(2, 3) * boy / 10.0, Vector2(4, 6) * boy / 10.0), Color("#d8c8a0"))
 	for tz in oyun.balik.tuzaklar:

@@ -1,6 +1,7 @@
 ## Görev sahnesi (web offerQ/qBeats/qLines; belge: ACT 1 › Ana görevler › Hikâyeli görev sahnesi):
 ## sinema şeritleri iner, karakter kişinin yanına yürür, sahne betiği adım adım oynar (anlatım, konuşma balonları, duygu,
 ## hareket, efekt, kamera, eşya, renk). Tık ya da bir tuş sonraki adıma geçer, Esc kalanını geçer; sonunda görev penceresi açılır.
+## Olay sahneleri ve görev teslimi aynı düzenekle oynar (film, tesekkur; belge: ACT 1 › Olay sahneleri).
 extends Control
 
 const QHI := ["Selam %s! Bir işin mi var?", "%s, yüzünden belli, bir derdin var.", "Merhaba %s! Yardım lazım mı?", "%s! Ne iş var bugün?"]
@@ -37,6 +38,11 @@ var emo_yazi: Label
 var esya: VBoxContainer
 var esya_resim: TextureRect
 var esya_ad: Label
+var kart: VBoxContainer      # olay sahnesinde ad kartı (boss adı)
+var kart_ad: Label
+var kart_alt: Label
+var kara: ColorRect
+var kam_tw: Tween
 
 func kur(oy) -> void:
 	oyun = oy
@@ -44,7 +50,19 @@ func kur(oy) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ust = ColorRect.new(); ust.color = Color(0, 0, 0, 0.92)
 	alt = ColorRect.new(); alt.color = Color(0, 0, 0, 0.92)
+	kara = ColorRect.new(); kara.color = Color(0, 0, 0, 0); kara.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	kara.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(kara)
 	add_child(ust); add_child(alt)
+	kart = VBoxContainer.new(); kart.modulate.a = 0.0
+	kart_alt = Label.new(); kart_alt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kart_alt.add_theme_font_size_override("font_size", 15); kart_alt.add_theme_color_override("font_color", Color("#c9a0ff"))
+	kart_ad = Label.new(); kart_ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kart_ad.add_theme_font_size_override("font_size", 40); kart_ad.add_theme_color_override("font_color", Color("#f3ecd8"))
+	for l in [kart_alt, kart_ad]:
+		l.add_theme_color_override("font_outline_color", Color.BLACK); l.add_theme_constant_override("outline_size", 8)
+		kart.add_child(l)
+	add_child(kart)
 	anlatim = Label.new(); anlatim.autowrap_mode = TextServer.AUTOWRAP_WORD; anlatim.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	anlatim.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	anlatim.add_theme_color_override("font_color", Color("#f0e6c8")); anlatim.add_theme_font_size_override("font_size", 15)
@@ -92,6 +110,57 @@ func oyna(kisi_dugumu, gorev: Dictionary, son: Callable) -> bool:
 	hedef_yer = _hedef()
 	return true
 
+## olay sahnesi: kişi yoksa n null; adımlar sahne betiğindekiler ve {kam: yer, sn}, {don: sn}, {f: Callable}, {kart: [ad, üst yazı]}, {kara: bool}
+## yürüyüş yoktur. Geçilen sahnede kalan f adımları yine çalışır.
+func film(n, adimlar: Array, son := Callable()) -> bool:
+	if acik: return false
+	o = n
+	q = {}
+	bitince = son
+	L = adimlar
+	i = -1
+	acik = true
+	visible = true
+	faz = "oyna"
+	t0 = 0.0
+	emo = {}
+	goster = ""
+	hedef_yer = Vector2.ZERO
+	oyun.oyuncu.kilit = true
+	oyun.oyuncu.oto = Vector2.ZERO
+	_arayuz_gizle(true)
+	_sonraki()
+	return true
+
+## görev teslimi: kişi sevinir, teşekkürünü balonlarla söyler, altta ödül yazar
+func tesekkur(kisi_dugumu, metin: String, odul: String) -> bool:
+	if acik or kisi_dugumu == null or not kisi_dugumu.visible or kisi_dugumu.position.distance_to(oyun.oyuncu.position) > 90.0: return false
+	if oyun.pencere_acik() or oyun.oyuncu.bayildi or oyun.arena != null or oyun.magara.icinde: return false
+	var A := [{act = ["jump", "bow"].pick_random()}, {emo = "n", e = ["♥", "♪", "✨"].pick_random(), sn = 0.5}]
+	for x in _parcala(metin, 3): A.append({w = "n", t = x})
+	A.append({kart = [odul if odul != "" else "Teşekkürler", "Görev tamamlandı"], sfx = "coin", sn = 2.0})
+	oyun.oyuncu.bak(kisi_dugumu.position - oyun.oyuncu.position)
+	return film(kisi_dugumu, A)
+
+## düz metni en çok kac balona böler (balon başına ~120 harf)
+func _parcala(metin: String, kac: int) -> Array:
+	var duz: String = oyun.gorev._bb(metin)
+	var rx := RegEx.new(); rx.compile("\\[[^\\]]*\\]")
+	duz = rx.sub(duz, "", true).replace("\n", " ")
+	var parca := []
+	var rs := RegEx.new(); rs.compile("[^.!?…]+[.!?…]*[”\"']*")
+	for m in rs.search_all(duz):
+		var x := m.get_string().strip_edges()
+		if x == "": continue
+		if not parca.is_empty() and str(parca[-1]).length() + x.length() < 120:
+			parca[-1] = str(parca[-1]) + " " + x
+		else:
+			parca.append(x)
+	while parca.size() > kac:
+		var x = parca.pop_back()
+		parca[-1] = str(parca[-1]) + " " + str(x)
+	return parca
+
 func _adimlar(g: Dictionary) -> Array:
 	var out := []
 	if g.has("sc") and not g.sc.is_empty():
@@ -105,21 +174,7 @@ func _adimlar(g: Dictionary) -> Array:
 	# betiği olmayan görev: selam, kişinin sözleri (en çok 4 balon), tepki, kabul
 	var nm: String = str(o.K.ad).split(" ")[-1]
 	out.append({w = "p", t = QHI.pick_random() % nm})
-	var duz: String = oyun.gorev._bb(str(g.say))
-	var rx := RegEx.new(); rx.compile("\\[[^\\]]*\\]")
-	duz = rx.sub(duz, "", true).replace("\n", " ")
-	var parca := []
-	var rs := RegEx.new(); rs.compile("[^.!?…]+[.!?…]*")
-	for m in rs.search_all(duz):
-		var x := m.get_string().strip_edges()
-		if x == "": continue
-		if not parca.is_empty() and str(parca[-1]).length() + x.length() < 120:
-			parca[-1] = str(parca[-1]) + " " + x
-		else:
-			parca.append(x)
-	while parca.size() > 4:
-		var x = parca.pop_back()
-		parca[-1] = str(parca[-1]) + " " + str(x)
+	var parca := _parcala(str(g.say), 4)
 	for k in parca.size():
 		out.append({w = "n", t = parca[k]})
 		if k == 0 and parca.size() > 1:
@@ -154,6 +209,10 @@ func _hedef() -> Vector2:
 func _process(dt: float) -> void:
 	_seritler(dt)
 	if not acik: return
+	if oyun.konusma.visible:      # araya bir konuşma girdiyse sahne onu bekler
+		balon.visible = false; esya.visible = false; emo_yazi.visible = false
+		return
+	if faz == "oyna" and i >= 0 and i < L.size() and L[i].has("t"): balon.visible = true
 	t0 += dt
 	if faz == "yuru":
 		var d: Vector2 = o.position - oyun.oyuncu.position
@@ -163,6 +222,7 @@ func _process(dt: float) -> void:
 			oyun.oyuncu.oto = Vector2.ZERO
 			oyun.oyuncu.bak(d)
 			faz = "oyna"
+			_arayuz_gizle(true)
 			_sonraki()
 	else:
 		kalan -= dt
@@ -183,7 +243,7 @@ func _seritler(dt: float) -> void:
 		visible = false
 
 func _input(e: InputEvent) -> void:
-	if not acik or faz != "oyna": return
+	if not acik or faz != "oyna" or oyun.konusma.visible: return
 	if t0 < 0.35: return
 	var bas: bool = (e is InputEventMouseButton and e.pressed) or (e is InputEventKey and e.pressed and not e.echo) or (e is InputEventJoypadButton and e.pressed)
 	if not bas: return
@@ -207,6 +267,31 @@ func _sonraki() -> void:
 
 func _adim(l: Dictionary) -> float:
 	balon.visible = false
+	if l.has("sfx") and oyun.ses != null: oyun.ses.cal(str(l.sfx), float(l.get("vol", 0.7)), float(l.get("perde", 1.0)))
+	var sn := float(l.get("sn", 0.0))
+	if l.has("f"):
+		var f: Callable = l.f
+		l.erase("f")
+		f.call()
+		return maxf(0.01, sn)
+	if l.has("kam"):
+		_kamera(l.kam, sn)
+		return sn + float(l.get("dur", 0.0))
+	if l.has("don"):
+		_kamera(null, float(l.don))
+		return float(l.don)
+	if l.has("kart"):
+		kart_ad.text = str(l.kart[0]); kart_alt.text = str(l.kart[1])
+		kart_ad.add_theme_font_size_override("font_size", 40 if kart_ad.text.length() < 20 else (28 if kart_ad.text.length() < 40 else 20))
+		var k1 := create_tween()
+		k1.tween_property(kart, "modulate:a", 1.0, 0.35)
+		k1.tween_interval(maxf(0.1, sn - 0.7))
+		k1.tween_property(kart, "modulate:a", 0.0, 0.35)
+		return sn
+	if l.has("kara"):
+		create_tween().tween_property(kara, "color:a", 1.0 if l.kara else 0.0, sn)
+		return sn
+	if l.has("wait"): return clampf(float(l.wait), 0.1, 4.0)
 	if l.has("t"):
 		anlatim.text = ""
 		balon_yazi.text = str(l.t)
@@ -218,10 +303,10 @@ func _adim(l: Dictionary) -> float:
 		return clampf(0.9 + str(l.t).length() * 0.045, 1.8, 5.2)
 	if l.has("nar"):
 		anlatim.text = str(l.nar)
-		return clampf(1.2 + str(l.nar).length() * 0.042, 2.2, 6.5)
+		return sn if sn > 0.0 else clampf(1.2 + str(l.nar).length() * 0.042, 2.2, 6.5)
 	if l.has("emo"):
 		emo = {w = l.emo, e = str(l.get("e", "!")), t = 0.0}
-		return 1.0
+		return sn if sn > 0.0 else 1.0
 	if l.has("act"):
 		var n = oyun.oyuncu if l.get("who", "n") == "p" else o
 		var D := 1.5 if l.act == "pace" else (1.1 if l.act == "look" else 0.9)
@@ -239,7 +324,9 @@ func _adim(l: Dictionary) -> float:
 		if l.cam == "n" or hedef_yer == Vector2.ZERO: return 0.2
 		var p: Vector2 = hedef_yer - oyun.oyuncu.position
 		if p.length() > 560.0: p = p.normalized() * 560.0
+		if kam_tw != null: kam_tw.kill()
 		var tw := create_tween()
+		kam_tw = tw
 		tw.tween_property(oyun.kamera, "offset", p, 1.0).set_trans(Tween.TRANS_SINE)
 		tw.tween_interval(1.5)
 		tw.tween_property(oyun.kamera, "offset", Vector2.ZERO, 0.8).set_trans(Tween.TRANS_SINE)
@@ -254,7 +341,21 @@ func _adim(l: Dictionary) -> float:
 		var tw := create_tween()
 		tw.tween_method(oyun.sahne_rengi, oyun.sahne_renk, RENK.get(l.tint, Color.WHITE), 0.6)
 		return 0.7
-	return 0.0
+	return maxf(sn, 0.01 if l.has("sfx") else 0.0)
+
+## kamera istenen yere kayar ve orada kalır; null: oyuncuya döner. Haritanın ve mağaranın sınırı aşılmaz
+func _kamera(yer, sn: float) -> void:
+	var k: Camera2D = oyun.kamera
+	var hedef := Vector2.ZERO
+	if yer != null:
+		var yari: Vector2 = get_viewport_rect().size / k.zoom / 2.0
+		var sol := Vector2(k.limit_left, k.limit_top) + yari
+		var sag := Vector2(k.limit_right, k.limit_bottom) - yari
+		var c := Vector2(clampf(yer.x, sol.x, maxf(sol.x, sag.x)), clampf(yer.y, sol.y, maxf(sol.y, sag.y)))
+		hedef = c - (k.get_screen_center_position() - k.offset)
+	if kam_tw != null: kam_tw.kill()
+	kam_tw = create_tween()
+	kam_tw.tween_property(k, "offset", hedef, maxf(0.05, sn)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _eylem(dt: float) -> void:
 	if emo.has("t"):
@@ -283,6 +384,8 @@ func _yerlestir() -> void:
 	var tf: Transform2D = oyun.get_viewport().get_canvas_transform()
 	var vs := get_viewport_rect().size
 	var bar := vs.y * 0.11
+	kart.reset_size()
+	kart.position = Vector2((vs.x - kart.size.x) / 2.0, vs.y * 0.86 - bar * 0.5 - kart.size.y)
 	if balon.visible and i >= 0 and i < L.size():
 		var n = oyun.oyuncu if L[i].w == "p" else o
 		var s: Vector2 = tf * (n.position + Vector2(0, -36))
@@ -304,10 +407,27 @@ func _yerlestir() -> void:
 		if balon.visible and Rect2(balon.position, balon.size).intersects(Rect2(esya.position, esya.size)):
 			esya.position.y = balon.position.y - esya.size.y - 4.0
 
+## sahne oynarken düğmeler, çubuklar, kemer ve küçük harita çizilmez (visible değişmez, kendi kuralları sürer)
+func _arayuz_gizle(gizli: bool) -> void:
+	var L := [oyun.hud_menu.sag, oyun.hud_menu.kitap_d, oyun.basarim.dugme, oyun.almanak.dugme, oyun.env.kemer_kutu, oyun.mesale.yuva, oyun.can_cubugu, oyun.kh_resim]
+	for x in L:
+		var n = x
+		while n != null and n.get_parent() != oyun.hud and n.get_parent() is CanvasItem: n = n.get_parent()
+		if n is CanvasItem and n != self: n.visibility_layer = 0 if gizli else 1
+
 func _bitir() -> void:
 	if not acik: return
 	acik = false
+	_arayuz_gizle(false)
 	faz = ""
+	for k in range(maxi(i, 0), L.size()):       # geçilen sahnenin olayları yine olur
+		if L[k].has("f"):
+			var f: Callable = L[k].f
+			L[k].erase("f")
+			f.call()
+	kart.modulate.a = 0.0
+	if kara.color.a > 0.0: create_tween().tween_property(kara, "color:a", 0.0, 0.3)
+	if kam_tw != null: kam_tw.kill()
 	if not eylem.is_empty():
 		eylem.node.position = eylem.baz
 		eylem = {}

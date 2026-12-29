@@ -5,7 +5,7 @@ extends Node
 var oyun
 var G: Dictionary                # data/toplama.json
 var inv := {}                    # eşya adı → adet
-var kemer: Array = [null, null, null, null, null]   # web belt: 5 yuva
+var kemer: Array = [null, null, null, null, null]   # web belt: başta 5 yuva; Kemer I–IV ile 6, 8, 10, 12 (kemer_boyu)
 var el := -1                     # elde tutulan kemer yuvası (-1: el boş)
 var tokluk := 100.0
 var aclik_hasar := 0.0
@@ -22,7 +22,7 @@ var xp_cubuk: ProgressBar
 var ikon := {}                   # eşya adı → Texture2D
 var ust: Control
 var tok_cubuk: ProgressBar
-var kemer_kutu: HBoxContainer
+var kemer_kutu: GridContainer
 var canta   # canta.gd (PanelContainer)
 var bildirim: VBoxContainer
 var ilerleme: ProgressBar
@@ -140,27 +140,51 @@ func ye() -> void:
 		oyun.can_guncelle(oyun.oyuncu.hp, oyun.oyuncu.hp_max)
 	oyun.yazi(oyun.oyuncu.position + Vector2(0, -26), "+%d tokluk" % int(f), Color("#f2b84b"), 8)
 
+## web hungerEarly: öğreticide ve ilk 2 gün ×0,5, 3–4. gün ×0,75, sonra ×1
+func aclik_hizi() -> float:
+	var g: int = oyun.zaman.gun
+	return 0.5 if g <= 2 or oyun.ogr.acik() else (0.75 if g <= 4 else 1.0)
+
+## 35'in altına ilk inişte duyuru ve bildirim, 25'in altında ara ara düşünce balonu (web tickHunger, tickStomach)
+const ACIM := ["Açım…", "Midem kazınıyor!", "Bir şeyler yemeliyim.", "Karnım guruldadı…"]
+var aclik_dedi := false       # ilk uyarı yapıldı (kayıtta)
+var _acim_t := 0.0
+
+func _aclik_uyar(dt: float) -> void:
+	if tokluk < 35.0 and not aclik_dedi:
+		aclik_dedi = true
+		if not (oyun.ogr.acik() and oyun.ogr.tz <= 2):     # öğretici kartı zaten anlatıyor
+			oyun.duyuru.duyur("Karnın guruldadı", "Kemal: “Bir şeyler ye evlat”")
+			mesaj("%s bir şey ye. Pişmiş yemek böğürtlenden çok daha doyurur." % ("Yemek düğmesiyle" if DisplayServer.is_touchscreen_available() else Ayarlar.tus_adi("ye").split(",")[0] + " ile"), true)
+	_acim_t -= dt
+	if tokluk < 25.0 and _acim_t <= 0.0:
+		_acim_t = 9.0 if tokluk <= 0.0 else (16.0 if tokluk < 12.0 else 26.0)
+		oyun.balon("Açlıktan bayılacağım!" if tokluk <= 0.0 else str(ACIM.pick_random()), 2.6)
+
 func _yenir(n: String) -> bool:
 	return G.items.has(n) and (float(G.items[n].food) > 0 or float(G.items[n].heal) > 0) and adet(n) > 0
 
 func _process(dt: float) -> void:
-	# web tickHunger: bir günde (720 sn) boşalır; ilk iki gün yarı hızla (günler Godot'da henüz yok: ilk günler sayılır)
-	if not oyun.sakin(): tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * 0.5 * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
+	# web tickHunger: bir günde (720 sn) boşalır; ilk günler daha yavaş (aclik_hizi); pencere açıkken durur
+	if not oyun.sakin() and not oyun.basta and not oyun.zaman.durdu():
+		_aclik_uyar(dt)
+		tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * aclik_hizi() * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
 	tok_cubuk.value = tokluk
-	if tokluk <= 0.0 and not oyun.oyuncu.bayildi:
+	tok_cubuk.modulate = Color.WHITE.lerp(Color("#ff4a3a"), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if tokluk < 25.0 else Color.WHITE
+	if tokluk <= 0.0 and not oyun.oyuncu.bayildi and not oyun.zaman.durdu():
 		aclik_hasar += dt
 		if aclik_hasar >= 1.0:
 			aclik_hasar = 0.0
-			oyun.oyuncu.hp = maxf(0.0, oyun.oyuncu.hp - 2.0)
+			oyun.oyuncu.hp = maxf(0.0, oyun.oyuncu.hp - 1.6)
 			oyun.can_guncelle(oyun.oyuncu.hp, oyun.oyuncu.hp_max)
 	var tus: bool = not oyun.konusma.visible and not oyun.tus_kapali()      # konuşmada sayılar seçenek seçer
-	for i in 5:
+	for i in mini(kemer.size(), 10):     # 11. ve 12. yuvanın tuşu yok
 		if tus and Input.is_action_just_pressed("kemer%d" % (i + 1)):
 			el = -1 if el == i else i
 			kemer_ciz()
 			_el_degisti()
 	if tus and Input.is_action_just_pressed("kemer_sonraki"):
-		el = (el + 1) % 5 if el < 4 else -1
+		el = el + 1 if el < kemer.size() - 1 else -1
 		kemer_ciz()
 		_el_degisti()
 	if Input.is_action_just_pressed("canta"):
@@ -202,12 +226,15 @@ func _arayuz() -> void:
 	sat.add_child(puan_dugme)
 	oyun.can_cubugu.get_parent().add_child(sat)
 	oyun.can_cubugu.get_parent().move_child(sat, 2)
-	# kemer: altta ortada 5 yuva
-	kemer_kutu = HBoxContainer.new()
-	kemer_kutu.add_theme_constant_override("separation", 4)
+	# kemer: altta ortada, tek sıra; dar ekrana sığmıyorsa iki sıra (yukarı doğru büyür)
+	kemer_kutu = GridContainer.new()
+	kemer_kutu.add_theme_constant_override("h_separation", 4)
+	kemer_kutu.add_theme_constant_override("v_separation", 4)
 	hud.add_child(kemer_kutu)
-	kemer_kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 44)
+	kemer_kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 4)
 	kemer_kutu.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	kemer_kutu.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	kemer_kutu.get_viewport().size_changed.connect(_kemer_sirala)
 	# toplama çubuğu: oyuncunun üstünde değil, kemerin üstünde ortada
 	var ik := VBoxContainer.new()
 	ilerleme_yazi = Label.new()
@@ -291,13 +318,39 @@ func _yuva(n, sec: bool, sayi: int, ust_yazi: String) -> Control:
 		c.add_child(u)
 	return p
 
+## Kemer I–IV: 6, 8, 10, 12 yuva (web hotN)
+func yuva_sayisi() -> int:
+	return 12 if oyun.sk("A4") else (10 if oyun.sk("A3") else (8 if oyun.sk("A2") else (6 if oyun.sk("A1") else 5)))
+
+## kemeri yeteneğin verdiği boya getirir (oyuncu.yetenek_uygula: alınca, yüklenince)
+func kemer_boyu() -> void:
+	var n := yuva_sayisi()
+	if kemer.size() == n: return
+	for i in range(n, kemer.size()):     # küçülürse dışta kalan alet boş yuvaya geçer
+		var b := kemer.find(null)
+		if kemer[i] != null and b >= 0 and b < n: kemer[b] = kemer[i]
+	kemer.resize(n)
+	if el >= n: el = -1
+	kemer_ciz()
+	oyun.yardim_guncelle()
+
+## yazılarda geçen yuva tuşları
+func kemer_tuslari() -> String:
+	return "1–%d" % kemer.size() if kemer.size() < 10 else "1–0"
+
+## solda meşale yuvasına, sağda kenara yer kalmıyorsa kemer iki sıra olur
+func _kemer_sirala() -> void:
+	var sig := int((kemer_kutu.get_viewport_rect().size.x - 100.0) / 44.0)
+	kemer_kutu.columns = kemer.size() if kemer.size() <= sig else ceili(kemer.size() / 2.0)
+
 func kemer_ciz() -> void:
 	for c in kemer_kutu.get_children():
 		c.queue_free()
-	for i in 5:
+	_kemer_sirala()
+	for i in kemer.size():
 		var n = kemer[i]
 		var s := 0 if n == null else adet(n)
-		var y := _yuva(n, el == i, s, str(i + 1))
+		var y := _yuva(n, el == i, s, str((i + 1) % 10) if i < 10 else "")
 		var ii := i
 		y.set_drag_forwarding(Callable(), func(_at, d): return canta != null and canta.visible and canta.kemere_birakilir(d), func(_at, d): canta.kemere_birak(d, ii))
 		y.gui_input.connect(func(e):
@@ -396,7 +449,8 @@ func xp_ekle(n: int) -> void:
 ## web ilk seviye dersi: ilk kez seviye atlayınca kart; "Puanımı vereyim" karakter penceresini açar
 func _puan_dersi() -> void:
 	oyun.puan_ders = 1
-	await get_tree().create_timer(1.2).timeout
+	# önce seviye afişi görünür; dövüş ya da açık bir pencere varsa ders de bekler
+	while oyun.duyuru.dovus or not oyun.duyuru.seviye_gorundu() or oyun.zaman.durdu(): await get_tree().create_timer(0.2).timeout
 	oyun.konusma.ac("", null, "[b]Seviye puanı kazandın: %d[/b]\n\nHer seviye atlayışta [b]seviye puanı[/b] gelir. Puanı hangi özelliğe verirsen o gelişir: toplama hızı, hareket, can, enerji, güç…\n\n[b]Karakter[/b] penceresinde ([b]C[/b]) istediğin özelliğin yanındaki [b]+[/b] düğmesine bas. Verilen puan geri alınmaz; puanın kaldıkça seviye çubuğunun yanında hatırlatılır." % oyun.puan_bos(), [{t = "Sonra", kapat = true}, {t = "Puanımı vereyim", pri = true, f = func(): oyun.karakter.ac()}])
 
 func _sv_ciz() -> void:
@@ -407,7 +461,7 @@ func _sv_ciz() -> void:
 		puan_dugme.visible = b > 0
 		puan_dugme.text = "%d puan ver" % b
 	xp_cubuk.max_value = maxf(1.0, float(need))
-	xp_cubuk.value = xp
+	xp_cubuk.value = float(xp) if need > 0 else 1.0
 
 func rozet(n) -> String:
 	if n == null: return ""

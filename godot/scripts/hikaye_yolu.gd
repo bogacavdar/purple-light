@@ -1,6 +1,7 @@
 ## Hikâye modu (belge: Oyun akışı › Hikâye modu). Öğreticinin yerine geçer; aynı kartı ve oku kullanır.
 ## ACT 1'in 21 anısı kendi sırasıyla gelir, yol gölün karşı kıyısında "Çay kıyısında söz" ile biter.
-## Adımlar (_adimlar): konus kişiyle konuşma · topla malzeme · iz mor parıltı · git yere varma · ani sıradaki anı ·
+## Adımlar (_adimlar): konus kişiyle konuşma · topla malzeme · iz mor parıltı · git yere varma · ani sıradaki anı
+## (gel = "yol": sonraki yere yürürken belirsiz bir anda · gel = "is": sonraki işi yaparken, el yarıda · uyku: göz kapanır, rüyada) ·
 ## yap tek seferlik iş · zar tavla · binis sandal. saat/hava o adımdan sonra da geçerlidir. adim kaydedilir.
 extends "res://scripts/ogretici.gd"
 
@@ -89,6 +90,27 @@ func sade() -> bool:
 func acik() -> bool:
 	return adim >= 0 and adim < S.size()
 
+## oyuncunun şu an yaptığı adım: ansızın gelecek anı beklerken bir sonraki adımdır
+func _su_an() -> Dictionary:
+	return S[adim + 1] if S[adim].has("gel") else S[adim]
+
+var gelis := {}                        # ansızın gelecek anının bu seferki zamanı
+
+## ansızın gelen anının vakti mi (saniyede dört kez sorulur)
+func _geldi_mi() -> bool:
+	if gelis.is_empty(): gelis = {d = -1.0, oran = randf_range(0.35, 0.75), dur = 0.0, sinir = randf_range(5.0, 9.0), t = 0.0}
+	gelis.t += 0.25
+	if S[adim].gel == "is":
+		if gerek().is_empty() or gelis.t > 120.0: return true
+		var say := 0
+		for x in _su_an().ist: say += mini(env.adet(x[0]), int(x[1]))
+		var g: Dictionary = oyun.toplama.is_
+		return say >= 1 and not g.is_empty() and g.t > g.sure * 0.4
+	var d: float = hedef().distance_to(oyun.oyuncu.position)
+	if gelis.d < 0.0: gelis.d = d
+	gelis.dur = 0.0 if oyun.oyuncu.yuruyor else gelis.dur + 0.25
+	return d < 60.0 or d <= gelis.d * gelis.oran or gelis.dur > gelis.sinir or gelis.t > 45.0
+
 # ------------------------------------------------------------------ yer ve sözler
 func _y(k: String) -> Vector2:
 	for K in oyun.toplama_veri.kisiler:
@@ -123,13 +145,13 @@ func _adimlar() -> Array:
 		# 2. Kıyı
 		{ad = "iz_top", t = "iz", p = Vector2(1262, 4068), saat = 540.0, b = "Kumsal · Mor parıltılar (1/3)", y = "Kumsalda parlayan şeyi bul. Ok yolu gösteriyor.", L = [
 			["Kuma gömülü, yarısı sönmüş bir top. Eline alınca içindeki hava bir iç çekiş gibi boşalıyor.", "Topu havaya at"]]},
-		{ad = "ani_2", t = "ani"},
+		{ad = "ani_2", t = "ani", gel = "yol"},
 		{ad = "iz_tahta", t = "iz", p = Vector2(1500, 4120), b = "Kumsal · Mor parıltılar (2/3)", y = "Doğuya doğru yürü. Orada bir şey daha parlıyor.", L = [
 			["Bir geminin adını taşıyan kırık bir tahta. Harfler silinmiş; yalnızca bir kalp çizilmiş, içinde iki harf.", "Tahtayı kumun üstüne bırak"],
 			["(Bu harfleri tanıyorsun. Biri senin.)", "Yürümeye devam et"]]},
 		{ad = "iz_kurek", t = "iz", p = Vector2(1720, 4170), b = "Kumsal · Mor parıltılar (3/3)", y = "Kumsalın ucunda son bir parıltı var.", L = [
 			["Dalgaların bıraktığı bir çift kürek! Birinin sapına renkli bir kumaş bileklik düğümlenmiş; üstünde silik bir yazı: [i]Yaz Konseri[/i].", "Bilekliği çöz"]]},
-		{ad = "ani_3", t = "ani"},
+		{ad = "ani_3", t = "ani", gel = "yol"},
 		{ad = "kemal_kurek", t = "konus", kim = "ekin", saat = 600.0, b = "Kemal · Kürekler", y = "Kürekleri Kemal'e göster.", L = [
 			["Bizim gemininkiler bunlar… Kırk yıl sonra yine kıyıdalar.", "Kürekler bende kalsın mı?"],
 			["Senindir. Saliha da bir kürek tutardı, inatçıydı. Şimdi [b]Zümrüt[/b]'e git: gece suda ışıksız olmaz, fener ondadır.", "Teşekkür ederim Kemal"]]},
@@ -160,7 +182,7 @@ func _adimlar() -> Array:
 			["Yol ayrımındaki kutuya bırak; Zümrüt oradan alır. Giderken tabelaya da bak, dün gece mor mor parlıyordu.", "Bırakırım"]]},
 		{ad = "iz_peron", t = "iz", p = N.lerp(Z, 0.4), b = "Yol ayrımı", y = "Cevabı yol ayrımına bırak. Orada bir parıltı var.", L = [
 			["Eski bir tabela. Üstündeki yer adları silinmiş; altında tek bir kelime kalmış: [i]PERON[/i].", "Mektubu bırak, elini tabelaya koy"]]},
-		{ad = "ani_7", t = "ani"},
+		{ad = "ani_7", t = "ani", gel = "yol"},
 		# 5. Yağmur
 		{ad = "nazli_yagmur", t = "konus", kim = "market", saat = 800.0, hava = "yağmur", b = "Nazlı · Yağmur!", y = "Yağmur bastırdı! Nazlı'nın tezgâhına koş!", L = [
 			["Kumaşlarım! Hepsi ıslanacak! Koş, bana dört tane büyük yaprak bul!", "Koşuyorum!"]]},
@@ -195,12 +217,12 @@ func _adimlar() -> Array:
 		{ad = "nazli_gelincik", t = "konus", kim = "market", b = "Nazlı · Gelincikler", y = "Gelincikler hâlâ masada.", L = [
 			["Kendi kendine gülüyorsun. Burnunda da çikolata mı var, ne? Yok yok, şaka.", "Onunkinde vardı"],
 			["Şu gelinciklerin haline bak; rüzgâr yaprağını dağıtmış. Eline bir peçete al da yenisini yap bari.", "Peçeteyi katla, bük, kıvır"]]},
-		{ad = "ani_11", t = "ani"},
+		{ad = "ani_11", t = "ani", gel = "yol"},
 		# 8. Zar
 		{ad = "iz_kutu", t = "iz", p = N.lerp(B, 0.55), saat = 960.0, b = "Börü'ye giderken", y = "Yolda, otların arasında bir şey parlıyor.", L = [
 			["Paslı bir teneke kutu. Kapağı sıkışmış; içinde bir şeyler hışırdıyor.", "Kapağı aç"],
 			["Küçük kâğıtlar. Her birinin üstünde bir tarih. Biri hepsini tek tek saklamış.", "Birini eline al"]]},
-		{ad = "ani_12", t = "ani"},
+		{ad = "ani_12", t = "ani", gel = "yol"},
 		{ad = "boru_el", t = "konus", kim = "alp", b = "Börü · Bir el atalım", y = "Tatlıyı Börü'ye götür.", L = [
 			["Tatlı! Sen iyi bir dostsun. Gel, bir el zar atalım. Söyleyeyim: bu adada beni kimse yenemez.", "Beni de kimse yenemez"]]},
 		{ad = "zar", t = "zar", kim = "alp", b = "Börü · Zar", y = "Üç el. Börü'nün yanına otur."},
@@ -213,15 +235,15 @@ func _adimlar() -> Array:
 		{ad = "dursun_sandal", t = "konus", kim = "smith", b = "Dursun · Eski sandal", y = "Kuzeydeki Demirci Dursun'a git.", L = [
 			["Sandal mı? Babamındı. Yıllardır suya inmedi… Verirdim ama ocak söndü sönecek; tahtayı ısıtmadan bükemem.", "Ocağı yakarız"],
 			["Üç çakmaktaşı getir. Soğuktur onlar, avucunu yakar gibi üşütür.", "Getiriyorum"]]},
+		{ad = "ani_14", t = "ani", gel = "is"},
 		{ad = "cakmak_topla", t = "topla", kim = "smith", ist = [["Çakmaktaşı", 3]], c = D, b = "Dursun · Ocak", y = "Demirhanenin çevresinden topla."},
 		{ad = "dursun_ocak", t = "konus", kim = "smith", al = [["Çakmaktaşı", 3]], b = "Dursun · Ocak", y = "Taşları Dursun'a ver.", L = [
 			["Şuna bak, biri kalp gibi çıkmış. Ocağa atmaya kıyamam bunu, sende kalsın.", "Taşı avucunda tut"],
 			["Buz gibi, değil mi?", "(Buz gibi. Kar gibi. Avucunda, kalp biçiminde…)"]]},
-		{ad = "ani_14", t = "ani"},
 		{ad = "dursun_cay", t = "konus", kim = "smith", saat = 1020.0, b = "Dursun · Çay", y = "Ocak yandı. Dursun çay koydu.", L = [
 			["Ocak yandı. Tahta ısınana kadar çay içilir; bu işin kuralı budur. Buyur.", "Bardağı iki elinle tut"],
 			["Babam suyun kıyısında içerdi. “Çay, suyu dinlerken güzeldir” derdi.", "(Suyun sesi. Sıcak poğaça kokusu…)"]]},
-		{ad = "ani_15", t = "ani"},
+		{ad = "ani_15", t = "ani", uyku = true},
 		# 10. Sandal
 		{ad = "dursun_parca", t = "konus", kim = "smith", b = "Dursun · Son parçalar", y = "Tahta ısındı. Dursun'la konuş.", L = [
 			["Tahta yumuşadı. Dört dal, üç lif: birini kaburga yaparız, öbürüyle dikeriz. Sonra bu sandal seni deniz olsa taşır.", "Toplayıp geliyorum"]]},
@@ -245,7 +267,7 @@ func _adimlar() -> Array:
 		# 11. Göle doğru
 		{ad = "iz_kaktus", t = "iz", p = D.lerp(BATI, 0.4), saat = 1100.0, b = "Göl yolunda", y = "Hava kızarıyor. Kuzeye yürü; yolda bir parıltı var.", L = [
 			["İki taşın arasında, minicik, dikenli, inatçı bir bitki. Kimse sulamamış. Yine de çiçek açmış.", "Çiçeğine dokun"]]},
-		{ad = "ani_19", t = "ani"},
+		{ad = "ani_19", t = "ani", gel = "yol"},
 		{ad = "iz_kolye", t = "iz", p = D.lerp(BATI, 0.82), saat = 1120.0, b = "Göl yolunda", y = "Göle az kaldı. Kıyıya yakın bir şey daha parlıyor.", L = [
 			["Çimenlerin arasında ince bir zincir. Ucunda beş küçük lacivert kelebek.", "Kolyeyi avucuna al"]]},
 		{ad = "ani_20", t = "ani"},
@@ -265,12 +287,14 @@ func _adima_gir() -> void:
 	mesgul = false
 	if not acik():
 		return
-	var A: Dictionary = S[adim]
-	for i in range(adim, -1, -1):
+	gelis = {}
+	var A: Dictionary = _su_an()
+	var son := adim + (1 if S[adim].has("gel") else 0)
+	for i in range(son, -1, -1):
 		if S[i].has("saat"):
 			saat = S[i].saat
 			break
-	for i in range(adim, -1, -1):
+	for i in range(son, -1, -1):
 		if S[i].has("hava"):
 			oyun.hava.k = S[i].hava
 			break
@@ -312,8 +336,32 @@ func _ani_oyna() -> void:
 	if oyun.ani.mems.has(a.n):
 		_bitti_adim()
 		return
+	if S[adim].get("uyku", false):      # gözleri kapanır, anı rüyada gelir, sonra uyanır
+		oyun.oyuncu.kilit = true
+		var tw := create_tween()
+		tw.tween_interval(0.8)
+		tw.tween_property(perde, "color:a", 1.0, 1.8)
+		tw.tween_callback(func():
+			oyun.ani.mems[a.n] = true
+			oyun.ani.tur[a.n] = "sleep"
+			oyun.ani._ac(int(a.i), false, func():
+				_bitti_adim()
+				create_tween().tween_property(perde, "color:a", 0.0, 1.8)))
+		return
 	oyun.ani.mems[a.n] = true
+	if S[adim].has("gel"): oyun.ani.tur[a.n] = "is" if S[adim].gel == "is" else "an"
 	oyun.ani._ac(int(a.i), false, _bitti_adim)
+
+## yola anının yeri değiştiyse eski kayıtta atlanmış anı kalabilir: ilk eksik anıya dönülür
+func _eksige_don() -> void:
+	var L: Array = oyun.ani._a1()
+	var n := 0
+	for i in adim:
+		if S[i].t != "ani": continue
+		if not oyun.ani.mems.has(L[n].n):
+			adim = i
+			return
+		n += 1
 
 ## konuşma dizisi: her satır [söz, cevap]; son cevap adımı bitirir. Yarıda kapatılırsa adım durur, yeniden konuşulur.
 func _dizi(kim: String, L: Array, i := 0) -> void:
@@ -381,15 +429,15 @@ func _zar(el: int) -> void:
 
 # ------------------------------------------------------------------ öğreticinin bağlandığı yerler
 func gerek() -> Array:
-	if not acik() or S[adim].t != "topla": return []
+	if not acik() or _su_an().t != "topla": return []
 	var L := []
-	for x in S[adim].ist:
+	for x in _su_an().ist:
 		if env.adet(x[0]) < int(x[1]): L.append(x[0])
 	return L
 
 func hedef() -> Vector2:
 	if not acik() or S[adim].get("sus", false): return Vector2.INF
-	var A: Dictionary = S[adim]
+	var A: Dictionary = _su_an()
 	if A.t == "topla":
 		var need := gerek()
 		var bd := 1e9
@@ -406,8 +454,8 @@ func hedef() -> Vector2:
 	return Vector2.INF
 
 func _kart() -> Array:
-	if not acik() or not S[adim].has("b"): return []
-	var A: Dictionary = S[adim]
+	if not acik() or not _su_an().has("b"): return []
+	var A: Dictionary = _su_an()
 	var y: String = A.y
 	if A.t == "topla":
 		var L := []
@@ -461,6 +509,7 @@ func _adim_bul(d: Dictionary) -> int:
 
 func _yuklendi() -> void:
 	if acik():
+		_eksige_don()
 		if S[adim].t == "sefer": oyun.oyuncu.position = BATI
 		oyun.zaman.dk = saat
 		_adima_gir()
@@ -489,7 +538,9 @@ func _process(dt: float) -> void:
 	var P: Vector2 = oyun.oyuncu.position
 	match A.t:
 		"ani":
-			if oyun.ani.cur == null and oyun.ani._bos(): _ani_oyna()
+			if oyun.ani.cur == null and oyun.ani._bos() and (not A.has("gel") or _geldi_mi()): _ani_oyna()
+			elif A.get("gel", "") == "is" and fmod(t, 3.0) < 0.3:
+				for x in _su_an().ist: _koy(x[0], x[1], _su_an().c)
 		"topla":
 			if gerek().is_empty():
 				mesgul = true

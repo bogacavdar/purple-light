@@ -1,0 +1,6386 @@
+{
+ "E6": {
+  "sonra": "çorbayı Kemal'in ateşinde kaynat",
+  "bitti": "Çorba kaynadı",
+  "yer": "Kemal'in ateşi",
+  "hepsi": 1,
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "npc",
+     16,
+     6
+    ],
+    "h": [
+     "npc",
+     16,
+     -10
+    ],
+    "f": "Havucu tencereye at",
+    "sn": 0.9,
+    "kul": {
+     "Havuç": 3
+    },
+    "ses": [
+     "damla",
+     0.6,
+     1.0
+    ],
+    "fx": "su",
+    "soz": [
+     "Saliha önce havucu atardı. “Tatlısı dibe otursun” derdi."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "npc",
+     16,
+     6
+    ],
+    "h": [
+     "npc",
+     16,
+     -10
+    ],
+    "f": "Naneyi tencereye at",
+    "sn": 0.9,
+    "kul": {
+     "Nane": 2
+    },
+    "ses": [
+     "damla",
+     0.6,
+     1.3
+    ],
+    "fx": "ot",
+    "soz": [
+     "Naneyi elinde ezerdi; bütün oda kokardı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "npc",
+     16,
+     6
+    ],
+    "h": [
+     "npc",
+     16,
+     -10
+    ],
+    "f": "Tavşan etini tencereye at",
+    "sn": 0.9,
+    "kul": {
+     "Tavşan eti": 2
+    },
+    "ses": [
+     "damla",
+     0.7,
+     0.8
+    ],
+    "fx": "su",
+    "soz": [
+     "Gemide aşçı bendim. Ama bu çorbaya bana el sürdürmezdi."
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "npc",
+     16,
+     6
+    ],
+    "h": [
+     "npc",
+     16,
+     -12
+    ],
+    "sn": 3.0,
+    "dinle": 1,
+    "yaz": "Çorba kaynıyor",
+    "fx": "buhar",
+    "soz": [
+     "Bak hele… İki kâse doldurmuşum yine. Elim kırk yıldır öyle alışmış.",
+     "Al, bu senin olsun."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "npc",
+     16,
+     6
+    ],
+    "h": [
+     "npc",
+     8,
+     4
+    ],
+    "f": "Kâseni al",
+    "sn": 0,
+    "tok": 30,
+    "ses": [
+     "pick",
+     0.8,
+     0.9
+    ]
+   }
+  ]
+ },
+ "Z4": {
+  "sonra": "gece sefasını ışıksız kopar",
+  "bitti": "Çiçekler kapanmadan koptu",
+  "iste": [
+   "Gece sefası"
+  ],
+  "adim": [
+   {
+    "t": "cicek",
+    "serbest": 1,
+    "k": "Gece sefası",
+    "adet": 2,
+    "bios": [
+     0
+    ],
+    "yaz": "Çiçeğe varınca ışığını söndür, kopar, yine yak",
+    "gunduz": "Hava kararınca (20:00) Çayır'da gece sefası ara"
+   }
+  ]
+ },
+ "Z6": {
+  "sonra": "merhemi kazanda karıştır",
+  "bitti": "El de tavşan da iyileşti",
+  "yer": "Zümrüt'ün kazanı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "witch",
+     20,
+     18
+    ],
+    "h": [
+     "witch",
+     20,
+     -8
+    ],
+    "f": "Merhemi karıştır",
+    "sn": 1.6,
+    "kul": {
+     "Ebegümeci": 5,
+     "Hayvan yağı": 2
+    },
+    "ses": [
+     "blub",
+     0.8,
+     0.8
+    ],
+    "fx": "yesil",
+    "soz": [
+     "Yavaş çevir. Merhem aceleye gelmez."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "witch",
+     0,
+     14
+    ],
+    "h": [
+     "witch",
+     4,
+     -10
+    ],
+    "r": 24,
+    "f": "Merhemi Zümrüt'ün eline sür",
+    "sn": 1.2,
+    "ses": [
+     "magic",
+     0.4,
+     1.3
+    ],
+    "fx": "yesil",
+    "yer": "Cadı Zümrüt",
+    "soz": [
+     "Yandı… Tamam, geçti. Elin hafifmiş evlat.",
+     "Öbür kıvılcım bir tavşana sıçradı, şu otların orada. Usulca git, ürkütme."
+    ]
+   },
+   {
+    "t": "urkek",
+    "n": [
+     "witch",
+     20,
+     4
+    ],
+    "f": "Merhemi tavşana sür",
+    "sn": 1.4,
+    "yaz": "Tavşana usulca yaklaş: yürü, dur, yürü",
+    "yer": "Kazanın yanındaki otlar",
+    "ses": [
+     "magic",
+     0.5,
+     1.6
+    ],
+    "soz": [
+     "Bak, dönmüş geliyor. Kalsın; kazanın dibi sıcaktır."
+    ]
+   }
+  ]
+ },
+ "Z8": {
+  "sonra": "gece çorbayı kazanda kaynat",
+  "bitti": "Küçük kepçe ıslaktı",
+  "yer": "Zümrüt'ün kazanı",
+  "adim": [
+   {
+    "t": "yap",
+    "saat": [
+     20,
+     4
+    ],
+    "n": [
+     "witch",
+     20,
+     18
+    ],
+    "h": [
+     "witch",
+     20,
+     -8
+    ],
+    "f": "Isırganla hardalı kazana at",
+    "sn": 1.2,
+    "kul": {
+     "Isırgan": 5,
+     "Hardal otu": 3
+    },
+    "ses": [
+     "blub",
+     0.8,
+     0.7
+    ],
+    "fx": "ot",
+    "gunduz": "Hava kararınca (20:00) Zümrüt'ün kazanına gel",
+    "soz": [
+     "Oldu. Şimdi oturup bekleriz; koku yolunu kendi bulur."
+    ]
+   },
+   {
+    "t": "nobet",
+    "saat": [
+     20,
+     4
+    ],
+    "n": [
+     "witch",
+     20,
+     18
+    ],
+    "r": 90,
+    "sn": 28,
+    "yaz": "Kazanın başında bekle",
+    "don": "Kazanın başına dön",
+    "gunduz": "Hava kararınca (20:00) Zümrüt'ün kazanına gel",
+    "soz": [
+     "Şşt. Otların arası…",
+     "Kalkma. Bakınca susuyor.",
+     "Gözün kapanıyor evlat. Uyu sen; kazana ben bakarım."
+    ]
+   },
+   {
+    "t": "uyku",
+    "yaz": "Uyuyakaldın",
+    "yazi": "Kazanın sıcağında uyuyakaldın…"
+   },
+   {
+    "t": "yap",
+    "n": [
+     "witch",
+     32,
+     16
+    ],
+    "h": [
+     "witch",
+     32,
+     0
+    ],
+    "f": "Küçük kepçeye bak",
+    "sn": 0.6,
+    "ses": [
+     "damla",
+     0.6,
+     1.2
+    ],
+    "ben": "Bu kepçe… ıslak.",
+    "soz": [
+     "O kepçeye ondan sonra kimse dokunmadı.",
+     "…Üstünü örtmeyeceğim bu gece. Belki yine gelir."
+    ]
+   }
+  ]
+ },
+ "D7": {
+  "sonra": "çanı dök, as, uzaktan dinle",
+  "bitti": "Çan üç tepeden duyuldu",
+  "yer": "Dursun'un ocağı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "smith",
+     -20,
+     14
+    ],
+    "h": [
+     "smith",
+     -20,
+     -10
+    ],
+    "f": "Cevherleri ocağa at",
+    "sn": 1.6,
+    "kul": {
+     "Bakır cevheri": 6,
+     "Kalay cevheri": 3
+    },
+    "ses": [
+     "clank",
+     0.7,
+     0.7
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "At, at! Ocak aç kalmış!"
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "smith",
+     -20,
+     14
+    ],
+    "h": [
+     "smith",
+     -20,
+     -8
+    ],
+    "sn": 2.0,
+    "yaz": "Çan dökülüyor",
+    "fx": "kivilcim",
+    "soz": [
+     "Hah! Babamınkinden büyük! Az büyük… ama büyük!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "smith",
+     -44,
+     15
+    ],
+    "h": [
+     "smith",
+     -36,
+     -24
+    ],
+    "f": "Çanı direğe as",
+    "sn": 1.2,
+    "ses": [
+     "clank",
+     0.9,
+     0.8
+    ],
+    "fx": "altin",
+    "soz": [
+     "Şimdi uzaklaş! Ben çalacağım, sen dinleyeceksin!"
+    ]
+   },
+   {
+    "t": "dinle",
+    "n": [
+     2093,
+     2681
+    ],
+    "yer": "Birinci tepe",
+    "yaz": "Çanı birinci tepeden dinle",
+    "sor": [
+     "DUYDUN MU?"
+    ],
+    "soz": [
+     "Bu daha ne ki! Yürü, yürü!"
+    ]
+   },
+   {
+    "t": "dinle",
+    "n": [
+     2275,
+     2438
+    ],
+    "yer": "İkinci tepe",
+    "yaz": "Çanı ikinci tepeden dinle",
+    "sor": [
+     "ŞİMDİ DUYDUN MU?"
+    ],
+    "soz": [
+     "Hah! Bir tepe daha! Adım Dursun benim!"
+    ]
+   },
+   {
+    "t": "dinle",
+    "n": [
+     2114,
+     2197
+    ],
+    "yer": "Üçüncü tepe",
+    "yaz": "Çanı üçüncü tepeden dinle",
+    "sor": [
+     "PEKİ… ŞİMDİ?"
+    ],
+    "soz": [
+     "Duyuldu! Sen de duydun mu, baba?"
+    ]
+   }
+  ]
+ },
+ "N6": {
+  "sonra": "kovanı dumanla uyut",
+  "bitti": "Bal kovandan çıktı",
+  "iste": [
+   "Yabani bal"
+  ],
+  "adim": [
+   {
+    "t": "tutsu",
+    "serbest": 1,
+    "k": "Yabani bal",
+    "adet": 2,
+    "ot": "Kuru ot",
+    "bios": [
+     1
+    ],
+    "f": "Kovanın altında kuru ot yak",
+    "sn": 0.8,
+    "ses": [
+     "splash",
+     0.35,
+     0.5
+    ],
+    "yaz": "Kovanın altında 1 Kuru ot yak, arılar uyuyunca balı al"
+   }
+  ]
+ },
+ "N7": {
+  "sonra": "yumurtaları tezgâha diz (taşırken koşma, kırılır)",
+  "bitti": "Yumurtalar tezgâhta",
+  "yer": "Nazlı'nın tezgâhı",
+  "kirilir": [
+   "Bıldırcın yumurtası",
+   "Keklik yumurtası"
+  ],
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "market",
+     -14,
+     8
+    ],
+    "h": [
+     "market",
+     -14,
+     -6
+    ],
+    "f": "Yumurtaları tezgâha diz",
+    "sn": 1.6,
+    "kul": {
+     "Bıldırcın yumurtası": 6,
+     "Keklik yumurtası": 4
+    },
+    "ses": [
+     "pick",
+     0.8,
+     1.4
+    ],
+    "soz": [
+     "Yavaş… yavaş… Küçükler öne, irice olanlar arkaya.",
+     "Oh! Nefesimi tutmuşum."
+    ]
+   }
+  ]
+ },
+ "M2": {
+  "sonra": "kemikleri kirişle bağla",
+  "bitti": "Kemikler bağlandı",
+  "yer": "Durmuş'un örsü",
+  "adim": [
+   {
+    "t": "ger",
+    "n": [
+     "durmus",
+     10,
+     16
+    ],
+    "f": "Kirişi kemiğe sar",
+    "yesil": [
+     0.38,
+     0.62
+    ],
+    "hiz": 3.0,
+    "kul": {
+     "Sinir kirişi": 1
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.1
+    ],
+    "yaz": "Kirişi ger, kemiği bağla · 1/2",
+    "soz0": [
+     "Tuttum. Ger."
+    ],
+    "soz": [
+     "Bir daha."
+    ]
+   },
+   {
+    "t": "ger",
+    "n": [
+     "durmus",
+     10,
+     16
+    ],
+    "f": "İkinci kirişi sar",
+    "yesil": [
+     0.41,
+     0.59
+    ],
+    "hiz": 3.8,
+    "kul": {
+     "Sinir kirişi": 1
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.3
+    ],
+    "yaz": "Kirişi ger, kemiği bağla · 2/2",
+    "soz": [
+     "Bırakıyorum.",
+     "…Düşmedi."
+    ]
+   }
+  ]
+ },
+ "M4": {
+  "sonra": "astarı dik, miğferi dene",
+  "bitti": "Miğfer üç vuruşa dayandı",
+  "yer": "Durmuş'un örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "durmus",
+     10,
+     16
+    ],
+    "h": [
+     "durmus",
+     14,
+     -4
+    ],
+    "f": "Astarı miğfere dik",
+    "sn": 2.0,
+    "kul": {
+     "Tavşan derisi": 4,
+     "Geyik derisi": 2
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.9
+    ],
+    "fx": "toz",
+    "soz": [
+     "Taktım. Vur bakalım."
+    ]
+   },
+   {
+    "t": "migfer",
+    "yer": "Zırhçı Durmuş",
+    "yaz": "Durmuş'un miğferine vur",
+    "soz": [
+     "Hafif.",
+     "Daha.",
+     "Oldu."
+    ]
+   }
+  ]
+ },
+ "M7": {
+  "sonra": "gece Durmuş dikerken nöbet tut",
+  "bitti": "Yelek dikildi",
+  "yer": "Durmuş'un ocağı",
+  "adim": [
+   {
+    "t": "yap",
+    "saat": [
+     20,
+     5
+    ],
+    "n": [
+     "durmus",
+     10,
+     16
+    ],
+    "h": [
+     "durmus",
+     8,
+     -6
+    ],
+    "f": "Derileri ve boynuzu ver",
+    "sn": 1.0,
+    "kul": {
+     "Kurt derisi": 3,
+     "Geyik boynuzu": 2
+    },
+    "ses": [
+     "craft",
+     0.7,
+     0.8
+    ],
+    "gunduz": "Hava kararınca (20:00) Durmuş'un ocağına gel",
+    "yaz": "Derileri ve boynuzu Durmuş'a ver",
+    "soz": [
+     "Dikiyorum. Arkamı kolla."
+    ]
+   },
+   {
+    "t": "dalga",
+    "saat": [
+     20,
+     5
+    ],
+    "k": "Kurt",
+    "say": [
+     2,
+     2,
+     3
+    ],
+    "sn": 18,
+    "yer": "Zırhçı Durmuş",
+    "yaz": "Durmuş dikerken kurtları durdur",
+    "don": "Durmuş'un yanına dön",
+    "gunduz": "Kurtlar kokuyu gece alır: hava kararınca (20:00) gel",
+    "ses": [
+     "canli/atk_kurt",
+     0.7,
+     0.7
+    ],
+    "soz": [
+     "Geliyorlar.",
+     "Az kaldı.",
+     "Düğme kaldı."
+    ],
+    "son": [
+     "Bitti."
+    ]
+   }
+  ]
+ },
+ "EK4": {
+  "sonra": "korkuluğu tarlaya dik",
+  "bitti": "Korkuluk tarlada",
+  "yer": "Ekin'in tarlası",
+  "adim": [
+   {
+    "t": "dik",
+    "f": "Korkuluğu buraya dik",
+    "sn": 1.0,
+    "kul": {
+     "Korkuluk": 1
+    },
+    "yaz": "Korkuluğu tarlaya dik; yerini sen seç",
+    "yer": "Ekin'in tarlası",
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "soz": [
+     "İyi seçtin! Oradan bütün tarlayı görür."
+    ]
+   }
+  ]
+ },
+ "EK7": {
+  "sonra": "sepeti Ekin'in evinin önüne koy",
+  "bitti": "Üç tavuk da kümeste",
+  "yer": "Ekin'in evi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "ciftlik",
+     -8,
+     -2.2
+    ],
+    "h": [
+     "ciftlik",
+     -8,
+     -3
+    ],
+    "f": "Sepeti yere koy",
+    "sn": 1.0,
+    "kul": {
+     "Hasat sepeti": 1,
+     "Havuç": 4,
+     "Patates": 4,
+     "Kabak": 2
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "fx": "toz",
+    "soz": [
+     "Ne güzel dolmuş! Dur… tavuklar!"
+    ]
+   },
+   {
+    "t": "tavuk",
+    "sepet": [
+     "ciftlik",
+     -8,
+     -3
+    ],
+    "yaz": "Tavukları yakala, kümese koy",
+    "yer": "Sepet",
+    "ses": [
+     "pick",
+     0.8,
+     1.2
+    ],
+    "soz": [
+     "Kış kış! Havucu gördüler!"
+    ],
+    "son": [
+     "Üçü de içeride! Kışlığımı sen kurtardın."
+    ]
+   }
+  ]
+ },
+ "G2": {
+  "sonra": "yelkeni yamala, direğe çek",
+  "bitti": "Yelken direkte",
+  "yer": "Poyraz'ın yelkeni",
+  "adim": [
+   {
+    "t": "ara",
+    "serbest": 1,
+    "k": "yelken",
+    "adet": 3,
+    "m": [
+     6056,
+     512
+    ],
+    "ses_r": 260,
+    "ses": [
+     "wind",
+     2.6,
+     0.7
+    ],
+    "isaret": "♪",
+    "yer": "Kıyıdaki yelken parçaları",
+    "f": "Yelken parçasını al",
+    "yaz": "Islık çalan yelken parçalarını bul",
+    "yerler": [
+     [
+      5952,
+      492
+     ],
+     [
+      5952,
+      516
+     ],
+     [
+      5972,
+      476
+     ],
+     [
+      5982,
+      516
+     ],
+     [
+      5992,
+      492
+     ],
+     [
+      6012,
+      516
+     ],
+     [
+      6022,
+      484
+     ],
+     [
+      6042,
+      508
+     ],
+     [
+      6042,
+      532
+     ],
+     [
+      6062,
+      492
+     ],
+     [
+      6082,
+      508
+     ],
+     [
+      6092,
+      540
+     ],
+     [
+      6112,
+      492
+     ],
+     [
+      6132,
+      540
+     ],
+     [
+      6152,
+      516
+     ],
+     [
+      6162,
+      540
+     ],
+     [
+      6192,
+      516
+     ],
+     [
+      6192,
+      548
+     ]
+    ],
+    "soz": [
+     "Biri geldi! Rüzgâra kulak ver, ötekiler de çağırır.",
+     "İki! Kulağın iyiymiş.",
+     "Üçü de tamam! Getir, dikelim."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "trader",
+     -34,
+     46
+    ],
+    "h": [
+     "trader",
+     -47,
+     10
+    ],
+    "r": 24,
+    "f": "Birinci yamayı dik",
+    "sn": 0.9,
+    "kul": {
+     "Lif": 2
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.2
+    ],
+    "soz": [
+     "Sıkı dik! Rüzgâr gevşek ilmeği affetmez."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "trader",
+     -34,
+     46
+    ],
+    "h": [
+     "trader",
+     -35,
+     10
+    ],
+    "r": 24,
+    "f": "İkinci yamayı dik",
+    "sn": 0.9,
+    "kul": {
+     "Lif": 2
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.3
+    ],
+    "soz": [
+     "Bu yırtık üç fırtına gördü. Biri senden yaşlı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "trader",
+     -34,
+     46
+    ],
+    "h": [
+     "trader",
+     -23,
+     10
+    ],
+    "r": 24,
+    "f": "Üçüncü yamayı dik",
+    "sn": 0.9,
+    "kul": {
+     "Lif": 2
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.4
+    ],
+    "soz": [
+     "Islık sustu. Haydi, direğe!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     6248,
+     500
+    ],
+    "h": [
+     6262,
+     460
+    ],
+    "r": 28,
+    "f": "Yelkeni direğe çek",
+    "sn": 1.4,
+    "kul": {
+     "Halat": 2
+    },
+    "yer": "Poyraz'ın teknesi",
+    "ses": [
+     "creak",
+     0.7,
+     1.3
+    ],
+    "soz": [
+     "Çek… çek… Tuttu! Bak, nefes alıyor."
+    ]
+   }
+  ]
+ },
+ "G3": {
+  "sonra": "delikleri tıka, safrayı diz",
+  "bitti": "Tekne yüzüyor",
+  "yer": "Poyraz'ın teknesi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     6236,
+     499
+    ],
+    "h": [
+     6250,
+     476
+    ],
+    "r": 28,
+    "f": "Birinci deliğe reçine sür",
+    "sn": 1.0,
+    "kul": {
+     "Çam reçinesi": 1
+    },
+    "ses": [
+     "splash",
+     0.4,
+     1.3
+    ],
+    "fx": "su",
+    "soz": [
+     "Sıcakken bas! Soğuyunca taş olur."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     6244,
+     499
+    ],
+    "h": [
+     6261,
+     476
+    ],
+    "r": 28,
+    "f": "İkinci deliğe reçine sür",
+    "sn": 1.0,
+    "kul": {
+     "Çam reçinesi": 1
+    },
+    "ses": [
+     "splash",
+     0.4,
+     1.4
+    ],
+    "fx": "su",
+    "soz": [
+     "Su çekiliyor, bak."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     6250,
+     500
+    ],
+    "h": [
+     6272,
+     476
+    ],
+    "r": 28,
+    "f": "Üçüncü deliğe reçine sür",
+    "sn": 1.0,
+    "kul": {
+     "Çam reçinesi": 1
+    },
+    "ses": [
+     "splash",
+     0.4,
+     1.5
+    ],
+    "fx": "su",
+    "soz": [
+     "Bitti! Tasım da emekli oldu."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     6244,
+     499
+    ],
+    "h": [
+     6264,
+     474
+    ],
+    "r": 28,
+    "f": "Safra taşlarını diz",
+    "sn": 1.2,
+    "kul": {
+     "Taş": 4
+    },
+    "ses": [
+     "hit",
+     0.8,
+     0.6
+    ],
+    "fx": "su",
+    "soz": [
+     "Biri sağa, biri sola… Doğruldu! Yüzüyor!"
+    ]
+   }
+  ]
+ },
+ "K8": {
+  "sonra": "ocağı taş taş ör, ilk ateşi yak",
+  "bitti": "Ocak yanıyor",
+  "yer": "Sinan'ın taş evi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "usta",
+     64,
+     14
+    ],
+    "yer": "Sinan'ın taş evi",
+    "h": [
+     "usta",
+     43,
+     2
+    ],
+    "f": "Ocağın taşını diz",
+    "sn": 1.6,
+    "kul": {
+     "Kireçtaşı": 6
+    },
+    "ses": [
+     "hit",
+     0.8,
+     0.7
+    ],
+    "fx": "toz",
+    "soz0": [
+     "Düz yüzü içeri gelsin. Ateş düz taşı sever."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "usta",
+     64,
+     14
+    ],
+    "yer": "Sinan'ın taş evi",
+    "h": [
+     "usta",
+     54,
+     2
+    ],
+    "f": "Harcını sür",
+    "sn": 1.2,
+    "kul": {
+     "Kum": 10
+    },
+    "ses": [
+     "splash",
+     0.35,
+     0.8
+    ],
+    "fx": "toz",
+    "soz0": [
+     "Bol sür. Duman, bıraktığın her çatlağı bulur."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "usta",
+     64,
+     14
+    ],
+    "yer": "Sinan'ın taş evi",
+    "h": [
+     "usta",
+     60,
+     -4
+    ],
+    "f": "Rafını çak",
+    "sn": 1.2,
+    "kul": {
+     "Sert odun": 4
+    },
+    "ses": [
+     "craft",
+     0.9,
+     0.9
+    ],
+    "fx": "odun",
+    "soz0": [
+     "Rafı omuz hizama çak. Zeynep benim omzuma gelir."
+    ],
+    "soz": [
+     "Tam yeri. Bardağını oraya koyar."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "usta",
+     64,
+     14
+    ],
+    "yer": "Sinan'ın taş evi",
+    "h": [
+     "usta",
+     64,
+     -4
+    ],
+    "f": "İlk ateşi yak",
+    "sn": 1.0,
+    "ses": [
+     "splash",
+     0.4,
+     0.5
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Tüttü… Kapıyı kilitleme evlat. Açık kalsın."
+    ]
+   }
+  ]
+ },
+ "Y2": {
+  "sonra": "yaban mersinini Yakut'a götür",
+  "bitti": "Bal arının kendi kovanından",
+  "yer": "Yakut'un arısı",
+  "iste": [
+   "Yabani bal"
+  ],
+  "adim": [
+   {
+    "t": "ari",
+    "serbest": 1,
+    "n": [
+     "k_yakut",
+     26,
+     8
+    ],
+    "k": "Yabani bal",
+    "yer": "Yakut'un arısı",
+    "yaz": "Yakut'un arısını izle, kovanına götürsün",
+    "soz0": [
+     "Şu arı var ya, her gün kazanıma burnunu sokar. Düş peşine, evini göstersin."
+    ],
+    "ben": "Demek burada oturuyorsun."
+   },
+   {
+    "t": "yap",
+    "serbest": 1,
+    "n": "kovan",
+    "r": 24,
+    "f": "Balı al",
+    "sn": 1.0,
+    "ver": {
+     "Yabani bal": 2
+    },
+    "ses": [
+     "splash",
+     0.4,
+     0.9
+    ],
+    "fx": "altin",
+    "yer": "Arının kovanı",
+    "bosalt": "Yabani bal",
+    "ben": "Sağ ol, küçük cadı."
+   }
+  ]
+ },
+ "Y3": {
+  "sonra": "",
+  "bitti": "Turuncu sütlü dört kanlıca",
+  "yer": "Ladin dipleri",
+  "iste": [
+   "Kanlıca"
+  ],
+  "adim": [
+   {
+    "t": "mantar",
+    "serbest": 1,
+    "m": [
+     4640,
+     1330
+    ],
+    "agac": "Ladin",
+    "adet": 10,
+    "iyi": 6,
+    "gerek": 4,
+    "k": "Kanlıca",
+    "f": "Kır, bak",
+    "sn": 0.6,
+    "ses": [
+     "pick",
+     0.8,
+     1.2
+    ],
+    "yer": "Ladin dipleri",
+    "yaz": "Turuncu mantarı kır: içinden turuncu süt akarsa kanlıcadır"
+   }
+  ]
+ },
+ "Y6": {
+  "sonra": "kapağı kulp kulp bağla",
+  "bitti": "Kapak sımsıkı",
+  "yer": "Yakut'un kazanı",
+  "adim": [
+   {
+    "t": "kapak",
+    "n": [
+     "k_yakut",
+     20,
+     20
+    ],
+    "h": [
+     "k_yakut",
+     20,
+     -10
+    ],
+    "i": 0,
+    "f": "Birinci kulbu bağla",
+    "yaz": "Kapak inince kulbunu bağla",
+    "kul": {
+     "Sarmaşık": 2
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.9
+    ],
+    "soz0": [
+     "Zıplayınca elleme, inince bağla!"
+    ],
+    "soz": [
+     "Bir! Kıpır kıpır, tıpkı ben."
+    ]
+   },
+   {
+    "t": "kapak",
+    "n": [
+     "k_yakut",
+     20,
+     20
+    ],
+    "h": [
+     "k_yakut",
+     20,
+     -10
+    ],
+    "i": 1,
+    "f": "İkinci kulbu bağla",
+    "yaz": "Kapak inince kulbunu bağla",
+    "kul": {
+     "Sarmaşık": 1
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.0
+    ],
+    "soz": [
+     "İki! Zümrüt'ünki taşmaz; içinde iş yok."
+    ]
+   },
+   {
+    "t": "kapak",
+    "n": [
+     "k_yakut",
+     20,
+     20
+    ],
+    "h": [
+     "k_yakut",
+     20,
+     -10
+    ],
+    "i": 2,
+    "f": "Üçüncü kulbu bağla",
+    "yaz": "Kapak inince kulbunu bağla",
+    "kul": {
+     "Sarmaşık": 2
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.1
+    ],
+    "soz": [
+     "Üç! Çorabıma sıçradı!"
+    ]
+   },
+   {
+    "t": "kapak",
+    "n": [
+     "k_yakut",
+     20,
+     20
+    ],
+    "h": [
+     "k_yakut",
+     20,
+     -10
+    ],
+    "i": 3,
+    "f": "Dördüncü kulbu bağla",
+    "yaz": "Kapak inince kulbunu bağla",
+    "kul": {
+     "Sarmaşık": 1
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.2
+    ],
+    "soz": [
+     "Dört! Şimdi sarımsak. Nefesini tut!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_yakut",
+     20,
+     20
+    ],
+    "h": [
+     "k_yakut",
+     20,
+     -10
+    ],
+    "f": "Sarımsağı kazana at",
+    "sn": 0.8,
+    "kul": {
+     "Yaban sarımsağı": 4
+    },
+    "ses": [
+     "blub",
+     0.8,
+     0.7
+    ],
+    "fx": "ot",
+    "soz": [
+     "Oh… Sustu. Bir hafta kimse yanıma gelmez, o ayrı."
+    ]
+   }
+  ]
+ },
+ "DU2": {
+  "sonra": "",
+  "bitti": "Dört diş, dört diken",
+  "yer": "Silahçı Durdu",
+  "iste": [
+   "Yaban domuzu dişi"
+  ],
+  "adim": [
+   {
+    "t": "yap",
+    "serbest": 1,
+    "n": [
+     "k_durdu",
+     0,
+     16
+    ],
+    "h": [
+     "k_durdu",
+     0,
+     -14
+    ],
+    "r": 24,
+    "f": "“Başla” de",
+    "sn": 0,
+    "yaz": "Hazır olunca Durdu'ya “Başla” de",
+    "yer": "Silahçı Durdu",
+    "ben": "Başla usta!"
+   },
+   {
+    "t": "dalga",
+    "serbest": 1,
+    "k": "Yaban domuzu",
+    "say": [
+     2,
+     2
+    ],
+    "sn": 18,
+    "dus": "Yaban domuzu dişi",
+    "yer": "Silahçı Durdu",
+    "yaz": "Örsün sesine gelen domuzları durdur",
+    "don": "Durdu'nun yanına dön",
+    "ses": [
+     "clank",
+     0.9,
+     0.7
+    ],
+    "soz": [
+     "Örsü duydular! Dişleri bana lazım, gerisi senin.",
+     "İkisi daha! Sen vur, ben de vuruyorum."
+    ],
+    "son": [
+     "Yeter! Dişleri topla, dikenler tamam."
+    ]
+   }
+  ]
+ },
+ "DU6": {
+  "sonra": "yeni sapı kütükte dene",
+  "bitti": "Sap tutuyor",
+  "yer": "Durdu'nun ocağı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_durdu",
+     16,
+     14
+    ],
+    "h": [
+     "k_durdu",
+     14,
+     -6
+    ],
+    "f": "Odunu ve siniri ver",
+    "sn": 1.0,
+    "kul": {
+     "Sert odun": 4,
+     "Sinir": 4
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "fx": "odun",
+    "soz": [
+     "Bu sefer damarına göre keseceğim."
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "k_durdu",
+     16,
+     14
+    ],
+    "h": [
+     "k_durdu",
+     14,
+     -6
+    ],
+    "sn": 2.0,
+    "yaz": "Sap yontuluyor",
+    "fx": "odun",
+    "ses": [
+     "craft",
+     0.4,
+     1.4
+    ],
+    "soz": [
+     "Al. Üç kütük, üç vuruş. Ben sapı dinleyeceğim."
+    ]
+   },
+   {
+    "t": "kutuk",
+    "i": 0,
+    "n": [
+     "k_durdu",
+     -44,
+     46
+    ],
+    "yer": "Birinci kütük",
+    "alet": "Granit savaş çekici",
+    "f": "Kütüğe vur",
+    "yaz": "Savaş çekiciyle kütüğe vur",
+    "ses": [
+     "hit",
+     1.0,
+     0.6
+    ],
+    "bak": "Şşş… Dinliyorum.",
+    "soz": [
+     "Esnedi, kırılmadı. İkinciye!"
+    ]
+   },
+   {
+    "t": "kutuk",
+    "i": 1,
+    "n": [
+     "k_durdu",
+     -18,
+     46
+    ],
+    "yer": "İkinci kütük",
+    "alet": "Granit savaş çekici",
+    "f": "Kütüğe vur",
+    "yaz": "Savaş çekiciyle kütüğe vur",
+    "ses": [
+     "hit",
+     1.0,
+     0.6
+    ],
+    "bak": "Şşş…",
+    "soz": [
+     "Çıt yok. Şimdi acıma, bütün gücünle!"
+    ]
+   },
+   {
+    "t": "kutuk",
+    "i": 2,
+    "n": [
+     "k_durdu",
+     8,
+     46
+    ],
+    "yer": "Üçüncü kütük",
+    "alet": "Granit savaş çekici",
+    "f": "Kütüğe vur",
+    "yaz": "Savaş çekiciyle kütüğe vur",
+    "ses": [
+     "crash",
+     0.7,
+     1.3
+    ],
+    "bak": "Hah…",
+    "soz": [
+     "Kütük ikiye ayrıldı, sap sapasağlam! Ben demiştim."
+    ]
+   }
+  ]
+ },
+ "DU8": {
+  "sonra": "parçayı Durdu'yla birlikte döv",
+  "bitti": "Son vuruş senin oldu",
+  "yer": "Durdu'nun örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_durdu",
+     16,
+     14
+    ],
+    "h": [
+     "k_durdu",
+     14,
+     -6
+    ],
+    "f": "Dikenlerle odunu örse diz",
+    "sn": 1.2,
+    "kul": {
+     "İri diken": 6,
+     "Sert odun": 5
+    },
+    "ses": [
+     "clank",
+     0.7,
+     0.8
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Ben çeviririm, sen vurursun. “Vur” demeden sakın!"
+    ]
+   },
+   {
+    "t": "ritim",
+    "n": [
+     "k_durdu",
+     16,
+     14
+    ],
+    "h": [
+     "k_durdu",
+     14,
+     -6
+    ],
+    "adet": 6,
+    "sn": 0.9,
+    "alet": "Granit savaş çekici",
+    "yaz": "Durdu “Vur” deyince vur",
+    "vur": "Vur!",
+    "sonvur": "Sonuncusu senin. Vur!",
+    "dur": "Dur! Daha dönmedi.",
+    "soz": [
+     "Son vuruşu usta kimseye bırakmaz. Sana bıraktım, unutma."
+    ]
+   }
+  ]
+ },
+ "DR1": {
+  "sonra": "cevizleri Duran'a götür",
+  "bitti": "Cevizler sincaptan kurtuldu",
+  "yer": "Hırsız sincap",
+  "adim": [
+   {
+    "t": "topla",
+    "yaz": "Cevizleri Duran'a götür"
+   },
+   {
+    "t": "sincap",
+    "serbest": 1,
+    "k": "Ceviz",
+    "kapar": 6,
+    "yer": "Hırsız sincap",
+    "yaz": "Sincabı kovala",
+    "yerde": "Düşen cevizleri topla",
+    "ormanda": "Cevizleri Duran'a götür",
+    "ben": "Hey! Önce ben davranacaktım!"
+   }
+  ]
+ },
+ "DR2": {
+  "sonra": "",
+  "bitti": "Kirpiler hâlâ uyuyor",
+  "yer": "Uyuyan kirpiler",
+  "iste": [
+   "Kirpi dikeni"
+  ],
+  "adim": [
+   {
+    "t": "kirpi",
+    "serbest": 1,
+    "m": [
+     "k_duran",
+     0,
+     0
+    ],
+    "adet": 3,
+    "k": "Kirpi dikeni",
+    "kac": 2,
+    "ses_r": 200,
+    "f": "Dikenini usulca al",
+    "sn": 1.0,
+    "ses": [
+     "pick",
+     0.5,
+     1.8
+    ],
+    "yer": "Uyuyan kirpiler",
+    "yaz": "Horlayan kirpiyi bul, usulca yaklaş"
+   }
+  ]
+ },
+ "DR6": {
+  "sonra": "kayışları kes, zırhı yürüyerek dene",
+  "bitti": "Kayış gıcırdamıyor",
+  "yer": "Duran'ın mankeni",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_duran",
+     50,
+     -4
+    ],
+    "h": [
+     "k_duran",
+     31,
+     -10
+    ],
+    "f": "Kayışları kes, yağla",
+    "sn": 2.0,
+    "kul": {
+     "Yaban domuzu derisi": 4,
+     "Hayvan yağı": 3
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "fx": "toz",
+    "soz": [
+     "Güzel kestin. Kuşandım. Yürüyelim bakalım, ses veriyor mu."
+    ]
+   },
+   {
+    "t": "yuru",
+    "m": [
+     5413,
+     1290
+    ],
+    "yer": "Zırhçı Duran",
+    "yaz": "Duran'la açıklığa yürü",
+    "don": "Duran'la geri dön",
+    "gel": "Gelsene. Zırhı tek başıma dinleyemem.",
+    "domuz": "Kendi derilerinin kokusunu aldılar!",
+    "k": "Yaban domuzu",
+    "kac": 2,
+    "ses": [
+     "canli/atk_yaban_domuzu",
+     0.7,
+     0.8
+    ],
+    "orta": [
+     "Dinle… Duyuyor musun? Ben de duymuyorum.",
+     "Durmuş'un tuncu olsa bütün orman uyanırdı."
+    ],
+    "soz": [
+     "Gittik, döndük, çıt yok. Kayış dediğin susar."
+    ]
+   }
+  ]
+ },
+ "NF2": {
+  "sonra": "tavada kavur, kokusu çıkınca al",
+  "bitti": "Tam kıvamında kavruldu",
+  "yer": "Fidan'ın tavası",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_fidan",
+     11,
+     24
+    ],
+    "h": [
+     "k_fidan",
+     -12,
+     8
+    ],
+    "f": "Fındıkla cevizi tavaya at",
+    "sn": 1.0,
+    "kul": {
+     "Fındık": 6,
+     "Ceviz": 4
+    },
+    "ses": [
+     "splash",
+     0.35,
+     0.9
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Başından ayrılma. Kokusu çıkınca haber verir."
+    ]
+   },
+   {
+    "t": "kavur",
+    "n": [
+     "k_fidan",
+     11,
+     24
+    ],
+    "h": [
+     "k_fidan",
+     -12,
+     8
+    ],
+    "koku": 5.0,
+    "sure": 6.0,
+    "f": "Tavayı ateşten al",
+    "yaz": "Kavruluyor, kokusunu bekle",
+    "simdi": "Kokusu çıktı: tavayı şimdi al",
+    "ses": [
+     "pick",
+     0.8,
+     0.8
+    ],
+    "kokusoz": [
+     "İşte bu koku! Al, al!"
+    ],
+    "cig": [
+     "Daha çiğ. Kokusunu bekle."
+    ],
+    "yandi": [
+     "Kömür oldu! Olsun, bir tava daha var."
+    ],
+    "soz": [
+     "Çıtır çıtır! Bütün Orman tezgâha gelir şimdi."
+    ]
+   }
+  ]
+ },
+ "T8": {
+  "sonra": "işareti kulübenin önüne dik",
+  "bitti": "İşaret dikildi",
+  "yer": "Doğan'ın kulübesi",
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "tuy",
+    "serbest": 1,
+    "m": [
+     "toygar",
+     0,
+     0
+    ],
+    "adet": 3,
+    "r0": 170,
+    "r1": 400,
+    "bio": 2,
+    "ara": 170,
+    "yari": 9,
+    "kac": 80,
+    "ses": [
+     "canli/atk_turna_kusu",
+     1.0
+    ],
+    "ses_r": 300,
+    "aralik": [
+     2.6,
+     2.4
+    ],
+    "guc": 0.7,
+    "isaret": "kruu",
+    "ver": {
+     "Turna kuşu tüyü": 2
+    },
+    "yeter": {
+     "Turna kuşu tüyü": 6
+    },
+    "f": "Düşen tüyleri al",
+    "yaz": "Turnaların konduğu yerden tüy topla",
+    "yer": "Turnaların sazlığı",
+    "benler": [
+     "Uç bakalım. Tüyün bana kaldı.",
+     "",
+     "Altı tüy. Kimsenin canı yanmadı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "toygar",
+     44,
+     60
+    ],
+    "h": [
+     "toygar",
+     44,
+     34
+    ],
+    "f": "Kamış direği dik",
+    "cubuk": "Direk dikiliyor",
+    "sn": 1.6,
+    "kul": {
+     "Kamış": 10
+    },
+    "ses": [
+     "hit",
+     0.8,
+     0.7
+    ],
+    "fx": "toz",
+    "yer": "Doğan'ın kulübesi",
+    "soz0": [
+     "Ben tutuyorum. Sen bas."
+    ],
+    "soz": [
+     "Sağlam. Yirmi yıldır bu toprağı dinlerim; tutacak."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "toygar",
+     44,
+     60
+    ],
+    "h": [
+     "toygar",
+     44,
+     16
+    ],
+    "f": "Tüyleri bağla",
+    "cubuk": "Tüyler bağlanıyor",
+    "sn": 1.4,
+    "kul": {
+     "Turna kuşu tüyü": 6
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.2
+    ],
+    "yer": "Doğan'ın kulübesi",
+    "soz": [
+     "Şimdi rüzgârı bekleyelim."
+    ]
+   },
+   {
+    "t": "turnalar",
+    "n": [
+     "toygar",
+     44,
+     48
+    ],
+    "yaz": "Doğan'la rüzgârı bekle",
+    "soz": [
+     "Bak. İki turna."
+    ],
+    "ben": "Bunlar… sazlıkta kaldırdığım iki turna."
+   }
+  ]
+ },
+ "SA2": {
+  "sonra": "turbayı ateşe, mantarları kazana at",
+  "bitti": "Safir'in ateşi mavi",
+  "yer": "Safir'in kazanı",
+  "iste": [
+   "Turba"
+  ],
+  "adim": [
+   {
+    "t": "turba",
+    "serbest": 1,
+    "m": [
+     "k_safir",
+     0,
+     0
+    ],
+    "yerden": "Turba",
+    "gerek": 3,
+    "ses_r": 260,
+    "yer": "Kabarcıklı çamur",
+    "yaz": "Kabarcık çıkan yerden turba kes",
+    "soz": [
+     "Gazı gördün mü? Bataklık soluk aldı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_safir",
+     -45,
+     18
+    ],
+    "h": [
+     "k_safir",
+     -26,
+     6
+    ],
+    "f": "Turbayı ateşe at",
+    "cubuk": "Turba tutuşuyor",
+    "sn": 1.2,
+    "kul": {
+     "Turba": 3
+    },
+    "ses": [
+     "magic",
+     0.6,
+     0.5
+    ],
+    "fx": "kivilcim",
+    "yer": "Safir'in ateşi",
+    "soz": [
+     "Bak… Mavi. Bataklık artık ateşimi tanıyor."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_safir",
+     20,
+     20
+    ],
+    "h": [
+     "k_safir",
+     20,
+     -10
+    ],
+    "f": "Sinek mantarını kazana at",
+    "cubuk": "Mantarlar suya düşüyor",
+    "sn": 1.0,
+    "kul": {
+     "Sinek mantarı": 4
+    },
+    "ses": [
+     "blub",
+     0.8,
+     0.8
+    ],
+    "fx": "buhar",
+    "yer": "Safir'in kazanı",
+    "soz": [
+     "Şapkalar üste çıktı. Kokla ama tatma."
+    ]
+   }
+  ]
+ },
+ "SA3": {
+  "sonra": "sazlıktaki iki turnayı bul, panzehiri ver",
+  "bitti": "İki turna da uçtu",
+  "yer": "Hasta turnalar",
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "hasta",
+    "m": [
+     "k_safir",
+     0,
+     0
+    ],
+    "adet": 2,
+    "r0": 170,
+    "r1": 390,
+    "bio": 2,
+    "ara": 230,
+    "yari": 10,
+    "kac": 0,
+    "ses": [
+     "canli/atk_turna_kusu",
+     1.35
+    ],
+    "ses_r": 220,
+    "aralik": [
+     1.4,
+     2.0
+    ],
+    "guc": 0.6,
+    "isaret": "kru…",
+    "renk": "#dfe8d0",
+    "f": "Panzehiri gagasına damlat",
+    "cubuk": "Panzehir damlıyor",
+    "sn": 1.2,
+    "kul": {
+     "Panzehir": 1
+    },
+    "fx": "yesil",
+    "yer": "Hasta turnalar",
+    "yaz": "Hasta turnaları bul, panzehiri ver",
+    "soz0": [
+     "Sazlığa kulak ver. Sesleri zayıf."
+    ],
+    "bulundu": [
+     "Biri kalktı. Sesini duydum."
+    ],
+    "benler": [
+     "Yavaş… Bir damla, bir damla daha.",
+     "Hadi. Arkadaşın yukarıda bekliyor."
+    ],
+    "soz": [
+     "İkisi de yukarıda. Kepçemi bırakıp baktım."
+    ]
+   }
+  ]
+ },
+ "SA5": {
+  "sonra": "",
+  "bitti": "Rüzgâr kokan dört kekik",
+  "yer": "Kekik tarlası",
+  "iste": [
+   "Kekik"
+  ],
+  "adim": [
+   {
+    "t": "yaprak",
+    "serbest": 1,
+    "bio": 3,
+    "yerden": "Kekik",
+    "gerek": 4,
+    "yer": "Mor yapraklar",
+    "yaz": "Kayalık Dağ'a çık, rüzgârı bekle",
+    "soz0": [
+     "Dağda rüzgâr mor yaprak taşır. Takıl peşine, seni kekiğe götürür."
+    ],
+    "ben": "Dağın kokusu demek buradan geliyormuş."
+   }
+  ]
+ },
+ "SA7": {
+  "sonra": "iksiri kaynat, gece sen iç",
+  "bitti": "Üç mavi ışık gördün",
+  "yer": "Safir'in kazanı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_safir",
+     20,
+     20
+    ],
+    "h": [
+     "k_safir",
+     20,
+     -10
+    ],
+    "f": "Kestaneyi ve bezeyi kazana at",
+    "cubuk": "Kazan ikisini de kabul ediyor",
+    "sn": 1.4,
+    "kul": {
+     "Su kestanesi": 5,
+     "Zehir bezesi": 3
+    },
+    "ses": [
+     "blub",
+     0.9,
+     0.6
+    ],
+    "fx": "yesil",
+    "yer": "Safir'in kazanı",
+    "soz0": [
+     "Bezeyi az ez. Çoğu mezar, demiştim."
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "k_safir",
+     20,
+     20
+    ],
+    "h": [
+     "k_safir",
+     20,
+     -10
+    ],
+    "sn": 3.0,
+    "r": 70,
+    "yaz": "İksir demleniyor",
+    "fx": "buhar",
+    "ses": [
+     "blub",
+     0.35,
+     1.2
+    ],
+    "yer": "Safir'in kazanı",
+    "soz": [
+     "Oldu. Gece içilir; ay bakarken."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_safir",
+     20,
+     20
+    ],
+    "h": [
+     "k_safir",
+     20,
+     -10
+    ],
+    "saat": [
+     20,
+     4
+    ],
+    "gunduz": "Gece (20:00) gel, iksiri iç",
+    "yaz": "İksiri iç",
+    "f": "İksiri iç",
+    "cubuk": "Kestane tatlı, beze acı",
+    "sn": 1.2,
+    "ses": [
+     "gasp",
+     0.6,
+     1.0
+    ],
+    "fx": "yesil",
+    "yer": "Safir'in kazanı",
+    "soz": [
+     "Gözünü kırpma. Gördüğünü bana sabah anlatırsın."
+    ]
+   },
+   {
+    "t": "mavi",
+    "bio": 2,
+    "yer": "Mavi ışık",
+    "yaz": "Mavi ışığın peşinden git",
+    "ben": "Orada… mavi bir ışık. Safir görmüyor mu?",
+    "sonben": "Üç tane… Göz kapaklarım… ağırlaşıyor…"
+   },
+   {
+    "t": "uyku",
+    "uyan": [
+     "k_safir",
+     8,
+     26
+    ],
+    "yaz": "Gözlerin kapanıyor",
+    "yazi": "Mavi ışıklar birer birer söndü…",
+    "ileti": "Safir'in kazanının başında uyandın: can ve enerji dolu"
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_safir",
+     0,
+     16
+    ],
+    "h": [
+     "k_safir",
+     0,
+     -14
+    ],
+    "r": 32,
+    "f": "“Üç taneydiler” de",
+    "sn": 0,
+    "yaz": "Safir'e kaç ışık gördüğünü söyle",
+    "yer": "Cadı Safir",
+    "soz0": [
+     "Uyandın. Söyle bakalım: kaç taneydiler?"
+    ],
+    "ben": "Üç.",
+    "soz": [
+     "Üç. Güzel. “Dört” desen korkardım."
+    ]
+   }
+  ]
+ },
+ "AL6": {
+  "sonra": "Ali'yle bıçakları köprüye götür",
+  "bitti": "Sekiz bıçak köprü başında",
+  "yer": "Ana köprü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_ali",
+     16,
+     16
+    ],
+    "h": [
+     "k_ali",
+     14,
+     -8
+    ],
+    "f": "Odunu ve arduvazı ver",
+    "sn": 1.2,
+    "kul": {
+     "Sağlam odun": 3,
+     "Arduvaz": 6
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "fx": "odun",
+    "yer": "Ali'nin örsü",
+    "soz": [
+     "Güzel damar! Sap dediğin suya küsmeyecek."
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "k_ali",
+     16,
+     16
+    ],
+    "h": [
+     "k_ali",
+     14,
+     -8
+    ],
+    "sn": 2.4,
+    "yaz": "Saplar yontuluyor, ağızlar bileniyor",
+    "fx": "kivilcim",
+    "ses": [
+     "clank",
+     0.4,
+     1.5
+    ],
+    "yer": "Ali'nin örsü",
+    "soz": [
+     "Sekizi de sırtımda. Köprüde bekleyen var; yürü, yolda konuşuruz."
+    ]
+   },
+   {
+    "t": "yol",
+    "yol": [
+     [
+      8296,
+      2784
+     ],
+     [
+      7816,
+      2752
+     ],
+     [
+      7320,
+      2272
+     ],
+     [
+      7176,
+      2208
+     ],
+     [
+      7112,
+      2144
+     ],
+     [
+      7032,
+      2160
+     ]
+    ],
+    "hiz": 66,
+    "yer": "Demirci Ali",
+    "yaz": "Ali'yle köprüye yürü",
+    "gel": "Nereye? Bıçaklar benim sırtımda!",
+    "laf": [
+     [
+      0.03,
+      "Durdu'nun çekici taştan! Taşla taş yontulur, bıçak değil."
+     ],
+     [
+      0.2,
+      "Sapı da ceviz. Ceviz yenir, sapa takılmaz!"
+     ],
+     [
+      0.36,
+      "Geçen yıl bir balta vermiş, adamın elinde salkım saçak…"
+     ],
+     [
+      0.82,
+      "Durdu duysa o yolu koşarak kaçardı!"
+     ]
+    ],
+    "can": {
+     "k": "Bataklık kurdu",
+     "kac": 2,
+     "kesir": 0.5,
+     "soz": "…",
+     "yaz": "Bataklık kurtlarını durdur",
+     "sonra": "Ben mi sustum? Dinliyordum. Bunu Durdu'ya anlatma."
+    },
+    "ses": [
+     "canli/atk_bataklik_kurdu",
+     0.8,
+     0.9
+    ]
+   },
+   {
+    "t": "yapu",
+    "kisi": [
+     7032,
+     2160
+    ],
+    "n": [
+     7048,
+     2203
+    ],
+    "h": [
+     7048,
+     2192
+    ],
+    "f": "Bıçakları köprü başına diz",
+    "cubuk": "Bıçaklar diziliyor",
+    "sn": 1.2,
+    "ses": [
+     "clank",
+     0.7,
+     1.5
+    ],
+    "fx": "kivilcim",
+    "yer": "Ana köprü",
+    "soz": [
+     "Sekiz. Say istersen; eksikse kurtlardadır."
+    ]
+   }
+  ]
+ },
+ "AL8": {
+  "sonra": "kızgın bıçağı üç kovada dene",
+  "bitti": "Bıçak tam tuzluda çınladı",
+  "yer": "Ali'nin ocağı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_ali",
+     -12,
+     16
+    ],
+    "h": [
+     "k_ali",
+     -12,
+     22
+    ],
+    "f": "Tuzu üç kovaya paylaştır",
+    "cubuk": "Tuz suya karışıyor",
+    "sn": 1.6,
+    "kul": {
+     "Tuz kayası": 4
+    },
+    "ses": [
+     "splash",
+     0.5,
+     1.0
+    ],
+    "fx": "su",
+    "yer": "Ali'nin kovaları",
+    "soz": [
+     "Bu tuzsuz. Bu az. Bu deniz gibi. Hadi, bıçağı ocaktan sen al!"
+    ]
+   },
+   {
+    "t": "kova",
+    "i": 0,
+    "ocak": [
+     "k_ali",
+     -20,
+     17
+    ],
+    "n": [
+     "k_ali",
+     -34,
+     30
+    ],
+    "yer": "Ali'nin kovaları",
+    "sure": 6.0,
+    "f": "Bıçağı kovaya bas",
+    "yaz": "Soğumadan birinci kovaya bas",
+    "sonuc": "Çatladı!",
+    "renk": "#ff9a7a",
+    "ses": [
+     "crash",
+     0.6,
+     1.7
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Çatladı! Düz su demire küser."
+    ],
+    "gec": [
+     "Karardı! Bir daha ısıt, bu sefer koş."
+    ]
+   },
+   {
+    "t": "kova",
+    "i": 1,
+    "ocak": [
+     "k_ali",
+     -20,
+     17
+    ],
+    "n": [
+     "k_ali",
+     -12,
+     30
+    ],
+    "yer": "Ali'nin kovaları",
+    "sure": 6.0,
+    "f": "Bıçağı kovaya bas",
+    "yaz": "Soğumadan ikinci kovaya bas",
+    "sonuc": "Eğildi…",
+    "renk": "#d8d4c8",
+    "ses": [
+     "creak",
+     0.8,
+     1.2
+    ],
+    "fx": "toz",
+    "soz": [
+     "Eğildi. Az tuz, az akıl."
+    ],
+    "gec": [
+     "Karardı! Bir daha ısıt, bu sefer koş."
+    ]
+   },
+   {
+    "t": "kova",
+    "i": 2,
+    "ocak": [
+     "k_ali",
+     -20,
+     17
+    ],
+    "n": [
+     "k_ali",
+     10,
+     30
+    ],
+    "yer": "Ali'nin kovaları",
+    "sure": 6.0,
+    "f": "Bıçağı kovaya bas",
+    "yaz": "Soğumadan üçüncü kovaya bas",
+    "sonuc": "ÇIN!",
+    "renk": "#ffe27a",
+    "ses": [
+     "muzik/bell_88",
+     0.8,
+     1.0
+    ],
+    "fx": "altin",
+    "soz": [
+     "Duydun mu? Çınladı! Çelik bu!"
+    ],
+    "gec": [
+     "Karardı! Bir daha ısıt, bu sefer koş."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_ali",
+     16,
+     16
+    ],
+    "h": [
+     "k_ali",
+     14,
+     -8
+    ],
+    "f": "Kurt dişlerini kabzaya kak",
+    "cubuk": "Dişler kakılıyor",
+    "sn": 1.6,
+    "kul": {
+     "Kurt dişi": 4
+    },
+    "ses": [
+     "craft",
+     0.9,
+     1.0
+    ],
+    "fx": "kivilcim",
+    "yer": "Ali'nin örsü",
+    "soz": [
+     "Dört diş, tek ısırık. Tutan elini çekemez!"
+    ]
+   }
+  ]
+ },
+ "VE2": {
+  "sonra": "pulları halkayla bağla",
+  "bitti": "Pullar tıkır tıkır",
+  "yer": "Veli'nin mankeni",
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "pul",
+    "serbest": 1,
+    "m": [
+     "k_veli",
+     0,
+     0
+    ],
+    "adet": 4,
+    "r0": 80,
+    "r1": 300,
+    "bio": 2,
+    "ara": 90,
+    "yari": 6,
+    "camur": true,
+    "gor": 74,
+    "ses": [
+     "coin",
+     1.7
+    ],
+    "ses_r": 200,
+    "aralik": [
+     0.6,
+     1.4
+    ],
+    "guc": 0.8,
+    "isaret": "♪",
+    "renk": "#c8ffd0",
+    "f": "Pulu çamurdan al",
+    "yaz": "Çamura saçılan pulları şıngırtısından bul",
+    "yer": "Çamurdaki pullar",
+    "bulundu": [
+     "Bir! Çınladı, duydun mu?",
+     "",
+     "Üç! Benim pulum çamurda bile parlar.",
+     "Dört! Hepsi tamam."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Halkayı tak, pulları bağla (1/4)",
+    "cubuk": "Halka kapanıyor",
+    "yaz": "Pulları halkayla bağla · 0/4",
+    "sn": 0.7,
+    "kul": {
+     "Demir halka": 1
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.1
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Tıkır!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Halkayı tak, pulları bağla (2/4)",
+    "cubuk": "Halka kapanıyor",
+    "yaz": "Pulları halkayla bağla · 1/4",
+    "sn": 0.7,
+    "kul": {
+     "Demir halka": 1
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.2200000000000002
+    ],
+    "fx": "kivilcim"
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Halkayı tak, pulları bağla (3/4)",
+    "cubuk": "Halka kapanıyor",
+    "yaz": "Pulları halkayla bağla · 2/4",
+    "sn": 0.7,
+    "kul": {
+     "Demir halka": 1
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.34
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Duran bunu görse kabuğunu kapatır."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Halkayı tak, pulları bağla (4/4)",
+    "cubuk": "Halka kapanıyor",
+    "yaz": "Pulları halkayla bağla · 3/4",
+    "sn": 0.7,
+    "kul": {
+     "Demir halka": 1
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.46
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Tıkır tıkır! Çek bakalım, kopuyor mu?"
+    ]
+   }
+  ]
+ },
+ "VE6": {
+  "sonra": "zırhı sıva, giy, çamurda dene",
+  "bitti": "Zırhın sesi çıkmadı",
+  "yer": "Veli'nin mankeni",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Açılan yeri kille sıva (1/3)",
+    "cubuk": "Kil sürülüyor",
+    "yaz": "Zırhın açılan yerlerini sıva · 0/3",
+    "sn": 1.0,
+    "kul": {
+     "Göl kili": 2
+    },
+    "ses": [
+     "splash",
+     0.35,
+     0.7
+    ],
+    "fx": "toz",
+    "soz": [
+     "Boşluk bırakma; çamur parmak kadar yer arar."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Açılan yeri kille sıva (2/3)",
+    "cubuk": "Kil sürülüyor",
+    "yaz": "Zırhın açılan yerlerini sıva · 1/3",
+    "sn": 1.0,
+    "kul": {
+     "Göl kili": 2
+    },
+    "ses": [
+     "splash",
+     0.35,
+     0.7999999999999999
+    ],
+    "fx": "toz"
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Açılan yeri kille sıva (3/3)",
+    "cubuk": "Kil sürülüyor",
+    "yaz": "Zırhın açılan yerlerini sıva · 2/3",
+    "sn": 1.0,
+    "kul": {
+     "Göl kili": 1
+    },
+    "ses": [
+     "splash",
+     0.35,
+     0.8999999999999999
+    ],
+    "fx": "toz",
+    "soz": [
+     "Üçü de kapandı. Şimdi astarı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Keten astarı altına dik",
+    "cubuk": "Astar dikiliyor",
+    "sn": 1.6,
+    "kul": {
+     "Keten": 8
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.4
+    ],
+    "soz": [
+     "Keten pulla deriyi konuşturmaz."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Zırhı giy",
+    "cubuk": "Zırhı kuşanıyorsun",
+    "sn": 1.0,
+    "ses": [
+     "craft",
+     0.8,
+     0.7
+    ],
+    "soz": [
+     "Şimdi çamura gir. Yürü. Ben dinliyorum."
+    ]
+   },
+   {
+    "t": "camur",
+    "yol": 240,
+    "yer": "Çamur",
+    "yaz": "Zırhla çamurda yürü",
+    "laf": [
+     [
+      0.45,
+      "…"
+     ],
+     [
+      0.8,
+      "Hâlâ bir şey duymuyorum. Güzel."
+     ]
+    ],
+    "kostu": [
+     "Koşma! Kendi şakırtını duyuyorsun."
+    ],
+    "soz": [
+     "Çıt yok! Duran duysa kabuğunu yakar."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Zırhı geri ver",
+    "cubuk": "Zırh mankene dönüyor",
+    "sn": 1.0,
+    "ses": [
+     "craft",
+     0.8,
+     0.8
+    ],
+    "soz": [
+     "Çamur bile tutunamamış. Veli işi!"
+    ]
+   }
+  ]
+ },
+ "VE7": {
+  "sonra": "dolguyu kamışla ör",
+  "bitti": "Dolgu kamışla örüldü",
+  "yer": "Veli'nin mankeni",
+  "iste": [
+   "Yaban kazı tüyü"
+  ],
+  "adim": [
+   {
+    "t": "kaz",
+    "serbest": 1,
+    "m": [
+     8400,
+     2572
+    ],
+    "gol": [
+     8420,
+     2636
+    ],
+    "hiz": 104,
+    "soluk": 1.1,
+    "tuy": [
+     3,
+     3,
+     2
+    ],
+    "yerden": "Yaban kazı tüyü",
+    "gerek": 8,
+    "r": 20,
+    "f": "Kazı yakala",
+    "yer": "Huysuz kaz",
+    "yaz": "Kazı yakala, bir avuç tüy al",
+    "ben": "Tamam, tamam! Git, bitti.",
+    "bulundu": [
+     "Boynundan tutma, gıdıklanır!",
+     "Seni sevdi. Isırmadı."
+    ],
+    "son": [
+     "Ailesine anlatacak. Bu göle bir süre yaklaşma."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_veli",
+     50,
+     -4
+    ],
+    "h": [
+     "k_veli",
+     31,
+     -12
+    ],
+    "yer": "Veli'nin mankeni",
+    "f": "Dolguyu kamışla ör",
+    "cubuk": "Dolgu örülüyor",
+    "sn": 1.8,
+    "kul": {
+     "Yaban kazı tüyü": 8,
+     "Kamış": 6
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.1
+    ],
+    "fx": "toz",
+    "soz": [
+     "Kaz bağırdı, zırh susacak. Adil."
+    ]
+   }
+  ]
+ },
+ "NN2": {
+  "sonra": "",
+  "bitti": "Dört yumurta, kuru tüyler",
+  "yer": "Ördek yuvaları",
+  "iste": [
+   "Ördek yumurtası",
+   "Ördek tüyü"
+  ],
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "yuva",
+    "serbest": 1,
+    "m": [
+     "k_nilufer",
+     0,
+     0
+    ],
+    "adet": 4,
+    "r0": 130,
+    "r1": 400,
+    "bio": 2,
+    "ara": 170,
+    "yari": 9,
+    "ses": [
+     "canli/quack_836_hurt",
+     1.0
+    ],
+    "ses_r": 200,
+    "aralik": [
+     1.0,
+     1.8
+    ],
+    "guc": 0.7,
+    "isaret": "vak",
+    "renk": "#ffeeb0",
+    "ver": [
+     {
+      "Ördek yumurtası": 1,
+      "Ördek tüyü": 2
+     },
+     {
+      "Ördek yumurtası": 1,
+      "Ördek tüyü": 1
+     },
+     {
+      "Ördek yumurtası": 1,
+      "Ördek tüyü": 2
+     },
+     {
+      "Ördek yumurtası": 1,
+      "Ördek tüyü": 1
+     }
+    ],
+    "f": "Bir yumurta al",
+    "cubuk": "Bir yumurta, gerisi anacın",
+    "sn": 0.8,
+    "fx": "ot",
+    "yer": "Ördek yuvaları",
+    "yaz": "Vaklayan yuvaları bul, birer yumurta al",
+    "benler": [
+     "Gerisi senin, anaç.",
+     "Biri bana, ikisi sana.",
+     "Bağırma, gidiyorum.",
+     "Bu da son. Sağ olun, hanımlar."
+    ]
+   }
+  ]
+ },
+ "FI2": {
+  "sonra": "ateşi ve yamaçtaki üç ocağı yak",
+  "bitti": "Yamaç yolu aydınlık",
+  "yer": "Firuze'nin ateşi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     -45,
+     18
+    ],
+    "h": [
+     "k_firuze",
+     -26,
+     8
+    ],
+    "yer": "Firuze'nin ateşi",
+    "f": "Kavı ateşe tut",
+    "cubuk": "Kav kıvılcım kapıyor",
+    "sn": 1.0,
+    "kul": {
+     "Kayın mantarı": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     2.0
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Tuttu! Kav, kıvılcımı uyutmaz."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     20,
+     20
+    ],
+    "h": [
+     "k_firuze",
+     20,
+     -10
+    ],
+    "yer": "Firuze'nin kazanı",
+    "f": "Likeni kazana at",
+    "cubuk": "Liken suya yayılıyor",
+    "sn": 1.0,
+    "kul": {
+     "Liken": 5
+    },
+    "ses": [
+     "blub",
+     0.7,
+     1.0
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Şimdi yamaçtaki üç ocağı uyandır. Kuzenlerim o yolu karanlıkta çıkıyor."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9686,
+     4362
+    ],
+    "h": [
+     9708,
+     4356
+    ],
+    "r": 26,
+    "f": "Ocağı kavla yak (1/3)",
+    "cubuk": "Kav tutuşuyor",
+    "yaz": "Yamaç yolundaki ocakları yak · 0/3",
+    "sn": 1.2,
+    "kul": {
+     "Kayın mantarı": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     2.0
+    ],
+    "fx": "kivilcim",
+    "yer": "Sönük ocak",
+    "ben": "Biri yandı. İki tane kaldı."
+   },
+   {
+    "t": "yap",
+    "n": [
+     9750,
+     4586
+    ],
+    "h": [
+     9772,
+     4580
+    ],
+    "r": 26,
+    "f": "Ocağı kavla yak (2/3)",
+    "cubuk": "Kav tutuşuyor",
+    "yaz": "Yamaç yolundaki ocakları yak · 1/3",
+    "sn": 1.2,
+    "kul": {
+     "Kayın mantarı": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     2.0
+    ],
+    "fx": "kivilcim",
+    "yer": "Sönük ocak",
+    "ben": "Yol ısınmaya başladı."
+   },
+   {
+    "t": "yap",
+    "n": [
+     9718,
+     4730
+    ],
+    "h": [
+     9740,
+     4724
+    ],
+    "r": 26,
+    "f": "Ocağı kavla yak (3/3)",
+    "cubuk": "Kav tutuşuyor",
+    "yaz": "Yamaç yolundaki ocakları yak · 2/3",
+    "sn": 1.2,
+    "kul": {
+     "Kayın mantarı": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     2.0
+    ],
+    "fx": "kivilcim",
+    "yer": "Sönük ocak",
+    "ben": "Artık bu yol gece de yol."
+   }
+  ]
+ },
+ "FI4": {
+  "sonra": "tüyleri kazana bırak",
+  "bitti": "Kazan da görüyor artık",
+  "yer": "Firuze'nin kazanı",
+  "iste": [
+   "Kartal tüyü"
+  ],
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "tunek",
+    "serbest": 1,
+    "m": [
+     "k_firuze",
+     0,
+     0
+    ],
+    "adet": 4,
+    "yerler": [
+     [
+      9724,
+      3700
+     ],
+     [
+      10140,
+      4404
+     ],
+     [
+      9148,
+      4436
+     ],
+     [
+      9532,
+      5604
+     ]
+    ],
+    "bio": 3,
+    "kac": 70,
+    "ses": [
+     "canli/atk_kartal",
+     1.2
+    ],
+    "ses_r": 300,
+    "aralik": [
+     3.0,
+     3.0
+    ],
+    "guc": 0.6,
+    "isaret": "kiyaa",
+    "yerden": "Kartal tüyü",
+    "gerek": 4,
+    "ver": {
+     "Kartal tüyü": 1
+    },
+    "f": "Tüyü al",
+    "yaz": "Dağın dört ucundaki tüneklerden tüy topla",
+    "yer": "Kartal tüneği",
+    "benler": [
+     "Kızma. Yalnız düşeni alıyorum.",
+     "Buradan bütün dağ görünüyor.",
+     "Bir uç daha kaldı.",
+     "Dört uç, dört tüy."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     20,
+     20
+    ],
+    "h": [
+     "k_firuze",
+     20,
+     -10
+    ],
+    "yer": "Firuze'nin kazanı",
+    "f": "Tüyleri kazana bırak",
+    "cubuk": "Tüyler buharda dönüyor",
+    "sn": 1.0,
+    "kul": {
+     "Kartal tüyü": 4
+    },
+    "ses": [
+     "magic",
+     0.6,
+     1.1
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Şimdi kazanım da görüyor. Safir ne pişiriyor, onu bile."
+    ]
+   }
+  ]
+ },
+ "FI6": {
+  "sonra": "çay demetlerini rüzgâr gediklerine as",
+  "bitti": "Buhar dimdik",
+  "yer": "Rüzgâr gedikleri",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     9929,
+     4840
+    ],
+    "h": [
+     9948,
+     4836
+    ],
+    "r": 26,
+    "f": "Çay demetini as (1/3)",
+    "cubuk": "Demet bağlanıyor",
+    "yaz": "Çay demetlerini rüzgâr gediklerine as · 0/3",
+    "sn": 1.0,
+    "kul": {
+     "Dağ çayı": 2,
+     "Adaçayı": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.2
+    ],
+    "fx": "ot",
+    "yer": "Rüzgâr gediği",
+    "soz": [
+     "Biraz yattı. Doğudan kesildi; öbürleri hâlâ esiyor."
+    ],
+    "soz0": [
+     "Rüzgâr üç gedikten giriyor. Uğultuya kulak ver."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9561,
+     4968
+    ],
+    "h": [
+     9580,
+     4964
+    ],
+    "r": 26,
+    "f": "Çay demetini as (2/3)",
+    "cubuk": "Demet bağlanıyor",
+    "yaz": "Çay demetlerini rüzgâr gediklerine as · 1/3",
+    "sn": 1.0,
+    "kul": {
+     "Dağ çayı": 2,
+     "Adaçayı": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.2
+    ],
+    "fx": "ot",
+    "yer": "Rüzgâr gediği",
+    "soz": [
+     "Buharım başını kaldırdı!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9801,
+     5194
+    ],
+    "h": [
+     9820,
+     5190
+    ],
+    "r": 26,
+    "f": "Çay demetini as (3/3)",
+    "cubuk": "Demet bağlanıyor",
+    "yaz": "Çay demetlerini rüzgâr gediklerine as · 2/3",
+    "sn": 1.0,
+    "kul": {
+     "Dağ çayı": 1,
+     "Adaçayı": 2
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.2
+    ],
+    "fx": "ot",
+    "yer": "Rüzgâr gediği",
+    "soz": [
+     "Dimdik! Ninem görse “oldu” derdi."
+    ]
+   }
+  ]
+ },
+ "FI7": {
+  "sonra": "macunu sür, gece ateşi sen besle",
+  "bitti": "Kazan yine şarkı söylüyor",
+  "yer": "Firuze'nin kazanı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     20,
+     20
+    ],
+    "h": [
+     "k_firuze",
+     20,
+     -10
+    ],
+    "yer": "Firuze'nin kazanı",
+    "f": "Macunu ez",
+    "cubuk": "Kuşburnu, civanperçemi, sinirotu",
+    "sn": 1.8,
+    "kul": {
+     "Kuşburnu": 6,
+     "Civanperçemi": 3,
+     "Sinirotu": 2
+    },
+    "ses": [
+     "craft",
+     0.6,
+     0.8
+    ],
+    "fx": "ot",
+    "soz": [
+     "Kıvamı bal gibi olacak. Oldu, dur."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     43,
+     12
+    ],
+    "h": [
+     "k_firuze",
+     20,
+     -4
+    ],
+    "yer": "Firuze'nin kazanı",
+    "f": "Çatlağı macunla sıva",
+    "cubuk": "Çatlak kapanıyor",
+    "sn": 1.4,
+    "ses": [
+     "splash",
+     0.35,
+     0.8
+    ],
+    "fx": "toz",
+    "soz": [
+     "Şimdi bir gece ister. Ateş sönerse macun çatlar."
+    ]
+   },
+   {
+    "t": "besle",
+    "n": [
+     "k_firuze",
+     -45,
+     18
+    ],
+    "h": [
+     "k_firuze",
+     -26,
+     8
+    ],
+    "sn": 10.0,
+    "saat": [
+     20,
+     5
+    ],
+    "yaz": "Ateşi besle",
+    "gunduz": "Gece (20:00) gel, ateşi sen besle",
+    "donyaz": "Ateşin başına dön",
+    "sabahyaz": "Sabah oldu",
+    "yer": "Firuze'nin ateşi",
+    "f": "Ateşe odun at",
+    "soz": [
+     "Sen besle, ben sayarım. Sabaha kadar."
+    ],
+    "sondu": [
+     "Üşüdüm… Ateş?"
+    ],
+    "laf": [
+     [
+      8.0,
+      "Gözümü dinlendiriyorum. Uyumuyorum."
+     ],
+     [
+      17.0,
+      "Mercan… o kepçe benim…"
+     ]
+    ],
+    "uyur": 13.0,
+    "son": [
+     "Uyumuşum! …Duyuyor musun? Şarkı söylüyor."
+    ]
+   }
+  ]
+ },
+ "FI8": {
+  "sonra": "karışımı iki diyarın geçidinde yak",
+  "bitti": "İki duman birbirine dolandı",
+  "yer": "Doğu geçidi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     20,
+     20
+    ],
+    "h": [
+     "k_firuze",
+     20,
+     -10
+    ],
+    "yer": "Firuze'nin kazanı",
+    "f": "Ardıcı ve külü karıştır",
+    "cubuk": "Soğuk ile sıcak karışıyor",
+    "sn": 1.6,
+    "kul": {
+     "Ardıç meyvesi": 5,
+     "Kül": 6
+    },
+    "ses": [
+     "craft",
+     0.6,
+     0.9
+    ],
+    "fx": "toz",
+    "soz": [
+     "Burada yakma, yarısı benim olur. Geçitte yak; orası ne onun ne benim."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9729,
+     5530
+    ],
+    "h": [
+     9750,
+     5524
+    ],
+    "r": 26,
+    "f": "Karışımı yak",
+    "cubuk": "Ardıç tutuşuyor",
+    "sn": 1.4,
+    "ses": [
+     "wind",
+     0.6,
+     1.6
+    ],
+    "fx": "kivilcim",
+    "yer": "Doğu geçidi",
+    "yaz": "Karışımı iki diyarın geçidinde yak"
+   },
+   {
+    "t": "bekle",
+    "n": [
+     9729,
+     5530
+    ],
+    "r": 130,
+    "sn": 7.0,
+    "yaz": "Dumanı izle",
+    "yer": "Doğu geçidi",
+    "ben": "Turkuaz… mercan… Birbirine dolandılar."
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_firuze",
+     0,
+     16
+    ],
+    "h": [
+     "k_firuze",
+     0,
+     -14
+    ],
+    "r": 32,
+    "f": "Dumanı anlat",
+    "sn": 0,
+    "yaz": "Firuze'ye dön",
+    "yer": "Cadı Firuze",
+    "soz": [
+     "Anlatma. Gördüm; buradan bile gördüm.",
+     "Elmas Nine kış akşamları ocağa iki ot birden atardı: biri soğuk kokar, biri sıcak.",
+     "Biz Mercan'la hangisi benim otum diye kavga ederdik. “Duman kavga etmez, siz de etmeyin” derdi.",
+     "Bugün anladım. Ona söyleme."
+    ],
+    "hepsi": 1
+   }
+  ]
+ },
+ "KA6": {
+  "sonra": "yayı ger, üç testiyi kır",
+  "bitti": "Üç testi de kırıldı",
+  "yer": "Kaya'nın ocağı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kaya",
+     16,
+     16
+    ],
+    "h": [
+     "k_kaya",
+     14,
+     -8
+    ],
+    "yer": "Kaya'nın örsü",
+    "f": "Kirişi bük, yayı ger",
+    "cubuk": "Sinir bükülüyor",
+    "sn": 1.8,
+    "kul": {
+     "Güçlü odun": 6,
+     "Sinir": 4
+    },
+    "ses": [
+     "creak",
+     0.6,
+     1.4
+    ],
+    "fx": "odun",
+    "soz": [
+     "Şu üç testiyi görüyor musun, kardeşim? Batıda, kayaların üstünde. Ali hediye etti; üçü de su sızdırıyor. Kır gitsin."
+    ]
+   },
+   {
+    "t": "testi",
+    "testi": [
+     [
+      9380,
+      4166
+     ],
+     [
+      9372,
+      4192
+     ],
+     [
+      9384,
+      4218
+     ]
+    ],
+    "n": [
+     9500,
+     4192
+    ],
+    "yay": "Güçlü kısa yay",
+    "yaz": "Üç testiyi uzaktan kır",
+    "yer": "Kayaların üstündeki testiler",
+    "iska": [
+     "Ha ha! Kartal da öyle güldü.",
+     "O ok Kül Diyarı'na gidiyor, kardeşim.",
+     "Testi kıpırdamıyor ama. Ha ha!"
+    ],
+    "yakin": [
+     "Oradan herkes vurur, kardeşim. Geri çekil!"
+    ],
+    "vurdu": [
+     "Çat! Bir!",
+     "İkincisi de gitti. Ali duymasın.",
+     "Üç! İşte dağ yayı bu, kardeşim!"
+    ]
+   }
+  ]
+ },
+ "KA7": {
+  "sonra": "piriti kabzaya kak",
+  "bitti": "Kabza güneş gibi",
+  "yer": "Kaya'nın örsü",
+  "iste": [
+   "Pirit"
+  ],
+  "adim": [
+   {
+    "t": "damar",
+    "serbest": 1,
+    "m": [
+     "k_kaya",
+     0,
+     0
+    ],
+    "kaya": 9,
+    "adet": 3,
+    "bio": 3,
+    "alet": "Demir kazma",
+    "yerden": "Pirit",
+    "gerek": 6,
+    "kac": 2,
+    "f": "Kayaya vur, dinle",
+    "yer": "Çınlayan kayalar",
+    "yaz": "Kayalara vur, çınlayan damarı bul",
+    "benler": [
+     "Buldum! Çan gibi.",
+     "Bir daha çınladı.",
+     "Üçü de konuştu."
+    ],
+    "soz": [
+     "Çınlamayı buradan duydum, kardeşim!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kaya",
+     16,
+     16
+    ],
+    "h": [
+     "k_kaya",
+     14,
+     -8
+    ],
+    "yer": "Kaya'nın örsü",
+    "f": "Piriti kabzaya kak",
+    "cubuk": "Pirit yerine oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Pirit": 6
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.5
+    ],
+    "fx": "altin",
+    "soz": [
+     "Güneş kabzada, ay ağızda. Ali'ye göstereceğim, ağlasın."
+    ]
+   }
+  ]
+ },
+ "KA8": {
+  "sonra": "çakmağı kur, gece üç gümüş damarını bul",
+  "bitti": "Gümüş kıvılcım, üç damar",
+  "yer": "Kaya'nın örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kaya",
+     16,
+     16
+    ],
+    "h": [
+     "k_kaya",
+     14,
+     -8
+    ],
+    "yer": "Kaya'nın örsü",
+    "f": "Pençeyi çakmağa tak",
+    "cubuk": "Pençe yuvasına oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Kartal pençesi": 2,
+     "Çakmaktaşı": 5
+    },
+    "ses": [
+     "craft",
+     0.8,
+     1.1
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Işıkta denenmez bu, kardeşim. Gece çık, ışığını söndür, çak."
+    ]
+   },
+   {
+    "t": "cakmak",
+    "m": [
+     "k_kaya",
+     0,
+     0
+    ],
+    "adet": 3,
+    "bio": 3,
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) çık, çakmağı karanlıkta çak",
+    "menzil": 150.0,
+    "f": "Çakmağı çak",
+    "yaz": "Karanlıkta çak, parlayan damarları işaretle",
+    "yer": "Gümüş damarları",
+    "benler": [
+     "Bir an gündüz oldu…",
+     "Orada! Ay gibi parladı.",
+     "Üç damar. Dağın içi gümüşmüş."
+    ],
+    "soz": [
+     "Dağın yamacında üç kez gündüz oldu! Turan duysun."
+    ]
+   }
+  ]
+ },
+ "KH2": {
+  "sonra": "gümüşü üç kalıba dök",
+  "bitti": "Üç kalıp ay gibi",
+  "yer": "Kayhan'ın ateşi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kayhan",
+     67,
+     22
+    ],
+    "h": [
+     "k_kayhan",
+     48,
+     8
+    ],
+    "f": "Külçeleri potaya koy",
+    "cubuk": "Külçeler potaya iniyor",
+    "sn": 1.4,
+    "kul": {
+     "Gümüş külçesi": 3
+    },
+    "ses": [
+     "clank",
+     0.7,
+     1.2
+    ],
+    "fx": "kivilcim",
+    "yer": "Kayhan'ın ateşi",
+    "soz": [
+     "Erisin. Acele eden parmağını kaybeder."
+    ]
+   },
+   {
+    "t": "bekle",
+    "n": [
+     "k_kayhan",
+     67,
+     22
+    ],
+    "h": [
+     "k_kayhan",
+     48,
+     8
+    ],
+    "sn": 3.0,
+    "r": 80,
+    "yaz": "Gümüş eriyor",
+    "fx": "kivilcim",
+    "ses": [
+     "wind",
+     0.4,
+     1.4
+    ],
+    "yer": "Kayhan'ın ateşi",
+    "soz": [
+     "Eridi. Çizgiye kadar dök, orada dur."
+    ]
+   },
+   {
+    "t": "dok",
+    "n": [
+     "k_kayhan",
+     22,
+     50
+    ],
+    "h": [
+     "k_kayhan",
+     22,
+     24
+    ],
+    "f": "Gümüşü dök",
+    "yaz": "Gümüşü kalıplara dök",
+    "yer": "Kayhan'ın kalıpları",
+    "dolan": [
+     "Bir. Ay gibi.",
+     "İki. Elin titremiyor.",
+     "Üç. Ustalık, durmayı bilmektir."
+    ],
+    "tasan": [
+     "Fazlası potaya döner. Bir daha; bu sefer az."
+    ]
+   }
+  ]
+ },
+ "KH3": {
+  "sonra": "pençeleri perçin diye çak",
+  "bitti": "Pençeler perçin oldu",
+  "yer": "Kayhan'ın örsü",
+  "iste": [
+   "Ayı pençesi"
+  ],
+  "adim": [
+   {
+    "t": "in",
+    "serbest": 1,
+    "m": [
+     "k_kayhan",
+     0,
+     0
+    ],
+    "bio": 3,
+    "k": "Mağara ayısı",
+    "yerden": "Ayı pençesi",
+    "gerek": 3,
+    "ses_r": 320,
+    "yaz": "Hırıltıyı izle, ini bul",
+    "dovus": "Uyanan ayıları yen",
+    "yer": "Ayı ini",
+    "ben": "İçeride biri uyanıyor. …İkisi birden.",
+    "son": [
+     "Hırıltı kesildi. Sen misin gelen, ayı mı?"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kayhan",
+     16,
+     16
+    ],
+    "h": [
+     "k_kayhan",
+     14,
+     -8
+    ],
+    "yer": "Kayhan'ın örsü",
+    "f": "Pençeleri perçin diye çak",
+    "cubuk": "Perçinler oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Ayı pençesi": 3
+    },
+    "ses": [
+     "clank",
+     0.9,
+     0.8
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Üç perçin. Fazlası süs olurdu."
+    ]
+   }
+  ]
+ },
+ "KH6": {
+  "sonra": "astarı dik, Kayhan'la doruğa çık",
+  "bitti": "Kayhan dorukta üşümedi",
+  "yer": "Kayhan'ın mankeni",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kayhan",
+     50,
+     -4
+    ],
+    "h": [
+     "k_kayhan",
+     31,
+     -12
+    ],
+    "yer": "Kayhan'ın mankeni",
+    "f": "Muflon astarı dik",
+    "cubuk": "Astar dikiliyor",
+    "sn": 2.0,
+    "kul": {
+     "Muflon derisi": 3,
+     "Sinir": 4
+    },
+    "ses": [
+     "craft",
+     0.7,
+     0.9
+    ],
+    "soz": [
+     "Giydim. Sıcak… Ama burada herkes sıcak. Doruğa çıkalım."
+    ]
+   },
+   {
+    "t": "yol",
+    "yol": [
+     [
+      9628,
+      4196
+     ],
+     [
+      9580,
+      4020
+     ],
+     [
+      9580,
+      3908
+     ],
+     [
+      9692,
+      3732
+     ],
+     [
+      9708,
+      3716
+     ]
+    ],
+    "hiz": 66,
+    "yer": "Kayhan",
+    "yaz": "Kayhan'la doruğa çık",
+    "don": "Kayhan'la birlikte in",
+    "gel": "Dağda yalnız yürünmez. Beklerim.",
+    "laf": [
+     [
+      0.12,
+      "Veli'nin zırhını uzaktan tanırsın. Önce sesi gelir, sonra Veli."
+     ],
+     [
+      0.5,
+      "Rüzgâr dişini gösteriyor. Bekleyelim, görsün."
+     ]
+    ],
+    "tepe": {
+     "soz": "Rüzgâr tam göğsümde. Bekle…",
+     "bagir": "ÜŞÜMÜYORUM!",
+     "yanki": [
+      "üşümüyorum!…",
+      "müyorum…",
+      "rum…"
+     ]
+    },
+    "can": {
+     "k": "Vaşak",
+     "kac": 1,
+     "soz": "Dağ cevap verdi.",
+     "yaz": "Uyanan vaşağı durdur",
+     "sonra": "Bir dahaki sefere fısıldarım. İnelim."
+    },
+    "ses": [
+     "canli/atk_vasak",
+     0.9,
+     0.9
+    ],
+    "soz": [
+     "Terledim bile. Zırh oldu."
+    ]
+   }
+  ]
+ },
+ "KH7": {
+  "sonra": "yeleği dik, vaşağın izini sür",
+  "bitti": "Vaşak seni duymadı",
+  "yer": "Kayhan'ın mankeni",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kayhan",
+     50,
+     -4
+    ],
+    "h": [
+     "k_kayhan",
+     31,
+     -12
+    ],
+    "yer": "Kayhan'ın mankeni",
+    "f": "Yeleği dik, giy",
+    "cubuk": "Yelek dikiliyor",
+    "sn": 2.0,
+    "kul": {
+     "Vaşak derisi": 2,
+     "Dağ keçisi derisi": 3
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.0
+    ],
+    "soz": [
+     "Giy. Sustuysa olmuştur. Bunu ancak bir vaşak bilir; git, ona sor."
+    ]
+   },
+   {
+    "t": "pati",
+    "m": [
+     "k_kayhan",
+     0,
+     0
+    ],
+    "bio": 3,
+    "sn": 2.5,
+    "yaz": "Vaşağın izini sür, koşma",
+    "yer": "Vaşak izleri",
+    "benler": [
+     "Taze. Buradan geçmiş.",
+     "Durup dinlemiş. Beni değil, rüzgârı.",
+     "İz burada bitiyor… Yukarıda."
+    ],
+    "ben": "Gördü. Kaçmadı."
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kayhan",
+     50,
+     -4
+    ],
+    "h": [
+     "k_kayhan",
+     31,
+     -12
+    ],
+    "yer": "Kayhan'ın mankeni",
+    "f": "Yeleği geri ver",
+    "cubuk": "Yelek mankene dönüyor",
+    "sn": 1.0,
+    "ses": [
+     "craft",
+     0.6,
+     0.9
+    ],
+    "soz": [
+     "Dönmüşsün. Seni ben bile duymadım."
+    ]
+   }
+  ]
+ },
+ "NK2": {
+  "sonra": "buketi bağla",
+  "bitti": "Buket bağlandı",
+  "yer": "Kardelen'in tezgâhı",
+  "iste": [
+   "Kardelen"
+  ],
+  "adim": [
+   {
+    "t": "bul",
+    "cesit": "kuytu",
+    "serbest": 1,
+    "m": [
+     "k_kardelen",
+     0,
+     0
+    ],
+    "adet": 3,
+    "r0": 130,
+    "r1": 400,
+    "bio": 3,
+    "ara": 180,
+    "yari": 12,
+    "yerden": "Kardelen",
+    "gerek": 3,
+    "ver": {
+     "Kardelen": 1
+    },
+    "f": "Kardeleni al",
+    "cubuk": "Karın içinden çıkarıyorsun",
+    "sn": 0.8,
+    "yer": "Rüzgârsız kuytular",
+    "yaz": "Uğultunun kesildiği kuytuyu bul",
+    "benler": [
+     "Burada rüzgâr yok. Demek buraya saklandın.",
+     "Bir kuytu daha.",
+     "Üçü de rüzgârdan saklanmış."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kardelen",
+     24,
+     16
+    ],
+    "h": [
+     "k_kardelen",
+     24,
+     -10
+    ],
+    "f": "Buketi bağla",
+    "cubuk": "Buket bağlanıyor",
+    "sn": 1.6,
+    "kul": {
+     "Kardelen": 3,
+     "Lavanta": 4
+    },
+    "ses": [
+     "craft",
+     0.5,
+     1.5
+    ],
+    "fx": "ot",
+    "yer": "Kardelen'in tezgâhı",
+    "soz": [
+     "Beyazı ortaya, moru kenara. Elin yatkınmış."
+    ]
+   }
+  ]
+ },
+ "ME2": {
+  "sonra": "kökleri duman bacalarına at",
+  "bitti": "Ateşin kokusu bulundu",
+  "yer": "Duman bacaları",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     10562,
+     5483
+    ],
+    "h": [
+     10584,
+     5478
+    ],
+    "r": 26,
+    "f": "Kökü bacaya at (1/3)",
+    "cubuk": "Kök tutuşuyor",
+    "yaz": "Kökleri üç duman bacasına at · 0/3",
+    "sn": 1.0,
+    "kul": {
+     "Yanık kök": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     1.7
+    ],
+    "fx": "kara",
+    "yer": "Duman bacası",
+    "soz0": [
+     "Şu tüten bacaları görüyor musun? Kökleri onlara at. Ben kokusundan tanırım."
+    ],
+    "soz": [
+     "Sarı… Hayır. Bu limon kokuyor."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     10690,
+     5779
+    ],
+    "h": [
+     10712,
+     5774
+    ],
+    "r": 26,
+    "f": "Kökü bacaya at (2/3)",
+    "cubuk": "Kök tutuşuyor",
+    "yaz": "Kökleri üç duman bacasına at · 1/3",
+    "sn": 1.0,
+    "kul": {
+     "Yanık kök": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     1.7
+    ],
+    "fx": "kara",
+    "yer": "Duman bacası",
+    "soz": [
+     "Mor mu o? Rüzgâr getirdi. Firuze'nin çorabı gibi. Hayır!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     10818,
+     5475
+    ],
+    "h": [
+     10840,
+     5470
+    ],
+    "r": 26,
+    "f": "Kökü bacaya at (3/3)",
+    "cubuk": "Kök tutuşuyor",
+    "yaz": "Kökleri üç duman bacasına at · 2/3",
+    "sn": 1.0,
+    "kul": {
+     "Yanık kök": 1
+    },
+    "ses": [
+     "wind",
+     0.5,
+     1.7
+    ],
+    "fx": "kara",
+    "yer": "Duman bacası",
+    "soz": [
+     "Dur. DUR! Bu o. Ateşin kokusu bu!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_mercan",
+     40,
+     14
+    ],
+    "h": [
+     "k_mercan",
+     20,
+     -6
+    ],
+    "yer": "Mercan'ın kazanı",
+    "f": "Duman çiçeklerini kazana at",
+    "cubuk": "Çiçekler dumanı tutuyor",
+    "sn": 1.0,
+    "kul": {
+     "Duman çiçeği": 3
+    },
+    "ses": [
+     "blub",
+     0.7,
+     1.0
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Çiçek dumanı tutar, bırakmaz. Artık bu koku benim kazanımda oturuyor."
+    ]
+   }
+  ]
+ },
+ "ME6": {
+  "sonra": "lavdan kazanın altına üç kor taşı",
+  "bitti": "Kazan yine kaynıyor",
+  "yer": "Mercan'ın kazanı",
+  "adim": [
+   {
+    "t": "kor",
+    "n": [
+     "k_mercan",
+     34,
+     20
+    ],
+    "h": [
+     "k_mercan",
+     20,
+     8
+    ],
+    "lav": [
+     10800,
+     5688
+    ],
+    "adet": 3,
+    "r": 20,
+    "ses": [
+     "wind",
+     0.5,
+     2.2
+    ],
+    "yer": "Mercan'ın kazanı",
+    "soz0": [
+     "Odun yetmiyor. Bana lavın korundan üç tane getir. Koşma; kor rüzgârı sevmez."
+    ],
+    "soz": [
+     "Bir! Altı kızardı.",
+     "İki! Fokurtuyu duyuyor musun?",
+     "Üç! İşte benim kazanım bu!"
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_mercan",
+     40,
+     14
+    ],
+    "h": [
+     "k_mercan",
+     20,
+     -6
+    ],
+    "yer": "Mercan'ın kazanı",
+    "f": "Biberleri kazana at",
+    "cubuk": "Biberler patlıyor",
+    "sn": 1.0,
+    "kul": {
+     "Ateş biberi": 5
+    },
+    "ses": [
+     "blub",
+     0.9,
+     0.8
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Gözün mü yaşardı? Güzel. Demek ki olmuş."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_mercan",
+     40,
+     14
+    ],
+    "h": [
+     "k_mercan",
+     20,
+     -6
+    ],
+    "yer": "Mercan'ın kazanı",
+    "f": "Kehribarı kepçenin sapına kak",
+    "cubuk": "Kehribar yerine oturuyor",
+    "sn": 1.4,
+    "kul": {
+     "Kehribar": 2
+    },
+    "ses": [
+     "clank",
+     0.6,
+     1.5
+    ],
+    "fx": "altin",
+    "soz": [
+     "Firuze'nin kepçesi tahta. Benimki güneşli."
+    ]
+   }
+  ]
+ },
+ "ME8": {
+  "sonra": "gece kazana at, dumanı izle",
+  "bitti": "Ninenin mührü bulundu",
+  "yer": "Mercan'ın kazanı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_mercan",
+     40,
+     14
+    ],
+    "h": [
+     "k_mercan",
+     20,
+     -6
+    ],
+    "yer": "Mercan'ın kazanı",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Mercan'ın kazanına gel",
+    "f": "Kor ile zambağı kazana at",
+    "yaz": "Kor ile zambağı kazana at",
+    "cubuk": "Kor ile gece birbirine karışıyor",
+    "sn": 1.4,
+    "kul": {
+     "Kor taşı": 5,
+     "Gece zambağı": 3
+    },
+    "ses": [
+     "magic",
+     0.7,
+     0.7
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Duman yukarı çıkmıyor… Yere yattı. Git, ardından git!"
+    ]
+   },
+   {
+    "t": "yatik",
+    "n": [
+     "k_mercan",
+     34,
+     20
+    ],
+    "durak": 4,
+    "bio": 4,
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Duman gündüz görünmez: gece (20:00) kazanın başına gel",
+    "yaz": "Yere yatan dumanı izle",
+    "yer": "Yere yatan duman",
+    "ben": "Küçük bir elmas… Defterdeki mühür bu!"
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_mercan",
+     0,
+     18
+    ],
+    "h": [
+     "k_mercan",
+     0,
+     -14
+    ],
+    "r": 32,
+    "f": "Mührü anlat",
+    "sn": 0,
+    "yaz": "Mercan'a dön",
+    "yer": "Cadı Mercan",
+    "soz": [
+     "Ocak taşı mı? Küle gömülü… Demek ninem burada da ateş yakmış.",
+     "Biz onu hep evinde oturur sanırdık. Meğer her diyarda bir ocağı varmış.",
+     "“Ateş nerede yanarsa ev orasıdır” derdi. Laf olsun diye söylüyor sanırdım.",
+     "Firuze'ye yazacağım. …İlk satıra “haklıydın” yazmayacağım ama."
+    ],
+    "hepsi": 1
+   }
+  ]
+ },
+ "TU6": {
+  "sonra": "üç sapı lavın kenarında dene",
+  "bitti": "Sedir dayandı",
+  "yer": "Turan'ın örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_turan",
+     34,
+     6
+    ],
+    "h": [
+     "k_turan",
+     14,
+     -8
+    ],
+    "yer": "Turan'ın örsü",
+    "f": "Sediri bezeyle yağla",
+    "cubuk": "Beze sapa siniyor",
+    "sn": 1.6,
+    "kul": {
+     "Kor odun": 5,
+     "Ateş bezesi": 2
+    },
+    "ses": [
+     "craft",
+     0.6,
+     0.9
+    ],
+    "fx": "odun",
+    "soz": [
+     "Al şu üçünü. Meşe, servi, sedir. Bana inanma; lavın kenarına tut, gözünle gör."
+    ]
+   },
+   {
+    "t": "sap",
+    "n": [
+     10336,
+     5689
+    ],
+    "r": 24,
+    "f": "Meşe sapı lavın kenarına tut",
+    "cubuk": "Meşe sap ısınıyor",
+    "yaz": "Üç sapı lavın kenarına tut · sıra meşede",
+    "sonuc": "Tutuştu!",
+    "renk": "#ff8a5a",
+    "hal": "yanar",
+    "odun": "#8a5a32",
+    "ses": [
+     "wind",
+     0.7,
+     2.0
+    ],
+    "yer": "Lav gölü",
+    "soz": [
+     "Meşe yandı. Dedem buna yirmi yıl vurdu."
+    ]
+   },
+   {
+    "t": "sap",
+    "n": [
+     10336,
+     5689
+    ],
+    "r": 24,
+    "f": "Servi sapı lavın kenarına tut",
+    "cubuk": "Servi sap ısınıyor",
+    "yaz": "Üç sapı lavın kenarına tut · sıra servide",
+    "sonuc": "Tütüyor…",
+    "renk": "#cfc4b8",
+    "hal": "tuter",
+    "odun": "#b08a58",
+    "ses": [
+     "wind",
+     0.4,
+     1.2
+    ],
+    "yer": "Lav gölü",
+    "soz": [
+     "Servi tüttü. Tüten sap, yalan söyleyen adam gibidir."
+    ]
+   },
+   {
+    "t": "sap",
+    "n": [
+     10336,
+     5689
+    ],
+    "r": 24,
+    "f": "Sedir sapı lavın kenarına tut",
+    "cubuk": "Sedir sap ısınıyor",
+    "yaz": "Üç sapı lavın kenarına tut · sıra sedirde",
+    "sonuc": "Dayandı!",
+    "renk": "#ffe6a0",
+    "hal": "durur",
+    "odun": "#a8482e",
+    "ses": [
+     "found",
+     0.7,
+     1.0
+    ],
+    "yer": "Lav gölü",
+    "soz": [
+     "Sedir baktı, geçti. Getir."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_turan",
+     34,
+     6
+    ],
+    "h": [
+     "k_turan",
+     14,
+     -8
+    ],
+    "yer": "Turan'ın örsü",
+    "f": "Sapı balyoza tak",
+    "cubuk": "Sap yuvasına oturuyor",
+    "sn": 1.4,
+    "ses": [
+     "clank",
+     0.9,
+     0.8
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Oturdu. Artık yanan ben olurum, sap değil."
+    ]
+   }
+  ]
+ },
+ "TU7": {
+  "sonra": "ejderi uyandır",
+  "bitti": "Kemik de pul da örste",
+  "yer": "Lav gölü",
+  "iste": [
+   "Ejder kemiği",
+   "Kara pul"
+  ],
+  "adim": [
+   {
+    "t": "vur",
+    "serbest": 1,
+    "sayar": 1,
+    "n": [
+     10274,
+     5690
+    ],
+    "h": [
+     10296,
+     5684
+    ],
+    "r": 24,
+    "alet": "Demir savaş çekici",
+    "f": "Taşa vur (1/3)",
+    "yaz": "Göl kıyısındaki üç taşa vur · 0/3",
+    "ses": [
+     "clank",
+     0.9,
+     0.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "thunder",
+     0.6
+    ],
+    "yanit_guc": 0.5,
+    "yanit_yazi": "gürrr",
+    "yanit_yon": [
+     84,
+     -48
+    ],
+    "yanit_sn": 0.9,
+    "son_sn": 1.4,
+    "renk": "#ff9a5a",
+    "lav": 0.4,
+    "yer": "Lav gölü",
+    "soz": [
+     "Vurdun. Toprak cevap verdi."
+    ],
+    "soz0": [
+     "Balyozum sende. Göl kıyısında üç taş var. Üçüncüye vurmadan bir daha düşün."
+    ]
+   },
+   {
+    "t": "vur",
+    "serbest": 1,
+    "sayar": 1,
+    "n": [
+     10442,
+     5690
+    ],
+    "h": [
+     10420,
+     5684
+    ],
+    "r": 24,
+    "alet": "Demir savaş çekici",
+    "f": "Taşa vur (2/3)",
+    "yaz": "Göl kıyısındaki üç taşa vur · 1/3",
+    "ses": [
+     "clank",
+     0.9,
+     0.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "wind",
+     0.45,
+     2.4
+    ],
+    "yanit_guc": 0.9,
+    "yanit_yazi": "hhhhh…",
+    "yanit_yon": [
+     -84,
+     -48
+    ],
+    "yanit_sn": 0.9,
+    "son_sn": 1.4,
+    "renk": "#ff9a5a",
+    "lav": 0.7,
+    "yer": "Lav gölü",
+    "soz": [
+     "Duydun mu? O rüzgâr değildi."
+    ],
+    "ben": "Biri… soluk aldı."
+   },
+   {
+    "t": "vur",
+    "serbest": 1,
+    "sayar": 1,
+    "n": [
+     10336,
+     5716
+    ],
+    "h": [
+     10358,
+     5710
+    ],
+    "r": 24,
+    "alet": "Demir savaş çekici",
+    "f": "Taşa vur (3/3)",
+    "yaz": "Göl kıyısındaki üç taşa vur · 2/3",
+    "ses": [
+     "clank",
+     0.9,
+     0.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "canli/atk_kara_ejder",
+     0.55
+    ],
+    "yanit_guc": 0.7,
+    "yanit_yazi": "…",
+    "yanit_yon": [
+     22,
+     -74
+    ],
+    "yanit_sn": 0.9,
+    "son_sn": 1.4,
+    "renk": "#ff9a5a",
+    "lav": 1.0,
+    "yer": "Lav gölü",
+    "soz": [
+     "Şimdi dönen, dönsün. Ayıplamam."
+    ]
+   },
+   {
+    "t": "uyan",
+    "serbest": 1,
+    "sayar": 1,
+    "n": [
+     10358,
+     5684
+    ],
+    "k": "Kara ejder",
+    "gerekli": {
+     "Ejder kemiği": 2,
+     "Kara pul": 2
+    },
+    "yaz": "Kara ejderi yen",
+    "yer": "Lav gölü",
+    "ben": "Uyandı!",
+    "soz": [
+     "Sesi kesildi. Bir tek senin adımların geliyor."
+    ]
+   }
+  ]
+ },
+ "TF2": {
+  "sonra": "pulları önlüğe dik",
+  "bitti": "Önlük artık yanmaz",
+  "yer": "Tufan'ın tezgâhı",
+  "iste": [
+   "Lav pulu"
+  ],
+  "adim": [
+   {
+    "t": "yem",
+    "serbest": 1,
+    "m": [
+     10358,
+     5690
+    ],
+    "bio": 4,
+    "yerden": "Lav pulu",
+    "gerek": 3,
+    "yaz": "Kayaya yem bırak, uzaktan bekle",
+    "yer": "Lavın çevresindeki kayalar",
+    "soz0": [
+     "Öldürmene gerek yok, kardeşim. Karnı tok kertenkele sırtını taşa sürter. Al şu yemi, kayaya bırak, çekil."
+    ],
+    "benler": [
+     "Afiyet olsun. Bu da bana kaldı.",
+     "Kimse incinmedi.",
+     "Üç pul, üç tok kertenkele."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_tufan",
+     14,
+     20
+    ],
+    "h": [
+     "k_tufan",
+     14,
+     -8
+    ],
+    "yer": "Tufan'ın örsü",
+    "f": "Pulları önlüğe dik",
+    "cubuk": "Pullar diziliyor",
+    "sn": 1.4,
+    "kul": {
+     "Lav pulu": 3
+    },
+    "ses": [
+     "craft",
+     0.7,
+     1.1
+    ],
+    "fx": "toz",
+    "soz": [
+     "Bak, kıvılcım kaydı gitti! Üç kertenkele de sağ, değil mi? Güzel."
+    ]
+   }
+  ]
+ },
+ "TF5": {
+  "sonra": "gece üç fener dik",
+  "bitti": "Altı tutam toz",
+  "yer": "Mor Kristal Vadisi",
+  "iste": [
+   "Güve tozu"
+  ],
+  "adim": [
+   {
+    "t": "fener",
+    "serbest": 1,
+    "m": [
+     "k_kuvvet",
+     0,
+     0
+    ],
+    "bio": 5,
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) mor vadiye git, fenerleri dik",
+    "yerden": "Güve tozu",
+    "gerek": 6,
+    "f": "Feneri dik",
+    "yaz": "Mor vadide üç yere fener dik",
+    "yer": "Kuvvet'in çevresi",
+    "ses": [
+     "craft",
+     0.6,
+     0.8
+    ],
+    "soz0": [
+     "Şu üç feneri al, kardeşim. Güveleri kovalama; ışığı yak, onlar gelir."
+    ],
+    "benler": [
+     "Kovalamadım. Kendileri geldiler.",
+     "Işığın çevresinde kar gibi dönüyorlar.",
+     "Altı tutam. Kanatlarına bir şey olmadı."
+    ]
+   }
+  ]
+ },
+ "TF6": {
+  "sonra": "tabanı dik, kızgın taşların üstünde dene",
+  "bitti": "Ne cızırtı ne duman",
+  "yer": "Tufan'ın örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_tufan",
+     14,
+     20
+    ],
+    "h": [
+     "k_tufan",
+     14,
+     -8
+    ],
+    "yer": "Tufan'ın örsü",
+    "f": "Kabukları tabana dik",
+    "cubuk": "İğne kabuğu deliyor",
+    "sn": 1.8,
+    "kul": {
+     "Akrep kabuğu": 4,
+     "Akrep iğnesi": 1
+    },
+    "ses": [
+     "craft",
+     0.7,
+     0.9
+    ],
+    "fx": "toz",
+    "soz": [
+     "Giy bakalım, kardeşim. Göl başında üç kızgın taş var. Üstünde dur, say, bana anlat."
+    ]
+   },
+   {
+    "t": "bas",
+    "m": [
+     10358,
+     5690
+    ],
+    "bio": 4,
+    "yaz": "Üç kızgın taşın üstünde dur",
+    "yer": "Kızgın taşlar",
+    "benler": [
+     "Ilık. Yalnızca ılık.",
+     "Ne cızırtı ne duman.",
+     "Taş kızgın, ben değilim."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_tufan",
+     14,
+     20
+    ],
+    "h": [
+     "k_tufan",
+     14,
+     -8
+    ],
+    "yer": "Tufan'ın örsü",
+    "f": "Çizmeyi geri ver",
+    "cubuk": "Çizme çıkıyor",
+    "sn": 1.0,
+    "ses": [
+     "craft",
+     0.5,
+     1.2
+    ],
+    "yaz": "Çizmeyi Tufan'a götür",
+    "soz": [
+     "Taban soğuk bile! Dünkü çizmem hâlâ o taşta yapışık duruyor."
+    ]
+   }
+  ]
+ },
+ "TF7": {
+  "sonra": "ocağı koru, son pulu çak",
+  "bitti": "Ninenin sözü tutuldu",
+  "yer": "Tufan'ın örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_tufan",
+     14,
+     20
+    ],
+    "h": [
+     "k_tufan",
+     14,
+     -8
+    ],
+    "yer": "Tufan'ın örsü",
+    "f": "Kemiği ve ilk pulu örse koy",
+    "cubuk": "Pul kızarıyor",
+    "sn": 1.4,
+    "kul": {
+     "Kara pul": 1,
+     "Ejder kemiği": 1
+    },
+    "ses": [
+     "clank",
+     0.9,
+     0.7
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Kızıl kızıl yanıyor… Kardeşim, bu ışık uzaktan görünür. Arkamı kolla!"
+    ]
+   },
+   {
+    "t": "dalga",
+    "k": "Kül kurdu",
+    "say": [
+     1,
+     2,
+     2
+    ],
+    "sn": 18,
+    "yer": "Zırhçı Tufan",
+    "yaz": "Pul dövülürken ocağı koru",
+    "don": "Tufan'ın yanına dön",
+    "ses": [
+     "canli/atk_kul_kurdu",
+     0.7,
+     0.8
+    ],
+    "soz": [
+     "Geliyorlar! Ben çekici bırakamam!",
+     "İki tane daha, solda!",
+     "Son pul kaldı, dayan kardeşim!"
+    ],
+    "son": [
+     "Kaçtılar! Çivi, çivi nerede… Hah. Ninemin çivisi."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_tufan",
+     14,
+     20
+    ],
+    "h": [
+     "k_tufan",
+     14,
+     -8
+    ],
+    "yer": "Tufan'ın örsü",
+    "f": "Son pulu ninenin çivisiyle çak",
+    "cubuk": "Çivi giriyor",
+    "sn": 1.6,
+    "kul": {
+     "Kara pul": 1
+    },
+    "ses": [
+     "clank",
+     1.0,
+     1.2
+    ],
+    "fx": "altin",
+    "soz": [
+     "Bu çiviyi bana yedi yaşımda verdi. “Bir gün lazım olur” dedi. …Bugünmüş."
+    ]
+   }
+  ]
+ },
+ "NL2": {
+  "sonra": "tezgâhı ayır",
+  "bitti": "Kehribar güneş gibi",
+  "yer": "Lale'nin tezgâhı",
+  "iste": [
+   "Kehribar"
+  ],
+  "adim": [
+   {
+    "t": "bulus",
+    "cesit": "kehribar",
+    "serbest": 1,
+    "m": [
+     "k_lale",
+     0,
+     0
+    ],
+    "adet": 3,
+    "r0": 130,
+    "r1": 400,
+    "bio": 4,
+    "ara": 170,
+    "yari": 12,
+    "saat": [
+     16,
+     20
+    ],
+    "gunduz": "Gün batarken (16:00–20:00) çık, damarlar o zaman parlar",
+    "yerden": "Kehribar",
+    "gerek": 5,
+    "ver": [
+     {
+      "Kehribar": 2
+     },
+     {
+      "Kehribar": 2
+     },
+     {
+      "Kehribar": 1
+     }
+    ],
+    "r": 24,
+    "f": "Kehribarı çıkar",
+    "cubuk": "Damar gevşiyor",
+    "sn": 0.8,
+    "yer": "Batan güneşin vurduğu kayalar",
+    "yaz": "Gün batımında parlayan üç damarı bul",
+    "fx": "altin",
+    "benler": [
+     "İçinden yanıyor sanki.",
+     "Güneş gidiyor, bu kalıyor.",
+     "Üç damar. Akşam cebimde."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_lale",
+     38,
+     14
+    ],
+    "h": [
+     "k_lale",
+     24,
+     -10
+    ],
+    "f": "Kehribarla tuzu ayır",
+    "cubuk": "Tezgâha diziliyor",
+    "sn": 1.2,
+    "kul": {
+     "Kehribar": 5,
+     "Kara tuz": 3
+    },
+    "ses": [
+     "coin",
+     0.7,
+     1.2
+    ],
+    "fx": "altin",
+    "yer": "Lale'nin tezgâhı",
+    "soz": [
+     "Kehribar boncukçuya, tuz aşçıya. Karıştırırsan biri dişini kırar!"
+    ]
+   }
+  ]
+ },
+ "L4": {
+  "sonra": "yelkeni iki yerinden bağla",
+  "bitti": "Yelken rüzgârı tuttu",
+  "yer": "Barbaros'un gemisi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     9280,
+     8281
+    ],
+    "h": [
+     9286,
+     8296
+    ],
+    "r": 22,
+    "f": "Yelkenin ucunu bağla (1/2)",
+    "cubuk": "Düğüm sıkılıyor",
+    "yaz": "Yelkeni iki yerinden bağla · 0/2",
+    "sn": 1.4,
+    "kul": {
+     "Mor ip": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     0.8
+    ],
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "İki dola, bir geç, çek. Hah. Elin öğreniyor."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9322,
+     8281
+    ],
+    "h": [
+     9316,
+     8296
+    ],
+    "r": 22,
+    "f": "Yelkenin ucunu bağla (2/2)",
+    "cubuk": "Düğüm sıkılıyor",
+    "yaz": "Yelkeni iki yerinden bağla · 1/2",
+    "sn": 1.4,
+    "kul": {
+     "Mor ip": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     0.9
+    ],
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Bırak şimdi. Rüzgâr gerisini bilir."
+    ]
+   },
+   {
+    "t": "yelken",
+    "n": [
+     9304,
+     8281
+    ],
+    "yaz": "Yelkenin dolmasını izle",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Kıpırdadı… Gördün mü? Altı yıldır ilk kez kıpırdadı."
+    ]
+   }
+  ]
+ },
+ "L7": {
+  "sonra": "su dök, sızan yerleri kapat",
+  "bitti": "Tekne kupkuru",
+  "yer": "Barbaros'un gemisi",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     9322,
+     8281
+    ],
+    "h": [
+     9310,
+     8302
+    ],
+    "r": 22,
+    "f": "Tahtalara su dök",
+    "cubuk": "Kova boşalıyor",
+    "sn": 1.2,
+    "ses": [
+     "splash",
+     0.7,
+     0.8
+    ],
+    "fx": "su",
+    "yer": "Barbaros'un gemisi",
+    "soz0": [
+     "Yelkeni topladım, tahtalar önünde. Bir kova su dök; nereden sızarsa orası çürük."
+    ],
+    "soz": [
+     "Dinle. Tekne sana nerede ağladığını söyler."
+    ]
+   },
+   {
+    "t": "bulus",
+    "cesit": "sizinti",
+    "ok": 1,
+    "n": [
+     9304,
+     8281
+    ],
+    "adet": 3,
+    "yerler": [
+     [
+      9272,
+      8281
+     ],
+     [
+      9319,
+      8281
+     ],
+     [
+      9342,
+      8281
+     ]
+    ],
+    "delik": [
+     [
+      9283,
+      8309
+     ],
+     [
+      9307,
+      8305
+     ],
+     [
+      9319,
+      8302
+     ]
+    ],
+    "r": 14,
+    "ses": [
+     "blub",
+     1.6
+    ],
+    "ses_r": 110,
+    "aralik": [
+     1.1,
+     0.8
+    ],
+    "guc": 0.7,
+    "isaret": "şıp",
+    "renk": "#bfe6ff",
+    "gor": 40,
+    "kul": {
+     "Mor yosun": 2
+    },
+    "f": "Yosunla tıka",
+    "cubuk": "Yosun araya giriyor",
+    "sn": 1.0,
+    "yer": "Barbaros'un gemisi",
+    "yaz": "Sızan üç yeri bul, yosunla tıka",
+    "fx": "ot",
+    "bulundu": [
+     "Biri sustu.",
+     "İkincisi de. Kulağın iyiymiş.",
+     "Üçü de sustu. Şimdi üstüne kehribar."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9322,
+     8281
+    ],
+    "h": [
+     9310,
+     8302
+    ],
+    "r": 22,
+    "f": "Kehribarı erit, üstüne dök",
+    "cubuk": "Kehribar bal gibi akıyor",
+    "sn": 1.6,
+    "kul": {
+     "Kehribar": 3
+    },
+    "ses": [
+     "blub",
+     0.6,
+     0.6
+    ],
+    "fx": "altin",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Kokusunu alıyor musun? Babamın elleri hep böyle kokardı."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9322,
+     8281
+    ],
+    "h": [
+     9310,
+     8302
+    ],
+    "r": 22,
+    "f": "Bir kova daha dök",
+    "cubuk": "Su tahtadan kayıyor",
+    "sn": 1.2,
+    "ses": [
+     "splash",
+     0.7,
+     1.0
+    ],
+    "fx": "su",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "…Dinle. Hiçbir şey. En güzel ses bu."
+    ]
+   }
+  ]
+ },
+ "L8": {
+  "sonra": "gece feneri pruvaya dik, yak",
+  "bitti": "Fener her gece yanacak",
+  "yer": "Barbaros'un gemisi",
+  "adim": [
+   {
+    "t": "yap",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Barbaros'un gemisine gel",
+    "n": [
+     9346,
+     8281
+    ],
+    "h": [
+     9321,
+     8297
+    ],
+    "r": 24,
+    "f": "Fener direğini pruvaya dik",
+    "yaz": "Fener direğini pruvaya dik",
+    "cubuk": "Direk yerine oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Kadim odun": 4
+    },
+    "ses": [
+     "craft",
+     0.8,
+     0.7
+    ],
+    "fx": "odun",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Tam oraya. O hep orada dururdu."
+    ]
+   },
+   {
+    "t": "yap",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Barbaros'un gemisine gel",
+    "n": [
+     9346,
+     8281
+    ],
+    "h": [
+     9315,
+     8284
+    ],
+    "r": 24,
+    "f": "Sis çanını as",
+    "yaz": "Sis çanını as",
+    "cubuk": "Yankı taşları asılıyor",
+    "sn": 1.2,
+    "kul": {
+     "Yankı taşı": 3
+    },
+    "ses": [
+     "clank",
+     0.5,
+     1.6
+    ],
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Fener de burada. Meltem'in feneri. Altı yıldır yakmadım."
+    ]
+   },
+   {
+    "t": "yap",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Barbaros'un gemisine gel",
+    "n": [
+     9346,
+     8281
+    ],
+    "h": [
+     9328,
+     8276
+    ],
+    "r": 24,
+    "f": "Meltem'in fenerini yak",
+    "yaz": "Feneri yak",
+    "cubuk": "Fitil tutuşuyor",
+    "sn": 1.0,
+    "ses": [
+     "wind",
+     0.4,
+     2.2
+    ],
+    "fx": "kivilcim",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "…Yandı."
+    ]
+   },
+   {
+    "t": "vur",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Barbaros'un gemisine gel",
+    "n": [
+     9346,
+     8281
+    ],
+    "h": [
+     9315,
+     8286
+    ],
+    "r": 24,
+    "f": "Sis çanını çal",
+    "yaz": "Sis çanını çal",
+    "ses": [
+     "muzik/bell_76",
+     0.8,
+     0.8
+    ],
+    "fx": "su",
+    "yanit": [
+     "muzik/bell_76",
+     0.8
+    ],
+    "yanit_guc": 0.35,
+    "yanit_yazi": "dannn…",
+    "yanit_yon": [
+     -1,
+     -0.3
+    ],
+    "yanit_sn": 1.8,
+    "son_sn": 2.2,
+    "renk": "#bfe6ff",
+    "yer": "Barbaros'un gemisi",
+    "soz": [
+     "Geri döndü. Kıyı cevap verdi."
+    ]
+   },
+   {
+    "t": "bekle",
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Gece (20:00) Barbaros'un gemisine gel",
+    "n": [
+     9346,
+     8281
+    ],
+    "r": 150,
+    "sn": 6.0,
+    "yaz": "Barbaros denize bakıyor",
+    "yer": "Barbaros'un gemisi",
+    "dinle": 1,
+    "ben": "",
+    "soz0": [
+     "…",
+     "Bir gün sisin içinden bu ışığı görürse, evin yolunu bilir."
+    ]
+   }
+  ]
+ },
+ "IN2": {
+  "sonra": "tozu kazana bırak",
+  "bitti": "Kazan ay ışığı gibi",
+  "yer": "İnci'nin kazanı",
+  "iste": [
+   "Güve tozu"
+  ],
+  "adim": [
+   {
+    "t": "guveler",
+    "serbest": 1,
+    "m": [
+     "k_inci",
+     0,
+     0
+    ],
+    "bio": 5,
+    "adet": 3,
+    "yerden": "Güve tozu",
+    "gerek": 6,
+    "yaz": "Güvelerin arasında koşmadan dur",
+    "yer": "Güvelerin döndüğü yerler",
+    "soz0": [
+     "Elini uzatma. Yalnızca aralarında dur. Seni dal sanırlar."
+    ],
+    "bulundu": [
+     "Omzumda ikisi var. Nefes bile almıyorum.",
+     "Dört oldular. Hiç ağırlıkları yok."
+    ],
+    "ben": "Altısı da omzumda. Dal olmak güzelmiş."
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_inci",
+     40,
+     14
+    ],
+    "h": [
+     "k_inci",
+     20,
+     -6
+    ],
+    "yer": "İnci'nin kazanı",
+    "f": "Tozu kazana bırak",
+    "cubuk": "Toz suya yağıyor",
+    "sn": 1.0,
+    "kul": {
+     "Güve tozu": 6
+    },
+    "ses": [
+     "magic",
+     0.6,
+     1.4
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Omzunda getirdin onları. …Gitmek istemiyorlar, bak."
+    ]
+   }
+  ]
+ },
+ "IN4": {
+  "sonra": "iksiri ver, sızı dinene kadar koru",
+  "bitti": "Leke söndü",
+  "yer": "Cadı İnci",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_inci",
+     0,
+     18
+    ],
+    "h": [
+     "k_inci",
+     0,
+     -14
+    ],
+    "r": 30,
+    "f": "İksiri ver",
+    "cubuk": "İnci içiyor",
+    "sn": 1.0,
+    "kul": {
+     "Ay otu iksiri": 1
+    },
+    "ses": [
+     "blub",
+     0.6,
+     1.3
+    ],
+    "fx": "buhar",
+    "yer": "Cadı İnci",
+    "soz": [
+     "Önce daha çok yanar. Sonra… Işığı büyüyor. Onlar da görecek."
+    ]
+   },
+   {
+    "t": "dalga",
+    "k": "Gölge kurdu",
+    "say": [
+     1,
+     1,
+     2
+    ],
+    "sn": 18,
+    "yer": "Cadı İnci",
+    "yaz": "Sızı dinene kadar İnci'yi koru",
+    "don": "İnci'nin yanına dön",
+    "ses": [
+     "canli/atk_golge_kurdu",
+     0.7,
+     0.8
+    ],
+    "soz": [
+     "Korkmuyorum. Sen buradasın.",
+     "Biraz… azaldı.",
+     "Son bir sancı. Dayanıyorum."
+    ],
+    "son": [
+     "Söndü. Bak, elim yine benim elim."
+    ]
+   }
+  ]
+ },
+ "IN7": {
+  "sonra": "tozu ve kökü kazana at",
+  "bitti": "Kazanda gökyüzü var",
+  "yer": "İnci'nin kazanı",
+  "iste": [
+   "Yıldız tozu"
+  ],
+  "adim": [
+   {
+    "t": "bulus",
+    "cesit": "yildiz",
+    "serbest": 1,
+    "m": [
+     "k_inci",
+     0,
+     0
+    ],
+    "adet": 5,
+    "r0": 110,
+    "r1": 390,
+    "bio": 5,
+    "ara": 120,
+    "yari": 7,
+    "saat": [
+     20,
+     5
+    ],
+    "gunduz": "Yıldız tozu gece parlar: hava kararınca (20:00) çık",
+    "yerden": "Yıldız tozu",
+    "gerek": 5,
+    "ver": {
+     "Yıldız tozu": 1
+    },
+    "f": "Yıldız tozunu silk",
+    "cubuk": "Toz avucuna düşüyor",
+    "sn": 0.6,
+    "yer": "Parlayan otlar",
+    "yaz": "Gece parlayan beş otu bul",
+    "fx": "toz",
+    "benler": [
+     "Avucumda bir parça gök.",
+     "Soğuk değil. Ilık.",
+     "Üç oldu.",
+     "",
+     "Beş yıldız. Dökmeden götüreyim."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_inci",
+     40,
+     14
+    ],
+    "h": [
+     "k_inci",
+     20,
+     -6
+    ],
+    "yer": "İnci'nin kazanı",
+    "f": "Tozu ve kökleri kazana at",
+    "cubuk": "Kök dibe, toz suya",
+    "sn": 1.4,
+    "kul": {
+     "Yıldız tozu": 5,
+     "Mor kök": 2
+    },
+    "ses": [
+     "magic",
+     0.7,
+     0.9
+    ],
+    "fx": "buhar",
+    "soz": [
+     "Eğil, bak. …Gökyüzü. Ninemin kazanındaki."
+    ]
+   }
+  ]
+ },
+ "KU7": {
+  "sonra": "mızrağı gece sen dene",
+  "bitti": "Mızrak geceyi gördü",
+  "yer": "Kudret'in örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kudret",
+     14,
+     20
+    ],
+    "h": [
+     "k_kudret",
+     14,
+     -8
+    ],
+    "yer": "Kudret'in örsü",
+    "f": "Ucu ve gözleri tak",
+    "cubuk": "Kristal yuvasına oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Kristal": 6,
+     "Örümcek gözü": 2
+    },
+    "ses": [
+     "clank",
+     0.8,
+     1.6
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Gündüz herkes avcıdır. Gece çık, karanlığa bak. İki göz görürsen, vur."
+    ]
+   },
+   {
+    "t": "karanlik",
+    "saat": [
+     20,
+     5
+    ],
+    "n": [
+     "k_kudret",
+     -20,
+     40
+    ],
+    "k": "Gölge kurdu",
+    "silah": "Mor kristal mızrak",
+    "gunduz": "Gece (20:00) gel, mızrağı karanlıkta dene",
+    "yaz": "Karanlıkta parlayan gözlere vur",
+    "yer": "Kudret'in ocağı",
+    "vurdu": [
+     "Biri söndü.",
+     "İkisi de. Gece artık senin."
+    ],
+    "soz": [
+     "Turan bunu görse kendi mızrağıyla odun karıştırır."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kudret",
+     14,
+     20
+    ],
+    "h": [
+     "k_kudret",
+     14,
+     -8
+    ],
+    "yer": "Kudret'in örsü",
+    "f": "Mızrağı geri ver",
+    "cubuk": "Mızrak duvara asılıyor",
+    "sn": 0.8,
+    "ses": [
+     "craft",
+     0.6,
+     1.2
+    ],
+    "yaz": "Mızrağı Kudret'e geri ver",
+    "soz": [
+     "Ucu sıcak. Demek ki çalışmış."
+    ]
+   }
+  ]
+ },
+ "KU8": {
+  "sonra": "çekici üç yankı taşında çınlat",
+  "bitti": "Üç ocak karşılık verdi",
+  "yer": "Kudret'in örsü",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kudret",
+     14,
+     20
+    ],
+    "h": [
+     "k_kudret",
+     14,
+     -8
+    ],
+    "yer": "Kudret'in örsü",
+    "f": "Ay taşını döv, yankı taşını kak",
+    "cubuk": "Çekiç biçim alıyor",
+    "sn": 1.8,
+    "kul": {
+     "Ay taşı": 8,
+     "Yankı taşı": 3
+    },
+    "ses": [
+     "clank",
+     1.0,
+     1.4
+    ],
+    "fx": "kivilcim",
+    "soz": [
+     "Al, çınlat. Vadide üç yankı taşı var. Vurduktan sonra konuşma; dinle."
+    ]
+   },
+   {
+    "t": "vur",
+    "n": [
+     10350,
+     7708
+    ],
+    "h": [
+     10372,
+     7702
+    ],
+    "r": 26,
+    "alet": "Mor kristal savaş çekici",
+    "f": "Yankı taşına vur (1/3)",
+    "yaz": "Üç yankı taşına vur, dinle · 0/3",
+    "yer": "Yankı taşı",
+    "ses": [
+     "clank",
+     1.0,
+     1.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "clank",
+     0.75
+    ],
+    "yanit_guc": 0.45,
+    "yanit_yazi": "tank… tank…",
+    "yanit_yon": [
+     0.2,
+     -1
+    ],
+    "yanit_sn": 1.3,
+    "son_sn": 2.2,
+    "soz": [
+     "O kalın ses Turan'ın örsü. Ta Kül'den!"
+    ]
+   },
+   {
+    "t": "vur",
+    "n": [
+     10222,
+     7436
+    ],
+    "h": [
+     10244,
+     7430
+    ],
+    "r": 26,
+    "alet": "Mor kristal savaş çekici",
+    "f": "Yankı taşına vur (2/3)",
+    "yaz": "Üç yankı taşına vur, dinle · 1/3",
+    "yer": "Yankı taşı",
+    "ses": [
+     "clank",
+     1.0,
+     1.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "clank",
+     1.15
+    ],
+    "yanit_guc": 0.35,
+    "yanit_yazi": "tınk… tınk…",
+    "yanit_yon": [
+     -0.4,
+     -1
+    ],
+    "yanit_sn": 1.3,
+    "son_sn": 2.2,
+    "soz": [
+     "Kayhan bu. Dağın tepesinden. Demek uyanık."
+    ]
+   },
+   {
+    "t": "vur",
+    "n": [
+     10014,
+     7500
+    ],
+    "h": [
+     10036,
+     7494
+    ],
+    "r": 26,
+    "alet": "Mor kristal savaş çekici",
+    "f": "Yankı taşına vur (3/3)",
+    "yaz": "Üç yankı taşına vur, dinle · 2/3",
+    "yer": "Yankı taşı",
+    "ses": [
+     "clank",
+     1.0,
+     1.7
+    ],
+    "fx": "kivilcim",
+    "yanit": [
+     "muzik/bell_76",
+     0.42
+    ],
+    "yanit_guc": 0.55,
+    "yanit_yazi": "dannn…",
+    "yanit_yon": [
+     -1,
+     -0.4
+    ],
+    "yanit_sn": 1.3,
+    "son_sn": 2.2,
+    "soz": [
+     "…Bu örs değil. Çan bu. Dursun'un çanı.",
+     "Çayır'dan buraya. Nine, duyuyor musun? Hepsi seni söylüyor."
+    ]
+   }
+  ]
+ },
+ "KV2": {
+  "sonra": "gömlekleri topla",
+  "bitti": "Dört gömlek, dört pul",
+  "yer": "Kristal dipleri",
+  "iste": [
+   "Işık pulu"
+  ],
+  "adim": [
+   {
+    "t": "bulus",
+    "cesit": "gomlek",
+    "serbest": 1,
+    "m": [
+     "k_kuvvet",
+     0,
+     0
+    ],
+    "adet": 4,
+    "r0": 130,
+    "r1": 400,
+    "bio": 5,
+    "ara": 140,
+    "yari": 14,
+    "yerden": "Işık pulu",
+    "gerek": 4,
+    "ver": {
+     "Işık pulu": 1
+    },
+    "r": 22,
+    "f": "Gömleği al",
+    "cubuk": "Gömlek usulca kalkıyor",
+    "sn": 0.8,
+    "yer": "Kristal dipleri",
+    "yaz": "Kristal diplerinde parlayan gömlekleri bul",
+    "fx": "toz",
+    "soz0": [
+     "Öldürmek kaba iş. Engerek yılda bir soyunur; gömleği kristalin dibinde kalır. Yanında uyuyorsa parmak ucunda yürü."
+    ],
+    "benler": [
+     "Kendi gömleğini bana bırakmış.",
+     "Işıl ışıl, tüy gibi.",
+     "Bir tane daha kaldı.",
+     "Dört gömlek. Kimse üşümez umarım."
+    ]
+   }
+  ]
+ },
+ "KV7": {
+  "sonra": "sürüyü izle, çizmeyi dik",
+  "bitti": "Çizme sessiz",
+  "yer": "Kuvvet'in tezgâhı",
+  "adim": [
+   {
+    "t": "suru",
+    "m": [
+     "k_kuvvet",
+     0,
+     0
+    ],
+    "bio": 5,
+    "yaz": "Geyik sürüsünü ürkütmeden izle",
+    "yer": "Kristal geyik sürüsü",
+    "soz0": [
+     "Dikişi ayağa göre değil, basışa göre atacağım. Git, geyik nasıl basar, bana anlat. Ürkütme."
+    ],
+    "benler": [
+     "Önce ucu değiyor, sonra ağırlığı.",
+     "Taşa değil, yanına basıyor.",
+     "Durunca bile ses yok. Tamam, anladım."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kuvvet",
+     14,
+     20
+    ],
+    "h": [
+     "k_kuvvet",
+     14,
+     -8
+    ],
+    "yer": "Kuvvet'in tezgâhı",
+    "f": "Basışını anlat, çizmeyi dik",
+    "cubuk": "İpek deriye geçiyor",
+    "sn": 2.0,
+    "kul": {
+     "Kristal geyik derisi": 3,
+     "Kristal ipek": 4
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.3
+    ],
+    "fx": "toz",
+    "soz": [
+     "Önce uç, sonra ağırlık… Demek topuğa ipek koyacağım. Bunu ailede kimse bilmiyordu!"
+    ]
+   }
+  ]
+ },
+ "KV8": {
+  "sonra": "zırhla engerek yuvasından geç",
+  "bitti": "Zırh sınavı geçti",
+  "yer": "Kuvvet'in mankeni",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_kuvvet",
+     50,
+     -2
+    ],
+    "h": [
+     "k_kuvvet",
+     31,
+     -12
+    ],
+    "yer": "Kuvvet'in mankeni",
+    "f": "Zehri kakmaya sür",
+    "cubuk": "Zehir kristale yayılıyor",
+    "sn": 1.4,
+    "kul": {
+     "Mor zehir": 3
+    },
+    "ses": [
+     "blub",
+     0.5,
+     0.8
+    ],
+    "fx": "kara",
+    "soz": [
+     "Kararmadı. Ama durduğu yerde herkes dayanır."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kuvvet",
+     50,
+     -2
+    ],
+    "h": [
+     "k_kuvvet",
+     31,
+     -12
+    ],
+    "yer": "Kuvvet'in mankeni",
+    "f": "Zırhı giy",
+    "cubuk": "Kopçalar kapanıyor",
+    "sn": 1.0,
+    "ses": [
+     "craft",
+     0.6,
+     1.2
+    ],
+    "soz": [
+     "Kuzeybatıda engerek yuvası var. Bir ucundan gir, öbüründen çık. Zırhıma güveniyorum. Sen de güven."
+    ]
+   },
+   {
+    "t": "gecis",
+    "n": [
+     10268,
+     7378
+    ],
+    "son": [
+     10028,
+     7378
+    ],
+    "yaz": "Engerek yuvasının ucuna git",
+    "yer": "Engerek yuvası",
+    "ben": "Aktı gitti. Tenime değmedi!",
+    "basla": [
+     "Koşma, saklanma. Bırak tükürsünler."
+    ],
+    "soz": [
+     "Çıktın! Bir damla bile geçmedi, değil mi? Biliyordum. Neredeyse."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     "k_kuvvet",
+     50,
+     -2
+    ],
+    "h": [
+     "k_kuvvet",
+     31,
+     -12
+    ],
+    "yer": "Kuvvet'in mankeni",
+    "f": "Zırhı ver, yeni kakmayı oturt",
+    "cubuk": "Ametist yerine oturuyor",
+    "sn": 1.6,
+    "kul": {
+     "Ametist": 4
+    },
+    "ses": [
+     "clank",
+     0.6,
+     1.7
+    ],
+    "fx": "kivilcim",
+    "yaz": "Zırhı Kuvvet'e geri ver",
+    "soz": [
+     "Eski kakma işini gördü. Yenisi bayramlık."
+    ]
+   }
+  ]
+ },
+ "NM2": {
+  "sonra": "fenerleri vadi yoluna dik",
+  "bitti": "Vadi yolu aydınlık",
+  "yer": "Menekşe'nin tezgâhı",
+  "adim": [
+   {
+    "t": "yap",
+    "n": [
+     "k_menekse",
+     38,
+     14
+    ],
+    "h": [
+     "k_menekse",
+     24,
+     -10
+    ],
+    "f": "Fenerleri bağla",
+    "cubuk": "Zambak mantarın çevresine",
+    "sn": 1.4,
+    "kul": {
+     "Işık mantarı": 1,
+     "Gece zambağı": 3
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.3
+    ],
+    "fx": "ot",
+    "yer": "Menekşe'nin tezgâhı",
+    "soz": [
+     "Üç fener oldu! Satmayacağım ama. İnci'nin yolu gece kapkaranlık; sen dik, ben övüneyim."
+    ]
+   },
+   {
+    "t": "yap",
+    "n": [
+     9936,
+     7748
+    ],
+    "h": [
+     9956,
+     7744
+    ],
+    "r": 26,
+    "f": "Feneri dik (1/3)",
+    "cubuk": "Fener dikiliyor",
+    "yaz": "Vadi yolunun karanlık yerlerine fener dik · 0/3",
+    "sn": 1.0,
+    "kul": {
+     "Işık mantarı": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.0
+    ],
+    "fx": "toz",
+    "yer": "Vadi yolu",
+    "ben": "Burası artık karanlık değil."
+   },
+   {
+    "t": "yap",
+    "n": [
+     10024,
+     7756
+    ],
+    "h": [
+     10044,
+     7752
+    ],
+    "r": 26,
+    "f": "Feneri dik (2/3)",
+    "cubuk": "Fener dikiliyor",
+    "yaz": "Vadi yolunun karanlık yerlerine fener dik · 1/3",
+    "sn": 1.0,
+    "kul": {
+     "Işık mantarı": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.0
+    ],
+    "fx": "toz",
+    "yer": "Vadi yolu",
+    "ben": "Biri buradan geçerse yolunu görür."
+   },
+   {
+    "t": "yap",
+    "n": [
+     10104,
+     7740
+    ],
+    "h": [
+     10124,
+     7736
+    ],
+    "r": 26,
+    "f": "Feneri dik (3/3)",
+    "cubuk": "Fener dikiliyor",
+    "yaz": "Vadi yolunun karanlık yerlerine fener dik · 2/3",
+    "sn": 1.0,
+    "kul": {
+     "Işık mantarı": 1
+    },
+    "ses": [
+     "craft",
+     0.6,
+     1.0
+    ],
+    "fx": "toz",
+    "yer": "Vadi yolu",
+    "ben": "Üç küçük ay. Yol tamam."
+   }
+  ]
+ }
+}

@@ -47,6 +47,7 @@ func kur(o) -> void:
 		_isaretler(kh_isaret, Vector2.ZERO, o.kh_olcek, 10.0)
 		if o.isaret != null: o.isaret.ciz(kh_isaret, Vector2.ZERO, o.kh_olcek, 10.0, false)
 		if o.halat != null: o.halat.harita_ciz(kh_isaret, Vector2.ZERO, o.kh_olcek, false)
+		if o.isler != null: o.isler.harita_ciz(kh_isaret, Vector2.ZERO, o.kh_olcek)
 		if o.kamp != null: o.kamp.harita_ciz(kh_isaret, Vector2.ZERO, o.kh_olcek, false))
 	o.kh_resim.add_child(kh_isaret)
 	# büyük harita
@@ -164,6 +165,8 @@ func _buyuk_ciz() -> void:
 	alan.draw_set_transform(o, 0.0, Vector2(s, s))
 	alan.draw_texture(oyun.kh_resim.texture, Vector2.ZERO)
 	alan.draw_texture(fog_tx, Vector2.ZERO)
+	var bolge: TextureRect = oyun.gorev.kh_bolge
+	if bolge != null and bolge.texture != null: alan.draw_texture(bolge.texture, Vector2.ZERO, Color(1, 1, 1, bolge.modulate.a))      # görevin sarı bölgesi
 	alan.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# kişiler (keşfedilmiş yerdekiler; gece de görünür)
 	var font := ThemeDB.fallback_font
@@ -184,6 +187,7 @@ func _buyuk_ciz() -> void:
 	_isaretler(alan, o, s, 16.0)
 	if oyun.isaret != null: oyun.isaret.ciz(alan, o, s, 16.0, true)
 	if oyun.halat != null: oyun.halat.harita_ciz(alan, o, s, true)
+	if oyun.isler != null: oyun.isler.harita_ciz(alan, o, s)
 	if oyun.kamp != null: oyun.kamp.harita_ciz(alan, o, s, true)
 	# oyuncu
 	var pp: Vector2 = o + oyun.oyuncu.position / float(oyun.T) * s

@@ -1,7 +1,8 @@
 ## Anılar (web MEMS, v318 düzeni, memUnlock/openMem/memNext/memSkip, renderMem; belge Sistemler › Anılar).
-## ACT 1'in anıları sırayla gelir: kazanda öğrenilen tarif sayısı 10, 25, 50, 100, 175'i geçince; gece uyuyunca (%40), bayılınca (%60) ya da bir
-## görevi bitirince (%30) (her anının en erken günü var); Zümrüt'e iki mor kıymık götürünce hemen. "Çay kıyısında söz" yalnız Barbaros'un gemisine
-## binmeden hemen önce. İkinci adada aynı yollarla mor ışığın beş anısı; ustaların anıları onların işleriyle (gk3, pv3, sl4, mk3, ej4).
+## ACT 1'in anıları sırayla ve ACT 1'in tamamına yayılarak gelir: kaçıncı anıya izin olduğunu biten ana görevler ve seviye belirler (_acilan).
+## İzin varken ne zaman geleceği belirsizdir: yürürken, dururken, bir şey toplarken, uykuda, bayılınca, görev bitince (_gez, olay). Tehlikede,
+## konuşmada, mağarada gelmez; iki anı arasında en az ARA saniye vardır; çok gecikirse ilk sakin anda gelir. "Çay kıyısında söz" yalnız
+## Barbaros'un gemisine binmeden hemen önce, eksik kalan anıların ardından. İkinci adada aynı yollarla mor ışığın beş anısı; ustaların anıları onların işleriyle (gk3, pv3, sl4, mk3, ej4).
 ## Pencere: başlık, sahne (web'in kendi çiziminden kareler; oyuncu ve sevdiği kişi kendi çizimleriyle), yazı, Devam / Anıyı sakla.
 ## Dışına basmak ya da Esc anıyı sonuna kadar okumuş sayar. İlk gelişte +25 + 15 × sıra XP. Kitap › Anılar'dan yeniden izlenir.
 extends CanvasLayer
@@ -17,6 +18,20 @@ var son_tarif := -1
 var hepsi_a1 = null
 const CH := {"sleep": 0.4, "faint": 0.6, "quest": 0.3}
 const MS := [10, 25, 50, 100, 175]
+const ARA := 480.0           # iki anı arasında geçen en az oyun süresi (sn)
+const GEC := 600.0           # izin çıkalı bu kadar olduysa ilk sakin anda kesin gelir
+const SANS_AN := 1.0 / 300.0 # yürürken ya da dururken, saniyede
+const SANS_IS := 0.08        # bir şey toplarken, saniyede
+const SUS := 3.5             # anıdan dönünce ekranın boş kaldığı süre
+## Barbaros'un son işine (L5) giden ana görevler: ACT 1'in ne kadarının bittiği bunlardan ölçülür
+const ZINCIR := ["E1", "E2", "E3", "E4", "E5", "D1", "D2", "D3", "D4", "D5", "D6", "N1", "N2", "N3", "N4", "B1", "B2", "B3", "B4", "B5", "B6",
+	"DU1", "DU2", "DU3", "DU4", "DU5", "T1", "T2", "T3", "T4", "T5", "AL1", "AL2", "AL3", "AL4", "AL5", "KA1", "KA2", "KA3", "KA4", "KA5",
+	"TU1", "TU2", "TU3", "TU4", "TU5", "KU1", "KU2", "L1", "L2", "L3", "L4", "L6", "L7", "L8", "L5"]
+const SON_SV := 36           # L8 bu seviyeyi ister
+var ara := 0.0               # son anıdan beri geçen oyun süresi (kayda yazılır)
+var hazir := 0.0             # sıradaki anıya izin çıkalı geçen süre
+var can0 := 0.0
+var darbe := 0.0             # son hasardan sonra kalan bekleme
 const USTA := {"Sahildeki ışık": "gk3", "Yıldızsız yolcular": "pv3", "Şapka": "sl4", "Mor gemi": "mk3", "Son söz": "ej4"}
 const HAIRN := ["kahverengi", "siyah", "kızıl", "sarı", "beyaz", "mor", "yeşil", "pembe"]
 const PROP := "Çay kıyısında söz"
@@ -86,6 +101,7 @@ func _bul(n: String):
 func getir(a, ev := "") -> bool:
 	if a == null or mems.has(a.n): return false
 	mems[a.n] = true
+	ara = 0.0; hazir = 0.0
 	if ev != "": tur[a.n] = ev
 	kuyruk.append(int(a.i))
 	return true
@@ -99,10 +115,43 @@ func olay(ev: String) -> void:
 		if j != null:
 			getir(j, ev)
 			return
+	if izin() and (ara >= ARA * 0.5 or oyun.ada == 2): getir(sonraki_a1(), ev)
+
+## ACT 1'in biten payı, 0…1: yarısı ana görevlerden, yarısı seviyeden
+func pay() -> float:
+	var n := 0
+	for q in ZINCIR:
+		if oyun.gorev.bitti(q): n += 1
+	return 0.5 * n / ZINCIR.size() + 0.5 * clampf(float(oyun.env.sv - 1) / (SON_SV - 1), 0.0, 1.0)
+
+## şimdiye kadar gelmiş olabilecek anı sayısı (söz hariç 21)
+func _acilan() -> int:
+	return clampi(int(floor(pay() * 21.5 + 0.5)), 0, 21)
+
+func izin() -> bool:
 	var a = sonraki_a1()
-	if a == null: return
-	if oyun.zaman.gun < int(D.MIN[int(a.pos)]): return
-	getir(a, ev)
+	return a != null and (oyun.ada == 2 or int(a.pos) < _acilan())
+
+func _tehlike() -> bool:
+	if darbe > 0.0: return true
+	for c in oyun.canlilari_ver():
+		if (c.st == "chase" or c.mad) and c.position.distance_to(oyun.oyuncu.position) < 320.0: return true
+	return false
+
+## saniyede bir: izin varsa sıradaki anı belirsiz bir anda gelir
+func _gez() -> void:
+	var can: float = oyun.oyuncu.hp
+	darbe = 10.0 if can < can0 - 0.01 else maxf(0.0, darbe - 1.0)
+	can0 = can
+	if oyun.basta or oyun.ada != 1 or oyun.ogr.acik() or get_tree().paused: return
+	ara += 1.0
+	var son: bool = oyun.gorev.bitti("L5")      # gemi hazırlanıyor: kalan anılar daha sık gelir
+	if not kuyruk.is_empty() or not izin() or ara < (90.0 if son else ARA): return
+	hazir += 1.0
+	if not _bos() or oyun.tus_kapali() or oyun.magara.icinde or oyun.arena != null or oyun.balik.aktif() or _tehlike(): return
+	var g: Dictionary = oyun.toplama.is_
+	var el: bool = not g.is_empty() and g.t > g.sure * 0.3
+	if hazir > (30.0 if son else GEC) or randf() < (SANS_IS if el else SANS_AN): getir(sonraki_a1(), "is" if el else "an")
 
 ## "Götür beni": önce bir kez evlilik teklifi anısı, sonra yolculuk
 func teklif_once(sonra: Callable) -> void:
@@ -110,12 +159,18 @@ func teklif_once(sonra: Callable) -> void:
 	if a == null or mems.has(PROP) or cur != null:
 		sonra.call()
 		return
+	if not kuyruk.is_empty():      # eksik kalan anılar sözden önce sırayla tamamlanır
+		_ac(kuyruk.pop_front(), false, teklif_once.bind(sonra))
+		return
+	if getir(sonraki_a1()):
+		teklif_once(sonra)
+		return
 	mems[PROP] = true
 	_ac(int(a.i), false, sonra)
 
 ## Zümrüt'ün kazanı: iki mor kıymık sıradaki ACT 1 anısını getirir
 func kiymik_secenegi():
-	if oyun.env.adet("Mor kıymık") < 2 or sonraki_a1() == null: return null
+	if oyun.env.adet("Mor kıymık") < 2 or not izin(): return null
 	return {t = "Mor kıymıkları göster (2)", f = func():
 		var K: Dictionary = {}
 		for n in oyun.kisiler:
@@ -135,7 +190,8 @@ func _process(dt: float) -> void:
 	if t_chk >= 1.0:
 		t_chk = 0.0
 		_denetle()
-	if not kuyruk.is_empty() and _bos():
+		_gez()
+	if not kuyruk.is_empty() and _bos() and not _tehlike():
 		_ac(kuyruk.pop_front(), false, Callable())
 
 func _bos() -> bool:
@@ -151,7 +207,7 @@ func _denetle() -> void:
 	if son_tarif < 0: son_tarif = f
 	if f > son_tarif and not (oyun.sakin() and oyun.ogr.acik()):
 		for s in MS:
-			if son_tarif < s and f >= s: getir(sonraki_a1())
+			if son_tarif < s and f >= s and izin() and ara >= ARA * 0.5: getir(sonraki_a1())
 	son_tarif = f
 	for n in USTA:
 		if oyun.gorev.bitti(USTA[n]) and not mems.has(n): getir(_bul(n))
@@ -219,9 +275,12 @@ func _bitir() -> void:
 	visible = false
 	oyun.oyuncu.kilit = false
 	if not again:
-		oyun.env.xp_ekle(25 + i * 15)
-		oyun.env.mesaj("Anı defterine yazıldı: \"%s\" (Kitap › Anılar)" % A[i].n)
 		if oyun.kayit != null: oyun.kayit.kaydet("oto")
+		if A[i].n != PROP: oyun.uyanis.sus(SUS)
+		get_tree().create_timer(SUS + 1.0, false).timeout.connect(func():      # önce kısa bir sessizlik, sonra bildirim
+			if oyun.basta: return
+			oyun.env.xp_ekle(25 + i * 15)
+			oyun.env.mesaj("Anı defterine yazıldı: \"%s\" (Kitap › Anılar)" % A[i].n))
 	if _sonra.is_valid():
 		var s := _sonra
 		_sonra = Callable()
@@ -313,7 +372,7 @@ func sayi() -> int:
 
 func liste_yaz(liste: VBoxContainer) -> void:
 	var not_ := Label.new()
-	not_.text = "%s ile anıların sırayla geri geliyor: kazanda yeni tarifler öğrendikçe, uykuda rüya olarak, bayılınca ya da bir görevi bitirince. Mor kıymıkları Zümrüt'e götürürsen sıradaki anı hemen döner. Her anı bir kez gelir; buradan yeniden izlersin." % (oyun.ad_sevgili if oyun.ad_sevgili != "" else "Eşin")
+	not_.text = "%s ile anıların sırayla geri geliyor; ne zaman geleceği belli olmaz: yürürken, bir iş yaparken, rüyada, bayılınca. Adada yol aldıkça yenileri gelir. Sırası gelmiş bir anıyı Zümrüt iki mor kıymıkla hemen döndürür. Her anı bir kez gelir; buradan yeniden izlersin." % (oyun.ad_sevgili if oyun.ad_sevgili != "" else "Eşin")
 	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; not_.custom_minimum_size = Vector2(560, 0)
 	not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8b098"))
 	liste.add_child(not_)
@@ -327,7 +386,7 @@ func liste_yaz(liste: VBoxContainer) -> void:
 		var how := "Önceki anılar gelince"
 		if a.n == PROP: how = "ACT 1'in sonunda, Barbaros'un gemisine binmeden hemen önce"
 		elif nx != null and a.n == nx.n:
-			how = "Sıradaki anı · tarif eşiğinde (10, 25, 50, 100, 175; şimdi %d), rüyada, bayılınca ya da bir görevi bitirince%s" % [oyun.el_yapimi.bilinen.size(), (" · en erken %d. gün" % int(D.MIN[int(a.pos)])) if int(D.MIN[int(a.pos)]) > 1 else ""]
+			how = "Sıradaki anı · her an gelebilir" if izin() else "Sıradaki anı · ana görevler ve seviyen ilerleyince"
 		_sira(liste, a, how)
 	_baslik(liste, "ACT 2 · Mor ışık")
 	for a in A:
@@ -390,7 +449,7 @@ func _sira(liste: VBoxContainer, a: Dictionary, how: String) -> void:
 		var ilk := yazi(str(_L(a)[0][1]))
 		var re := RegEx.new(); re.compile("\\[[^\\]]*\\]"); ilk = re.sub(ilk, "", true)
 		var k := ""
-		if tur.has(a.n): k = " [color=#c9a0ff]· %s[/color]" % {"sleep": "rüya", "faint": "bayılma", "quest": "görev"}.get(tur[a.n], "")
+		if tur.has(a.n): k = " [color=#c9a0ff]· %s[/color]" % {"sleep": "rüya", "faint": "bayılma", "quest": "görev", "an": "ansızın", "is": "iş yaparken"}.get(tur[a.n], "")
 		r.text = "[b]%s[/b]%s\n[font_size=11]%s[/font_size]" % [a.n, k, ilk]
 		var tx = _kucuk(a)
 		if tx != null:
@@ -410,11 +469,12 @@ func _sira(liste: VBoxContainer, a: Dictionary, how: String) -> void:
 	liste.add_child(h)
 
 func kayit() -> Dictionary:
-	return {n = mems.keys(), k = tur}
+	return {n = mems.keys(), k = tur, a = int(ara)}
 
 func yukle(d) -> void:
-	mems = {}; tur = {}; kuyruk = []; son_tarif = -1; hepsi_a1 = null
+	mems = {}; tur = {}; kuyruk = []; son_tarif = -1; hepsi_a1 = null; ara = 0.0; hazir = 0.0; darbe = 0.0; can0 = 0.0
 	if typeof(d) != TYPE_DICTIONARY: return
+	ara = float(d.get("a", 0))
 	for n in d.get("n", []): mems[str(n)] = true
 	var k: Dictionary = d.get("k", {})
 	for n in k: tur[str(n)] = str(k[n])

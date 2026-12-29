@@ -56,6 +56,10 @@ func _hesapla() -> Array:
 	if oyun.balik.aktif(): return ["%s · Oltayı çek" % F, false]
 	for d in T.dusenler:
 		if d.node.position.distance_to(p + Vector2(0, -2)) < float(T.G.pickR): return ["%s · Al: %s" % [F, d.n], false]
+	# ana görevin elle yapılan işi (isler.gd)
+	if oyun.isler.job != null: return ["", false]      # iş sürerken çubuk ve adı yeter
+	var isi: Array = oyun.isler.istem()
+	if str(isi[0]) != "": return ["%s · %s" % [F, isi[0]] if isi.size() < 3 or isi[2] else str(isi[0]), isi[1]]
 	# mağara, halat, ateş, köprü
 	var M = oyun.magara
 	if not M.kapali and not M.icinde:
@@ -77,7 +81,7 @@ func _hesapla() -> Array:
 	var bd: float = float(T.G.reach) * (1.5 if oyun.sk("H4") else 1.0)
 	var maden_uyari := ""
 	for d in oyun.dugumler:
-		if not d.canli: continue
+		if not d.canli or float(d.get_meta("kap", 0.0)) > 0.0: continue
 		var A: Dictionary = T.G.nodes.get(d.ad, {})
 		var mine: bool = A.get("mine", false)
 		var dist: float = d.position.distance_to(p) - (13.0 if mine else 0.0)

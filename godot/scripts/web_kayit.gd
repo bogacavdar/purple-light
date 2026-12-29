@@ -34,11 +34,11 @@ static func cevir(w: Dictionary, kemal: Vector2) -> Dictionary:
 		if float(winv[k]) > 0: inv[k] = int(winv[k])
 	var kemer := []
 	for n in _dizi(w.get("bt", [])):
-		if kemer.size() >= 5: break
+		if kemer.size() >= 12: break
 		kemer.append(n if (n is String and inv.has(n)) else null)
 	while kemer.size() < 5: kemer.append(null)
 	var el := int(w.get("hd", -1)) if w.get("hd", null) is float else -1
-	if el >= 5: el = -1
+	if el >= kemer.size(): el = -1
 	var dayan := {}
 	var td := _sozluk(w.get("toolDur", {}))
 	for k in td: dayan[k] = float(td[k])
@@ -64,7 +64,7 @@ static func cevir(w: Dictionary, kemal: Vector2) -> Dictionary:
 	var tz := int(v45.get("tz", 0))
 	var oge := {
 		oyuncu = {x = p.x, y = p.y, hp = float(w.get("hp", 100))},
-		env = {inv = inv, kemer = kemer, el = el, tokluk = float(w.get("fd", 100)), dayan = dayan, gorulen = _dizi(w.get("seen", [])), vio = int(w.get("coins", 0)), xp = int(w.get("xp", 0)), sv = maxi(1, int(w.get("lvl", 1)))},
+		env = {inv = inv, kemer = kemer, el = el, tokluk = float(w.get("fd", 100)), dayan = dayan, gorulen = _dizi(w.get("seen", [])), vio = int(w.get("coins", 0)), xp = int(w.get("xp", 0)), sv = maxi(1, int(w.get("lvl", 1))), aclik_dedi = int(w.get("hg", 0)) != 0},
 		tarifler = _dizi(w.get("found", [])), verilen = _dizi(w.get("bought", [])),
 		ogretici = {tz = tz, yenen = int(v45.get("te", 0)), ftut = int(w.get("ft", 0)), axe = int(v47.get("ax", 0)), balta = false},
 		gorev = {aktif = aktif, b = b, bitenler = _dizi(v186.get("d", [])), kills = kills, biyomlar = [0], dovulen = _dizi(v45.get("fg", [])), dersler = _dizi(v186.get("ls", []))},

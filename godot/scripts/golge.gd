@@ -100,6 +100,7 @@ func _yatir(sp: Sprite2D, yer: Vector2, yon: Vector2, koyu: float) -> void:
 	var src := Rect2((sp.frame % sp.hframes) * fw, (sp.frame / sp.hframes) * fh, fw, fh)
 	var of := sp.offset - (Vector2(fw, fh) / 2.0 if sp.centered else Vector2.ZERO)
 	var g := sp.global_transform
+	if sp.rotation != 0.0 and sp.get_parent() is Node2D: g = sp.get_parent().global_transform * Transform2D(0.0, sp.scale, 0.0, Vector2.ZERO)
 	var sol := g * of - yer
 	# resmin yukarısı (−y) gölgenin yönüne döner; eni korunur, yassılmasın diye yatay ışıkta hafifçe açılır
 	var en := Vector2(absf(g.get_scale().x), 0.0)
