@@ -1,3 +1,11 @@
+## v5.59 (30 Aralık 2026) · Godot: elle yapılan görevler, ara sahneler, dövüş
+- Görev işleri: yeni `isler.gd`, `is_adim.gd`, `is_adim2.gd`, `is_adim3.gd`, `data/isler.json`; `gorev.gd` işi bitmeyen görevi kapatmaz. Kayda `isler` eklendi, yoksa boş sayılır. Deneme (yalnız "Web Deneme"): `istest=K8.0@X,Y,720`.
+- Ara sahneler: `sahne.gd` `film()`, `tesekkur()`, `_arayuz_gizle()` (visibility_layer); adımların `sfx` ve `wait` alanları işler, geçilen sahnenin olayı yine olur. `magara.gd` `_boss_cagir`, `_boss_yeri`; `_cik` yenilmemiş boss'ta `kaya_durum` 2 → 1. `kopru.gd`, `gecit.gd`, `kuzen.gd`. Deneme: `istest=olay.boss0…5|kopru|dag|gemi|teslim`.
+- Öğretici: `istasyon.gd` `iscilik` derste Taş balta için 0; `ogretici.gd` kazan adımında Zümrüt konuşur.
+- Anıların gelişi: `ani.gd`, `hikaye_yolu.gd`, `uyanis.gd`; kayda `ani.a` eklendi. Duyuru sırası `duyuru.gd`, harita işaretleri `isaret.gd`.
+- Dövüş: `canli.gd`, `oyuncu.gd`, `ozel.gd`, `dovus.gd` (savuruş, ısırık uyarısı, sürü sırası); `sef_kralice.gd` yeni, `magara.json`, `art/magara/`, `art/ses/damla.wav`.
+- Denendi: görev akışı 257/257, 766 tarif, öğretici, altı mağara görevi, rastgele oynama. Geri almak: bu commit'i `git revert` et (iki depoda; yeni kayıt alanlarını eski sürüm okumaz).
+
 ## v5.58 (27 Aralık 2026) · Godot: Hikâye modu kesintisiz
 - `oyun.tus_kapali()` (ana menü, giriş, uyanış, anı, göstergeler gizliyken ve konuşmayı kapatan tuşun karesinde oyun tuşları işlemez; `pencere_acik()` bunu içerir), `oyun.sandalda()`. `konusma.gd` `_input` (F / Enter / Boşluk / 1–9), `az_once()`. `imlec.gd` `_ok_gizle()`, artık duraklatmada da çalışır. `uyanis.gd` `_gostergeler()` göstergeleri açar. `kisi.gd` "!" ayrı düğümde (`unlem`, z 2).
 - Hikâye kaydı `{hikaye = "adımın adı", sira = n}`; adımların `ad` alanı değişmez, 5.57 ve öncesinin sıra numaraları donmuş `SIRA_557` listesinden çevrilir. Son yolculuğun saati 21.30.
@@ -71,6 +79,3 @@
 
 ## v5.40 (28 Kasım 2026) · Godot: takla
 - Godot `oyuncu.gd`: `TAKLA_T` 0,46, `TAKLA_D` 50, kesin integralle hareket (F(k)=1,7k−0,7k²), bekleme en az 0,76; `_takla_kur/_takla_poz/_takla_ciz` (art/takla.png 16×3, data/takla.json; `tools/disa_aktar_takla.js` web v315roll'dan). Test kancası `taklatest`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.39 (28 Kasım 2026) · Godot: silahların kademe kimliği
-- Godot: yeni `scripts/kademe.gd` (oyun.gd'de `kademe_k`; kayıt alanı `v322 {b}`), sesler `art/ses/kademe/` (`tools/disa_aktar_kademe.js` web v322tier `snd`'yi yakalayıp OfflineAudioContext ile kaydeder). Çağıranlar: oyuncu.gd `vur` (savur/isabet/patla), buyu.gd `_yay`/`_vur`/`_draw` (S.ok), envanter.gd `ekle` (alindi), ses.gd `kademe()`, duyuru.gd `degistir()`. Test kancası `kademetest` (`&yavas`). Geri almak: bu commit'i `git revert` et; eski kayıtta `v322` okunmazsa yok sayılır.

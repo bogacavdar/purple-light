@@ -48,7 +48,7 @@ Kumsalda seni bulan yaşlı denizci. Kampı uyandığın kumsalın hemen yanınd
 
 - **Kazan:** bütün ACT 1 tariflerini kazanda öğrenirsin. Kazan eşya yapmaz; malzemeyi alır, tarifi öğretir (Zor modda "Dene").
 - **Bilmece:** bilinmeyen bir tarifi ipucuyla sorar; o tarifi öğrenince 30 + 2 × fiyat Vio (Bilmece yeteneğiyle iki katı) ve 20 XP. 2 günden eski bilmece yenilenir.
-- **Anı:** 2 Mor kıymık verirsen ACT 1'in sıradaki anısını geri getirir (gün şartı yok; 22 anı da geldiyse bu seçenek çıkmaz).
+- **Anı:** 2 Mor kıymık verirsen ACT 1'in sırası gelmiş anısını hemen geri getirir (sırası gelen anı yoksa bu seçenek çıkmaz).
 - **Kuzenler:** "Kuzenlerin var mı?" diye sorulabilir; beş kuzen cadıyı (Yakut, Safir, Firuze, Mercan, İnci) sayar. Onların kazanları da bütün tarifleri öğretir, yalnızca rengi farklıdır.
 - Hikâyesi: kız kardeşi Ayşen. Hikâyesi bitince kendi sahnesi ("Ay otları") yerine ailenin ortak sahnesi bekler (aşağıda "Zümrüt, Dursun ve Durmuş'un kuzenleri").
 
@@ -59,7 +59,7 @@ Kumsalda seni bulan yaşlı denizci. Kampı uyandığın kumsalın hemen yanınd
 **Yer:** Kemal'in yaklaşık 30 karo doğusu, 51 karo kuzeyi, Çayır'da tezgâhının başında. **Tanışma:** öğreticinin 9. adımı.
 
 - **Silah, zırh, takı ve aletler dışında her şeyi satın alır** (tek parça eşyalar satılmaz; Sistemler › Ekonomi). Fiyat sabittir, çok satmak düşürmez. "Aletler, zırhlar, eşyalar hariç hepsini sat" ve "Kazandaki açık tariflere yeteni bırak" ve "Bütün tariflere yeteni bırak" düğmeleri vardır (v3.33; Sistemler › Ekonomi).
-- **Doğal malzeme ve tarifini öğrendiğin eşyaları satar:** doğal malzemeleri en az bir kez eline geçmişse; ayrıca **tarifini öğrendiğin her eşyayı** (Uzun sopa, İp, Sopa, yemekler…; yapılar, aletler, silahlar ve zırhlar hariç) değerinin **1,5 katına** satar (hiçbir zaman sana ödediği fiyatın altına inmez). Tohum ve tarla ürünü satmaz (tarlacılık şimdilik yok). Alış fiyatı malzemenin değerinin kabaca 2,6–5,6 katıdır (pahalı ve tehlikeli bölgelerin malzemesi daha pahalı). 1'li ya da 10'lu alınır.
+- **Doğal malzeme ve tarifini öğrendiğin eşyaları satar:** doğal malzemeleri en az bir kez eline geçmişse; ayrıca **tarifini öğrendiğin her eşyayı** (Uzun sopa, İp, Sopa, yemekler…; yapılar, aletler, silahlar ve zırhlar hariç) değerinin **1,5 katına** satar (hiçbir zaman sana ödediği fiyatın altına inmez). Tohumları ve tarla ürünlerini de bir kez eline geçtikten sonra satar (tohumun ucuzu Çiftçi Ekin'dedir). Alış fiyatı malzemenin değerinin kabaca 2,6–5,6 katıdır (pahalı ve tehlikeli bölgelerin malzemesi daha pahalı). 1'li ya da 10'lu alınır.
 - Satış fiyatın bütün yeteneklerle en çok temel fiyatın 2,3 katına çıkar.
 - Hikâyesi: kardeşi Cem.
 
@@ -242,12 +242,12 @@ Son görev (Yeni bir gemi) bitince Barbaros'la konuş: hikâye sahnesi, ardında
 | Biyom | Kuzen | Yemeni | Görevler (sırayla; ilki biyom keşfedilince açılır) |
 |---|---|---|---|
 | Orman | Pazarcı Fidan | yeşil | NF1 Mantar tezgâhı (6 Kanlıca · 90 Vio, 60 XP) → NF2 Fındık zamanı (6 Fındık, 4 Ceviz · 120, 80) → NF3 Karaca kürkü (3 Karaca derisi, 4 Ahududu · 150, 110) |
-| Bataklık | Pazarcı Nilüfer | su yeşili | NN1 Nilüfer çiçeği (5 Nilüfer, 3 Su kestanesi · 140, 100) → NN2 Ördek pazarı (4 Ördek yumurtası, 6 Ördek tüyü · 170, 130) → NN3 Su samuru (2 Su samuru derisi, 6 Kızılcık · 200, 160) |
-| Kayalık Dağ | Pazarcı Kardelen | kar beyazı | NK1 Dağ çayı (4 Dağ çayı, 4 Kekik · 200, 150) → NK2 Kardelen buketi (3 Kardelen, 4 Lavanta · 240, 190) → NK3 Kartal tüyü (4 Kartal tüyü, 3 Dağ keçisi derisi · 280, 230) |
-| Kül Diyarı | Pazarcı Lale | kırmızı | NL1 Ateş biberi (4 Ateş biberi, 3 Ateş çiçeği · 300, 250) → NL2 Kehribar (5 Kehribar, 3 Kara tuz · 350, 300) → NL3 Kül kurdu (2 Kül kurdu postu, 3 Kül dişi · 420, 360) |
-| Mor Kristal Vadisi | Pazarcı Menekşe | pembe | NM1 Ay otu (3 Ay otu, 3 Mor yosun · 450, 400) → NM2 Işık mantarı (4 Işık mantarı, 3 Gece zambağı · 520, 460) → NM3 Işık tilkisi (2 Işık tilkisi postu, 3 Kristal · 600, 540) |
+| Bataklık | Pazarcı Nilüfer | su yeşili | NN1 Nilüfer çiçeği (5 Nilüfer, 3 Su kestanesi · 140, 100) → **NN2 Ördek pazarı** (bul: dört yuvadan birer yumurta; 4 Ördek yumurtası, 6 Ördek tüyü · 170, 130) → NN3 Su samuru (2 Su samuru derisi, 6 Kızılcık · 200, 160) |
+| Kayalık Dağ | Pazarcı Kardelen | kar beyazı | NK1 Dağ çayı (4 Dağ çayı, 4 Kekik · 200, 150) → **NK2 Kardelen buketi** (bul: rüzgârın kesildiği üç kuytu; 3 Kardelen, 4 Lavanta · 240, 190) → NK3 Kartal tüyü (4 Kartal tüyü, 3 Dağ keçisi derisi · 280, 230) |
+| Kül Diyarı | Pazarcı Lale | kırmızı | NL1 Ateş biberi (4 Ateş biberi, 3 Ateş çiçeği · 300, 250) → **NL2 Kehribar** (bul: gün batarken parlayan üç damar; 5 Kehribar, 3 Kara tuz · 350, 300) → NL3 Kül kurdu (2 Kül kurdu postu, 3 Kül dişi · 420, 360) |
+| Mor Kristal Vadisi | Pazarcı Menekşe | pembe | NM1 Ay otu (3 Ay otu, 3 Mor yosun · 450, 400) → **NM2 Işık mantarı** (elle yap: vadi yoluna üç fener; 4 Işık mantarı, 3 Gece zambağı · 520, 460) → NM3 Işık tilkisi (2 Işık tilkisi postu, 3 Kristal · 600, 540) |
 
 - **Satış aynı:** kuzenin yanında Nazlı'nın pazarı açılır (aynı satış ve satın alma listeleri, aynı fiyatlar, toplu satış düğmeleri, envanterde "Sat"). Pencere başlığında kuzenin adı yazar.
 - **Tanışma:** ilk konuşmada "tıpatıp Nazlı, yalnızca yemenisi …" der, kendini tanıtır; tanışmadan önce başında yemeni renginde ünlem durur.
-- **Görevler basittir:** hepsi o biyomun doğal malzemesini getirmektir (toplanan ya da avlanan); görev sistemi diğer kuzenlerinkiyle aynıdır (bir anda tek görev).
+- **Görevler basittir:** hepsi o biyomun doğal malzemesini ister (toplanan ya da avlanan). İlki yalnızca getirmektir, ikincisinde işi sen yaparsın (Orman'da NF2: fındığı ateşte kavur; Bataklık'ta NN2: yuvaları bul; Kayalık Dağ'da NK2: kuytuları bul; Kül Diyarı'nda NL2: parlayan damarları bul; Mor Kristal Vadisi'nde NM2: yola fener dik; bkz. Elle yapılan işler). Görev sistemi diğer kuzenlerinkiyle aynıdır (bir anda tek görev).
 - **Konuşma resmi:** Nazlı'nın yüzü, kuzenin yemenisiyle.

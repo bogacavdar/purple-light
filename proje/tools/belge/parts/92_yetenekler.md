@@ -49,26 +49,26 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 5 | H2 | Hızlı adımlar II | ileri okları | Hareket hızı toplam +%20 | Hızlı adımlar I | Hızlı adımlar III, Hafif adım I | 1.000 | Sv 6 |
 | 5 | V1 | Savuşturma ustası I | kalkan | Savuşturma penceresi %30 daha uzun | Güçlü kol I | Derin nefes II, Savuşturma ustası II | 1.000 | Sv 6 |
 | 5 | W2 | Güçlü kol II | kılıç | Hasar toplam +%25 | Güçlü kol I | Güçlü kol III | 1.000 | Sv 6 |
-| 5 | A2 | Kemer II | kemer | Alet yuvası 8 | Kemer I | Kemer III, Çevik atılma I | 1.000 | Sv 6 |
+| 5 | A2 | Kemer II | kemer | Alet yuvası 6 → 8 | Kemer I | Kemer III, Çevik atılma I | 1.000 | Sv 6 |
 | 6 | H3 | Hızlı adımlar III | ileri okları | Hareket hızı toplam +%30 | Hızlı adımlar II | Hızlı adımlar IV, Kâşif gözü | 1.800 | Sv 8 |
 | 6 | K6 | Hafif adım I | tüy | Koşarken %30 daha az enerji harcarsın | Hızlı adımlar II | Hafif adım II | 1.800 | Sv 8 |
 | 6 | K5 | Derin nefes II | nefes (ciğer) | En yüksek enerji toplam +%50 | Savuşturma ustası I | Derin nefes III | 1.800 | Sv 8 |
 | 6 | W3 | Güçlü kol III | kılıç | Hasar toplam +%40 | Güçlü kol II | Güçlü kol IV | 1.800 | Sv 8 |
 | 6 | V2 | Savuşturma ustası II | kalkan | Savuşturma penceresi toplam %60 daha uzun | Savuşturma ustası I | Sıyrılma ustası | 1.800 | Sv 8 |
-| 6 | A3 | Kemer III | kemer | Alet yuvası 10 | Kemer II | Kemer IV, Çabuk toparlanma II | 1.800 | Sv 8 |
-| 6 | S2 | Çevik atılma I | hız çizgili ok | Atılma 9 enerji (14 yerine), bekleme 0,45 sn | Kemer II | Çevik atılma II | 1.800 | Sv 8 |
+| 6 | A3 | Kemer III | kemer | Alet yuvası 8 → 10 (9 ve 0 tuşları da çalışır) | Kemer II | Kemer IV, Çabuk toparlanma II | 1.800 | Sv 8 |
+| 6 | S2 | Çevik atılma I | hız çizgili ok | Atılma 9 enerji (14 yerine), takladan sonra bekleme 0,19 sn (0,30 yerine) | Kemer II | Çevik atılma II | 1.800 | Sv 8 |
 | 7 | H7 | Hızlı adımlar IV | ileri okları | Hareket hızı toplam +%40 | Hızlı adımlar III | – | 3.000 | Sv 11 |
 | 7 | H6 | **Keskin göz I** (eskiden Kâşif gözü) | pusula | Kritik vuruş ihtimali +%3 (kritik vurabilen silahlarla) | Hızlı adımlar III | – | 3.000 | Sv 11 |
 | 7 | K9 | Hafif adım II | tüy | Koşarken toplam %50 daha az enerji harcarsın | Hafif adım I | Rüzgâr gibi, Baykuş gözü | 3.000 | Sv 11 |
 | 7 | K7 | Derin nefes III | nefes (ciğer) | En yüksek enerji toplam +%75 | Derin nefes II | – | 3.000 | Sv 11 |
 | 7 | W4 | Güçlü kol IV | kılıç | Hasar toplam +%55 | Güçlü kol III | – | 3.000 | Sv 11 |
 | 7 | V3 | Sıyrılma ustası | kıvılcım | Bir saldırının içinden taklayla geçince +6 yerine +14 enerji | Savuşturma ustası II | – | 3.000 | Sv 11 |
-| 7 | A4 | Kemer IV | kemer | Alet yuvası 12 | Kemer III | – | 3.000 | Sv 11 |
+| 7 | A4 | Kemer IV | kemer | Alet yuvası 10 → 12 (son ikisi tıklanır) | Kemer III | – | 3.000 | Sv 11 |
 | 7 | K8 | Çabuk toparlanma II | şimşek | Enerji iki kat hızlı dolar | Kemer III | – | 3.000 | Sv 11 |
-| 7 | S3 | Çevik atılma II | hız çizgili ok | Atılma 7 enerji, bekleme 0,38 sn | Çevik atılma I | Çevik atılma III, Uzun atılma | 3.000 | Sv 11 |
+| 7 | S3 | Çevik atılma II | hız çizgili ok | Atılma 7 enerji, takladan sonra bekleme 0,10 sn | Çevik atılma I | Çevik atılma III, Uzun atılma | 3.000 | Sv 11 |
 | 8 | K4 | **Keskin göz II** (eskiden Rüzgâr gibi) | rüzgâr | Kritik vuruş ihtimali toplam +%6 | Keskin göz I | – | 5.000 | Sv 14 |
 | 8 | H8 | **Ölümcül vuruş** (eskiden Baykuş gözü) | hilal | Kritik vuruş %50 yerine %80 fazla vurur | Keskin göz II | – | 5.000 | Sv 14 |
-| 8 | S4 | Çevik atılma III | hız çizgili ok | Atılma 5 enerji, bekleme 0,30 sn | Çevik atılma II | – | 5.000 | Sv 14 |
+| 8 | S4 | Çevik atılma III | hız çizgili ok | Atılma 5 enerji, takladan sonra bekleme 0,02 sn | Çevik atılma II | – | 5.000 | Sv 14 |
 | 8 | S5 | Uzun atılma | uzun ok | Takla %25 daha uzağa götürür | Çevik atılma II | – | 5.000 | Sv 14 |
 
 ## Ekonomi (altın sarısı)
@@ -77,7 +77,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 |---|---|---|---|---|---|---|---|---|
 | 1 | E1 | Usta tüccar I | Vio | Pazarda satış fiyatları +%50 | kök (baştan görünür) | Çevik eller I | 100 | – |
 | 2 | G1 | Çevik eller I | el | Toplama süresi −%15 | Usta tüccar I | Tutumlu usta I | 250 | Sv 2 |
-| 3 | Z1 | Tutumlu usta I | kutu | Yaparken %10 ihtimalle bir malzeme elde kalır | Çevik eller I | Çevik eller II, Şanslı müşteri I, Tutumlu usta II | 400 | Sv 3 |
+| 3 | Z1 | Tutumlu usta I | kutu | Elde, ateşte ya da örste yaparken %10 ihtimalle bir malzeme elde kalır | Çevik eller I | Çevik eller II, Şanslı müşteri I, Tutumlu usta II | 400 | Sv 3 |
 | 4 | G2 | Çevik eller II | el | Toplama süresi toplam −%30 | Tutumlu usta I | Çevik eller III | 600 | Sv 4 |
 | 4 | T3 | Şanslı müşteri I | zar | Her satışta %5 ihtimalle çift ödeme | Tutumlu usta I | Hızlı öğrenen I, Şanslı müşteri II | 600 | Sv 4 |
 | 4 | Z2 | Tutumlu usta II | kutu | Malzeme kalma ihtimali toplam %20 | Tutumlu usta I | Tutumlu usta III | 600 | Sv 4 |
@@ -91,7 +91,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 6 | T4 | Toptancı | sandık | "Hepsini sat" ile ek +%5 | Şanslı müşteri II | Usta tüccar II | 1.800 | Sv 8 |
 | 6 | T6 | İlk keşif ödülü | yıldız | Yeni malzeme ilk bulunduğunda fiyatının 5 katı Vio | Hızlı öğrenen I | Bilmece ustası | 1.800 | Sv 8 |
 | 6 | Z4 | Değerli işçilik I | mücevher | Birleştirilerek yapılan eşyalar +%15 değerli | Tutumlu usta III | Değerli işçilik II, Kazan bilgesi | 1.800 | Sv 8 |
-| 6 | Z3 | Usta işi I | çekiç | Elle yaparken %5 ihtimalle iki ürün | Tutumlu usta III | Usta işi II | 1.800 | Sv 8 |
+| 6 | Z3 | Usta işi I | çekiç | Elde ya da ateşte yaparken %5 ihtimalle iki ürün (alet hariç) | Tutumlu usta III | Usta işi II | 1.800 | Sv 8 |
 | 7 | G9 | Bereket II | başak | İki malzeme ihtimali toplam %20 | Bereket I | – | 3.000 | Sv 11 |
 | 7 | G5 | Oduncu | balta | Odun %50 daha hızlı | Bereket I | – | 3.000 | Sv 11 |
 | 7 | G10 | Verimli toprak II | filiz | Malzemeler toplam %60 daha çabuk yeniden çıkar | Verimli toprak I | Taşçı, Su taşıyıcı | 3.000 | Sv 11 |
@@ -103,7 +103,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 7 | Z7 | Usta işi II | çekiç | İki ürün ihtimali toplam %12 | Usta işi I | Keskin göz, Uzun kol | 3.000 | Sv 11 |
 | 8 | G6 | Taşçı | kazma | Taş, çakmaktaşı, çakıl, kum, kil %50 daha hızlı | Verimli toprak II | – | 5.000 | Sv 14 |
 | 8 | G7 | Su taşıyıcı | su damlası | Su %50 daha hızlı | Verimli toprak II | – | 5.000 | Sv 14 |
-| 8 | H5 | Keskin göz | göz | Çakmaktaşı ve böğürtlen haritada parlar | Usta işi II | – | 5.000 | Sv 14 |
+| 8 | H5 | Keskin göz | göz | Yerdeki çakmaktaşı ve böğürtlen çalısı parlar (arkasında sıcak bir hale, üstünde göz kırpan küçük ışık; kendi rengi kapanmaz), uzaktan seçilir | Usta işi II | – | 5.000 | Sv 14 |
 | 8 | H4 | Uzun kol | uzanan ok | F ile %50 daha uzaktan toplama | Usta işi II | – | 5.000 | Sv 14 |
 
 ## Dayanıklılık (yeşil)
@@ -115,7 +115,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 3 | C2 | Hızlı iyileşme I | artılı kalp | Can iki kat hızlı yenilenir | Sağlam yapı I | Zırh I, Sağlam yapı II, Kalın deri I | 400 | Sv 3 |
 | 4 | D2 | Zırh I | zırh | Zırh +5 | Hızlı iyileşme I | Zırh II | 600 | Sv 4 |
 | 4 | C5 | Sağlam yapı II | kalp | En yüksek can toplam +175 | Hızlı iyileşme I | Hızlı iyileşme II, Sağlam yapı III | 600 | Sv 4 |
-| 4 | C4 | Kalın deri I | katmanlar (deri) | Zırhın tutmadığı anlık hasarlar (çiğ et, zehirli yemek, diken, göl) %40 daha az | Hızlı iyileşme I | Zehre dayanıklı | 600 | Sv 4 |
+| 4 | C4 | Kalın deri I | katmanlar (deri) | Çiğ etin verdiği zarar %40 daha az | Hızlı iyileşme I | Zehre dayanıklı | 600 | Sv 4 |
 | 5 | D5 | Zırh II | zırh | Zırh toplam +12 | Zırh I | Zırh III, Sağlam aletler I | 1.000 | Sv 6 |
 | 5 | C6 | Hızlı iyileşme II | artılı kalp | Can üç kat hızlı yenilenir | Sağlam yapı II | Hızlı iyileşme III, Doyurucu sofra | 1.000 | Sv 6 |
 | 5 | C8 | Sağlam yapı III | kalp | En yüksek can toplam +250 | Sağlam yapı II | Sağlam yapı IV | 1.000 | Sv 6 |
@@ -126,7 +126,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 6 | C10 | Sağlam yapı IV | kalp | En yüksek can toplam +350 | Sağlam yapı III | Kamp ateşi ustası | 1.800 | Sv 8 |
 | 6 | D12 | Doyurucu sofra | yemek kâsesi | Yemeklerin can doldurması %50 daha fazla | Hızlı iyileşme II | Tok karın | 1.800 | Sv 8 |
 | 6 | D4 | Ateşe dayanıklı | alev | Yanık hasarı −%40 | Zehre dayanıklı | Kanamaya dayanıklı, Dirençli beden | 1.800 | Sv 8 |
-| 6 | C12 | Kalın deri II | katmanlar (deri) | Bu hasarlar toplam %55 daha az | Zehre dayanıklı | Demir mide I | 1.800 | Sv 8 |
+| 6 | C12 | Kalın deri II | katmanlar (deri) | Çiğ etin verdiği zarar toplam %55 daha az | Zehre dayanıklı | Demir mide I | 1.800 | Sv 8 |
 | 7 | D10 | Zırh IV | zırh | Zırh toplam +30 | Zırh III | – | 3.000 | Sv 11 |
 | 7 | D8 | Son nefes | kum saati | Canın dörtte birinin altındayken aldığın fiziksel hasar −%25 | Zırh III | – | 3.000 | Sv 11 |
 | 7 | A6 | Sağlam aletler II | İngiliz anahtarı | Aletler toplam %40 daha geç körelir | Sağlam aletler I | Sağlam aletler III, Çelik beden | 3.000 | Sv 11 |
@@ -139,7 +139,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 8 | A7 | Sağlam aletler III | İngiliz anahtarı | Aletler toplam %60 daha geç körelir | Sağlam aletler II | – | 5.000 | Sv 14 |
 | 8 | D9 | Çelik beden | saat | Zehir, yanık ve kanama yarı sürede geçer | Sağlam aletler II | – | 5.000 | Sv 14 |
 | 8 | C14 | Demir mide II | et | Zehirli yiyecek ve çiğ et %90 daha az dokunur | Demir mide I | – | 5.000 | Sv 14 |
-| 8 | C13 | Kalın deri III | katmanlar (deri) | Bu hasarlar toplam %70 daha az | Demir mide I | – | 5.000 | Sv 14 |
+| 8 | C13 | Kalın deri III | katmanlar (deri) | Çiğ etin verdiği zarar toplam %70 daha az | Demir mide I | – | 5.000 | Sv 14 |
 
 Satış fiyatı bütün yeteneklerle birlikte en çok temel fiyatın 2,3 katına çıkar (değişmedi).
 Direnç yetenekleri eşya dirençleriyle; Dirençli beden ayrı yeteneklerin yerine geçer (−%60, üçü birden), ve yemek kalkanlarıyla çarpılarak birleşir (ör. Bataklık postu pelerin %30 + Zehre dayanıklı %40 → zehir 0,7 × 0,6 = 0,42).

@@ -8,6 +8,67 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.59 · 30 Aralık 2026
+
+Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.github.io/purple-light/godot-deneme/ · Windows için https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
+
+### Görevler
+- **ACT 1'in 71 ana görevi artık elle yapılıyor:** malzemeyi verince görev bitmiyor, işi sen yapıyorsun. Çorba kaynatmak, evi örüp ocağını yakmak, uyuyan kirpiden diken almak, arılardan kaçmak, turna direği dikip rüzgârı beklemek, hasta turnayı iyileştirmek, karanlıkta çakmak çakmak, lavdan kor taşımak, geyik sürüsünü ürkütmeden izlemek, enkazın sızıntılarını tıkamak bunlardan birkaçı. Kişiler, sıra, ödüller ve malzemeler aynı.
+- Kişiler iş sırasında başlarının üstündeki balonda konuşuyor, oyun durmuyor.
+- **Yaptığın iş dünyada kalıyor:** Dursun'un çanı, Sinan'ın taş evi, Ekin'in kümesi, Doğan'ın turna direği, Safir'in mavi ateşi ve yamaçtaki üç ocak.
+- **Görev teslimi kısa bir sahne:** pencere yerine kişi sevinip teşekkür ediyor, ödül büyük yazıyla çıkıyor.
+- Yaşlı Kemal'in altı parçalık hikâyesi ilk beş göreviyle açılıyor.
+
+### Ara sahneler
+- **Altı mağara boss'unun gelişi:** kamera boss'a kayıyor, orası aydınlanıyor, hırlama duyuluyor ve adı büyük yazıyla çıkıyor. Dövüş ondan sonra başlıyor.
+- **Köprü, sıradağ ve gemi** kendi sahneleriyle açılıyor.
+- Sahne sürerken düğmeler, çubuklar ve harita gizleniyor. Esc ile geçebilirsin.
+- **Anılar ACT 1'in tamamına yayıldı** ve beklemediğin anlarda geliyor: yürürken, iş yaparken, rüyada. Anıdan sonra ekran kısa süre boş kalıyor.
+
+### Dövüş
+- **Savuruş öndeki bütün canlılara değiyor:** kılıç, savaş çekici, balta, kazma ve meşalede ilk canlı tam, öbürleri %60 hasar alıyor. Mızrak, topuz ve yumruk tek hedefli.
+- **Isırıktan önce uyarı var:** canlı geri çekilip çömeliyor, üstündeki "!" doluyor ve dolunca atılıyor. İri canlılarda uyarı daha uzun.
+- Vuruş, silah canlının neresine değerse değsin sayılıyor; mağara duvarının ardına geçmiyor.
+- Sürü üst üste binmiyor, sırayla saldırıyor. Taklayla darbeden geçince "Sıyrıldın!" yazıyor ve enerji geliyor.
+- Kirpiye çıplak elle vurmak canını yakıyor.
+- **Yankı Kraliçesi'nin yeni dövüşü:** çığlık halkası, gölgeli dalış, karanlıkta iki yankı. Odasında arkasına saklanabileceğin iki kaya sütunu var.
+
+### Hayatta kalma ve yetenekler
+- Açlık günler geçtikçe hızlanıyor; ilk iki gün ve öğretici daha rahat, pencere açıkken duruyor. "Karnın guruldadı" uyarısı geldi, tokluk azalınca çubuk kızarıyor.
+- **90 yeteneğin hepsi çalışıyor.** Kemer yeteneği yuvayı 12'ye kadar çıkarıyor.
+- Porsuk, Hayvan yağı ve Kemik düşürüyor.
+
+### Düzeltmeler
+- **Öğreticide takılma:** Dursun'un ilk baltası, oyuncunun o anda sahip olduğundan çok Vio istiyordu; artık ücretsiz.
+- Öğreticide Zümrüt'le konuşmadan kazana F basınca boş pencere açılıyordu; artık Zümrüt konuşuyor.
+- **Mağaradan boss'u yenmeden çıkınca** yan görev kilitleniyordu; boss artık yeniden çağrılıyor.
+- İlk yapıyı kurunca ev, tuzak, bayıldığın yer ve kendi işaretlerin haritadan siliniyordu; düzeldi.
+- Görevin sarı bölgesi küçük haritada kayıktı, büyük haritada hiç yoktu; düzeldi. Bölge değişirken oyun artık takılmıyor.
+- Ölen canlılar beyaz leke olarak soluyordu; artık kendi renginde.
+- Kişilerin ateşi kahramanın üstüne çiziliyordu; düzeldi.
+- Gemi tarifini öğrenirken malzeme harcanmıyor. Ekin'in görevi daha iyi kazmayı da kabul ediyor.
+
+### Görsel
+- Ev içinde lambasız oda loş ama görünüyor, lamba odayı aydınlatıyor, ışık duvarın dışına taşmıyor.
+- Denediğin zırh ve yelek kahramanın üstünde görünüyor. Kül Diyarı'na iki küçük lav yeri geldi.
+
+### Ses
+- Sahnelere yazılmış 62 ses hiç çalmıyordu; artık duyuluyor.
+
+### Arayüz
+- Duyurular tek sırada geliyor, üst üste binmiyor, dövüş bitene kadar bekliyor.
+- Tuş adları klavyede yazdığı gibi Türkçe.
+- Ev içindeki Döşe şeridi bütün ekranı kaplamıyor; duyurular görev kartının üstüne binmiyor.
+
+### Kayıtlar
+- Eski kayıtlar olduğu gibi açılıyor.
+
+### Tasarım belgesi
+- Elle yapılan görevler, olay sahneleri, anıların gelişi, vuruş ve ısırık uyarısı, Yankı Kraliçesi ve öğretici bölümleri eklendi. Belgedeki sayılar oyundakiyle eşitlendi, tarım bölümü yenilendi, çözülen açıklar silindi.
+
+### Proje
+- Çalışma kuralları sadeleştirildi.
+
 ## Versiyon 5.58 · 27 Aralık 2026
 
 Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.github.io/purple-light/godot-deneme/ · Windows için https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
@@ -183,10 +244,3 @@ Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.gi
 ### Godot denemesi
 - **Gerçek takla:** atılma artık yarı saydam bir kayma değil; kahraman 16 pozla takla atıyor (çömelir, top olur, baş aşağı döner, doğrulur), arkasında soluk bir iz ve toz kalıyor. Yukarı ya da aşağı taklada önden/arkadan görünüyor.
 - **Takla süresi web'le aynı:** 0,46 sn, her yöne 50 piksel; başta hızlı, sonda yavaş.
-
-## Versiyon 5.39 · 28 Kasım 2026
-
-### Godot denemesi
-- **Silahların kademesi hissediliyor:** kılıç, çekiç, topuz, mızrak, balta, kazma ve yayın her kademesinin kendi savuruş, vuruş ve kiriş sesi var; yüksek kademede vuruş kıvılcımları çoğalıyor, Demir'den sonra halka çıkıyor, Çelik ve üstü silah elde parlıyor.
-- **Oklar:** her ok kendi kademesinin resmi ve iziyle uçuyor; etkili oklar kendi renginde iz bırakıyor.
-- **"Yeni kademe!":** bir silah türünde ilk kez daha iyisini alınca kart ne kadar güçlü ya da hızlı olduğunu ve öncekini yazıyor, kısa bir kutlama çıkıyor.

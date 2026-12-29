@@ -1,5 +1,5 @@
 #!/bin/bash
-# Godot sürümünü yayınlar (CLAUDE_CODE_GECIS.md › Yayın).
+# Godot sürümünü yayınlar (CLAUDE.md › Yayın).
 # kullanım: bash proje/tools/godot_yayin.sh YENI ESKI "commit başlığı"
 #   ör.  bash proje/tools/godot_yayin.sh 5.57 5.56 "ana menü web'deki gibi"
 # notlar önceden yazılır: $NOT_GN (GUNCELLEME_NOTLARI girdisi, "## Versiyon X.YZ · G Ay YYYY" ile başlar)

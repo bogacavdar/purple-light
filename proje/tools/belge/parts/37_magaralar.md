@@ -49,7 +49,7 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 
 **Kör kertenkele ve Taş örümceği (10 Kasım 2026, Boğaç: "kör kertenkele de kertenkeleye benzer bir canlı olsun", "taş örümceği de örümceğe benzemiyor"):** ikisi de üstten görünür, başı yürüdüğü yöne bakar ve iki kareyle yürür. **Kör kertenkele:** soluk pembe, uzun gövde, yanlara açılan dört pençeli bacak, sırtında açık bir şerit, uzun ve sallanan kuyruk, süt beyazı kör gözler. **Taş örümceği:** gri, iri karın (sırtında koyu bir haç işareti) ve küçük baş, iki yana dörder **eklemli bacak**, kırmızı gözler (kovalarken daha parlak) ve iki beyaz diş. Leşleri yuvarlanmaz; durdukları gibi yere yatar, gözleri söner.
 
-**Yankı Mağarası canlılarının resmi (22 Kasım 2026, Boğaç: "çayırdaki tüm düşmanları (mağara dahil) comfy'da yeniden çiz"; aynı gün tarz karakterlerle aynı, basit ve tatlı):** Mağara yarasası, Kör kertenkele, Taş örümceği ve Yankı Kraliçesi ComfyUI'de basit, tatlı ve kalın hatlı çizilmiş resimlerdir; yukarıdaki duruşlar aynen kalır: yarasa önden görülür ve kanatlarını üç kareyle çırpar, leşi kanatları açık, gölgesinin üstünde yatar; kertenkele ve örümcek üstten görülür, iki kareyle yürür, leşleri durdukları gibi yatar ve donuklaşır. Kovalarken gözleri kırmızı yanar. Yankı Kraliçesi mor, altın taçlı büyük yarasadır (kanat açıklığı oyuncu boyunun iki katına yakın). Bu resimleri ödünç alan öbür mağara canlıları (Kaya yarasası, Kristal yarasa ve Taş örümceği soyundan gelenler) aynı resmi kendi renk tonlarıyla kullanır.
+**Yankı Mağarası canlılarının resmi (22 Kasım 2026, Boğaç: "çayırdaki tüm düşmanları (mağara dahil) comfy'da yeniden çiz"; aynı gün tarz karakterlerle aynı, basit ve tatlı):** Mağara yarasası, Kör kertenkele, Taş örümceği ve Yankı Kraliçesi ComfyUI'de basit, tatlı ve kalın hatlı çizilmiş resimlerdir; yukarıdaki duruşlar aynen kalır: yarasa önden görülür ve kanatlarını üç kareyle çırpar, leşi kanatları açık, gölgesinin üstünde yatar; kertenkele ve örümcek üstten görülür, iki kareyle yürür, leşleri durdukları gibi yatar ve donuklaşır. Kovalarken gözleri kırmızı yanar. Yankı Kraliçesi mor, altın taçlı büyük yarasadır (kanat açıklığı oyuncu boyunun iki katına yakın: ~58 piksel). Bu resimleri ödünç alan öbür mağara canlıları (Kaya yarasası, Kristal yarasa ve Taş örümceği soyundan gelenler) aynı resmi kendi renk tonlarıyla kullanır.
 
 **Boss'ların görünüşü (10 Kasım 2026, Boğaç: "boss da hiç bossa benzememiş"):** mağara boss'ları başka bir canlının resmini ödünç almaz; her birinin kendi büyük resmi vardır, ekranda oyuncudan büyüktür; boyu her boss'ta kendine göredir (27 Kasım 2026, Boğaç: "her boss kendince boyutta olabilir, önemli olan boyut değil, zorluğu her biyomda daha zor olmalı"). Her biyomun boss'u bir öncekinden zordur: can, hasar ve XP mağaradan mağaraya artar (Yankı Kraliçesi 350/18 → Yaşlı Kök 1.200/24 → Çamur Ana 2.000/32 → Dağ Devi 4.000/70 → Kor Kral 8.500/165 → Işık Yutan 12.000/250), iki kareyle kıpırdar, çevresinde mor parıltı ve başının üstünde uzun can çubuğu durur. Leşleri de aynı resmin yana yatmış halidir; Almanak'ta da bu resim görünür.
 
@@ -62,14 +62,34 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 | Kor Kral | Kara bazalttan bir kral: gövdesinde akan lav damarları, başında alevleri titreyen altın taç, elinde ateşli asa, kor gibi yanan gözler |
 | Işık Yutan | Havada süzülen kapkara bir yaratık: altı göz, ışığı yutan dişli dev ağız (içinde mor girdap), sırtında mor ayna kristalleri, altında kıpırdayan dokunaçlar |
 
-**Boss · Yankı Kraliçesi** (taçlı dev yarasa): can 350 (uçup daldığı için vuruşların çoğu boşa gider; Sv10'da Çakmaktaşı kılıç ve Kürk takımıyla yenilebilsin diye; E2E v4.26), hasar 18, hız 62, uçar, XP 400, ölünce **310 Vio**; düşürdükleri: Kraliçe pençesi (her zaman), Yarasa zarı 3–5.
+**Boss · Yankı Kraliçesi** (taçlı dev yarasa): can 350 (Sv10'da Çakmaktaşı kılıç ve Kürk takımıyla yenilebilsin diye; E2E v4.26), hasar 18, hız 62, uçar, XP 400, ölünce **310 Vio**; düşürdükleri: Kraliçe pençesi (her zaman), Yarasa zarı 3–5.
+
+**Yankı Kraliçesi nasıl savaşır (27 Aralık 2026, Boğaç: "Evet, böyle yap"):** Çığlığın içinden geç, dalışını savuştur, karanlıkta gerçek kraliçeyi gölgesinden bul. Hedef 60–90 saniyelik bir dövüştür.
+
+- **Oda.** Dipteki odada mağaranın kendi kayasından iki sütun durur. Çığlık sütunun ardına geçmez.
+- **Giriş.** Çağrılınca Kaya'nın feneri mavi yanıp odayı aydınlatır, damla sesleri susar. Yerde önce gölgesi belirip büyür, sonra Kraliçe tavandan iner (yaklaşık 2 sn). İnene kadar ne vurur ne vurulur.
+- **Hamleler arasında** kılıcın yetişmediği uzaklıkta, çevrende süzülür; yaklaşık 2 saniyede bir yaklaşıp ısırır (0,5 sn uyarı; beyaz, sarı ya da kırmızı). Köşeye sıkıştırırsan vurabilirsin; asıl fırsat sersemlediği anlardır. 2–3 saniyede bir aşağıdaki hamlelerden birini yapar.
+
+| Hamle | Uyarı | Ne yapar | Nasıl karşılanır |
+|---|---|---|---|
+| **Çığlık** | Durur, 0,8 sn nefes çeker (kırmızı "!!") | Yerden bir ses halkası saniyede 150 piksel hızla 200 piksele kadar yayılır; değdiği yerde hasarın ×1,2'si | Halkanın içinden **taklayla** geçilir ya da bir **kayanın ardına** girilir. Savuşturulamaz. Nefes çekerken sersemletilirse çığlık yarıda kalır |
+| **Dalış** | Yukarı çekilir, yerde yalnız gölgesi kalır ve seni izler (1,1–2,2 sn). Gölge durunca 0,5 sn (sarı "!") | Gölgenin 30 piksel çevresine çakılır; hasarın ×1,5'i | **Savuşturursan** yere düşer, **3 sn** savunmasız. **Kaçarsan** yere çakılır, **1,5 sn** savunmasız. Havadayken vurulmaz |
+| **Yankılar** (2. evre) | Çığlığın ardından | İki yankısı belirir; üçü çevrende döner, 1,5 saniyede bir biri atılıp ısırır | **Yalnız gerçeğinin gölgesi vardır.** Ona vurursan ya da ısırığını savuşturursan yankılar silinir, 1,2 sn sersemler |
+
+- **1. evre:** çığlık ve dalış sırayla gelir.
+- **2. evre (canı yarıya inince):** çığlığı Kaya'nın fenerini kısar, odayı yalnız kendi meşalen aydınlatır ve yankılar gelir. Bu sırada üçünün de can çubuğu görünmez. Yankının ısırığı yarı hasardır; vurulan ya da savuşturulan yankı dağılır, yerinde 70 piksellik küçük bir halka bırakır (yarım hasar). Gerçeği bulununca fener yeniden parlar. 9 saniyede bulunmazsa yankılar kendiliğinden silinir, Kraliçe hemen dalar. Sonra dalış, çığlık ve yankılar sırayla gelir.
+- **Son çeyrek:** yankı yoktur; çığlığın hemen ardından dalar.
+- **Bitiş.** Tacı başından düşüp yerde kalır, müzik kesilir. Yaklaşık 2 saniye sonra yalnızca su damlaları duyulur, sonra müzik yavaşça döner.
+- Koridora kaçarsan peşinden gelir ve gölgesiyle dalar. Bayılırsan dövüş biter; Kaya'dan yeniden çağrılır.
+- **Ses:** Yankı Mağarası'nda 2–5 saniyede bir, farklı uzaklıklardan su damlası sesi gelir; Kraliçe çağrılınca susar.
+- Almanak'ta karşılaşıldıktan sonra üç hamlesi kısa ipucuyla yazar.
 
 **Toplanabilenler:** Yankı mantarı (mavi parlar; elle), Damla taşı (elle).
 
 **Yan görev · Madenci Kaya — "Yankı Kraliçesi"** (en dipteki odada, elinde feneriyle oturan yaşlı bir madenci)
 - *Hikâye:* "Kırk yıl bu mağarada damla taşı kazdım. Bir gece mor ışık mağaranın ağzına indi; yarasalar delirdi. En dipteki büyük yarasa, **Yankı Kraliçesi**, o geceden beri uyumuyor. Çığlığı taşları çatlatıyor; bir gün tavan çökecek ve köyün içtiği dere bu mağaradan çıkıyor. Onu yuvasından çıkarmanın tek yolu ışık: Yankı mantarları ona annesini hatırlatır. **4 Yankı mantarı** getir, fenerime koyayım."
 - *Getir:* 4 Yankı mantarı. Kaya mantarları fenerine koyar: "Işık hazır. Kulaklarını tıka evlat… geliyor!"
-- *Boss:* Yankı Kraliçesi odaya iner; yen.
+- *Boss:* Kaya'nın feneri mavi yanar, damla sesleri susar, Yankı Kraliçesi tavandan iner; yen (bkz. Yankı Kraliçesi nasıl savaşır).
 - *Dön:* "Mağara sustu. Damlaları dinle… artık yalnızca su sesi var. Sağ ol." Görev biter.
 - *İkinci deneme:* "Yine geldin. Fener hazır, mantarlar yerinde. Kraliçeyi çağırayım mı?" → **Çağır**.
 - *Ödül:* 310 Vio · 260 XP (boss'u yenince ayrıca boss'un XP'si ve görev ödülü kadar Vio: 310). *Sonra:* "Damla taşı kazmaya döndüm. Kraliçe olmadan mağara çok sessiz, biraz da özlüyorum."

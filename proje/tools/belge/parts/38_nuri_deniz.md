@@ -29,8 +29,8 @@ Poyraz'ın görevleri ana görev sırasına girer (aynı anda tek ana görev). P
 | # | Görev | İstenen | Açılma | Ödül |
 |---|---|---|---|---|
 | G1 | Çatlak omurga | Getir: 6 Odun, 3 Uzun sopa | Poyraz karaya oturdu | 40 Vio · 25 XP |
-| G2 | Yırtık yelken | Getir: 2 Halat, 6 Lif | G1 | 55 Vio · 35 XP |
-| G3 | Su alan tekne | Getir: 3 Çam reçinesi, 4 Taş | G2 | 70 Vio · 45 XP |
+| G2 | Yırtık yelken | **Bul:** yelkenin kıyıya dağılan üç parçasını bul, yama, direğe çek (2 Halat, 6 Lif) | G1 | 55 Vio · 35 XP |
+| G3 | Su alan tekne | **Elle yap:** üç deliği tıka, safra taşlarını diz (3 Çam reçinesi, 4 Taş) | G2 | 70 Vio · 45 XP |
 | G4 | Kaptanın karnı | Getir: 2 Közlenmiş tavşan eti, 4 Böğürtlen (eskiden herhangi pişmiş et) | G3 | 90 Vio · 60 XP |
 
 - **G4 bitince:** tekne onarılır. Ekran kısa bir an kararıp açılır; tekne artık suyun üstünde, dik direği ve beyaz yelkeniyle durur. Poyraz: "Bak hele! Yüzüyor! Sana bir borcum var evlat. Balığa çıkmak istersen bana gel; bu sulara açılırız. Nereye istersen." Duyuru: **"Deniz açıldı"** · "Poyraz'la denize çıkabilirsin".

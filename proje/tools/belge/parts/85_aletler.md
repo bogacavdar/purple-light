@@ -474,10 +474,10 @@ Her silah, alet ve zırh türünde **düz set parçası** (13 setin her birinin 
 | Kadim odun yayı | bow | ok atar (ok harcar) | 0,6 | 560 | 752 | – | 56 |
 | Ametist yayı | bow | ok atar (ok harcar) | 0,57 | 392 | 866 | – | 63 |
 | Sulama kabı | can | tarlayı sular | 1 | 25 | 10 | – | – |
-| Ağ | fish | balık tutar (eline al, suya dön, E) | 3 | 25 | 15 | – | – |
-| Balık kapanı | fish | balık tutar (eline al, suya dön, E) | 4 | 40 | 25 | – | – |
-| Kemik zıpkın | fish | balık tutar (eline al, suya dön, E) | 2,5 | 30 | 20 | – | – |
-| Olta | fish | balık tutar (eline al, suya dön, E) | 3 | 25 | 15 | – | – |
+| Ağ | fish | balık tutar (eline al, suya dön, F) | 3 | 25 | 15 | – | – |
+| Balık kapanı | fish | balık tutar (eline al, suya dön, F) | 4 | 40 | 25 | – | – |
+| Kemik zıpkın | fish | balık tutar (eline al, suya dön, F) | 2,5 | 30 | 20 | – | – |
+| Olta | fish | balık tutar (eline al, suya dön, F) | 3 | 25 | 15 | – | – |
 | Pompalı | gun | ateş eder (Pompalı fişeği) | 1 | 999 | 0 | – | – |
 | Tabanca | gun | ateş eder (Tabanca mermisi) | 1 | 999 | 0 | – | – |
 | Tırmık | rake | toprağı hazırlar | 1,4 | 30 | 8 | – | – |
