@@ -7,6 +7,12 @@ var pencere: PanelContainer
 var baslik: Label
 var liste: VBoxContainer
 var kip := "siparis"
+var C := {}
+var sekme_y: HBoxContainer
+var ayrinti: VBoxContainer
+var ayrinti_alt: VBoxContainer
+var secili := ""
+var satirlar := {}
 
 func kur(o) -> void:
 	oyun = o
@@ -15,19 +21,18 @@ func kur(o) -> void:
 	var arka := ColorRect.new(); arka.color = Color(0, 0, 0, 0.45)
 	add_child(arka); arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	arka.gui_input.connect(func(e):
-		if e is InputEventMouseButton and e.pressed: visible = false)
+		if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: visible = false)
 	pencere = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#1c2419"); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(10)
-	pencere.add_theme_stylebox_override("panel", st)
 	add_child(pencere)
-	Boyut.bagla(pencere, "sinan")
-	var v := VBoxContainer.new(); pencere.add_child(v)
-	baslik = Label.new(); baslik.add_theme_font_size_override("font_size", 17); baslik.add_theme_color_override("font_color", Color("#f2c94c"))
-	v.add_child(baslik)
-	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(620, 420)
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	liste = VBoxContainer.new(); liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste); v.add_child(sc)
+	C = Pencere.cerceve(pencere, oyun, "sinan", "Usta Sinan", func(): visible = false, Vector2(940, 600))
+	baslik = C.baslik
+	var v: VBoxContainer = C.v
+	sekme_y = Pencere.sekme_yeri(v)
+	var S := Pencere.iki_sutun(v)
+	liste = Pencere.kayan(S[0])
+	ayrinti = Pencere.kayan(S[1], 6)
+	ayrinti_alt = VBoxContainer.new()
+	S[1].add_child(ayrinti_alt)
 	visible = false
 
 func _por():
@@ -48,38 +53,29 @@ func konus() -> void:
 
 func ac(k: String) -> void:
 	kip = k
+	secili = ""
 	visible = true
 	ciz()
-
-func _lbl(t: String, boy := 12, renk := Color("#e8e2cc")) -> Label:
-	var l := Label.new(); l.text = t; l.add_theme_font_size_override("font_size", boy); l.add_theme_color_override("font_color", renk)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD; l.custom_minimum_size = Vector2(440, 0)
-	return l
+	liste.get_meta("kayan").scroll_vertical = 0
 
 func ciz() -> void:
-	for c in liste.get_children():
-		liste.remove_child(c); c.queue_free()
+	Pencere.temizle(liste)
+	satirlar = {}
+	C.sayac.text = "%s Vio'n var" % _f(env.vio)
+	Pencere.sekmeler(sekme_y, [["siparis", "Yapı ve ev eşyası"], ["ev", "Evler ve barınaklar"]], kip, ac)
 	if kip == "siparis": _siparis()
 	else: _evler()
-	_yerles.call_deferred()
+	_kart()
 
-func _yerles() -> void:
-	pencere.reset_size()
-	pencere.position = ((get_viewport().get_visible_rect().size - pencere.size) / 2.0).floor().max(Vector2.ZERO)
+func _ekle(n: String, ad: String, alt: String, ok: bool, soluk: bool) -> void:
+	var b: Button = Pencere.satir(env.ikon_al(n), ad, alt, [Pencere.sayi("✓", Ayarlar.tamam())] if ok else [], func(): _sec(n), n == secili, soluk)
+	satirlar[n] = b
+	liste.add_child(b)
 
-func _satir(ikon_ad: String, ust: String, alt: String, dugme: String, ok: bool, f: Callable, soluk := false) -> void:
-	var h := HBoxContainer.new()
-	var t := TextureRect.new(); t.texture = env.ikon_al(ikon_ad); t.custom_minimum_size = Vector2(28, 28)
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	h.add_child(t)
-	var v := VBoxContainer.new(); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(_lbl(ust, 13, Color("#fff2c0")))
-	if alt != "": v.add_child(_lbl(alt, 11, Color("#b8ac90")))
-	h.add_child(v)
-	var b := Button.new(); b.text = dugme; b.disabled = not ok; b.pressed.connect(f)
-	h.add_child(b)
-	if soluk: h.modulate.a = 0.55
-	liste.add_child(h)
+func _sec(n: String) -> void:
+	secili = n
+	for x in satirlar: Pencere.satir_sec(satirlar[x], x == n)
+	_kart()
 
 static func _f(v: int) -> String:
 	var s := str(v)
@@ -87,26 +83,67 @@ static func _f(v: int) -> String:
 
 ## web renderUsta: tarifi öğrenilmiş yapılar ve ev eşyaları; malzeme senden, işçilik Sinan'dan
 func _siparis() -> void:
-	baslik.text = "Usta Sinan · Sipariş"
-	liste.add_child(_lbl("Sinan hiçbir şey satmaz. Tarifini [kazanda öğrendiğin] bir yapının malzemelerini getirirsen kurar, yalnızca işçiliğini alır. Evleri ve barınakları da Usta Sinan yapar (\"Ev ve barınak siparişi\"); aldığını çantandan seçer, yere kurarsın.".replace("[", "").replace("]", ""), 11, Color("#b8ac90")))
 	var ey = oyun.el_yapimi
 	var adlar := []
 	for n in oyun.yapi.Y.yapi:
 		if ey.R.has(n) and not (int(oyun.yapi.Y.yapi[n].get("ev", 0)) == 1 and n == "Yaprak barınağı"): adlar.append(n)
-	adlar.sort_custom(func(a, b): return [0 if ey.bilinen.has(a) else 1, a] < [0 if ey.bilinen.has(b) else 1, b])
+	var sira := func(n): return [(0 if _yapi_neden(n) == "" else 1) if ey.bilinen.has(n) else 2, n]
+	adlar.sort_custom(func(a, b): return sira.call(a) < sira.call(b))
+	if not adlar.has(secili): secili = adlar[0]
+	var son := -1
 	for n in adlar:
-		var ok: bool = ey.bilinen.has(n)
-		var pr := int(oyun.yapi.Y.yapi[n].usta)
-		var eks: String = ey.eksik(n) if ok else ""
-		var y: Dictionary = oyun.yapi.Y.yapi[n]
-		var alt := ""
-		if ok:
-			var a := []
-			for p in ey.R[n].i: a.append("%d %s (%d)" % [int(p[1]), p[0], env.adet(str(p[0]))])
-			alt = ", ".join(a) + (" · evin içine konur (Döşe)" if int(y.get("evesya", 0)) == 1 else " · yere konur · %d×%d kare" % [int(y.foot[0]), int(y.foot[1])])
-		else:
-			alt = "tarifini önce Zümrüt'ün kazanında öğren"
-		_satir(n, n if ok else "???", alt, "Yaptır · işçilik %d" % pr, ok and eks == "" and env.vio >= pr, _yaptir.bind(n), not ok)
+		var g: int = sira.call(n)[0]
+		if g != son:
+			son = g
+			liste.add_child(Pencere.bolum(["Şimdi yaptırabilirsin", "Eksiği olanlar", "Tarifini bilmediklerin"][g]))
+		_ekle(n, n if g < 2 else "???", "", g == 0, g == 2)
+
+func _yapi_neden(n: String) -> String:
+	var ey = oyun.el_yapimi
+	if not ey.bilinen.has(n): return "Tarifini önce Zümrüt'ün kazanında öğren"
+	if ey.eksik(n) != "": return "Malzeme eksik"
+	var pr := int(oyun.yapi.Y.yapi[n].usta)
+	if env.vio < pr: return "%s Vio eksik" % _f(pr - env.vio)
+	return ""
+
+func _kart() -> void:
+	Pencere.temizle(ayrinti)
+	Pencere.temizle(ayrinti_alt)
+	var ey = oyun.el_yapimi
+	if kip == "siparis":
+		if not ey.bilinen.has(secili):
+			ayrinti.add_child(Pencere.bos(env.ikon_al(secili), "Bu yapının tarifini henüz bilmiyorsun.\nZümrüt'ün kazanında öğrenince burada sipariş edersin."))
+			return
+		var y: Dictionary = oyun.yapi.Y.yapi[secili]
+		ey.tarif_karti(ayrinti, secili)
+		ayrinti.add_child(Pencere.not_("Evin içine konur (Döşe)." if int(y.get("evesya", 0)) == 1 else "Yere konur · %d × %d kare yer ister." % [int(y.foot[0]), int(y.foot[1])]))
+		_alt(int(y.usta), "İşçilik", _yapi_neden(secili), _yaptir.bind(secili))
+		return
+	for H in oyun.yapi.Y.evler:
+		if str(H.n) != secili: continue
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		h.add_child(Pencere.ikon(env.ikon_al(secili), Pencere.k(68, 44)))
+		var own: int = env.adet(secili)
+		h.add_child(Pencere.etiket(secili + (" · sende %d" % own if own > 0 else ""), Pencere.k(22, 17), Pencere.YAZI, true))
+		ayrinti.add_child(h)
+		ayrinti.add_child(Pencere.zengin(str(H.d)))
+		ayrinti.add_child(Pencere.bolum("Gerekenler"))
+		ayrinti.add_child(Pencere.malzeme(null, "Seviye", env.sv, int(H.lv)))
+		if H.mat != null:
+			for x in H.mat: ayrinti.add_child(Pencere.malzeme(env.ikon_al(str(x[0])), str(x[0]), env.adet(str(x[0])), int(x[1])))
+		_alt(int(H.c), "Fiyat", _ev_neden(H), _ev_al.bind(H))
+
+func _alt(fiyat: int, ad: String, neden: String, f: Callable) -> void:
+	var l := Pencere.etiket("%s %s Vio · sende %s Vio" % [ad, _f(fiyat), _f(env.vio)], Pencere.k(15, 13), Pencere.SOLUK if env.vio >= fiyat else Ayarlar.eksik())
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ayrinti_alt.add_child(l)
+	var b := Pencere.dugme("Yaptır" if neden == "" else ("Malzeme eksik" if neden.begins_with("Eksik") else neden), f, "ana")
+	b.custom_minimum_size.y = Pencere.k(50, 40)
+	b.size_flags_vertical = Control.SIZE_FILL
+	b.add_theme_font_size_override("font_size", int(Pencere.k(20, 16)))
+	b.disabled = neden != ""
+	ayrinti_alt.add_child(b)
 
 func _yaptir(n: String) -> void:
 	var ey = oyun.el_yapimi
@@ -131,18 +168,10 @@ func _ev_neden(H: Dictionary) -> String:
 
 ## web renderCarp
 func _evler() -> void:
-	baslik.text = "Usta Sinan · Evler ve barınaklar"
-	liste.add_child(_lbl("Sinan, istediğin evi Vio karşılığı yapar; aldığını çantandan seçer, istediğin yere kurarsın. Yaprak barınağı dışındaki evlerde uyumak için içine bir yatak koymalısın (yatağı Usta Sinan yapar).", 11, Color("#b8ac90")))
+	var adlar: Array = oyun.yapi.Y.evler.map(func(H): return str(H.n))
+	if not adlar.has(secili): secili = adlar[0]
 	for H in oyun.yapi.Y.evler:
-		var neden := _ev_neden(H)
-		var alt: String = str(H.d)
-		if H.mat != null:
-			var a := []
-			for x in H.mat: a.append("%d %s (%d)" % [int(x[1]), x[0], env.adet(str(x[0]))])
-			alt += " · " + ", ".join(a)
-		if env.sv < int(H.lv): alt += " · Seviye %d" % int(H.lv)
-		var own: int = env.adet(str(H.n))
-		_satir(str(H.n), str(H.n) + ("  · sende %d" % own if own > 0 else ""), alt, "Yaptır · " + _f(int(H.c)), neden == "", _ev_al.bind(H), env.sv < int(H.lv))
+		_ekle(str(H.n), str(H.n), "%s Vio%s" % [_f(int(H.c)), " · seviye %d'de açılır" % int(H.lv) if env.sv < int(H.lv) else ""], _ev_neden(H) == "", env.sv < int(H.lv))
 
 func _ev_al(H: Dictionary) -> void:
 	if _ev_neden(H) != "": return

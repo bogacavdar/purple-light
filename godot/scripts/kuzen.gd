@@ -148,6 +148,10 @@ func _gemi_var() -> bool:
 func enkaz_f() -> bool:
 	if oyun.enkaz == null or not oyun.enkaz.visible or gemi: return false
 	if oyun.oyuncu.position.distance_to(oyun.enkaz.position) > 40.0: return false
+	if oyun.gemi_sav.acik(): return true
+	if tanis.has("gemi_malzeme"):
+		oyun.konusma.onay("[b]Barbaros[/b]\nGemi hazır ama gölgeler hâlâ kıyıda. Savunmaya kaldığımız yerden devam mı?", func(): oyun.gemi_sav.basla(), "Hazırım")
+		return true
 	var G = oyun.gorev
 	if G.aktif == null or G.aktif.id != "L5":
 		if _gemi_var() and not tanis.has("gemi_dedi"):
@@ -165,12 +169,22 @@ func enkaz_f() -> bool:
 		for x in oyun.el_yapimi.R["Gemi"].i: oyun.env.eksilt(str(x[0]), int(x[1]))
 		var A := [{kara = true, sn = 0.9}]
 		for k in 4: A.append({sfx = "clank", perde = 0.88 + k * 0.06, sn = 0.45})
+		if not oyun.sakin():      # önce gemi savunulur (gemi_sav.gd); Hikâye modunda doğrudan biter
+			tanis["gemi_malzeme"] = true
+			A.append_array([{f = _gemiye_bak, sn = 0.3}, {sfx = "creak", kara = false, sn = 1.2}, {sfx = "growl", perde = 0.6, sn = 1.0}, {don = 0.7}])
+			if not oyun.sahne.film(null, A, func(): oyun.gemi_sav.basla()): oyun.gemi_sav.basla()
+			return
 		A.append_array([{f = _gemi_kuruldu, sn = 0.3}, {f = _gemiye_bak, sn = 0.3}, {sfx = "creak", kara = false, sn = 1.0}, {sfx = "splash", sn = 1.8}, {don = 0.9}, {w = "p", t = "İşte ACT 1'in sonu… ya da başlangıcı."}])
 		oyun.sahne.film(null, A), "Kur")
 	return true
 
 func _gemi_kuruldu() -> void:
 	tanis["gemi"] = true
+
+## üç dalga da savuşturuldu: fener yanar, gemi denize iner
+func gemi_bitti() -> void:
+	var A := [{kara = true, sn = 0.9}, {f = _gemi_kuruldu, sn = 0.3}, {f = _gemiye_bak, sn = 0.3}, {sfx = "creak", kara = false, sn = 1.0}, {sfx = "splash", sn = 1.8}, {don = 0.9}, {w = "p", t = "Fener yanıyor. İşte ACT 1'in sonu… ya da başlangıcı."}]
+	if not oyun.sahne.film(null, A): _gemi_kuruldu()
 
 ## gemi yeni yerine _dz_tik'te geçer; kamera ondan sonra bakar
 func _gemiye_bak() -> void:
@@ -249,7 +263,7 @@ func _dz_tik() -> void:
 	if oyun.enkaz != null:
 		oyun.enkaz.visible = dz_burada()
 		if gemi and oyun.enkaz.has_meta("tekne"): oyun.enkaz.position = oyun.enkaz.get_meta("tekne")
-		if (gemi or oyun.ada == 2) and oyun.enkaz.visible and oyun.enkaz.position.distance_to(oyun.oyuncu.position) < 700.0: oyun.enkaz.queue_redraw()
+		if (gemi or oyun.ada == 2 or tanis.has("gemi_malzeme")) and oyun.enkaz.visible and oyun.enkaz.position.distance_to(oyun.oyuncu.position) < 700.0: oyun.enkaz.queue_redraw()
 	if dz_burada() and not tanis.has("dz_geldi"):
 		tanis["dz_geldi"] = true
 		oyun.env.mesaj("Denizci Barbaros: Mor Kristal Vadisi'nin kıyısına bir gemi çarptı")
@@ -257,7 +271,7 @@ func _dz_tik() -> void:
 ## web drawWreck: kıyıdaki enkaz (gövde, kırık direk, yırtık yelken, etrafta tahtalar); gemi kurulunca yeni gemi (web drawBoat)
 func enkaz_ciz(o: Node2D) -> void:
 	var r := func(x: float, y: float, w: float, h: float, c: String) -> void: o.draw_rect(Rect2(x, y, w, h), Color(c))
-	if gemi or oyun.ada == 2:
+	if gemi or oyun.ada == 2 or tanis.has("gemi_malzeme"):
 		var b := roundf(sin(Time.get_ticks_msec() / 1000.0 * 1.6) * 1.5)
 		o.draw_rect(Rect2(-30, 4 + b, 60, 4), Color(0.04, 0.12, 0.2, 0.35))
 		r.call(-28, -7 + b, 56, 11, "#7a4a28"); r.call(-26, 4 + b, 50, 3, "#4a2e18"); r.call(-28, -8 + b, 56, 2, "#a8743a")
@@ -285,14 +299,14 @@ var dogan_t := 0
 
 func _dogan_ogret() -> int:
 	var k := 0
-	for r in ["Kamış çizme", "Panzehir"]:
+	for r in ["Kamış çizme", "Panzehir", "Gaz maskesi"]:
 		if not oyun.el_yapimi.bilinen.has(r):
 			oyun.el_yapimi.bilinen[r] = true
 			k += 1
 	return k
 
 func _dogan(n) -> void:
-	if tanis.has("toygar") and _dogan_ogret() > 0: oyun.env.mesaj("Doğan'ın tarifleri kitabında: Kamış çizme, Panzehir")
+	if tanis.has("toygar") and _dogan_ogret() > 0: oyun.env.mesaj("Doğan'ın tarifleri kitabında: Kamış çizme, Panzehir, Gaz maskesi")
 	if not tanis.has("toygar"):
 		tanis["toygar"] = true
 		_dogan_ogret()

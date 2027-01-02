@@ -145,12 +145,7 @@ func harita_ac() -> void:
 
 # ------------------------------------------------------------------ ped ve pencere
 func _btn(t: String, f: Callable) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 12)
-	b.pressed.connect(f)
-	return b
+	return Pencere.dugme(t, f)
 
 func _arayuz() -> void:
 	ped = HBoxContainer.new()
@@ -167,21 +162,10 @@ func _arayuz() -> void:
 	ped.add_child(sar_b)
 	ped.add_child(_btn("Hileler…", _ac_pen))
 	pen = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.08, 0.06, 0.12, 0.97); st.border_color = Color("#a07ad8"); st.set_border_width_all(2); st.set_content_margin_all(10)
-	pen.add_theme_stylebox_override("panel", st)
-	pen.set_anchors_preset(Control.PRESET_CENTER)
-	pen.custom_minimum_size = Vector2(560, 420)
-	pen.position = Vector2(-280, -210)
 	pen.visible = false
 	add_child(pen)
-	Boyut.sigdir(pen)
-	var v := VBoxContainer.new()
-	pen.add_child(v)
-	var bh := HBoxContainer.new()
-	var bl := Label.new(); bl.text = "Hileler"; bl.add_theme_font_size_override("font_size", 18); bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bh.add_child(bl)
-	bh.add_child(_btn("X", _kapat_pen))
-	v.add_child(bh)
+	var C := Pencere.cerceve(pen, oyun, "hile", "Hileler", _kapat_pen, Vector2(860, 600))
+	var v: VBoxContainer = C.v
 	var g := GridContainer.new(); g.columns = 2
 	v.add_child(g)
 	for a in [["mod", "Hile modu"], ["tanri", "Tanrı modu · can, tokluk, enerji, mana hep dolu"], ["tek", "Tek vuruşta öldür"], ["dayan", "Sınırsız dayanıklılık"],
@@ -189,7 +173,7 @@ func _arayuz() -> void:
 		var c := CheckBox.new()
 		c.text = a[1]
 		c.focus_mode = Control.FOCUS_NONE
-		c.add_theme_font_size_override("font_size", 12)
+		c.add_theme_font_size_override("font_size", int(Pencere.k(15, 13)))
 		var k: String = a[0]
 		c.toggled.connect(func(on: bool): _anahtar(k, on))
 		anahtarlar[k] = c
@@ -201,10 +185,7 @@ func _arayuz() -> void:
 	hb.add_child(_btn("Haritayı tamamen aç", harita_ac))
 	var ah := HBoxContainer.new()
 	v.add_child(ah)
-	ara = LineEdit.new()
-	ara.placeholder_text = "Eşya ara…"
-	ara.custom_minimum_size = Vector2(260, 0)
-	ara.text_changed.connect(func(_t): _ara_ciz())
+	ara = Pencere.arama(func(_t): _ara_ciz(), "Eşya ara…")
 	ah.add_child(ara)
 	for m in [1, 10, 50, 100]:
 		var mb := _btn("×%d" % m, func():
@@ -261,6 +242,7 @@ func _ara_ciz() -> void:
 	for n in L.slice(0, 60):
 		var b := Button.new()
 		b.icon = oyun.env.ikon_al(n)
+		b.add_theme_constant_override("icon_max_width", 24)
 		b.text = n
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 12)

@@ -66,8 +66,12 @@ func _esit(t: Texture2D) -> Texture2D:
 
 func _dokular() -> Texture2DArray:
 	var L: Array[Image] = []
-	for k in 6:
+	var bayrak := 0
+	for k in 20:
 		var yol := "res://art/zemin2x_%d.png" % k
+		if k >= 6 and not ResourceLoader.exists(yol):
+			L.append(L[0]); continue
+		bayrak |= 1 << k
 		var im: Image = (load(yol if ResourceLoader.exists(yol) else "res://art/zemin_%d.png" % k) as Texture2D).get_image()
 		if im.is_compressed(): im.decompress()
 		im.convert(Image.FORMAT_RGBA8)
@@ -75,6 +79,7 @@ func _dokular() -> Texture2DArray:
 		L.append(im)
 	var t := Texture2DArray.new()
 	t.create_from_images(L)
+	mat.set_shader_parameter("dokulu", bayrak)
 	return t
 
 ## karolar değişince (sıradağ çökünce) haritayı yeniden verir

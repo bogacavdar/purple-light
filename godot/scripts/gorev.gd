@@ -6,7 +6,7 @@ extends Node
 const BAD := ["Çayır", "Orman", "Bataklık", "Kayalık Dağ", "Kül Diyarı", "Mor Kristal Vadisi"]
 const DAT := ["Çayır'a", "Orman'a", "Bataklık'a", "Kayalık Dağ'a", "Kül Diyarı'na", "Mor Kristal Vadisi'ne"]
 const ACT2_G := ["gok", "pervin", "tamer", "selin", "alara", "tuna"]   # ikinci adanın görev verenleri
-const DESTEK := ["campup", "b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun", "is"]
+const DESTEK := ["campup", "b", "h", "any", "k", "learn", "kn", "lv", "reach", "sleep", "place", "house", "bed", "sq", "tame", "bridge", "wear", "clues", "rock", "fidan", "ship", "gun", "is", "r"]
 const KISI_G := {"ekin": "npc"}   # kişi türü → görev veren adı (web gidOf)
 const QHI := ["Selam %s! Bir işin mi var?", "%s, yüzünden belli, bir derdin var.", "Merhaba %s! Yardım lazım mı?"]
 
@@ -88,6 +88,18 @@ func kisi(g: String):
 		if g_of(n.K.k) == g:
 			return n
 	return null
+
+## bu eşyayı gerçekten dövebilen en alt kademedeki usta; ok örsün kuralıyla aynı kişiyi gösterir (istasyon.gd _dover)
+func dovecek(nm: String):
+	var en = null
+	var en_b := 99
+	for n in oyun.kisiler:
+		var k := str(n.K.k)
+		if not (k in ["smith", "durmus"] or n.K.has("kuzen")): continue
+		if not oyun.istasyon._dover(k, nm): continue
+		var kb := int(oyun.usta_bilgi(k).b)
+		if kb < en_b: en = n; en_b = kb
+	return en
 
 func ad(g: String) -> String:
 	var n = kisi(g)
@@ -239,7 +251,7 @@ func ilerleme(p: Array) -> Array:
 	match str(p[0]):
 		"b": return [mini(int(p[2]), oyun.isler.sayilan(str(p[1]), sahip(p[1])) if oyun.isler != null else sahip(p[1])), int(p[2])]
 		"is": return [1 if oyun.isler.tamam(str(p[1])) else 0, 1]      # elle yapılan iş (isler.gd)
-		"h": return [mini(int(p[2]), _aletler(str(p[1])) if p.size() > 3 and str(p[3]) == "yap" else env.adet(p[1])), int(p[2])]
+		"h": return [mini(int(p[2]), _aletler(str(p[1])) if p.size() > 3 and str(p[3]) == "yap" else env.adet(p[1]) + (1 if giyili(p[1]) else 0)), int(p[2])]      # dövdürülen zırh giyilince de sayılır
 		"any":
 			for n in p[1]:
 				if env.adet(n) > 0 or giyili(n): return [1, 1]
@@ -260,11 +272,18 @@ func ilerleme(p: Array) -> Array:
 		"bed": return [1 if oyun.yapi.yatak_kurulu() else 0, 1]
 		"bridge": return [1 if oyun.kopru.ana().fixed else 0, 1]
 		"rock": return [1 if oyun.gecit.acik else 0, 1]
+		"r": return [1 if kosul(p[1]) else 0, 1]      # açılmayan görevin kendi koşulu
 		"ship": return [1 if oyun.kuzen.gemi else 0, 1]
 		"gun": return [1 if oyun.zaman.gun > int(b.get("gun", 999999)) else 0, 1]
 		"fidan": return [mini(int(p[1]), oyun.ciftlik.fidan_buyudu()), int(p[1])]
 		"clues": return [mini(int(p[1]), oyun.iz.sayi()), int(p[1])]
 		"wear":
+			if str(p[1]) == "*silah":      # herhangi bir silah edinmek yeter, takmak gerekmez (belge: B3)
+				for s in oyun.kusanma.silah:
+					if env.adet(s) > 0 or giyili(s): return [1, 1]
+				for s in oyun.buyu.YAY:
+					if env.adet(s) > 0: return [1, 1]
+				return [0, 1]
 			for y in oyun.kusam:
 				if oyun.kusam[y] == p[1]: return [1, 1]
 			return [0, 1]
@@ -307,9 +326,10 @@ func satir(p: Array) -> String:
 		"clues": return "İz %d/%d" % [x[0], x[1]]
 		"fidan": return v + "Bir fidanı dik, ağaç olsun (üç gün)" if not ok_ else "✓ Fidan ağaç oldu"
 		"rock": return oyun.gecit.satir(ok_)
-		"ship": return "✓ Gemi kuruldu" if ok_ else "Gemi malzemelerini enkaza koy"
+		"r": return v + (str(p[2]) if p.size() > 2 else str(oyun.poyraz.neden(oyun.poyraz.ZONES[int(p[1][1]) - 1])))
+		"ship": return "✓ Gemi kuruldu" if ok_ else ("Gemiyi koru: enkazın başında F" if oyun.kuzen.tanis.has("gemi_malzeme") else "Gemi malzemelerini enkaza koy")
 		"gun": return "✓ Gece bitti" if ok_ else "Bir gece bekle"
-		"wear": return v + str(p[1]) + (" giy" if RegEx.create_from_string("(?i)zırh|miğfer|çizme|eldiven").search(str(p[1])) != null else " silah yuvasına tak")
+		"wear": return v + "Bir silah edin: kılıç, çekiç, topuz, mızrak ya da yay" if str(p[1]) == "*silah" else v + str(p[1]) + (" giy" if RegEx.create_from_string("(?i)zırh|miğfer|çizme|eldiven").search(str(p[1])) != null else " silah yuvasına tak")
 		"bridge": return "✓ Köprü onarıldı" if ok_ else "Odun %d/%d · köprüye git" % [mini(oyun.kopru.odun(), 20), 20]
 		"sq":
 			if str(p[1]) != "goat" and oyun.yan.BY.has(str(p[1])):
@@ -357,6 +377,9 @@ func hedef() -> Dictionary:
 	if oyun.ada == 2 and (aktif == null or not ACT2_G.has(str(aktif.g))) and bitti("ej4") and not oyun.kuzen.tanisildi("tuna") and kisi("tuna") != null:
 		return {kisi = kisi("tuna"), ad = "Astronot Gökay"}   # web v81 guideKey
 	if aktif == null:
+		if oyun.ada == 1 and bitenler.size() < 3 and not vis.is_empty() and not oyun.ogr.sade():      # ilk işlerde ok "!" bekleyeni gösterir
+			var bk = kisi(vis[0].g)
+			if bk != null: return {kisi = bk, ad = ad(vis[0].g)}
 		return {}
 	var q: Dictionary = aktif
 	if tamam():
@@ -377,6 +400,8 @@ func hedef() -> Dictionary:
 				if not tt.is_empty():
 					return tt
 				if p[0] != "b" and ((p.size() > 3 and p[3] == "döv") or (p.size() > 2 and str(p[2]) == "döv")):
+					var us = dovecek(nm)
+					if us != null: return {kisi = us, ad = us.K.ad}
 					var u: String = env.G.usta.get(nm, "smith")
 					return {kisi = kisi(u), ad = ad(u)}
 				if ey.R.has(nm) and not ey.R[nm].forged:
@@ -422,7 +447,7 @@ func nerede() -> String:
 		return "%s: %s · haritada sarı bölge" % [h.item, ", ".join(a)]
 	if h.has("daire"): return "%s · haritada sarı daire" % h.ad
 	if h.has("kisi") or h.has("nokta"): return str(h.ad)
-	if h.has("yer"): return str(h.yer)
+	if h.has("yer"): return Kol.metin(str(h.yer))
 	return ""
 
 # ------------------------------------------------------------------ kim "!" bekliyor (en çok 2), ayak işleri
@@ -467,7 +492,7 @@ func ayak_isi(yalniz_mt: bool):
 		if bitti(q.id) or sonraki(q.g) != q or not destekli(q) or q.has("nq"): continue
 		var dur := false
 		for r in q.r:
-			if r[0] == "q" and not kosul(r): dur = true
+			if (r[0] in ["q", "ekin"] or (r[0] == "nuri" and env.gorulen.has("Olta"))) and not kosul(r): dur = true      # başka görevin ya da ertesi sabahın arkasından gelir
 		if dur: continue
 		var eks := []
 		for r in q.r:
@@ -493,6 +518,19 @@ func ayak_isi(yalniz_mt: bool):
 		if m == null: continue
 		return _ayak(m, 0)
 	return null if yalniz_mt else _ayak(["lv", env.sv + 1], 0)
+
+const AV_ISI := ["Porsuk", "Yaban domuzu", "Bataklık kurdu", "Vaşak", "Kül kurdu", "Gölge kurdu"]
+## seviye, bölge, malzeme ve tarif dışındaki eksik: [başlık, koşul, Kemal'in sözü]
+func _eksik(r: Array) -> Array:
+	match str(r[0]):
+		"has": return ["Bir meşale edin", ["any", r[1], " ya da ".join(r[1]), "yap"], "Karanlıkta görülecek bir iş var evlat, [b]meşalesiz[/b] olmaz. Bir tane yap da gel."]
+		"tool":
+			var L: Array = env.G.tools.keys().filter(func(n): return env.G.tools[n].kind == r[1] and int(env.G.tools[n].tier) >= int(r[2]))
+			return ["Daha sağlam bir alet", ["any", L, "%s ya da daha iyisi" % L[0], "döv"], "Elindeki alet o taşı kesmez evlat. [b]%s[/b] dövdür, sonra konuşalım." % L[0]]
+		"forged": return ["Örste balta dövdür", ["r", r, "Örste bir balta dövdür"], "Dursun işi baltası olana verir. [b]Örste bir balta[/b] dövdür, sonra ona git."]
+		"dull": return ["Aletin eskisin", ["r", r, "Bir aletini biraz körelene kadar kullan"], "Dursun bilemeyi gösterecek ama aletlerin daha gıcır gıcır. Kes, kaz, [b]biri körelsin[/b]."]
+		"nuri": return ["Bir olta yap", ["any", ["Olta"], "Olta", "yap"], "Denizin de sana bir diyeceği var evlat. Bir [b]olta[/b] yap, ertesi sabah kıyıya bak."]
+	return ["Denize hazırlan", ["r", r], "Poyraz seni daha açığa götürecek ama hazırlığın eksik. Tamamla, sonra ona git."]
 
 func _ayak(m: Array, d: int) -> Dictionary:
 	match str(m[0]):
@@ -534,14 +572,18 @@ func _ayak(m: Array, d: int) -> Dictionary:
 			return {id = "F-mat-" + "+".join(L), g = "npc", filler = 1, t = ("Kemal'in özlemi" if L.size() > 1 else "%s getir" % L[0]), p = p, r = [], c = 10 + 5 * L.size(), x = 8 + 4 * L.size(),
 				say = "Dün akşam yürürken aklıma takıldı: gençken %s çok kullanırdım. %s getirir misin?" % [nm, "Her birinden birer tane" if L.size() > 1 else "Bir tane"],
 				thx = "Hah, işte bu! Kokusu bile aynı. Sağ ol evlat."}
+	if m[0] in ["has", "tool", "forged", "dull", "nuri", "sea"]:
+		var E := _eksik(m)
+		return {id = "F-r-" + str(m[0]), g = "npc", filler = 1, t = E[0], p = [E[1]], r = [], c = 20, x = 0, remote = 1, say = E[2], thx = "Hah, şimdi hazırsın evlat."}
 	if m[0] == "bio":
 		var bb := int(m[1])
 		return {id = "F-bio-%d" % bb, g = "npc", filler = 1, t = DAT[bb] + " git", p = [["reach", bb]], r = [], c = 25, x = 20, remote = 1,
 			say = "Hiç [b]%s[/b] tarafına gittin mi? Gençken oralarda çok dolaşırdım. Bir git bak, nasıl bir yer olmuş; dönünce anlatırsın." % BAD[bb],
 			thx = "%s… Anlattığın gibi miymiş? Ben de öyle hatırlıyorum." % BAD[bb]}
-	var lv: int = int(m[1]) if m[0] == "lv" else env.sv + 1
-	return {id = "F-lv-%d" % lv, g = "npc", filler = 1, t = "Seviye %d'e ulaş" % lv, p = [["lv", lv]], r = [], c = 20, x = 0, remote = 1,
-		say = "Kollarına bir bak evlat; bu adada güçsüz yaşanmaz. Biraz topla, biraz birleştir, biraz avlan: [b]Seviye %d[/b]'e gel, sonra konuşalım." % lv,
+	# seviye beklenen yerde bekletmek yerine iş: bulunulan bölgenin yırtıcısından üç av (belge ACT 1 › Görevsiz kalınmaz)
+	var av: String = AV_ISI[clampi(oyun.bio_at(oyun.oyuncu.position), 0, 5)]
+	return {id = "F-av-%s-%d" % [av, int(kills.get(av, 0))], g = "npc", filler = 1, t = "Üç %s" % av.to_lower(), p = [["k", av, 3]], r = [], c = 20, x = int(oyun.canlilar[av].xp) * 3 if oyun.canlilar.has(av) else 30, remote = 1,
+		say = "Yol tekin değil evlat; geçen gün yine kıyıya kadar inmişler. [b]Üç %s[/b] avla, patikalar rahatlasın. Dönünce yeni işlere bakarız." % av.to_lower(),
 		thx = "Gözlerin değişmiş. Artık daha sağlam basıyorsun."}
 
 # ------------------------------------------------------------------ konuşma: görev ver, durum, teslim
@@ -859,10 +901,10 @@ func _kart() -> void:
 		kart_satir.text = tx
 		return
 	if aktif == null:
-		if bitenler.is_empty() and not vis.is_empty():
+		if bitenler.size() < 3 and not vis.is_empty():
 			kart.visible = true
 			kart_baslik.text = "Görev"
-			kart_ad.text = "Başında siyah ! olan kişiyle konuş"
+			kart_ad.text = "Başında sarı ! olan kişiyle konuş"
 			var a := []
 			for x in vis: a.append(ad(x.g))
 			kart_satir.text = ", ".join(a)
@@ -890,8 +932,10 @@ func _kart() -> void:
 
 ## ok: yalnız bir kişiye ya da yere gidilecekken, 8 karodan uzaksa (sarı bölgeli işlerde ok yok)
 var ok_yon := Vector2.ZERO
+var ok_yer := Vector2.INF      # öğreticide yakın hedefin üstünde aşağı bakan ok
 func _ok_ciz() -> void:
 	ok_yon = Vector2.ZERO
+	ok_yer = Vector2.INF
 	var h := hedef()
 	var p := Vector2.INF
 	if oyun.uyanis.sus_t > 0.0: pass      # anıdan dönünce ok da susar
@@ -902,10 +946,18 @@ func _ok_ciz() -> void:
 		var d: Vector2 = p - oyun.oyuncu.position
 		if d.length() > 128.0:
 			ok_yon = d.normalized()
+		elif oyun.uyanis.sus_t <= 0.0 and oyun.ogr.acik() and not oyun.ogr.sade():
+			ok_yer = p + Vector2(0, -22.0 if not oyun.ogr.gerek().is_empty() else -50.0)
 	ok.position = oyun.oyuncu.position + Vector2(0, -10)
 	ok.queue_redraw()
 
 func _ok_draw() -> void:
+	if ok_yer != Vector2.INF:
+		var u: Vector2 = ok_yer - ok.position + Vector2(0, 2.0 * sin(t * 6.0))
+		var us := PackedVector2Array([u + Vector2(0, 7), u + Vector2(-5, -3), u + Vector2(5, -3)])
+		ok.draw_colored_polygon(us, Color("#ffd23a"))
+		ok.draw_polyline(PackedVector2Array([us[0], us[1], us[2], us[0]]), Color("#3a2a08"), 1.0)
+		return
 	if ok_yon == Vector2.ZERO: return
 	var c := ok_yon * (26.0 + 2.0 * sin(t * 6.0))
 	var n := Vector2(-ok_yon.y, ok_yon.x)

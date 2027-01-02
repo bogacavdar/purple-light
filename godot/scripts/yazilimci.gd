@@ -22,29 +22,20 @@ func kur(o) -> void:
 	# varsayılan erkek karakter: kahve saç, açık ten, koyu gri tişört, mavi pantolon; kare gözlük
 	var V := Karakter.veri()
 	var g := Karakter.gorunus({g = "e", hs = str(V.HS_E[0][0]), skin = 0, hair = 0, shirt = 6, pants = 0, dress = false, eye = 0, face = 0})
-	var tx := Karakter.sayfa(g)
-	var at := AtlasTexture.new()
-	at.atlas = tx
-	at.region = Rect2(0, 0, 26, 40)
-	var im: Image = tx.get_image()
-	var goz := Color(str(V.EYES[0][0]))
-	for y in 22:
-		for x in 26:
-			var c := im.get_pixel(x, y)
-			if c.a > 0.5 and absf(c.r - goz.r) < 0.06 and absf(c.g - goz.g) < 0.06 and absf(c.b - goz.b) < 0.06: gozluk.append(Vector2i(x, y))
+	gozluk = Karakter.gozler(g)      # iki gözün dikdörtgeni (doku pikseli)
 	spr = Sprite2D.new()
-	spr.texture = at
+	spr.texture = Karakter.kesit(g)
+	spr.material = Karakter.denge()
 	spr.centered = false
-	spr.offset = Vector2(-13, -36)
+	spr.scale = Vector2(0.5, 0.5)
+	spr.offset = Karakter.OFS
 	spr.visible = false
 	ciz = Node2D.new()
 	ciz.draw.connect(_ciz)
+	ciz.scale = Vector2(2, 2)      # figür yarı boyda durur; gözlük ve parıltı dünya boyunda çizilir
 	spr.add_child(ciz)
 	oyun.nesneler.add_child(spr)
-	var pa := AtlasTexture.new()
-	pa.atlas = tx
-	pa.region = Rect2(0, 0, 26, 22)
-	por = pa
+	por = Karakter.kesit(g, 0, true)
 
 func _gece_dk() -> float:
 	var dk: float = oyun.zaman.dk
@@ -118,13 +109,15 @@ func _cik() -> void:
 
 ## kare gözlük ve belirirken/kaybolurken mor parıltı
 func _ciz() -> void:
-	var ox := -13.0
-	var oy := -36.0
-	if not gozluk.is_empty():
+	if gozluk.size() == 2:
 		var c := Color("#1a1a22")
-		for g in gozluk:
-			var gx: float = (25 - g.x) if spr.flip_h else g.x
-			ciz.draw_rect(Rect2(ox + gx - 1, oy + g.y - 1, 3, 3), c, false, 1.0)
+		for g in gozluk:      # çerçeve göz pikselinin bir piksel dışından geçer
+			var r := Rect2((Vector2(g.position) + Karakter.OFS) * 0.5 - Vector2(0.75, 0.75), Vector2(g.size) * 0.5 + Vector2(1.5, 1.5))
+			if spr.flip_h: r.position.x = -r.end.x
+			ciz.draw_rect(r, c, false, 0.5)
+		var y: float = (gozluk[0].position.y + 1 + Karakter.OFS.y) * 0.5
+		var x0: float = (gozluk[0].end.x + 1 + Karakter.OFS.x) * 0.5; var x1: float = (gozluk[1].position.x - 1 + Karakter.OFS.x) * 0.5
+		ciz.draw_line(Vector2(x0, y), Vector2(x1, y), c, 0.5)
 	var t := Time.get_ticks_msec() / 1000.0
 	var a := 0.7 * maxf(0.0, 1.0 - minf(yas, kalan) / 0.8)
 	if a > 0.0:

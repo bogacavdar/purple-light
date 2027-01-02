@@ -26,6 +26,7 @@ var dav_t := 0.0
 var son_fx := 1
 var kat: CanvasLayer
 var pen_kutu: PanelContainer
+var pen_c := {}
 var pen_liste: VBoxContainer
 var ad_kutu: PanelContainer
 var ad_giris: LineEdit
@@ -730,10 +731,12 @@ func _arayuz() -> void:
 	var arka = ColorRect.new(); arka.color = Color(0.03, 0.05, 0.03, 0.55)
 	arka.gui_input.connect(_arka_tik)
 	kat.add_child(arka); arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	pen_kutu = _kutu()
+	pen_kutu = PanelContainer.new()
+	pen_kutu.visible = false
 	kat.add_child(pen_kutu)
-	Boyut.sigdir(pen_kutu)
-	pen_liste = VBoxContainer.new(); pen_kutu.add_child(pen_liste)
+	pen_c = Pencere.cerceve(pen_kutu, oyun, "agil", "Ağıl", kapat, Vector2(740, 560))
+	pen_liste = Pencere.kayan(pen_c.v)
+	Pencere.sigdir(pen_kutu, pen_liste)
 	ad_kutu = _kutu()
 	kat.add_child(ad_kutu)
 	var v = VBoxContainer.new(); ad_kutu.add_child(v)
@@ -757,7 +760,7 @@ func _ortala(p: Control) -> void:
 	p.position = ((vs - p.size) / 2.0).floor()
 
 func _arka_tik(e: InputEvent) -> void:
-	if e is InputEventMouseButton and e.pressed:
+	if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE:
 		if ad_kutu.visible: _ad_bitti()
 		else: kapat()
 
@@ -768,7 +771,7 @@ func kapat() -> void:
 	kat.visible = false
 	pen_kutu.visible = false
 
-func _unhandled_input(e: InputEvent) -> void:
+func _input(e: InputEvent) -> void:
 	if kat.visible and e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
 		if ad_kutu.visible: _ad_bitti()
 		else: kapat()
@@ -801,44 +804,27 @@ func agil_ac() -> void:
 	_agil_yaz()
 
 func _agil_yaz() -> void:
-	for c in pen_liste.get_children():
-		pen_liste.remove_child(c); c.queue_free()
-	var b = Label.new(); b.text = "Ağıl"; b.add_theme_font_size_override("font_size", 18); b.add_theme_color_override("font_color", Color("#f2b84b")); pen_liste.add_child(b)
-	if PT.pets.is_empty():
-		pen_liste.add_child(_yazi("Ağıl boş. Çoban Davut sana hayvanları anlatır; evcilleştirdiklerin burada yaşar.", Color("#e8f0d8")))
+	Pencere.temizle(pen_liste)
+	pen_c.sayac.text = "Yanında en çok 1 binek ve 2 savaşçı dolaşır"
+	if PT.pets.is_empty(): pen_liste.add_child(Pencere.bos(null, "Ağıl boş.\nÇoban Davut sana hayvanları anlatır; evcilleştirdiklerin burada yaşar."))
 	for p in PT.pets:
 		var S: Dictionary = SP[p.sp]
-		var h = HBoxContainer.new(); h.custom_minimum_size = Vector2(420, 0)
-		var yer: String = " · baygın" if p.at == "down" else (" · yanında" if p.at == "with" else " · ağılda")
-		var L := _yazi("%s\n%s · %s%s · can %d/%d%s" % [p.name, S.anim, "binek" if S.has("m") else "savaşçı", " · yavru" if float(p.grow) > simdi() else "", int(round(p.hp)), int(S.hp), yer], Color("#e8f0d8"))
-		L.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(L)
-		var btn = Button.new()
+		var yer: String = "baygın" if p.at == "down" else ("yanında" if p.at == "with" else "ağılda")
+		var btn: Button
 		if p.at == "down":
-			btn.text = "Ayağa kaldır · 3 %s (%d)" % [S.food, env.adet(str(S.food))]
+			btn = Pencere.dugme("Ayağa kaldır", _kaldir.bind(p), "ana", Pencere.k(150, 116))
 			btn.disabled = env.adet(str(S.food)) < 3
-			btn.pressed.connect(_kaldir.bind(p))
-		elif p.at == "with":
-			btn.text = "Ağılda bıraksın"
-			btn.pressed.connect(_birak_agil.bind(p))
+			yer = "baygın: 3 %s ister, sende %d" % [S.food, env.adet(str(S.food))]
+		elif p.at == "with": btn = Pencere.dugme("Ağıla bırak", _birak_agil.bind(p), "", Pencere.k(150, 116))
 		else:
-			btn.text = "Yanıma alayım"
+			btn = Pencere.dugme("Yanıma al", _yanima.bind(p), "", Pencere.k(150, 116))
 			btn.disabled = yaninda(S.has("m")) >= (1 if S.has("m") else 2)
-			btn.pressed.connect(_yanima.bind(p))
-		h.add_child(btn)
-		pen_liste.add_child(h)
-	pen_liste.add_child(_yazi("Yanında en çok 1 binek ve 2 savaşçı dolaşır; öbürleri ağılda bekler.", Color("#a8b898")))
+			if btn.disabled: btn.tooltip_text = "Yanında yer yok"
+		pen_liste.add_child(Pencere.satir(env.ikon_al(str(S.food)), p.name, "%s · %s%s · can %d / %d · %s" % [S.anim, "binek" if S.has("m") else "savaşçı", " · yavru" if float(p.grow) > simdi() else "", int(round(p.hp)), int(S.hp), yer], [btn]))
 	if not PT.dead.is_empty():
 		var ad: Array = []
 		for d in PT.dead: ad.append(d.n)
-		pen_liste.add_child(_yazi("Ağılın köşesindeki taşta yazanlar: " + ", ".join(ad), Color("#a8b898")))
-	var k = Button.new(); k.text = "Kapat"; k.pressed.connect(kapat); k.size_flags_horizontal = Control.SIZE_SHRINK_END; pen_liste.add_child(k)
-	_ortala.call_deferred(pen_kutu)
-
-func _yazi(s: String, c: Color) -> Label:
-	var l = Label.new(); l.text = s; l.add_theme_font_size_override("font_size", 13); l.add_theme_color_override("font_color", c)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(300, 0)
-	return l
+		pen_liste.add_child(Pencere.not_("Ağılın köşesindeki taşta yazanlar: " + ", ".join(ad)))
 
 func _kaldir(p: Dictionary) -> void:
 	var S: Dictionary = SP[p.sp]

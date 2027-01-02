@@ -168,7 +168,7 @@ func _process(dt: float) -> void:
 	# web tickHunger: bir günde (720 sn) boşalır; ilk günler daha yavaş (aclik_hizi); pencere açıkken durur
 	if not oyun.sakin() and not oyun.basta and not oyun.zaman.durdu():
 		_aclik_uyar(dt)
-		tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * aclik_hizi() * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
+		tokluk = maxf(0.0, tokluk - float(G.hunger.perSec) * aclik_hizi() * oyun.aclik_kat() * (0.75 if oyun.sk("D13") else 1.0) * (0.8 if oyun.kesif != null and oyun.kesif.usta("Yiyecek") else 1.0) * (1.25 if oyun.hava != null and oyun.hava.canli() and oyun.hava.mevsim() == 3 else 1.0) * (0.0 if oyun.yemek != null and oyun.yemek.var_mi("doygun") else 1.0) * dt)
 	tok_cubuk.value = tokluk
 	tok_cubuk.modulate = Color.WHITE.lerp(Color("#ff4a3a"), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if tokluk < 25.0 else Color.WHITE
 	if tokluk <= 0.0 and not oyun.oyuncu.bayildi and not oyun.zaman.durdu():
@@ -383,16 +383,56 @@ func _canta_tik(n: String) -> void:
 func canta_ciz() -> void:
 	canta.ciz()
 
+## bildirim de isim, balon ve konuşma penceresiyle aynı ailedendir; uzunsa satıra bölünür, görev kartının altına girmez
+func _bildir_giydir(l: Label, kotu: bool) -> void:
+	var boy := 14 if DisplayServer.is_touchscreen_available() else 18
+	Tema.soz_yazi(l, boy)
+	var s := Tema.soz_kutu(12, 4)
+	if kotu:
+		l.add_theme_color_override("font_color", Color("#ffb9ab"))
+		s.border_color = Color("#c4574a")
+	l.add_theme_stylebox_override("normal", s)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var V: Vector2 = oyun.get_viewport().get_visible_rect().size
+	var en := 760.0
+	if oyun.gorev != null and oyun.gorev.kart != null and oyun.gorev.kart.is_visible_in_tree():
+		en = minf(en, 2.0 * (oyun.gorev.kart.get_global_rect().position.x - V.x / 2.0) - 20.0)
+	en = clampf(en, 240.0, V.x - 24.0)
+	if Tema.soz_font().get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, boy).x + 28.0 > en:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = en
+
+var _kart_bagli := false
+func _bildir_yenile() -> void:
+	for l in bildirim.get_children():
+		if l is Label and l.has_meta("kotu"): _bildir_giydir(l, l.get_meta("kotu"))
+
+## aynı karede art arda gelse de ekranda en çok 4 bildirim durur; pencere açıkken başlığı örtmesin diye tek bildirim, ekranın tepesinde
+func bildir_yer(pen: bool) -> void:
+	if oyun.ev != null and oyun.ev.acik: return      # ev planında yerini ev_ici.gd verir
+	bildirim.offset_top = 3.0 if pen else 40.0
+	bildirim.offset_bottom = bildirim.offset_top
+	_bildir_kirp()
+
+func _bildir_kirp() -> void:
+	var pen: bool = oyun.pencere_acik() and not oyun.konusma.visible or (oyun.el_yapimi != null and oyun.el_yapimi.acik_mi())
+	while bildirim.get_child_count() > (1 if pen else 4):
+		var e := bildirim.get_child(0)
+		bildirim.remove_child(e); e.queue_free()
+
 func mesaj(t: String, kotu: bool = false) -> void:
 	var l := Label.new()
-	l.text = t
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_color", Color("#ffb0a0") if kotu else Color("#fff2c0"))
-	oyun._golge(l)
+	l.text = Kol.metin(t)
+	l.set_meta("kotu", kotu)
+	_bildir_giydir(l, kotu)
+	if not _kart_bagli and oyun.gorev != null and oyun.gorev.kart != null:      # görev kartı sonradan açılınca ekrandaki bildirim altında kalmaz
+		_kart_bagli = true
+		oyun.gorev.kart.visibility_changed.connect(_bildir_yenile, CONNECT_DEFERRED)
+		oyun.gorev.kart.item_rect_changed.connect(_bildir_yenile, CONNECT_DEFERRED)
 	bildirim.add_child(l)
 	if kotu and oyun.ses != null: oyun.ses.cal("bad", 0.5)
-	if bildirim.get_child_count() > 4:
-		bildirim.get_child(0).queue_free()
+	_bildir_kirp()
 	await get_tree().create_timer(3.2).timeout
 	if is_instance_valid(l):
 		l.queue_free()
@@ -407,11 +447,9 @@ func topla_bildir(n: String, k: int = 1) -> void:
 		o.l.queue_free()
 	var l := Label.new()
 	l.text = "+%d %s" % [say, n]
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_color", Color("#fff2c0"))
-	oyun._golge(l)
+	_bildir_giydir(l, false)
 	bildirim.add_child(l)
-	if bildirim.get_child_count() > 4: bildirim.get_child(0).queue_free()
+	_bildir_kirp()
 	_pt[n] = {n = say, l = l}
 	await get_tree().create_timer(3.2).timeout
 	if is_instance_valid(l): l.queue_free()
@@ -451,7 +489,7 @@ func _puan_dersi() -> void:
 	oyun.puan_ders = 1
 	# önce seviye afişi görünür; dövüş ya da açık bir pencere varsa ders de bekler
 	while oyun.duyuru.dovus or not oyun.duyuru.seviye_gorundu() or oyun.zaman.durdu(): await get_tree().create_timer(0.2).timeout
-	oyun.konusma.ac("", null, "[b]Seviye puanı kazandın: %d[/b]\n\nHer seviye atlayışta [b]seviye puanı[/b] gelir. Puanı hangi özelliğe verirsen o gelişir: toplama hızı, hareket, can, enerji, güç…\n\n[b]Karakter[/b] penceresinde ([b]C[/b]) istediğin özelliğin yanındaki [b]+[/b] düğmesine bas. Verilen puan geri alınmaz; puanın kaldıkça seviye çubuğunun yanında hatırlatılır." % oyun.puan_bos(), [{t = "Sonra", kapat = true}, {t = "Puanımı vereyim", pri = true, f = func(): oyun.karakter.ac()}])
+	oyun.konusma.ac("", null, "[b]Seviye puanı kazandın: %d[/b]\n\nHer seviye atlayışta [b]seviye puanı[/b] gelir. Puanı hangi özelliğe verirsen o gelişir: toplama hızı, hareket, can, enerji, güç…\n\n[b]Karakter[/b] penceresinde ([b]C[/b]) istediğin özelliğin yanındaki [b]+[/b] düğmesine bas. Verdiğin puanları sonradan Savaşçı Börü, Vio karşılığı sıfırlar; puanın kaldıkça seviye çubuğunun yanında hatırlatılır." % oyun.puan_bos(), [{t = "Sonra", kapat = true}, {t = "Puanımı vereyim", pri = true, f = func(): oyun.karakter.ac()}])
 
 func _sv_ciz() -> void:
 	var need: int = int(G.xpNeed[mini(sv - 1, G.xpNeed.size() - 1)])

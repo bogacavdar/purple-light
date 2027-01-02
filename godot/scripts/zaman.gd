@@ -112,13 +112,16 @@ func _process(dt: float) -> void:
 			if oyun.duyuru != null: oyun.duyuru.gun(gun)
 		if gun <= 3 and b < 1050.0 and dk >= 1050.0 and uyari_gunu != gun:
 			uyari_gunu = gun
-			oyun.env.mesaj("Hava kararıyor: gece için bir meşale ya da ateş lazım.", true)
+			var aksam := "Hava kararıyor: gece için bir meşale ya da ateş lazım."
+			if oyun.env.adet("Kaba meşale") == 1 and oyun.env.adet("Meşale") == 0: aksam = "Hava kararıyor. Tek kaba meşale geceye yetmez, bir tane daha yap."
+			oyun.env.mesaj(aksam, true)
 	_saat_yaz()
 	var k := karanlik()
 	if not oyun.magara.icinde:
 		oyun.taban_renk = Color.WHITE.lerp(AY if oyun.sakin() else GECE, k / 0.985) * Color.WHITE.lerp(Color(1.0, 0.74, 0.6), altin())
 		if Hile.gece: oyun.taban_renk = oyun.taban_renk.lerp(Color.WHITE, 0.6)
 		if oyun.ys != null and oyun.ys.ortu.modulate.a > 0.0: oyun.taban_renk = oyun.taban_renk.lerp(Color(0.86, 0.74, 1.0), oyun.ys.ortu.modulate.a * k)
+		if oyun.bolge != null and oyun.bolge.karart > 0.0: oyun.taban_renk = oyun.taban_renk * Color.WHITE.lerp(Color(0.3, 0.22, 0.46), oyun.bolge.karart)      # ışık yutan sis
 		oyun.renk_guncelle()
 	for l in isiklar:
 		l.enabled = k > 0.05 and not oyun.magara.icinde

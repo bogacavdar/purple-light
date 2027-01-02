@@ -414,6 +414,8 @@ func _ciz() -> void:
 			if not yk.get("kapi", false):
 				var kk := str(V.esya[yk.n].k)
 				lab = ("F · Uyu" if gece() else "Yatak · gece uyunur") if kk == "bed" else "F · Lamba"
+			if DisplayServer.is_touchscreen_available(): lab = lab.trim_prefix("F · ")
+			else: lab = Kol.metin(lab)
 			var fnt := Tema.dunya
 			var sw := fnt.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 			ciz.draw_string_outline(fnt, Vector2(px - sw / 2, py - 26), lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 6, 2, Color(0.04, 0.03, 0.02, 0.9))
@@ -422,11 +424,8 @@ func _ciz() -> void:
 func _kahraman() -> void:
 	var s: Sprite2D = oyun.oyuncu.spr
 	var tx: Texture2D = s.texture
-	var cw := tx.get_width() / 5.0
-	var ch := tx.get_height() / 8.0
-	var fr := 0
-	if yuruyor: fr = 1 + mini(3, int(floor(fposmod(adim * 10.0, TAU) / (PI / 2.0))))
-	ciz.draw_texture_rect_region(tx, Rect2(Vector2(roundf(px), roundf(py)) + s.offset, Vector2(cw, ch)), Rect2(fr * cw, yon * ch, cw, ch))
+	var fr: int = oyun.oyuncu.adim_kare(adim) if yuruyor else 0
+	Karakter.ciz(ciz, tx, roundf(px) + s.offset.x / 2.0, roundf(py) + s.offset.y / 2.0, yon, 1.0, fr)
 
 # ------------------------------------------------------------------ fare (web pointerdown)
 func _oda(p: Vector2) -> Vector2:
@@ -599,6 +598,7 @@ func _serit() -> void:
 	for n in L:
 		var b := Button.new()
 		b.icon = env.ikon_al(n)
+		b.add_theme_constant_override("icon_max_width", 24)
 		b.text = "%s ×%d" % [n, env.adet(n)]
 		b.add_theme_font_size_override("font_size", 12)
 		if sec == n: b.add_theme_color_override("font_color", Color("#f2b84b"))

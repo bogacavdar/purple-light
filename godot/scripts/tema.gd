@@ -32,6 +32,45 @@ static func yazi_tipi(k: float) -> FontFile:
 		_olcekli[k] = f
 	return _olcekli[k]
 
+# ------------------------------------------------------------------ dünyadaki yazılar (kişi adı, düşünce ve konuşma balonu, görev işareti): tek aile
+## koyu mor zemin, ince mor çerçeve, krem yazı; ekranda hep aynı boyda (belge Sistemler › Arayüz › Dünyadaki yazılar)
+static var SOZ_BOY := 16 if DisplayServer.is_touchscreen_available() else 20      # telefonda yer dar
+const SOZ_ZEMIN := Color(0.098, 0.063, 0.169, 0.93)
+const SOZ_KENAR := Color("#a47ad0")
+const SOZ_YAZI := Color("#fff3dc")
+static var _soz_font: FontVariation
+
+static func soz_font() -> Font:
+	if _soz_font == null:
+		_soz_font = FontVariation.new()
+		_soz_font.base_font = ThemeDB.fallback_font
+		_soz_font.variation_embolden = 0.35
+	return _soz_font
+
+static func soz_kutu(yatay := 12.0, dikey := 6.0) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = SOZ_ZEMIN; s.border_color = SOZ_KENAR
+	s.set_border_width_all(2); s.set_corner_radius_all(8)
+	s.content_margin_left = yatay; s.content_margin_right = yatay
+	s.content_margin_top = dikey; s.content_margin_bottom = dikey
+	s.shadow_color = Color(0, 0, 0, 0.35); s.shadow_size = 4; s.shadow_offset = Vector2(0, 2)
+	return s
+
+static func soz_yazi(l: Label, boy := -1) -> void:
+	if boy < 0: boy = SOZ_BOY
+	l.set_meta("tema_yok", true)
+	l.add_theme_font_override("font", soz_font())
+	l.add_theme_font_size_override("font_size", boy)
+	l.add_theme_color_override("font_color", SOZ_YAZI)
+
+## balonun altındaki küçük ok
+static func soz_ok(c: Control) -> void:
+	c.draw.connect(func():
+		var x := roundf(c.size.x / 2.0)
+		var y := c.size.y
+		c.draw_colored_polygon(PackedVector2Array([Vector2(x - 9, y - 2), Vector2(x + 9, y - 2), Vector2(x, y + 8)]), SOZ_KENAR)
+		c.draw_colored_polygon(PackedVector2Array([Vector2(x - 6.5, y - 2.5), Vector2(x + 6.5, y - 2.5), Vector2(x, y + 4.8)]), Color(SOZ_ZEMIN, 1.0)))
+
 static func _doku(yol: String, kenar: int, ic: int) -> StyleBox:
 	if not ResourceLoader.exists(yol): return null
 	var s := StyleBoxTexture.new()
@@ -92,8 +131,10 @@ static func kur(kok: Window) -> void:
 	t.set_stylebox("grabber_area", "HSlider", dolu)
 	t.set_stylebox("grabber_area_highlight", "HSlider", dolu)
 	var sc := _duz(Color("#1a110b", 0.6), Color(0, 0, 0, 0), 0, 4, 0); sc.shadow_size = 0
-	var sg := _duz(Color("#8a6a3e"), Color(0, 0, 0, 0), 0, 4, 0); sg.shadow_size = 0
+	var sg := _duz(Color("#bc9258"), Color(0, 0, 0, 0), 0, 4, 0); sg.shadow_size = 0
 	var sgh := _duz(ALTIN.darkened(0.15), Color(0, 0, 0, 0), 0, 4, 0); sgh.shadow_size = 0
+	for z in [sc, sg, sgh]:      # kenar payı çubuğun kalınlığını verir: yoksa çubuk görünmez
+		for y in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]: z.set_content_margin(y, 4.0)
 	for sb in ["VScrollBar", "HScrollBar"]:
 		t.set_stylebox("scroll", sb, sc); t.set_stylebox("grabber", sb, sg)
 		t.set_stylebox("grabber_highlight", sb, sgh); t.set_stylebox("grabber_pressed", sb, sgh)

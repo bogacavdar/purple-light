@@ -13,7 +13,11 @@ var pencere: PanelContainer
 var sekme := "sat"
 var liste: VBoxContainer
 var ust: HBoxContainer
-var toplu: VBoxContainer
+var toplu: HBoxContainer
+var C := {}
+var vio: Label
+var ara: LineEdit
+var adetler := {}       # satırdaki − n + sayısı, satıştan sonra da kalır
 var sorma := {}
 
 func kur(o) -> void:
@@ -22,25 +26,20 @@ func kur(o) -> void:
 	ey = o.el_yapimi
 	P = o._json("res://data/pazar.json")
 	pencere = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.07, 0.06, 0.09, 0.96); st.border_color = Color("#f2b84b"); st.set_border_width_all(2); st.set_content_margin_all(10)
-	pencere.add_theme_stylebox_override("panel", st)
-	pencere.custom_minimum_size = Vector2(640, 420)
-	var v := VBoxContainer.new()
-	ust = HBoxContainer.new()
-	v.add_child(ust)
-	toplu = VBoxContainer.new()
-	v.add_child(toplu)
-	var not_ := Label.new(); not_.text = "Fiyatlar sabit; çok satmak fiyatı düşürmez."; not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8ac90"))
-	v.add_child(not_)
-	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(620, 300); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	liste = VBoxContainer.new(); liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste)
-	v.add_child(sc)
-	pencere.add_child(v)
 	pencere.visible = false
 	oyun.hud.add_child(pencere)
-	Boyut.bagla(pencere, "pazar")
-	pencere.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	C = Pencere.cerceve(pencere, oyun, "pazar", "", func(): pencere.visible = false, Vector2(740, 620))
+	Pencere.perde(pencere, oyun)
+	var v: VBoxContainer = C.v
+	vio = Pencere.etiket("", Pencere.k(18, 15), Color("#d8b0ff"))
+	C.arac.add_child(vio)
+	ust = Pencere.sekme_yeri(v)
+	toplu = HBoxContainer.new()
+	toplu.add_theme_constant_override("separation", 8)
+	v.add_child(toplu)
+	ara = Pencere.arama(func(_t): _liste(), "Eşya ara…")
+	v.add_child(ara)
+	liste = Pencere.kayan(v)
 
 var baslik_ad := "Pazarcı Nazlı"
 
@@ -55,7 +54,7 @@ func _process(_d: float) -> void:
 		pencere.visible = false
 
 func _input(e: InputEvent) -> void:
-	if pencere.visible and not oyun.konusma.visible and e is InputEventMouseButton and e.pressed and not pencere.get_global_rect().has_point(e.position):
+	if pencere.visible and not oyun.konusma.visible and e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not pencere.get_global_rect().has_point(e.position):
 		pencere.visible = false
 		get_viewport().set_input_as_handled()
 
@@ -63,9 +62,11 @@ func _input(e: InputEvent) -> void:
 func taban(n: String) -> float:
 	return float(P.esya[n].f) if P.esya.has(n) else 0.0
 
-## web sellMult: Usta tüccar I/II (+%50/+%60), Değerli işçilik I/II (tarifle yapılan eşyada +%15/+%30), "hepsini sat"ta Toptancı +%5; hepsi birlikte en çok 2,3 kat
+## satış bonusu yalnız toplanan ve avlanan eşyaya işler: Usta tüccar I/II (+%50/+%60), "hepsini sat"ta Toptancı +%5; hepsi birlikte en çok 2,3 kat.
+## Tarifle yapılan eşya düz fiyatına satılır (belge Sistemler › Ekonomi)
 func fiyat(n: String, toplu := false) -> float:
-	var m: float = 1.0 + (0.6 if oyun.sk("E2") else (0.5 if oyun.sk("E1") else 0.0)) + ((0.3 if oyun.sk("Z6") else (0.15 if oyun.sk("Z4") else 0.0)) if ey.R.has(n) else 0.0) + (0.05 if toplu and oyun.sk("T4") else 0.0) + (oyun.kesif.satis_ek(n) if oyun.kesif != null else 0.0)
+	if ey.R.has(n) and not oyun.sakin(): return taban(n)      # Hikâye modu eskisi gibi
+	var m: float = 1.0 + (0.6 if oyun.sk("E2") else (0.5 if oyun.sk("E1") else 0.0)) + (0.05 if toplu and oyun.sk("T4") else 0.0) + (oyun.kesif.satis_ek(n) if oyun.kesif != null else 0.0)
 	return taban(n) * minf(2.3, m * oyun.stat("trade"))
 
 ## Şanslı müşteri: her satışta %5 (II'de %12) ihtimalle çift ödeme
@@ -96,7 +97,7 @@ func kullanan(n: String) -> Array:
 func sat(n: String, q: int, sor := true) -> void:
 	q = mini(q, env.adet(n))
 	if q < 1 or not satilir(n): return
-	if sor and not sorma.has(n):
+	if sor and not sorma.has(n) and not (oyun.ogr.acik() and oyun.ogr.get("tz") == 10 and n == "Keskin taş"):      # dersin istediği satış sorulmaz
 		var k := kullanan(n)
 		if not k.is_empty():
 			oyun.konusma.ac("Pazarcı Nazlı", null, "[b]Emin misin?[/b] %s şu tariflerde kullanılıyor: %s" % [n, ", ".join(k.slice(0, 6)) + ("…" if k.size() > 6 else "")],
@@ -104,7 +105,8 @@ func sat(n: String, q: int, sor := true) -> void:
 					sorma[n] = true
 					sat(n, q, false)}, {t = "Vazgeç", pri = true, kapat = true}])
 			return
-	var tutar := _sans(int(round(fiyat(n, q == env.adet(n) and q > 1) * q)))
+	var tutar := int(round(fiyat(n, q == env.adet(n) and q > 1) * q))
+	if not ey.R.has(n): tutar = _sans(tutar)
 	env.eksilt(n, q)
 	env.vio_ekle(tutar)
 	oyun.gorev.qc_ekle("sold", tutar)
@@ -146,10 +148,13 @@ func toplu_sat(tur: int) -> void:
 		env.mesaj("Tariflerin ihtiyacından fazla satılık bir şeyin yok." if tur > 0 else "Satılık bir şeyin yok.", true)
 		return
 	var tutar := 0
+	var ham := 0      # çift ödeme yalnız toplanan ve avlanan eşyaya işler
 	for n in L:
-		tutar += int(round(fiyat(n, true) * L[n]))
+		var t := int(round(fiyat(n, true) * L[n]))
+		if ey.R.has(n): tutar += t
+		else: ham += t
 		env.eksilt(n, L[n])
-	tutar = _sans(tutar)
+	if ham > 0: tutar += _sans(ham)
 	env.vio_ekle(tutar)
 	oyun.gorev.qc_ekle("sold", tutar)
 	env.mesaj("%d çeşit%s satıldı · +%d Vio" % [L.size(), "in fazlası" if tur > 0 else "", tutar])
@@ -178,60 +183,79 @@ func al(n: String, q: int) -> void:
 	ciz()
 
 # ------------------------------------------------------------------ çizim
-func _d(t: String, f: Callable, acik := true, renk := Color("#6a3aa8")) -> Button:
-	var b := Button.new(); b.text = t; b.disabled = not acik
-	b.add_theme_font_size_override("font_size", 12)
-	var s := StyleBoxFlat.new(); s.bg_color = renk if acik else Color(0.2, 0.2, 0.22); s.set_corner_radius_all(4); s.content_margin_left = 6; s.content_margin_right = 6
-	b.add_theme_stylebox_override("normal", s); b.add_theme_stylebox_override("hover", s); b.add_theme_stylebox_override("disabled", s)
-	b.pressed.connect(f)
-	return b
+const TOPLU := [["Hepsini sat", "Aletler, zırhlar ve eşyalar hariç hepsini satar"], ["Fazlasını sat", "Kazandaki açık tariflere yeteni sende bırakır"], ["Gerekmeyeni sat", "Bütün tariflere yeteni sende bırakır"]]
 
 func ciz() -> void:
-	for c in ust.get_children(): c.queue_free()
-	for c in toplu.get_children(): c.queue_free()
-	for c in liste.get_children(): c.queue_free()
-	var bas := Label.new(); bas.text = baslik_ad + "  "; oyun._golge(bas); bas.add_theme_color_override("font_color", Color("#f2c94c"))
-	ust.add_child(bas)
-	ust.add_child(_d("Sat", func(): ac("sat"), true, Color("#8a6a1a") if sekme == "sat" else Color("#3a3428")))
-	ust.add_child(_d("Satın al", func(): ac("al"), true, Color("#8a6a1a") if sekme == "al" else Color("#3a3428")))
-	var vl := Label.new(); vl.text = "   %d Vio" % env.vio; vl.add_theme_color_override("font_color", Color("#d8b0ff"))
-	ust.add_child(vl)
+	C.baslik.text = baslik_ad
+	C.sayac.text = ""
+	vio.text = "%s Vio" % Pencere.binlik(env.vio)
+	Pencere.sekmeler(ust, [["sat", "Sat"], ["al", "Satın al"]], sekme, func(k): ara.text = ""; ac(k); liste.get_meta("kayan").scroll_vertical = 0)
+	Pencere.temizle(toplu)
+	toplu.visible = sekme == "sat"
 	if sekme == "sat":
-		var adlar := ["Aletler, zırhlar ve eşyalar hariç hepsini sat", "Kazandaki açık tariflere yeteni bırak", "Bütün tariflere yeteni bırak"]
 		for i in 3:
 			var L := toplu_liste(i)
 			var tt := 0
 			for n in L: tt += int(round(fiyat(n, true) * L[n]))
-			toplu.add_child(_d("%s · +%d Vio" % [adlar[i], tt], toplu_sat.bind(i), not L.is_empty(), Color("#5a4a1a")))
-		var ad := []
+			var b := Pencere.dugme("%s\n+%s Vio" % [TOPLU[i][0], Pencere.binlik(tt)], toplu_sat.bind(i) if i > 0 else Callable())
+			if i == 0:      # bütün malzeme gider: ikinci basışta satar
+				var sor := [false]
+				var eski := b.text
+				b.pressed.connect(func():
+					if sor[0] or toplu_liste(0).is_empty(): toplu_sat(0); return
+					sor[0] = true
+					b.text = "Emin misin?\n" + eski.get_slice("\n", 1)
+					Pencere.secim(b, true)
+					await get_tree().create_timer(4.0).timeout
+					if is_instance_valid(b) and sor[0]: ciz())
+			b.tooltip_text = TOPLU[i][1]
+			b.disabled = L.is_empty()
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.custom_minimum_size.y = Pencere.k(56, 42)
+			b.add_theme_font_size_override("font_size", int(Pencere.k(15, 13)))
+			b.add_theme_constant_override("line_spacing", 0)
+			toplu.add_child(b)
+	_liste()
+
+func _liste() -> void:
+	Pencere.liste_bos(liste)
+	var L := []
+	if sekme == "sat":
 		for n in env.inv:
-			if satilir(n) and env.adet(n) > 0: ad.append(n)
-		ad.sort_custom(func(a, b): return [-fiyat(a) * env.adet(a), a] < [-fiyat(b) * env.adet(b), b])
-		if ad.is_empty():
-			var l := Label.new(); l.text = "Satılık bir şeyin yok."; liste.add_child(l)
-		for n in ad:
-			var h := HBoxContainer.new()
-			var ik := TextureRect.new(); ik.texture = env.ikon_al(n); ik.custom_minimum_size = Vector2(22, 22); ik.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ik.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; ik.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			var l := Label.new(); l.text = "%s ×%d · %s" % [n, env.adet(n), _fy(fiyat(n))]; l.size_flags_horizontal = Control.SIZE_EXPAND_FILL; l.add_theme_font_size_override("font_size", 13)
-			var sp := SpinBox.new(); sp.min_value = 1; sp.max_value = env.adet(n); sp.value = 1; sp.custom_minimum_size = Vector2(80, 0)
-			var sb := _d("Sat · %d" % int(round(fiyat(n))), func(): sat(n, int(sp.value)))
-			sp.value_changed.connect(func(v): sb.text = "Sat · %d" % int(round(fiyat(n) * v)))
-			var hb := _d("Hepsi · %d" % int(round(fiyat(n, env.adet(n) > 1) * env.adet(n))), func(): sat(n, env.adet(n)))
-			h.add_child(ik); h.add_child(l); h.add_child(sp); h.add_child(sb); h.add_child(hb)
-			liste.add_child(h)
-	else:
-		var L := alinabilir()
-		if L.is_empty():
-			var l := Label.new(); l.autowrap_mode = TextServer.AUTOWRAP_WORD; l.text = "Nazlı yalnızca daha önce eline geçmiş doğal malzemeleri ve tarifini öğrendiğin eşyaları satar."; liste.add_child(l)
-		for n in L:
-			var h := HBoxContainer.new()
-			var ik := TextureRect.new(); ik.texture = env.ikon_al(n); ik.custom_minimum_size = Vector2(22, 22); ik.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ik.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; ik.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			var p: int = int(P.esya[n].a)
-			var l := Label.new(); l.text = "%s · sende %d" % [n, env.adet(n)]; l.size_flags_horizontal = Control.SIZE_EXPAND_FILL; l.add_theme_font_size_override("font_size", 13)
-			h.add_child(ik); h.add_child(l)
-			h.add_child(_d("1 · %d Vio" % p, al.bind(n, 1), env.vio >= p))
-			h.add_child(_d("10 · %d Vio" % (p * 10), al.bind(n, 10), env.vio >= p * 10))
-			liste.add_child(h)
+			if satilir(n) and env.adet(n) > 0: L.append(n)
+		L.sort_custom(func(a, b): return [-fiyat(a) * env.adet(a), a] < [-fiyat(b) * env.adet(b), b])
+		if oyun.ogr.tz in [9, 10] and L.has("Keskin taş"):      # dersin istediği eşya en üstte
+			L.erase("Keskin taş"); L.push_front("Keskin taş")
+	else: L = alinabilir()
+	ara.visible = L.size() > 8 or ara.text != ""
+	if L.is_empty():
+		liste.add_child(Pencere.bos(env.ikon_al("Odun"), "Satılık bir şeyin yok.\nTopladığın her malzemeyi burada satabilirsin." if sekme == "sat" else "Burada yalnızca daha önce eline geçmiş doğal malzemeler ve tarifini öğrendiğin eşyalar satılır."))
+		return
+	var S := L.filter(func(n): return Pencere.uyar(n, ara.text))
+	if S.is_empty(): liste.add_child(Pencere.bos(null, "Bu aramaya uyan eşya yok."))
+	Pencere.parcali(liste, S, _sat_satir if sekme == "sat" else _al_satir)
+
+func _sat_satir(n: String) -> Control:
+	var var_: int = env.adet(n)
+	var k := kullanan(n)
+	var q := clampi(int(adetler.get(n, 1)), 1, var_)
+	var ad := Pencere.adet(var_, func(x): adetler[n] = x, q)
+	var h := Pencere.dugme("Hepsi", func(): sat(n, env.adet(n)), "", Pencere.k(76, 58))
+	h.tooltip_text = "%d tane · %d Vio" % [var_, int(round(fiyat(n, var_ > 1) * var_))]
+	var s := Pencere.dugme("Sat", func(): sat(n, mini(int(ad.get_meta("n")), env.adet(n))), "", Pencere.k(64, 48))
+	var r := Pencere.satir(env.ikon_al(n), "%s ×%d" % [n, var_], ("%d tarifte kullanılıyor" % k.size()) if not k.is_empty() else "", [Pencere.sayi(_fy(fiyat(n)), Color("#d8b0ff"), Pencere.k(84, 62)), ad, s, h])
+	if not k.is_empty(): r.tooltip_text = ", ".join(k.slice(0, 12)) + ("…" if k.size() > 12 else "")
+	return r
+
+func _al_satir(n: String) -> Control:
+	var p: int = int(P.esya[n].a)
+	var D := [Pencere.sayi("%d Vio" % p, Color("#d8b0ff"), Pencere.k(84, 62))]
+	for q in [1, 10]:
+		var b := Pencere.dugme("%d al" % q, al.bind(n, q), "", Pencere.k(76, 58))
+		b.disabled = env.vio < p * q
+		b.tooltip_text = "%d Vio" % (p * q)
+		D.append(b)
+	return Pencere.satir(env.ikon_al(n), n, "Sende %d" % env.adet(n), D)
 
 func _fy(v: float) -> String:
 	return ("%d Vio" % int(v)) if is_equal_approx(v, roundf(v)) else ("%.1f Vio" % v).replace(".", ",")

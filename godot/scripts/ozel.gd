@@ -146,14 +146,46 @@ func acik(tur: String) -> bool:
 	return oyun.kuzen.tanis.has("ders_" + tur)
 
 ## vuruş tuşuna basıldı (web pointerdown / Q)
+var erken = null          # bekleme bitmeden basılan vuruş: hatırlanır, sırası gelince kendiliğinden vurur (belge Sistemler › Özel vuruşlar)
+const ERKEN := 0.5
+func _erken(d: Vector2, rit := false) -> void:
+	erken = {d = d, t = simdi(), rit = rit}
+	P.bekleyen_vurus = -1.0
+
+func _hazir() -> bool:
+	if P.atilma > 0.0 or cd > 0.0 or P.bayildi: return false
+	if oyun.buyu != null and oyun.buyu.asa_mi(oyun.env.elde()): return oyun.buyu.scd <= 0.0
+	return P.atk_cd <= 0.0
+
+func _erken_isle() -> void:
+	if erken == null: return
+	if simdi() - float(erken.t) > ERKEN: erken = null; return
+	if not _hazir(): return
+	var E: Dictionary = erken
+	erken = null
+	if E.rit:                    # ritim anında, hamle toparlanırken basıldı: ritim bozulmaz
+		var tt = tut
+		bas(E.d)
+		tut = tt
+		return
+	P.vur(E.d)
+	son_tik = simdi(); son_tur = "tap"
+	rh = {stage = 1, open = son_tik + _sure()}
+
 func bas(d: Vector2) -> void:
 	if oyun.isler != null and oyun.isler.vurus(d): return      # görevde vurmak gereken yer (M4)
 	var t := simdi()
 	var takla: bool = P.atilma > 0.0
 	var sonra := t - takla_bit
 	tut = {t0 = t, full = false}
+	if oyun.buyu != null: oyun.buyu.nisan_yon = d
+	erken = null
 	if cd > 0.0 and t - son_bas > 0.05:
-		son_bas = t; rh = null
+		son_bas = t
+		if rh != null and t >= float(rh.open) - RE: _erken(d, true)
+		else:
+			rh = null
+			if cd < ERKEN: _erken(d)
 		return
 	if rh != null and not takla and sonra >= AFTER:
 		var R = rh
@@ -165,9 +197,12 @@ func bas(d: Vector2) -> void:
 				son_bas = t; son_tik = t; son_tur = ty
 				if ty == "c2": rh = {stage = 2, open = t + rec}
 				oyun.ult_ekle(5.0 if ty == "c2" else 10.0)
+				if oyun.ses != null: oyun.ses.cal("clank", 0.28, 1.35 if ty == "c2" else 1.0)
+				if ty == "c3": oyun.guc.ritim3()
 				return
 		elif t < R.open - RE and t - son_tik >= DBL:
 			son_bas = t
+			_erken(d)
 			return
 	var tur := "tap"
 	if takla or sonra < AFTER: tur = "cdc" if (tik_once > 0.0 and takla_bas - tik_once < BEFORE) else "dash"
@@ -184,17 +219,23 @@ func bas(d: Vector2) -> void:
 			if t - takla_msg > 0.8:
 				takla_msg = t
 				oyun.yazi(P.position + Vector2(0, -26), "%s %d sn" % [_ad("dash"), int(ceil(DASH_CD - (t - takla_cd_t)))], Color("#b8c0b0"), 9)
-			P.vur(d)
+			if P.atilma > 0.0: _erken(d)
+			else: P.vur(d)
 			return
 		takla_cd_t = t
-	if hamle(tur, d) <= 0.0: P.vur(d)
+	if hamle(tur, d) <= 0.0:
+		if P.atilma > 0.0: _erken(d)
+		else: P.vur(d)
 	son_tik = t; son_tur = tur
 
-func birak() -> void:
+func birak(d := Vector2.ZERO) -> void:
 	if tut == null: return
 	var full: bool = tut.full
 	tut = null
-	if full: hamle("charged", P.bakis)
+	if full:
+		if d == Vector2.ZERO: d = P.bakis
+		if oyun.buyu != null: oyun.buyu.nisan_yon = d
+		hamle("charged", d)
 
 func _ad(tur: String) -> String:
 	var g := grup()
@@ -203,6 +244,9 @@ func _ad(tur: String) -> String:
 
 ## web tapDur: normal vuruşun süresi (ritim penceresi bunun bitişinde açılır)
 func _sure() -> float:
+	return _sure0() * oyun.guc.hiz()
+
+func _sure0() -> float:
 	var g := grup()
 	var B = oyun.buyu
 	var h: String = oyun.env.elde()
@@ -211,9 +255,20 @@ func _sure() -> float:
 	if g == "bow": return float(B.YAY[h].cd)
 	return float(P.silah_v().cd)
 
+## ritim anı: sıradaki kombo vuruşu için tam basılacak an (0: değil, 1: yeni başladı, söner). Öğrenilmemiş vuruş gösterilmez
+func parilti() -> float:
+	if rh == null or P == null: return 0.0
+	var t: float = simdi() - (float(rh.open) - RE)
+	if t < 0.0 or t > RE + RW or not acik("c2" if rh.stage == 1 else "c3"): return 0.0
+	return 1.0 - 0.7 * t / (RE + RW)
+
 func _process(dt: float) -> void:
 	if P == null: return
+	if rh != null and not rh.has("caldi") and parilti() > 0.0:
+		rh.caldi = true
+		if oyun.ses != null: oyun.ses.cal("pick", 0.3, 1.5 if rh.stage == 1 else 1.9)
 	cd = maxf(0.0, cd - dt)
+	_erken_isle()
 	var at: bool = P.atilma > 0.0
 	if at and not once_atilma:
 		var t := simdi()
@@ -248,6 +303,18 @@ func _isaretler() -> void:
 		isr.draw_colored_polygon(PackedVector2Array([u + y * 6.0, u - y * 2.0 + n * 4.0, u - y * 2.0 - n * 4.0]), col)
 
 func _draw() -> void:
+	# ritim anı: silahın ucunda parlayan dört kollu ışık; 3. vuruşta altın renkli ve iri
+	var pr := parilti()
+	if pr > 0.0:
+		var y: Vector2 = P.bakis.normalized()
+		var u: Vector2 = P.position + Vector2(0, -8) + y * 15.0
+		var boy := (8.0 if rh.stage == 1 else 11.0) * pr
+		var rk := Color("#ffffff") if rh.stage == 1 else Color("#ffd84a")
+		for i in 4:
+			var b := Vector2.from_angle(i * PI / 2.0)
+			var n := b.orthogonal() * 1.6
+			draw_colored_polygon(PackedVector2Array([u + b * boy, u + n, u - n]), Color(rk.r, rk.g, rk.b, pr))
+		draw_circle(u, 1.8, Color(1, 1, 1, pr))
 	# basılı tutarken halka dolar
 	if tut != null and acik("charged"):
 		var k := clampf((simdi() - tut.t0 - HOLD0) / FULL, 0.0, 1.0)
@@ -311,6 +378,7 @@ func hamle(tur: String, d: Vector2) -> float:
 			else: get_tree().create_timer(float(v[4])).timeout.connect(_alan.bind(g, v, yon, once if tur in ["dash"] else {}))
 	oyun.yazi(P.position + Vector2(0, -34), str(H.n), Color("#ffd040") if tur == "cdc" else (Color("#ffb0ff") if tur == "charged" else Color("#ffe7a0")), 9)
 	var rec := {"c2": 0.34, "c3": 0.55, "double": 0.4, "charged": 0.55, "dash": 0.4, "cdc": 0.7}.get(tur, 0.4) as float
+	rec *= oyun.guc.hiz()
 	cd = rec
 	P.atk_cd = maxf(P.atk_cd, rec * 0.8)
 	oyun.ult_ekle(4.0)
@@ -358,7 +426,7 @@ func _alan(g: String, v: Array, yon: Vector2, once: Dictionary) -> void:
 		once[a] = true
 		vurulan.append(a)
 		if oyun.dovus != null: oyun.dovus.isabet(aktif_tur, a)
-		a.vuruldu(oyun.kritik(dm, str(w.get("n", "")), a), q.normalized() if dist > 0.5 else yon)
+		a.vuruldu(oyun.kritik(oyun.guc.darbe(dm), str(w.get("n", "")), a), q.normalized() if dist > 0.5 else yon)
 		P._silah_etki(w, a, dist)
 		if float(v[5]) > 0.0 and not a.boss: a.sersem = maxf(a.sersem, float(v[5]))
 		elif float(v[5]) > 0.0: a.sersem = maxf(a.sersem, float(v[5]) * 0.5)

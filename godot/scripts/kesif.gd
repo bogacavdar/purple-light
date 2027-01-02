@@ -24,13 +24,14 @@ var t := 0.0
 
 func kur(o) -> void:
 	oyun = o
-	_ulasilir()
+	var have := _ulasilir()
+	if oyun.ada == 1 and Girdi.deneme(): _denetim.call_deferred(have)      # deneme sürümünde veri denetimi: kaynağı olmayan tarif, bitmeyen görev
 
 func _json(p: String):
 	if not FileAccess.file_exists(p): return null
 	return JSON.parse_string(FileAccess.get_file_as_string(p))
 
-func _ulasilir() -> void:
+func _ulasilir() -> Dictionary:
 	var have := {}
 	for n in EK: have[n] = true
 	var G = oyun.toplama_veri
@@ -72,6 +73,56 @@ func _ulasilir() -> void:
 		if not kat_n.has(c): kat_n[c] = 0
 		if ulasir.has(r): kat_n[c] += 1
 	for c in kat_n: kat_n[c] = maxi(1, int(kat_n[c]))
+	return have
+
+const KOSUL := ["q", "lv", "bio", "met", "has", "tool", "forged", "dull", "ekin", "nuri", "sea"]      # gorev.gd kosul() ile aynı
+
+## görev koşulu türleri, istenen eşyalar ve tarif malzemeleri ile kaynakların karşılaştırması
+func _denetim(have: Dictionary) -> void:
+	var G = oyun.gorev
+	var R: Dictionary = oyun.el_yapimi.R
+	var can := {}
+	for n in oyun.toplama_veri.nodes: have[n] = true      # mağara ağzı ve gece buluntuları sonradan eklenir
+	for z in oyun.poyraz.ZONES:
+		for f in z.fish: have[str(f[0])] = true
+	var C: Dictionary = oyun.ciftlik.D
+	for k in C.crop:
+		have[k] = true
+		have[str(C.crop[k].seed)] = true
+	for k in C.tohum: have[k] = true
+	for k in C.fidan: have[k] = true
+	for n in _json("res://data/ates_pisir.json").koz.values(): have[str(n)] = true
+	var E: Dictionary = _json("res://data/ada2/toplama_ek.json")
+	for n in E.nodes: have[n] = true
+	for tr in E.trees:
+		for k in ["wood", "fruit", "seed"]:
+			if E.trees[tr].get(k, null) != null: have[str(E.trees[tr][k])] = true
+		for e in E.trees[tr].get("extra", []): have[str(e[0])] = true
+	for i in 6:
+		var J: Dictionary = _json("res://data/ada2/canlilar_%d.json" % i).canlilar
+		for k in J:
+			can[k] = true
+			for d in J[k].get("drops", []): have[str(d.n)] = true
+	var L := []
+	for r in R:
+		for p in R[r].i:
+			if not have.has(str(p[0])) and not R.has(str(p[0])): L.append("tarif %s: kaynağı yok: %s" % [r, p[0]])
+		have[r] = true
+	for q in G.Q:
+		if not G.destekli(q): L.append("görev %s: bilinmeyen iş türü %s" % [q.id, q.p])
+		for r in q.r:
+			if not KOSUL.has(str(r[0])): L.append("görev %s: bilinmeyen koşul %s" % [q.id, r[0]])
+			elif r[0] == "q" and not G.QI.has(r[1]): L.append("görev %s: ön görev yok: %s" % [q.id, r[1]])
+		for p in q.p:
+			var ok := true
+			match str(p[0]):
+				"b", "h", "kn", "place": ok = G.grup(str(p[1])).any(func(m): return have.has(m))
+				"any": ok = p[1].any(func(m): return have.has(m))
+				"wear": ok = str(p[1]) == "*silah" or have.has(str(p[1]))
+				"k": ok = G.V.av.has(p[1]) or can.has(p[1])
+			if not ok: L.append("görev %s: karşılığı yok: %s" % [q.id, p[1]])
+	for s in L: print("VERİ DENETİMİ ", s)
+	print("VERİ DENETİMİ bitti, eksik: ", L.size())
 
 func bulunan(c: String) -> int:
 	var n := 0
@@ -179,51 +230,29 @@ func secenek(K: Dictionary, por) -> Dictionary:
 func liste_yaz(L: VBoxContainer) -> void:
 	var ks := kat_n.keys()
 	ks.sort_custom(func(a, b): return int(oyun.el_yapimi.kat_sira.get(a, 99)) < int(oyun.el_yapimi.kat_sira.get(b, 99)))
-	var not_ := Label.new()
-	not_.text = "Her kategoride tariflerin %25'i: Vio · %50'si: kalıcı ustalık · hepsi: Vio ve 100 XP"
-	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	not_.add_theme_font_size_override("font_size", 12)
-	not_.add_theme_color_override("font_color", Color("#b8b090"))
-	L.add_child(not_)
+	L.add_child(Pencere.not_("Bir kategorinin tariflerinin dörtte birini bulunca Vio, yarısını bulunca kalıcı ustalık, hepsini bulunca Vio ve 100 XP kazanırsın."))
 	for c in ks:
 		var n := int(kat_n[c])
 		var f := bulunan(c)
 		var lv := int(codex.get(c, 0))
-		var v := VBoxContainer.new()
 		var h := HBoxContainer.new()
-		var a := Label.new()
-		a.text = c
-		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		a.add_theme_font_size_override("font_size", 13)
-		a.add_theme_color_override("font_color", Color("#ffe08a") if lv >= 3 else Color("#e8e2cc"))
-		h.add_child(a)
-		var s := Label.new()
-		s.text = "%d / %d  %%%d" % [f, n, roundi(100.0 * f / n)]
-		s.add_theme_font_size_override("font_size", 12)
-		h.add_child(s)
-		v.add_child(h)
-		var pr := ProgressBar.new()
-		pr.custom_minimum_size = Vector2(0, 6)
-		pr.max_value = n; pr.value = f; pr.show_percentage = false
-		v.add_child(pr)
-		var u := Label.new()
-		u.text = ("Ustalık: " if lv >= 2 else "%50'de ustalık: ") + ustalik_yazi(c)
-		u.add_theme_font_size_override("font_size", 12)
-		u.add_theme_color_override("font_color", Color("#9fe08a") if lv >= 2 else Color("#8a8a80"))
-		u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(u)
-		L.add_child(v)
+		h.add_theme_constant_override("separation", 16)
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 0)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(Pencere.etiket(c, Pencere.k(17, 14), Pencere.ALTIN if lv >= 3 else Pencere.YAZI))
+		v.add_child(Pencere.etiket(("✓ Ustalık: " if lv >= 2 else "Yarısında ustalık: ") + ustalik_yazi(c), Pencere.k(14, 13), Ayarlar.tamam() if lv >= 2 else Pencere.SOLUK, true))
+		h.add_child(v)
+		var pr := Pencere.cubuk(f, n)
+		pr.custom_minimum_size.x = Pencere.k(200, 120)
+		h.add_child(pr)
+		h.add_child(Pencere.sayi("%d / %d" % [f, n], Pencere.YAZI, Pencere.k(84, 64)))
+		L.add_child(h)
 
 ## Anılar sayfasının başında bilmece
 func bilmece_yaz(L: VBoxContainer) -> void:
 	if bilmece == null: return
-	var r := RichTextLabel.new()
-	r.bbcode_enabled = true
-	r.fit_content = true
-	r.add_theme_font_size_override("normal_font_size", 12)
-	r.add_theme_font_size_override("italics_font_size", 12)
-	r.text = "[b]Zümrüt'ün bilmecesi:[/b] %s\n[color=#b8b090]Bu tarifi kazanda öğrenince Zümrüt seni ödüllendirir.[/color]" % bilmece_yazi(bilmece)
-	L.add_child(r)
+	L.add_child(Pencere.zengin("[b]Zümrüt'ün bilmecesi:[/b] %s\n[color=#dcc3a5]Bu tarifi kazanda öğrenince Zümrüt seni ödüllendirir.[/color]" % bilmece_yazi(bilmece)))
 
 func kayit() -> Dictionary:
 	return {c = codex, b = bilmece, n = bilmece_n}

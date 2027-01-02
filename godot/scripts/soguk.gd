@@ -127,16 +127,19 @@ func _process(dt: float) -> void:
 	if acik:
 		var T_: float = H.sicaklik()
 		var deniz: bool = oyun.kuzen.yol_t >= 0.0
-		var dondur: bool = H.mevsim() == 3 and T_ <= 0.0 and not oyun.magara.icinde and not deniz
+		var kis: bool = H.mevsim() == 3 and T_ <= 0.0 and not oyun.magara.icinde and not deniz
+		var yamac: bool = oyun.bolge.yamac()      # Kayalık Dağ'ın yüksek yamacı her mevsim üşütür
+		var dondur: bool = kis or yamac
 		var d: float
 		if oyun.ev.acik or _isinma(P.position): d = -100.0 / 20.0
 		elif not dondur: d = -100.0 / 60.0
 		elif oyun.mesale.elde() != null: d = -100.0 / 120.0
-		else: d = 100.0 / 180.0 * (1.0 + (-T_) / 6.0)
+		else:
+			d = maxf(100.0 / 180.0 * (1.0 + (-T_) / 6.0) if kis else 0.0, 100.0 / 75.0 if yamac else 0.0) * oyun.guc.tehlike_kat()
 		var was := cold
 		cold = clampf(cold + d * dt, 0.0, 100.0)
 		var yil := int((maxi(1, oyun.zaman.gun) - 1) / 28)
-		if cold > 15.0 and was <= 15.0 and told15 != yil:
+		if cold > 15.0 and was <= 15.0 and told15 != yil and kis:
 			told15 = yil
 			oyun.env.mesaj("Üşüyorsun: elinde yanan bir meşale ya da bir ateşin yanı seni ısıtır.", true)
 		if cold > 75.0 and not told75:
@@ -152,6 +155,7 @@ func _process(dt: float) -> void:
 			if _yazi_t <= 0.0:
 				_yazi_t = 3.0
 				oyun.yazi(P.position + Vector2(0, -30), "Donuyorsun!", Color("#bfe6ff"), 9)
+			if P.hp <= 0.0: oyun.guc.can_dustu()
 			if P.hp <= 0.0:
 				P.hp = 0.0
 				cold = 0.0

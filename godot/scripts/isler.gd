@@ -66,14 +66,14 @@ func kur(o) -> void:
 		if adim != null and calisir() and hazir(): adim.ust_ciz(ust))
 	oyun.add_child(ust)
 	kutu = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#fff6d6"); st.border_color = Color("#7a5a1a"); st.set_border_width_all(2)
-	st.set_content_margin_all(6); st.set_corner_radius_all(3)
-	kutu.add_theme_stylebox_override("panel", st)
+	kutu.set_meta("tema_yok", true)
+	kutu.add_theme_stylebox_override("panel", Tema.soz_kutu())
+	Tema.soz_ok(kutu)
 	kutu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kutu_yazi = Label.new()
 	kutu_yazi.autowrap_mode = TextServer.AUTOWRAP_WORD
 	kutu_yazi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	kutu_yazi.add_theme_color_override("font_color", Color("#2a1e14")); kutu_yazi.add_theme_font_size_override("font_size", 15)
+	Tema.soz_yazi(kutu_yazi)
 	kutu_yazi.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kutu.add_child(kutu_yazi)
 	kutu.visible = false
@@ -389,7 +389,7 @@ func _soz_yaz(metin: String) -> void:
 	if kutu_yazi.text != metin or not kutu.visible:
 		kutu_yazi.text = metin
 		var f: Font = kutu_yazi.get_theme_font("font")
-		var w := minf(300.0, f.get_string_size(metin, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 4.0)
+		var w := minf(Tema.SOZ_BOY * 19.0, f.get_string_size(metin, HORIZONTAL_ALIGNMENT_LEFT, -1, Tema.SOZ_BOY).x + 4.0)
 		kutu_yazi.custom_minimum_size.x = w
 		kutu_yazi.size = Vector2(w, 0)      # satır sayısı bu genişliğe göre hesaplansın
 	kutu.reset_size()
@@ -806,13 +806,13 @@ func _migfer_ciz(n: Node2D) -> void:
 	var k := 0.0
 	if adim != null and adim.get("titre") != null: k = float(adim.titre)
 	n.draw_set_transform(Vector2(sin(t * 60.0) * 1.5 * k, 0), 0.0, Vector2(0.75, 0.75))
-	n.draw_texture(doku("res://art/esyalar/esya_tunc_migfer.png"), Vector2(-8, -13))
+	n.draw_texture_rect(doku("res://art/esyalar/esya_tunc_migfer.png"), Rect2(-8, -13, 16, 16), false)
 	n.draw_set_transform(Vector2.ZERO)
 
 func _sepet_ciz(n: Node2D) -> void:
 	if a < 1: return
 	_golge(n, 9.0)
-	n.draw_texture(doku("res://art/esyalar/esya_hasat_sepeti.png"), Vector2(-8, -14))
+	n.draw_texture_rect(doku("res://art/esyalar/esya_hasat_sepeti.png"), Rect2(-8, -14, 16, 16), false)
 
 func _yelken_ciz(n: Node2D) -> void:
 	# kumun üstüne serili yelken: bulunan parça kadar büyür, yama vuruldukça delikleri kapanır; sonunda direğe çekilir
@@ -1343,8 +1343,7 @@ func _izler() -> void:
 	_iz("tavsan", tp, func(n: Node2D): _golge(n, 6.0))
 	var s := Sprite2D.new()
 	s.name = "r"
-	s.texture = doku("res://art/canli_tavsan.png")
-	s.hframes = 6; s.centered = false; s.offset = Vector2(-10, -24)
+	CanliResim.kur(s, CanliResim.olcu("tavsan"))
 	iz.tavsan.add_child(s)
 	_iz("isaret", yer_of(ISARET_YER), _isaret_ciz)
 	for i in 3: _iz("ocak%d" % i, OCAKLAR[i], _ocak_ciz.bind(i))
@@ -1481,14 +1480,15 @@ func _tavsan_tik(n: Node2D, dt: float) -> void:
 	var ev := yer_of(TAVSAN_YER)
 	if tav.p == Vector2.INF: tavsan_gel(ev)
 	var s: Sprite2D = n.get_node("r")
+	var tv := CanliResim.olcu("tavsan")
 	if float(tav.t) < 1.0:
 		tav.t = minf(1.0, float(tav.t) + dt / 0.32)
 		n.position = tav.p.lerp(tav.h, tav.t)
 		s.position.y = -sin(float(tav.t) * PI) * 5.0
-		s.frame = 2 if float(tav.t) < 0.5 else 3
+		s.frame = (2 if float(tav.t) < 0.5 else 3) if CanliResim.kat(tv) < 2.0 else 4 + int(float(tav.t) * 7.9)
 		if float(tav.t) >= 1.0: tav.p = tav.h; tav.z = (0.12 if tav.p.distance_to(ev) > 20.0 else 1.4 + randf() * 3.0)
 		return
-	s.frame = 0; s.position.y = 0.0
+	s.frame = CanliResim.dur(tv, Time.get_ticks_msec() / 1000.0); s.position.y = 0.0
 	n.position = tav.p
 	tav.z -= dt
 	if float(tav.z) > 0.0: return
@@ -1497,8 +1497,7 @@ func _tavsan_tik(n: Node2D, dt: float) -> void:
 		tav.z = 0.4
 		return
 	tav.h = hd; tav.t = 0.0
-	s.flip_h = hd.x < tav.p.x
-	s.offset.x = -10.0 if not s.flip_h else -11.0
+	CanliResim.yon(s, tv, -1 if hd.x < tav.p.x else 1)
 
 # ------------------------------------------------------------------ kayıt: adım ve kullanılan malzeme; arama ve bekleme adımları yüklenince baştan başlar
 var _ham := {}

@@ -14,6 +14,8 @@ var camps: Array = []      # {p, t, ash, cq, ct, isik}
 var kisi_ates: Array = []  # kişilerin ateşleri: {p, cq, ct}
 var ciz: Node2D
 var FO = null              # menüsü açık ateş
+var C := {}
+var pisen: HBoxContainer
 var pen: PanelContainer
 var ust: Label
 var cubuk: ProgressBar
@@ -215,9 +217,9 @@ func _bitir(F: Dictionary):
 	F.ct = 0.0
 	var env = oyun.env
 	oyun.gorev.qc_ekle("cook")
+	var yeni: bool = not env.gorulen.has(it.out)      # eşya çantaya girmeden bakılır: ilk kez pişen yemek 12 tecrübe verir
 	env.ekle(it.out)
 	if it.tarif:
-		var yeni: bool = not env.gorulen.has(it.out)
 		env.xp_ekle(12 if yeni else 2)
 		if oyun.ist != null: oyun.ist.yapilan += 1
 		oyun.el_yapimi.zanaat(str(it.out), it.used)
@@ -251,49 +253,30 @@ func f() -> bool:
 func _pencere() -> void:
 	pen = PanelContainer.new()
 	pen.visible = false
-	pen.custom_minimum_size = Vector2(560, 440)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.1, 0.08, 0.06, 0.96)
-	sb.border_color = Color("#e8902a")
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(12)
-	pen.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	pen.add_child(v)
-	var bas := HBoxContainer.new()
-	ust = Label.new()
-	ust.add_theme_font_size_override("font_size", 17)
-	ust.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bas.add_child(ust)
-	odun_d = Button.new()
-	odun_d.pressed.connect(_odun_at)
-	bas.add_child(odun_d)
-	var x := Button.new()
-	x.text = "✕"
-	x.pressed.connect(kapat)
-	bas.add_child(x)
-	v.add_child(bas)
-	cubuk = ProgressBar.new()
-	cubuk.custom_minimum_size = Vector2(0, 10)
-	cubuk.show_percentage = false
-	v.add_child(cubuk)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.custom_minimum_size = Vector2(0, 360)
-	liste = VBoxContainer.new()
-	liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste)
-	v.add_child(sc)
 	oyun.hud.add_child(pen)
-	Boyut.bagla(pen, "ates")
+	C = Pencere.cerceve(pen, oyun, "ates", "Ateş", kapat, Vector2(780, 600))
+	Pencere.perde(pen, oyun)
+	ust = C.baslik
+	odun_d = Pencere.dugme("", _odun_at)
+	C.arac.add_child(odun_d)
+	pisen = HBoxContainer.new()
+	pisen.add_theme_constant_override("separation", 12)
+	pisen.add_child(Pencere.ikon(null, Pencere.k(36, 28)))
+	var pv := VBoxContainer.new()
+	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pv.add_child(Pencere.etiket("", Pencere.k(16, 13)))
+	cubuk = Pencere.cubuk(0, 100)
+	pv.add_child(cubuk)
+	pisen.add_child(pv)
+	C.v.add_child(pisen)
+	liste = Pencere.kayan(C.v)
+	Pencere.sigdir(pen, liste)
 
 func ac(F: Dictionary) -> void:
 	FO = F
 	pen.visible = true
 	_menu_ciz()
-	pen.reset_size()
-	pen.position = (pen.get_viewport_rect().size - pen.size) / 2.0
+	liste.get_meta("kayan").scroll_vertical = 0
 
 func kapat() -> void:
 	pen.visible = false
@@ -304,7 +287,7 @@ func acik() -> bool:
 
 func _input(e: InputEvent) -> void:
 	if not pen.visible: return
-	if (e is InputEventMouseButton and e.pressed and not pen.get_global_rect().has_point(e.position)) or e.is_action_pressed("ui_cancel"):
+	if (e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not pen.get_global_rect().has_point(e.position)) or e.is_action_pressed("ui_cancel"):
 		kapat()
 		get_viewport().set_input_as_handled()
 
@@ -326,37 +309,28 @@ func _menu_ciz() -> void:
 	if kampm and F.t <= 0.0:
 		kapat()
 		return
+	ust.text = "Kamp ateşi" if kampm else "Ateş"
+	odun_d.visible = false
 	if kampm:
-		ust.text = "Kamp ateşi · Pişirme · %s dk daha yanar" % str(snappedf(F.t / 60.0, 0.1)).replace(".", ",")
+		C.sayac.text = "%s dk daha yanar" % str(snappedf(F.t / 60.0, 0.1)).replace(".", ",")
 		var w := odun()
 		odun_d.visible = not w.is_empty()
 		if not w.is_empty(): odun_d.text = "Odun at (%d %s)" % [w[1], w[0]]
-	else:
-		ust.text = "Ateş · Pişirme · harıl harıl yanıyor, sönmez"
-		odun_d.visible = false
-	cubuk.visible = not F.cq.is_empty()
-	for c in liste.get_children(): c.queue_free()
-	if not F.cq.is_empty():
-		var l := Label.new()
-		l.text = "Pişiyor: %s%s · her yemek ~3 sn · pişen kendiliğinden çantana gelir, uzaklaşabilirsin" % [F.cq[0].out, (" · sırada %d yemek daha" % (F.cq.size() - 1)) if F.cq.size() > 1 else ""]
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.add_theme_font_size_override("font_size", 12)
-		liste.add_child(l)
-	var not_ := Label.new()
-	not_.text = "Çiğ eti ve balığı közle; kazanda öğrendiğin ateş yemekleri de burada pişer. Ateş ve Duman ateşten gelir, harcanmaz."
-	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	not_.add_theme_font_size_override("font_size", 12)
-	liste.add_child(not_)
+	else: C.sayac.text = "Hiç sönmez"
+	pisen.visible = not F.cq.is_empty()
+	if pisen.visible:
+		pisen.get_child(0).texture = env.ikon_al(str(F.cq[0].out))
+		pisen.get_child(1).get_child(0).text = "Pişiyor: %s%s · pişen çantana gelir, uzaklaşabilirsin" % [F.cq[0].out, (" · sırada %d yemek daha" % (F.cq.size() - 1)) if F.cq.size() > 1 else ""]
+	Pencere.temizle(liste)
 	var cig := _cig()
 	var tar := _ates_tarifleri()
 	if cig.is_empty() and tar.is_empty():
-		var l2 := Label.new()
-		l2.text = "Çiğ et ya da balık getirirsen közleyebilirsin. Kazanda bir ateş yemeği (kavrulmuş, kızarmış, haşlanmış, çorba…) öğrenince burada yaparsın."
-		l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		liste.add_child(l2)
+		liste.add_child(Pencere.bos(env.ikon_al("Çiğ et"), "Çiğ et ya da balık getirirsen burada közlersin.\nKazanda öğrendiğin ateş yemekleri de burada pişer."))
 		return
+	if not cig.is_empty(): liste.add_child(Pencere.bolum("Közle"))
 	for n in cig:
-		_satir(str(A.koz[n]), "1× %s (%d) · közlenmiş yemek çiğinden kat kat doyurur" % [n, env.adet(n)], "koz", n, env.adet(n))
+		_satir(str(A.koz[n]), "%s%d / 1 %s[/color]" % [_rk(true), env.adet(n), n], "koz", n, env.adet(n))
+	if not tar.is_empty(): liste.add_child(Pencere.bolum("Ateş yemekleri"))
 	tar.sort_custom(func(a, b):
 		var ya := yapilir(a) > 0
 		var yb := yapilir(b) > 0
@@ -366,42 +340,27 @@ func _menu_ciz() -> void:
 		var parca: Array = []
 		for p in A.tarif[r].i:
 			var m := str(p[0])
-			if A.bos.has(m): parca.append("[color=#f2b84b]%s (ateş sağlar)[/color]" % m)
-			else: parca.append("[color=%s]%d× %s (%d)[/color]" % ["#8fd46b" if env.adet(m) >= int(p[1]) else "#ff8a6a", int(p[1]), m, env.adet(m)])
-		var al: Array = []
-		for t in A.tarif[r].t: al.append("[color=%s]%s[/color]" % ["#8fd46b" if env.adet(str(t)) > 0 else "#ff8a6a", t])
-		_satir(r, ", ".join(parca) + ((" · alet: " + ", ".join(al)) if not al.is_empty() else ""), "rec", r, yapilir(r))
+			if A.bos.has(m): parca.append("[color=#f2b84b]%s: ateşten[/color]" % m)
+			else: parca.append("%s%s %d / %d[/color]" % [_rk(env.adet(m) >= int(p[1])), m, env.adet(m), int(p[1])])
+		for t in A.tarif[r].t: parca.append("%s%s (alet)[/color]" % [_rk(env.adet(str(t)) > 0), t])
+		_satir(r, " · ".join(parca), "rec", r, yapilir(r))
+
+func _rk(ok: bool) -> String:
+	return "[color=#%s]%s" % [(Ayarlar.tamam() if ok else Ayarlar.eksik()).to_html(false), Ayarlar.isaret(ok)]
 
 func _satir(cikti: String, alt: String, tur: String, ad: String, n: int) -> void:
-	var r := HBoxContainer.new()
-	var ik := TextureRect.new()
-	ik.texture = oyun.env.ikon_al(cikti)
-	ik.custom_minimum_size = Vector2(28, 28)
-	ik.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ik.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ik.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	r.add_child(ik)
-	var t := RichTextLabel.new()
-	t.bbcode_enabled = true
-	t.fit_content = true
-	t.scroll_active = false
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_theme_font_size_override("normal_font_size", 12)
-	t.add_theme_font_size_override("bold_font_size", 13)
-	var sende: int = oyun.env.adet(cikti)
-	t.text = "[b]%s[/b]%s\n%s" % [cikti, (" [color=#b57bff]· sende %d[/color]" % sende) if sende > 0 else "", alt]
-	if n <= 0: r.modulate.a = 0.55
-	r.add_child(t)
+	var D := []
 	for q in [1, 5, maxi(2, n)]:
-		var b := Button.new()
-		b.text = "Yap" if q == 1 else ("×5" if q == 5 else ("Hepsi (%d)" % n if n > 1 else "Hepsi"))
-		b.disabled = n < (1 if q == 1 else (5 if q == 5 else 2))
 		var qq: int = q
-		b.pressed.connect(func():
+		var hep: bool = D.size() == 2
+		var b := Pencere.dugme("Hepsi" if hep else ("Pişir" if q == 1 else "×5"), func():
 			_sira(FO, tur, ad, qq)
-			_menu_ciz())
-		r.add_child(b)
-	liste.add_child(r)
+			_menu_ciz(), "", Pencere.k(56, 44) if D.size() == 1 else Pencere.k(76, 60))
+		b.disabled = n < q
+		if hep and n > 1: b.tooltip_text = "%d tane" % n
+		D.append(b)
+	var sende: int = oyun.env.adet(cikti)
+	liste.add_child(Pencere.satir(oyun.env.ikon_al(cikti), cikti + (" · sende %d" % sende if sende > 0 else ""), alt, D, Callable(), false, n <= 0))
 
 # ------------------------------------------------------------------ resim
 func _ciz() -> void:

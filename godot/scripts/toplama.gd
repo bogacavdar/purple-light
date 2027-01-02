@@ -113,8 +113,8 @@ func dusur(n: String, p: Vector2, q: int = 1) -> void:
 		var dd := 12.0 + randf() * 9.0
 		var s := Sprite2D.new()
 		s.texture = env.ikon_al(n)
-		s.scale = Vector2(0.75, 0.75) if s.texture and s.texture.get_width() >= 16 else Vector2.ONE
-		s.offset = Vector2(0, -6)
+		s.scale = Vector2.ONE * (12.0 / s.texture.get_width() if s.texture and s.texture.get_width() >= 16 else 1.0)
+		s.offset = Vector2(0, -4.5 / s.scale.y)
 		s.position = p
 		oyun.nesneler.add_child(s)
 		dusenler.append({n = n, node = s, bas = p, hedef = p + Vector2(cos(a) * dd, 4 + sin(a) * dd * 0.8), t = 0.0, yas = 0.0, ph = randf() * 6.0})
@@ -140,7 +140,7 @@ func _basla() -> void:
 	# en yakın düğüm (REACH 24 px; maden kayaları 13 px daha uzaktan): maden kayasına kazma, öbürlerine boş el ya da herhangi bir şey
 	var en = null
 	var bd: float = float(G.reach) * (1.5 if oyun.sk("H4") else 1.0)
-	for d in oyun.dugumler:
+	for d in oyun.dugum_yakin(o.position, bd + 14.0):
 		if not d.canli or float(d.get_meta("kap", 0.0)) > 0.0:      # kapalı gece sefası koparılmaz (Z4)
 			continue
 		var A: Dictionary = G.nodes.get(d.ad, {})
@@ -204,7 +204,7 @@ func _en_yakin_agac(r: float):
 	var o = oyun.oyuncu
 	var en = null
 	var bd := r
-	for ag in oyun.agaclar:
+	for ag in oyun.agac_yakin(o.position, r):
 		if not is_instance_valid(ag) or not ag.visible:
 			continue
 		var d: float = ag.position.distance_to(o.position)

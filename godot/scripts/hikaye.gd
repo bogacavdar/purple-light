@@ -31,7 +31,7 @@ func kur(o) -> void:
 	kat = CanvasLayer.new(); kat.layer = 8; kat.visible = false; kat.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(kat)
 	var arka := ColorRect.new(); arka.color = Color(0.03, 0.02, 0.06, 0.86); arka.set_anchors_preset(Control.PRESET_FULL_RECT)
-	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: _atla())
+	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: _atla())
 	kat.add_child(arka)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
@@ -213,26 +213,18 @@ func sayi() -> int:
 	return n
 
 func liste_yaz(liste: VBoxContainer) -> void:
-	var not_ := Label.new()
-	not_.text = "Adadaki herkes buraya mor ışık yüzünden geldi ve ışık her birinden birini aldı. Görevlerini yaptıkça hikâyelerini anlatırlar; hepsini bitirince o geceyi görürsün."
-	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; not_.custom_minimum_size = Vector2(560, 0)
-	not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8b098"))
-	liste.add_child(not_)
+	liste.add_child(Pencere.not_("Adadaki herkes buraya mor ışık yüzünden geldi ve ışık her birinden birini aldı. Görevlerini yaptıkça hikâyelerini anlatırlar; hepsini bitirince o geceyi görürsün."))
 	for g in D.kisi:
 		var S: Dictionary = D.kisi[g]
 		var h := int(duydu.get(g, 0))
-		var r := RichTextLabel.new(); r.bbcode_enabled = true; r.fit_content = true; r.custom_minimum_size = Vector2(560, 0)
-		r.add_theme_font_size_override("normal_font_size", 12)
 		if h == 0:
-			r.text = "[color=#8a8a7a][b]%s[/b]\nGörevlerini yaptıkça sana bu adaya nasıl geldiğini anlatır (%d parça).[/color]" % [S.ad, S.F.size()]
-			liste.add_child(r)
+			liste.add_child(Pencere.yazi_karti("[b]%s[/b][color=#dcc3a5] · 0 / %d\nGörevlerini yaptıkça sana bu adaya nasıl geldiğini anlatır.[/color]" % [S.ad, S.F.size()]))
 			continue
 		var parca := []
 		for i in h: parca.append(_bb(str(S.F[i])))
-		r.text = "[b]%s[/b] [color=#c9a0ff]· %s · %d/%d[/color]\n%s" % [S.ad, S.lost, h, S.F.size(), "\n".join(parca)]
-		liste.add_child(r)
+		liste.add_child(Pencere.yazi_karti("[b]%s[/b][color=#d8b0ff] · %s · %d / %d[/color]\n%s" % [S.ad, S.lost, h, S.F.size(), "\n".join(parca)], Color("#c9a0ff")))
 		if (aile_gordu if S.aile else gordu.get(g, false)):
-			var b := Button.new(); b.text = "Sahneyi yeniden izle"; b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			var b := Pencere.dugme("Sahneyi yeniden izle", Callable()); b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			b.pressed.connect(func():
 				oyun.el_yapimi.kapat()
 				oynat(g, true))

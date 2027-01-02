@@ -85,8 +85,8 @@ func _yaz() -> void:
 	katman.visible = true
 	buyuk.text = "%s: %d/4" % ["Savuşturma" if mod == "parry" else "Sıyrılma", n]
 	if donuk:
-		buyuk.text = "Sağ tık'a bas!" if mod == "parry" else "Boşluk'a bas!"
-		kucuk.text = "(ya da E) Kerevit saldırıyor: savuştur!" if mod == "parry" else "Kerevit saldırıyor: yana atıl!"
+		buyuk.text = Kol.metin("Sağ tık'a bas!" if mod == "parry" else "Boşluk'a bas!")
+		kucuk.text = Kol.metin("(ya da E) Kerevit saldırıyor: savuştur!" if mod == "parry" else "Kerevit saldırıyor: yana atıl!")
 		return
 	kucuk.text = "Kımıldama: kerevit saldıracak" if n == 0 else ""
 
@@ -329,7 +329,7 @@ func agac_iste() -> void:
 		return
 	katman.visible = true
 	buyuk.text = "Yetenek ağacını aç"
-	kucuk.text = "Y tuşuna bas"
+	kucuk.text = "%s tuşuna bas, Yetenekler'i seç" % Kol.ad("menu") if Kol.son else "Y tuşuna bas"
 
 func agac_kapandi() -> void:
 	katman.visible = false

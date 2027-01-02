@@ -23,6 +23,7 @@ var coo_t := 0.0
 var kart: PanelContainer
 var pen_kat: CanvasLayer
 var pen_kutu: PanelContainer
+var pen_c := {}
 var pen_liste: VBoxContainer
 var birak_onay := ""
 var kart_yazi: RichTextLabel
@@ -45,9 +46,7 @@ func kur(o) -> void:
 		var n := Node2D.new()
 		n.position = Vector2(q.x, q.y)
 		var sp := Sprite2D.new()
-		sp.texture = load(q.resim_f)
-		sp.centered = false
-		sp.offset = Vector2(-12, -36)
+		_kisi_sp(sp, q.resim_f)
 		n.add_child(sp)
 		n.draw.connect(_kisi_ciz.bind(n, q))
 		n.visible = false
@@ -56,6 +55,12 @@ func kur(o) -> void:
 	_kart_kur()
 	_pencere_kur()
 	_dunya.call_deferred()
+
+## kişinin resmi: iki kat ayrıntılı çizim dünyada aynı boyda durur (kisi.gd ile aynı)
+func _kisi_sp(sp: Sprite2D, yol: String) -> void:
+	var ol := 0.5 if yol.contains("kisiler2x") else 1.0
+	sp.texture = load(yol); sp.centered = false; sp.scale = Vector2(ol, ol)
+	sp.offset = Vector2(-floorf(sp.texture.get_width() / 2.0), 4.0 / ol - sp.texture.get_height())
 
 func _tx(k: String) -> Texture2D:
 	if not tex.has(k):
@@ -240,7 +245,7 @@ func _sifirla_adim() -> void:
 		else:
 			fol = Node2D.new()
 			var sp := Sprite2D.new()
-			sp.texture = load(q.resim_f); sp.centered = false; sp.offset = Vector2(-12, -36)
+			_kisi_sp(sp, q.resim_f)
 			fol.add_child(sp)
 		fol.set_meta("soz", ""); fol.set_meta("soz_t", 0.0); fol.set_meta("stk", 0.0)
 		fol.draw.connect(_fol_ciz)
@@ -671,7 +676,8 @@ func _hayalet_ciz() -> void:
 	if _isil_tex == null: _isil_tex = load(q.resim_f)
 	var fl := sin(t * 2.0) * 2.0
 	draw_circle(p + Vector2(0, -10), 24.0, Color(0.59, 0.75, 1, 0.12))
-	draw_texture(_isil_tex, p + Vector2(-12, -36 + fl), Color(1, 1, 1, 0.45 + 0.15 * sin(t * 3.0)))
+	var ib: Vector2 = _isil_tex.get_size() * (0.5 if str(q.resim_f).contains("kisiler2x") else 1.0)
+	draw_texture_rect(_isil_tex, Rect2(p + Vector2(-ib.x / 2.0, 4.0 - ib.y + fl), ib), false, Color(1, 1, 1, 0.45 + 0.15 * sin(t * 3.0)))
 
 ## takip edilen görevin aradığı şeyler: resmi, mavi halka ve kıvılcımlar (web curPts)
 func _draw() -> void:
@@ -798,17 +804,13 @@ func _pencere_kur() -> void:
 	pen_kat = CanvasLayer.new(); pen_kat.layer = 6; pen_kat.visible = false
 	add_child(pen_kat)
 	var arka := ColorRect.new(); arka.color = Color(0.03, 0.05, 0.03, 0.55)
-	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: kapat())
+	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: kapat())
 	pen_kat.add_child(arka); arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pen_kutu = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#1c2419"); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(12)
-	pen_kutu.add_theme_stylebox_override("panel", st)
 	pen_kat.add_child(pen_kutu)
-	Boyut.sigdir(pen_kutu)
-	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(460, 420)
-	pen_kutu.add_child(sc)
-	pen_liste = VBoxContainer.new(); pen_liste.custom_minimum_size = Vector2(440, 0)
-	sc.add_child(pen_liste)
+	pen_c = Pencere.cerceve(pen_kutu, oyun, "gorev", "Görevler", kapat, Vector2(760, 600))
+	pen_liste = Pencere.kayan(pen_c.v, 6)
+	Pencere.sigdir(pen_kutu, pen_liste)
 
 func acik() -> bool:
 	return pen_kat.visible
@@ -821,22 +823,35 @@ func ac() -> void:
 func kapat() -> void:
 	pen_kat.visible = false
 
+func _input(e: InputEvent) -> void:
+	if pen_kat.visible and e is InputEventKey and e.pressed and not e.echo and (e.keycode == KEY_ESCAPE or e.keycode == KEY_G):
+		kapat()
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
-		if pen_kat.visible and (e.keycode == KEY_ESCAPE or e.keycode == KEY_G):
-			kapat()
-			get_viewport().set_input_as_handled()
-		elif e.keycode == KEY_G and not oyun.pencere_acik() and not oyun.oyuncu.kilit and not oyun.basta:
+		if e.keycode == KEY_G and not oyun.pencere_acik() and not oyun.oyuncu.kilit and not oyun.basta:
 			ac()
 			get_viewport().set_input_as_handled()
 
-func _etiket(t: String, boy := 13, renk := Color("#e8f0d8")) -> RichTextLabel:
-	var l := RichTextLabel.new(); l.bbcode_enabled = true; l.fit_content = true; l.scroll_active = false
-	l.custom_minimum_size = Vector2(430, 0)
-	l.add_theme_font_size_override("normal_font_size", boy); l.add_theme_font_size_override("bold_font_size", boy)
-	l.add_theme_color_override("default_color", renk)
-	l.text = t
-	return l
+## görev kartı: başlık, kimin görevi, ne yapılacağı ve düğmeleri
+func _gorev_karti(ad: String, kim: String, yazi: String, renk: Color, D := []) -> void:
+	var p := PanelContainer.new()
+	p.set_meta("tema_yok", true)
+	var st := Pencere.kart(Color(Pencere.SATIR, 0.6), Color(0, 0, 0, 0), Pencere.k(16, 10))
+	st.border_color = renk; st.border_width_left = 5
+	p.add_theme_stylebox_override("panel", st)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	p.add_child(v)
+	v.add_child(Pencere.zengin("[b]%s[/b][color=#dcc3a5]%s[/color]" % [ad, " · " + kim if kim != "" else ""], Pencere.k(18, 14)))
+	v.add_child(Pencere.zengin(yazi, Pencere.k(16, 13)))
+	if not D.is_empty():
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		for b in D: h.add_child(b)
+		v.add_child(h)
+	pen_liste.add_child(p)
 
 ## [biten yan görevlerin adları, toplam]: adadakiler, Işıkçı'nın takası ve altı mağaranınkiler (belge: 43; Ekin'in ilk görevi ana görevdir, sayılmaz)
 func sayim() -> Array:
@@ -852,50 +867,33 @@ func sayim() -> Array:
 	return [biten, n]
 
 func _pencere_yaz() -> void:
-	for c in pen_liste.get_children():
-		pen_liste.remove_child(c); c.queue_free()
+	Pencere.temizle(pen_liste)
 	var G = oyun.gorev
 	# web v307qlog: ders sürerken Görevler'in en üstünde dersin kartı
 	if oyun.ogr != null and oyun.ogr.acik() and oyun.ogr.kart_baslik.text != "":
-		pen_liste.add_child(_etiket("[b]Ders[/b]", 16, Color("#f2c94c")))
-		pen_liste.add_child(_etiket("[b]%s[/b]\n%s" % [oyun.ogr.kart_baslik.text, oyun.ogr.kart_yazi.text], 12))
-	pen_liste.add_child(_etiket("[b]Ana görev[/b]", 16, Color("#f2b84b")))
-	if G.aktif != null:
-		var t := "[b]%s[/b] · %s" % [G.aktif.t, G.ad(G.aktif.g)]
-		for p in G.aktif.p: t += "\n" + G.satir(p)
-		pen_liste.add_child(_etiket(t))
-	else:
-		pen_liste.add_child(_etiket("Şu an bir ana görevin yok. Başında ! olan kişiyle konuş.", 12, Color("#a8b898")))
-	pen_liste.add_child(_etiket("[b]Yan görevler[/b]", 16, Color("#7fc8ff")))
-	if ACT.is_empty():
-		pen_liste.add_child(_etiket("Alınmış bir yan görevin yok. Başında mavi ? olan kişilerle konuş.", 12, Color("#a8b898")))
+		pen_liste.add_child(Pencere.bolum("Ders"))
+		_gorev_karti(oyun.ogr.kart_baslik.text, "", oyun.ogr.kart_yazi.text, Color("#f2c94c"))
+	pen_liste.add_child(Pencere.bolum("Ana görev"))
+	if G.aktif != null: _gorev_karti(G.aktif.t, G.ad(G.aktif.g), "\n".join(G.aktif.p.map(func(p): return G.satir(p))), Color("#f2b84b"))
+	else: pen_liste.add_child(Pencere.not_("Şu an bir ana görevin yok. Başında ! olan kişiyle konuş."))
+	pen_liste.add_child(Pencere.bolum("Yan görevler"))
+	if ACT.is_empty(): pen_liste.add_child(Pencere.not_("Alınmış bir yan görevin yok. Başında mavi ? olan kişilerle konuş."))
 	for a in ACT:
 		var q: Dictionary = BY[a.id]
 		if q.get("main", 0): continue
 		var izl: bool = a == A
-		var yazi := "[b]%s[/b] · %s" % [q.title, q.name]
-		if izl: yazi += "\n" + adim_yazi()
-		else:
-			var s: Dictionary = q.steps[mini(int(a.step), q.steps.size() - 1)]
-			yazi += "\n" + str(s.get("tx", ""))
-		pen_liste.add_child(_etiket(yazi))
-		var h := HBoxContainer.new()
-		var b1 := Button.new()
-		b1.text = "Takip ediliyor · Görevlere gönder" if izl else "Takip et"
-		b1.pressed.connect(_takip_dugme.bind(a))
-		h.add_child(b1)
-		var b2 := Button.new()
-		b2.text = "Emin misin? Bırak" if birak_onay == a.id else "Bırak"
-		b2.pressed.connect(_birak_dugme.bind(a))
-		h.add_child(b2)
-		pen_liste.add_child(h)
+		var t := adim_yazi() if izl else str(q.steps[mini(int(a.step), q.steps.size() - 1)].get("tx", ""))
+		var b := Pencere.dugme("✓ Takip ediliyor" if izl else "Takip et", _takip_dugme.bind(a), "", Pencere.k(170, 130))
+		if izl:
+			Pencere.secim(b, true)
+			b.tooltip_text = "Takibi bırak"
+		_gorev_karti(q.title, q.name, t, Color("#7fc8ff"), [b, Pencere.dugme("Emin misin? Bırak" if birak_onay == a.id else "Görevi bırak", _birak_dugme.bind(a))])
 	var say := sayim()
 	var biten: Array = say[0]
-	pen_liste.add_child(_etiket("Bitirdiklerin: %d/%d%s" % [biten.size(), int(say[1]), (" · " + ", ".join(biten)) if not biten.is_empty() else ""], 12, Color("#a8b898")))
-	var k := Button.new(); k.text = "Kapat"; k.pressed.connect(kapat); pen_liste.add_child(k)
-	pen_kutu.reset_size()
-	var vs := get_viewport().get_visible_rect().size
-	pen_kutu.position = ((vs - pen_kutu.size) / 2.0).floor()
+	pen_c.sayac.text = "%d / %d yan görev bitti" % [biten.size(), int(say[1])]
+	if not biten.is_empty():
+		pen_liste.add_child(Pencere.bolum("Bitirdiklerin"))
+		pen_liste.add_child(Pencere.not_(", ".join(biten)))
 
 func _takip_dugme(a: Dictionary) -> void:
 	if a == A:

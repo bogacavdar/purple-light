@@ -9,6 +9,7 @@ var kalp := -1.0             # güven %; -1 gösterme
 var face := 1
 var yuruyor := false
 var adim := 0.0
+var nefes := randf() * 10.0
 var soluk := false
 var olcek := 1.0
 var hop := 0
@@ -19,20 +20,17 @@ func kur(d: Dictionary) -> void:
 	D = d
 	if D.is_empty(): return
 	spr = Sprite2D.new()
-	spr.texture = load(D.file)
-	spr.hframes = int(D.frames)
-	spr.centered = false
+	CanliResim.kur(spr, D)
 	add_child(spr)
 
 func _process(dt: float) -> void:
 	if yuruyor: adim += dt
 	if spr != null:
-		var fr := 0
-		if yuruyor: fr = 1 + (int(floor(adim * 18.0 / PI)) % 4)
+		nefes += dt
+		var fr := CanliResim.yuru(D, adim, 1.8) if yuruyor else CanliResim.dur(D, nefes)
 		spr.frame = mini(fr, int(D.frames) - 1)
-		spr.flip_h = face < 0
-		spr.offset = Vector2((-float(D.ox)) if face > 0 else (float(D.ox) - float(D.fw)), -float(D.oy))
-		spr.scale = Vector2(olcek, olcek)
+		CanliResim.yon(spr, D, face)
+		spr.scale = Vector2(olcek, olcek) / CanliResim.kat(D)
 		spr.modulate.a = 0.6 if soluk else 1.0
 	queue_redraw()
 

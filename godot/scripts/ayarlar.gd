@@ -18,6 +18,7 @@ static var rk := false          # renk körü modu
 static var kalp := false        # kalp atışını ekranda göster
 static var titresim := true
 static var tam_ekran := true
+static var tv := false          # televizyon: yazılar ve düğmeler büyük
 static var muzik := 70
 static var efekt := 80
 static var vurgu := "#B57BFF"
@@ -27,6 +28,8 @@ static var butun_sahne := false # ana menüde "love": Kitap › Anılar'da Büt�
 
 var oyun
 var pen: ColorRect
+var sekme := "genel"
+var sekme_y: HBoxContainer
 var ic: VBoxContainer
 var baslik: Label
 var bekle := ""                 # tuş bekleyen eylem
@@ -39,12 +42,12 @@ static func yukle() -> void:
 	if FileAccess.file_exists(YOL):
 		var j = JSON.parse_string(FileAccess.get_file_as_string(YOL))
 		if j is Dictionary: V = j
-	rk = bool(V.get("rk", false)); kalp = bool(V.get("kalp", false)); titresim = bool(V.get("tit", true)); tam_ekran = bool(V.get("tam", true))
+	rk = bool(V.get("rk", false)); kalp = bool(V.get("kalp", false)); titresim = bool(V.get("tit", true)); tam_ekran = bool(V.get("tam", true)); tv = bool(V.get("tv", false))
 	butun_sahne = bool(V.get("love", false)); ders_kucuk = bool(V.get("tutmin", false))
 	muzik = int(V.get("muzik", 70)); efekt = int(V.get("efekt", 80)); vurgu = str(V.get("vurgu", "#B57BFF")); tuslar = V.get("tuslar", {})
 
 static func kaydet() -> void:
-	V = {tutmin = ders_kucuk, love = butun_sahne, rk = rk, kalp = kalp, tit = titresim, tam = tam_ekran, muzik = muzik, efekt = efekt, vurgu = vurgu, tuslar = tuslar}
+	V = {tutmin = ders_kucuk, love = butun_sahne, rk = rk, kalp = kalp, tit = titresim, tam = tam_ekran, tv = tv, muzik = muzik, efekt = efekt, vurgu = vurgu, tuslar = tuslar}
 	var f := FileAccess.open(YOL, FileAccess.WRITE)
 	if f != null: f.store_string(JSON.stringify(V))
 
@@ -94,7 +97,8 @@ static func _tus(fiziksel: int, k: int) -> String:
 		return TUS.get(k, OS.get_keycode_string(k))
 	return TUS_TR.get(fiziksel, TUS.get(fiziksel, OS.get_keycode_string(fiziksel)))
 
-static func tus_adi(a: String) -> String:
+static func tus_adi(a: String, klavye := false) -> String:
+	if Kol.son and not klavye: return Kol.ad(a)
 	var L := []
 	if not InputMap.has_action(a): return "-"
 	for e in InputMap.action_get_events(a):
@@ -129,35 +133,14 @@ func kur(o) -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: kapat())
 	add_child(pen)
 	var kutu := PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#1a2216"); st.border_color = Color("#c9a24a"); st.set_border_width_all(3); st.set_content_margin_all(12)
-	kutu.add_theme_stylebox_override("panel", st)
-	kutu.set_anchors_preset(Control.PRESET_CENTER)
-	kutu.custom_minimum_size = Vector2(760, 540)
-	kutu.position = Vector2(-380, -270)
 	kutu.gui_input.connect(func(_e): kutu.accept_event())
 	pen.add_child(kutu)
-	Boyut.sigdir(kutu)
-	var v := VBoxContainer.new()
-	kutu.add_child(v)
-	var bh := HBoxContainer.new()
-	baslik = Label.new()
-	baslik.text = "Ayarlar"
-	baslik.add_theme_font_size_override("font_size", 20)
-	baslik.add_theme_color_override("font_color", Color("#f2c84b"))
-	baslik.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var C := Pencere.cerceve(kutu, oyun, "ayarlar", "Ayarlar", kapat, Vector2(900, 600))
+	baslik = C.baslik
 	baslik.mouse_filter = Control.MOUSE_FILTER_STOP
 	baslik.gui_input.connect(_baslik_dokun)
-	bh.add_child(baslik)
-	var x := Button.new(); x.text = "Tamam"; x.focus_mode = Control.FOCUS_NONE; x.pressed.connect(kapat)
-	bh.add_child(x)
-	v.add_child(bh)
-	var sk := ScrollContainer.new()
-	sk.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sk.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sk)
-	ic = VBoxContainer.new()
-	ic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sk.add_child(ic)
+	sekme_y = Pencere.sekme_yeri(C.v)
+	ic = Pencere.kayan(C.v, 6)
 
 ## telefonda başlığa art arda 3 dokunuş hile ayarlarını açar (yalnız açar, kapatmaz)
 func _baslik_dokun(e: InputEvent) -> void:
@@ -188,69 +171,110 @@ func kapat() -> void:
 	pen.visible = false
 
 func _bl(t: String) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.add_theme_color_override("font_color", Color("#f2c84b"))
-	l.add_theme_font_size_override("font_size", 14)
-	return l
+	return Pencere.bolum(t)
 
 func _not(t: String) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", 12)
-	l.add_theme_color_override("font_color", Color("#b8b090"))
-	return l
+	return Pencere.not_(t)
 
+## ayar satırı: solda ad ve açıklama, sağda Açık / Kapalı; satırın her yerine basılır
 func _anahtar(t: String, on: bool, f: Callable, aciklama := "") -> void:
-	var c := CheckButton.new()
-	c.text = t
-	c.button_pressed = on
-	c.focus_mode = Control.FOCUS_NONE
-	c.add_theme_font_size_override("font_size", 13)
-	c.toggled.connect(f)
-	ic.add_child(c)
-	if aciklama != "": ic.add_child(_not(aciklama))
+	var d := Pencere.sayi("Açık" if on else "Kapalı", Pencere.YAZI if on else Pencere.SOLUK, Pencere.k(84, 68))
+	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.add_theme_stylebox_override("normal", Pencere.kart(Color("#4f7a2e") if on else Pencere.KOYU, Color("#8fd46b") if on else Pencere.CIZGI, 10))
+	var b: Button = Pencere.satir(null, t, "", [d], func():
+		f.call(not on)
+		if pen.visible: _ciz())
+	var h: Control = b.get_child(0)
+	h.get_child(0).visible = false
+	if aciklama != "":
+		var l := Pencere.etiket(aciklama, Pencere.k(14, 13), Pencere.SOLUK, true)
+		h.get_child(1).add_child(l)
+		b.custom_minimum_size.y = Pencere.k(72, 58)
+	ic.add_child(b)
 
 func _kaydirici(t: String, d: int, f: Callable) -> void:
 	var h := HBoxContainer.new()
-	var l := Label.new(); l.text = t; l.custom_minimum_size = Vector2(120, 0); l.add_theme_font_size_override("font_size", 13)
+	h.custom_minimum_size.y = Pencere.k(44, 38)
+	h.add_theme_constant_override("separation", 14)
+	var l := Pencere.etiket(t, Pencere.k(17, 14)); l.custom_minimum_size = Vector2(150, 0)
 	h.add_child(l)
 	var s := HSlider.new()
-	s.min_value = 0; s.max_value = 100; s.value = d
-	s.custom_minimum_size = Vector2(300, 20)
+	s.min_value = 0; s.max_value = 100; s.step = 5; s.value = d
+	s.custom_minimum_size = Vector2(200, 30)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.focus_mode = Control.FOCUS_NONE
-	var yz := Label.new(); yz.text = "%d" % d; yz.add_theme_font_size_override("font_size", 12)
+	var yz := Pencere.sayi("%%%d" % d, Pencere.YAZI, 60)
 	s.value_changed.connect(func(v):
-		yz.text = "%d" % int(v)
+		yz.text = "%%%d" % int(v)
 		f.call(int(v)))
 	h.add_child(s); h.add_child(yz)
 	ic.add_child(h)
 
 func _ciz() -> void:
-	for c in ic.get_children(): c.queue_free()
+	Pencere.temizle(ic)
+	var S := [["genel", "Ses ve görüntü"], ["eris", "Erişilebilirlik"], ["tus", "Kontroller"]]
+	if OS.has_feature("web"): S.append(["kayit", "Kayıtlar"])
+	if hile_gorunur or Hile.mod: S.append(["hile", "Hile"])
+	if not S.any(func(a): return a[0] == sekme): sekme = "genel"
+	Pencere.sekmeler(sekme_y, S, sekme, func(k):
+		sekme = k
+		ic.get_meta("kayan").scroll_vertical = 0
+		_ciz())
+	match sekme:
+		"genel": _genel()
+		"eris": _eris()
+		"tus": _kontroller()
+		"kayit": _kayitlar()
+		"hile": _hileler()
+
+## Tehlike: yalnız oyun açıkken, Hikâye modunda yok; kayda yazılır
+const TEHLIKE := [["Rahat", "Aldığın hasar %40, açlık %30 daha az."], ["Normal", "Adanın kendi dengesi."], ["Zor", "Aldığın hasar %40, açlık %20 daha fazla."]]
+func _tehlike() -> void:
+	if oyun.basta or oyun.sakin(): return
+	ic.add_child(_bl("Tehlike"))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	for i in TEHLIKE.size():
+		var sec: bool = oyun.tehlike == i
+		var b := Pencere.dugme(("✓ " if sec else "") + str(TEHLIKE[i][0]), func():
+			oyun.tehlike = i; _ciz(), "ana" if sec else "")
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(b)
+	ic.add_child(h)
+	ic.add_child(_not(str(TEHLIKE[oyun.tehlike][1]) + " İstediğin an değiştirebilirsin; bu kayıtta saklanır."))
+
+func _genel() -> void:
+	_tehlike()
 	ic.add_child(_bl("Ses"))
 	_kaydirici("Müzik sesi", muzik, func(v):
 		muzik = v; _ses_uygula(); kaydet())
 	_kaydirici("Efekt sesi", efekt, func(v):
 		efekt = v; _ses_uygula(); kaydet())
-	ic.add_child(_bl("Menü vurgusu"))
-	ic.add_child(_not("Ana menüdeki düğmelerin çerçevesi ve parlamasının rengi."))
-	var vh := HBoxContainer.new()
+	ic.add_child(_bl("Görüntü"))
+	_anahtar("Tam ekran", tam_ekran, func(on):
+		tam_ekran = on; kaydet(); _tam_ekran_uygula(),
+		"Oyun bütün ekranı kaplar.")
+	if not DisplayServer.is_touchscreen_available():
+		_anahtar("Televizyonda büyük yazı", tv, func(on):
+			tv = on; kaydet(); Boyut.yenile.call(),
+			"Koltuktan oynarken yazılar, düğmeler ve pencereler büyür.")
+	ic.add_child(_bl("Ana menünün vurgu rengi"))
+	var vh := HFlowContainer.new()
+	vh.add_theme_constant_override("h_separation", 8)
+	vh.add_theme_constant_override("v_separation", 8)
 	for a in VURGU:
-		var b := Button.new()
-		b.text = a[0]
-		b.focus_mode = Control.FOCUS_NONE
-		var stl := StyleBoxFlat.new(); stl.bg_color = Color(a[1]).darkened(0.5); stl.border_color = Color(a[1]); stl.set_border_width_all(3 if vurgu == a[1] else 1)
-		stl.content_margin_left = 10; stl.content_margin_right = 10
-		b.add_theme_stylebox_override("normal", stl)
 		var hx: String = a[1]
-		b.pressed.connect(func():
+		var b := Pencere.dugme(("✓ " if vurgu == hx else "") + str(a[0]), func():
 			vurgu = hx; kaydet(); _ciz()
 			if oyun.basta: oyun.kayit.ana_dugmeler())
+		b.set_meta("tema_yok", true)
+		var stl := Pencere.kart(Color(hx).darkened(0.55), Color(hx) if vurgu == hx else Color(hx, 0.4), 14)
+		for d in ["normal", "hover", "pressed", "focus"]: b.add_theme_stylebox_override(d, stl)
 		vh.add_child(b)
 	ic.add_child(vh)
-	ic.add_child(_bl("Erişilebilirlik"))
+
+func _eris() -> void:
 	_anahtar("Renk körü modu", rk, func(on):
 		rk = on; kaydet(),
 		"\"Var / yok / yapılabilir\" renkleri her renk körlüğü türünde ayırt edilen bir palete geçer (mavi ✓, turuncu ✗, açık sarı +) ve her durumun önüne işaret konur.")
@@ -260,33 +284,37 @@ func _ciz() -> void:
 	_anahtar("Titreşim", titresim, func(on):
 		titresim = on; kaydet(),
 		"Açıkken hasar aldığında oyun kolu (ve telefon) titrer.")
-	_anahtar("Tam ekran", tam_ekran, func(on):
-		tam_ekran = on; kaydet(); _tam_ekran_uygula(),
-		"Açıkken oyun bütün ekranı kaplar. Oyun açılınca ilk tıklamada kendiliğinden tam ekrana geçer; kapatırsan bu tercih hatırlanır.")
-	if OS.has_feature("web"):
-		ic.add_child(_bl("Kayıtlar"))
-		var kh := HBoxContainer.new()
-		var b1 := Button.new(); b1.text = "Kayıtları dışa aktar"; b1.focus_mode = Control.FOCUS_NONE; b1.pressed.connect(_disa)
-		var b2 := Button.new(); b2.text = "Kayıtları içe aktar"; b2.focus_mode = Control.FOCUS_NONE; b2.pressed.connect(_ice)
-		kh.add_child(b1); kh.add_child(b2)
-		ic.add_child(kh)
-	ic.add_child(_bl("Kontroller"))
-	ic.add_child(_not("Bir eyleme bas, sonra yeni tuşa bas. Esc vazgeçer."))
-	var g := GridContainer.new(); g.columns = 4
+
+func _kayitlar() -> void:
+	ic.add_child(_not("Kayıtların bu tarayıcıda durur. Dışa aktarırsan bir dosyaya iner; başka bir cihazda içe aktararak devam edersin."))
+	var kh := HBoxContainer.new()
+	kh.add_theme_constant_override("separation", 8)
+	kh.add_child(Pencere.dugme("Kayıtları dışa aktar", _disa))
+	kh.add_child(Pencere.dugme("Kayıtları içe aktar", _ice))
+	ic.add_child(kh)
+
+func _kontroller() -> void:
+	ic.add_child(_bl("Klavye"))
+	ic.add_child(_not("Değiştirmek için düğmeye, sonra yeni tuşa bas. Esc vazgeçer."))
+	var g := GridContainer.new(); g.columns = 2
+	g.add_theme_constant_override("h_separation", 20)
+	g.add_theme_constant_override("v_separation", 4)
 	for a in ETIKET:
-		var l := Label.new(); l.text = ETIKET[a]; l.add_theme_font_size_override("font_size", 12); l.custom_minimum_size = Vector2(120, 0)
-		g.add_child(l)
-		var b := Button.new()
-		b.text = "Bir tuşa bas…" if bekle == a else tus_adi(a)
-		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(110, 0)
-		b.add_theme_font_size_override("font_size", 12)
+		var h := HBoxContainer.new()
+		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var l := Pencere.etiket(ETIKET[a], Pencere.k(16, 13))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		h.add_child(l)
 		var ad: String = a
-		b.pressed.connect(func():
-			bekle = ad; _ciz())
-		g.add_child(b)
+		var b := Pencere.dugme("Bir tuşa bas…" if bekle == a else tus_adi(a, true), func():
+			bekle = ad; _ciz(), "", Pencere.k(150, 110))
+		if bekle == a: Pencere.secim(b, true)
+		h.add_child(b)
+		g.add_child(h)
 	ic.add_child(g)
-	var vd := Button.new(); vd.text = "Varsayılana dön"; vd.focus_mode = Control.FOCUS_NONE
+	var vd := Pencere.dugme("Varsayılana dön", Callable())
+	vd.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	vd.pressed.connect(func():
 		tuslar = {}; kaydet()
 		Girdi.kur()
@@ -298,17 +326,19 @@ func _ciz() -> void:
 		oyun.yardim_guncelle()
 		_ciz())
 	ic.add_child(vd)
-	if hile_gorunur or Hile.mod:
-		ic.add_child(_bl("Hile"))
-		_anahtar("Hile modu", Hile.mod, func(on):
-			oyun.hile._degis(on)
-			_ciz(),
-			"Açınca kendiliğinden hiçbir hile gelmez: oyunun içinde hileler tek tek açılır.")
-		if Hile.mod and not oyun.basta:
-			var hb := Button.new(); hb.text = "Hileler…"; hb.focus_mode = Control.FOCUS_NONE
-			hb.pressed.connect(func():
-				kapat(); oyun.hile._ac_pen())
-			ic.add_child(hb)
+	ic.add_child(_bl("Oyun kolu"))
+	ic.add_child(_not("Oyun kolu (Xbox / PlayStation): sol çubuk yürür, sağ çubuk nişan alır. A / Çarpı topla ve konuş · X / Kare ya da RT / R2 vur · B / Yuvarlak atıl · Y / Üçgen ye · LT / L2 savuştur · LB, RB / L1, R1 kemer · L3 koş · R3 ulti. Yön tuşları: yukarı el yapımı, aşağı çanta, sol tarif kitabı, sağ meşale. View / Create harita · Menu / Options duraklat ve öbür pencereler."))
+
+func _hileler() -> void:
+	_anahtar("Hile modu", Hile.mod, func(on):
+		oyun.hile._degis(on)
+		_ciz(),
+		"Açınca kendiliğinden hiçbir hile gelmez: oyunun içinde hileler tek tek açılır.")
+	if Hile.mod and not oyun.basta:
+		var hb := Pencere.dugme("Hileler…", Callable())
+		hb.pressed.connect(func():
+			kapat(); oyun.hile._ac_pen())
+		ic.add_child(hb)
 
 func _input(e: InputEvent) -> void:
 	if oyun == null: return

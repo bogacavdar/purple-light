@@ -6,6 +6,7 @@ var oyun
 var izler: Array = []       # {p, a0, a1, r, kal, sure, t, c}
 var yildizlar: Array = []   # {p, a, r, t, sure, c}
 var tozlar: Array = []      # {p, r, t}
+var dikenler: Array = []   # {p, t, c}: yerden fışkıranlar
 var toz_kat := Node2D.new()
 var yildiz_kat := Node2D.new()
 var dur := 0.0              # donma sürerken silahın izi de durur
@@ -24,8 +25,8 @@ func kur(o) -> void:
 	o.add_child(yildiz_kat)
 
 ## yay biçimli iz: baş a0'dan a1'e gider, kuyruk arkasından yetişir
-func yay(p: Vector2, a0: float, a1: float, r: float, kal: float, sure: float, c: Color) -> void:
-	izler.append({p = p, a0 = a0, a1 = a1, r = r, kal = kal, sure = sure, t = sure * 0.22, c = c})
+func yay(p: Vector2, a0: float, a1: float, r: float, kal: float, sure: float, c: Color, gec := 0.0) -> void:
+	izler.append({p = p, a0 = a0, a1 = a1, r = r, kal = kal, sure = sure, t = sure * 0.22 - gec, c = c})
 
 ## düz saplama izi
 func cizgi(p: Vector2, yon: Vector2, r: float, kal: float, sure: float, c: Color) -> void:
@@ -72,8 +73,15 @@ func oyuncuya(p: Vector2, yon: Vector2) -> void:
 func toz(p: Vector2, r: float) -> void:
 	tozlar.append({p = p, r = r, t = 0.0})
 
+## yerden fışkıran üç sivri uç: çıkar, durur, geri çekilir
+func diken(p: Vector2, c: Color) -> void:
+	dikenler.append({p = p, t = 0.0, c = c})
+
 func _process(dt: float) -> void:
-	if izler.is_empty() and yildizlar.is_empty() and tozlar.is_empty(): return
+	if izler.is_empty() and yildizlar.is_empty() and tozlar.is_empty() and dikenler.is_empty(): return
+	for i in range(dikenler.size() - 1, -1, -1):
+		dikenler[i].t += dt
+		if dikenler[i].t > 0.5: dikenler.remove_at(i)
 	dur = maxf(0.0, dur - dt)
 	for i in range(izler.size() - 1, -1, -1):
 		if dur <= 0.0: izler[i].t += dt
@@ -87,6 +95,15 @@ func _process(dt: float) -> void:
 	queue_redraw(); toz_kat.queue_redraw(); yildiz_kat.queue_redraw()
 
 func _toz_ciz() -> void:
+	for z in dikenler:
+		var k: float = hizli(z.t / 0.1) * (1.0 - smoothstep(0.3, 0.5, z.t))
+		for u in [[-6.0, 9.0, -2.0], [5.0, 11.0, 2.0], [0.0, 17.0, 0.0]]:
+			var b: Vector2 = z.p + Vector2(u[0], u[2] * 0.5)
+			var tepe := b + Vector2(u[0] * 0.5, -float(u[1]) * k)
+			toz_kat.draw_colored_polygon(PackedVector2Array([b + Vector2(-4, 0), tepe + Vector2(0, -2), b + Vector2(4, 0)]), Color("#1c1420"))
+			if k > 0.15:
+				toz_kat.draw_colored_polygon(PackedVector2Array([b + Vector2(-2.6, -0.5), tepe, b + Vector2(0.4, -0.5)]), (z.c as Color).lightened(0.25))
+				toz_kat.draw_colored_polygon(PackedVector2Array([b + Vector2(0.2, -0.5), tepe, b + Vector2(2.6, -0.5)]), (z.c as Color).darkened(0.25))
 	for t in tozlar:
 		var k: float = t.t / 0.45
 		for i in 7:

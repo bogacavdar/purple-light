@@ -162,6 +162,9 @@ func _slam(c, dt: float, P: Vector2) -> void:
 	var D: Dictionary = c.D
 	if slamlar.has(c):
 		var S: Dictionary = slamlar[c]
+		if c.sersem > 0.0 or c.donuk > 0.0:      # sersemleyen ya da donan Reis vuruşunu yapamaz
+			slamlar.erase(c)
+			return
 		S.t += dt
 		c.wind = 0.0; c.lunge = {}
 		if S.t >= S.T:
@@ -169,7 +172,7 @@ func _slam(c, dt: float, P: Vector2) -> void:
 			for i in 26:
 				var a := i / 26.0 * TAU
 				oyun.parca(c.position + Vector2(cos(a) * S.R * 0.6, sin(a) * S.R * 0.3), Vector2(cos(a) * 70.0, sin(a) * 30.0 - 25.0), 0.55, Color("#c8b898") if i % 2 else Color("#8a7a60"))
-			if P.distance_to(c.position) < S.R:
+			if ((P - c.position) * Vector2(1.0, 2.0)).length() < S.R:      # vuran alan yerdeki elipsin kendisi
 				oyun.oyuncu.isirildi(int(round(float(D.dmg) * 0.75)), c.position, c, "r")
 				if D.get("fx", null) != null: oyun.oyuncu.etki_ekle(str(D.fx[0]), float(D.fx[1]), float(D.fx[2]))
 		return

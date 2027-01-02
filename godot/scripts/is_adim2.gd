@@ -61,11 +61,7 @@ class Kus extends RefCounted:
 			n.draw_set_transform(Vector2.ZERO)
 			if doku == null: ucan_turna(n, Vector2(0, -h), yon.x < 0.0, float(d.faz) + k * sure * 9.0)
 			else:
-				var fr := int(k * sure * 11.0) % 6
-				var hh := float(doku.get_height())
-				n.draw_set_transform(Vector2(0, -h), 0.0, Vector2(-1.0 if yon.x < 0.0 else 1.0, 1.0))
-				n.draw_texture_rect_region(doku, Rect2(-fw / 2.0, -hh / 2.0, fw, hh), Rect2(fr * fw, 0, fw, hh))
-				n.draw_set_transform(Vector2.ZERO))
+				CanliResim.ciz(n, "kartal", Vector2(0, -h + 16.0), 4 + int(k * sure * 11.0) % 8, 1.0, yon.x < 0.0))
 		oyun.add_child(n)
 		var tw := n.create_tween()
 		tw.tween_method(func(k: float):
@@ -216,10 +212,9 @@ class Bul extends Adim2:
 			n.draw_set_transform(Vector2.ZERO)
 	func _kartal_ciz(n: Node2D, x: Dictionary) -> void:
 		if x.hal > 0: return
-		var tx: Texture2D = I.doku("res://art/canli_kartal.png")
-		var fr := 2 + int(sin(t * 2.2 + x.i) > 0.2)      # tünekte kanadını toplar, arada silkinir
-		if fmod(t + x.i * 1.7, 4.2) < 0.5: fr = int(t * 12.0) % 6
-		n.draw_texture_rect_region(tx, Rect2(-18, -70, 36, 47), Rect2(fr * 36, 0, 36, 47))
+		var fr := 9      # tünekte kanadını toplar, arada silkinir
+		if fmod(t + x.i * 1.7, 4.2) < 0.7: fr = 4 + int(t * 12.0) % 8
+		CanliResim.ciz(n, "kartal", Vector2(0, -26), fr)
 	func _pul_ciz(n: Node2D, x: Dictionary) -> void:
 		if x.al: return
 		n.draw_circle(Vector2(0, 0), 6.0, Color(0.16, 0.12, 0.06, 0.35))
@@ -243,7 +238,7 @@ class Bul extends Adim2:
 			"tuy":
 				if x.hal == 0:
 					var h = x.h
-					h.r.frame = 0 if fmod(t + x.i, 3.0) < 2.2 else 1 + int(t * 5.0) % 3      # arada bir yem arar
+					h.kare(0 if fmod(t + x.i, 3.0) < 2.2 else 1 + int(t * 5.0) % 3)      # arada bir yem arar
 					if d < float(D.kac):
 						_kalk(x)
 						h.n.visible = false
@@ -261,7 +256,7 @@ class Bul extends Adim2:
 				x.n.queue_redraw()
 			"yuva":
 				x.n.queue_redraw()
-				x.h.r.frame = 1 + int(t * 7.0) % 4 if x.al and x.ht < 1.2 else 0
+				x.h.kare(1 + int(t * 7.0) % 4 if x.al and x.ht < 1.2 else 0)
 			"kuytu": x.n.modulate.a = 0.0 if x.al else clampf((100.0 - d) / 30.0, 0.0, 1.0)
 			"hasta": _hasta(x)
 	func _kalk(x: Dictionary) -> void:
@@ -284,7 +279,7 @@ class Bul extends Adim2:
 			h.r.rotation = lerpf(-1.32 if not h.r.flip_h else 1.32, 0.0, k)
 			h.r.position = Vector2(lerpf(-9.0 if h.r.flip_h else 9.0, 0.0, k), lerpf(-5.0, 0.0, k))
 			h.r.modulate = Color(0.80, 0.86, 0.78).lerp(Color.WHITE, k)
-			if k >= 1.0: h.r.frame = 1 + int(t * 9.0) % 4
+			if k >= 1.0: h.kare(1 + int(t * 9.0) % 4)
 			if x.ht > 2.1:
 				h.n.visible = false
 				_kalk(x)
@@ -963,7 +958,7 @@ class Kaz extends Adim2:
 		h.n.position = q
 		h.adim_t += v.length() / 90.0
 		h.bak(v.x)
-		h.r.frame = 1 + int(h.adim_t * 11.0) % 4
+		h.kare(1 + int(h.adim_t * 11.0) % 4)
 		h.r.position.y = -absf(sin(h.adim_t * 11.0)) * 2.5
 		return true
 	func _kac() -> void:
@@ -993,7 +988,7 @@ class Kaz extends Adim2:
 				h.n.position = h.p
 				h.adim_t += dt
 				h.bak(v.x)
-				h.r.frame = 1 + int(h.adim_t * 9.0) % 4
+				h.kare(1 + int(h.adim_t * 9.0) % 4)
 				var suda: bool = oyun.tile_at(h.p) >= 3
 				if suda and h.r.region_enabled == false and int(s * 6.0) % 3 == 0: oyun.parca(h.p + Vector2(randf_range(-8, 8), 0), Vector2(randf_range(-6, 6), -3), 0.5, Color("#d8f0ff"))
 				if v.length() < 14.0 or s > 5.0:
@@ -1692,7 +1687,7 @@ class Pati extends Adim2:
 		v.n.modulate.a = move_toward(v.n.modulate.a, 1.0 if gorun else 0.0, dt * 3.0)
 		if not gorun and v.n.modulate.a <= 0.0: v.n.visible = false
 		v.r.position.y = -27.0
-		v.r.frame = 0
+		v.kare(0)
 		v.bak(P().x - kaya.x)
 		if d < 84.0 and gorun and not o.yuruyor and o.atilma <= 0.0 and o.savrulus < 0.0:
 			if goz == 0.0: I.kisa("hum", 0.4, 0.6, 2.4)

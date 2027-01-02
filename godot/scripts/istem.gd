@@ -6,19 +6,18 @@ extends Node
 var oyun
 var yazi: Label
 var _t := 0.0
+var is_adi := ""      # telefonda: Topla düğmesinin yapacağı iş
+var vur_isi := false    # telefonda: iş vuruş istiyor
+var telefon := DisplayServer.is_touchscreen_available()
 
 func kur(o) -> void:
 	oyun = o
 	yazi = Label.new()
-	yazi.add_theme_font_size_override("font_size", 13)
+	Tema.soz_yazi(yazi, 15 if telefon else 19)
 	yazi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	yazi.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	yazi.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.06, 0.05, 0.72)
-	sb.set_corner_radius_all(4)
-	sb.content_margin_left = 8; sb.content_margin_right = 8; sb.content_margin_top = 2; sb.content_margin_bottom = 2
-	yazi.add_theme_stylebox_override("normal", sb)
+	yazi.add_theme_stylebox_override("normal", Tema.soz_kutu(12, 4))
 	yazi.visible = false
 	oyun.hud.add_child(yazi)
 
@@ -32,12 +31,19 @@ func _process(dt: float) -> void:
 	_t = 0.12
 	var r := _hesapla()
 	var txt: String = r[0]
-	yazi.visible = txt != "" and not oyun.pencere_acik() and not oyun.konusma.visible and not oyun.sahne.acik and not oyun.oyuncu.bayildi and not oyun.basta
-	if not yazi.visible: return
+	yazi.visible = txt != "" and not oyun.pencere_acik() and not oyun.el_yapimi.acik_mi() and not oyun.konusma.visible and not oyun.sahne.acik and not oyun.oyuncu.bayildi and not oyun.basta
+	if not yazi.visible: is_adi = ""; vur_isi = false; return
+	is_adi = ""; vur_isi = false
+	if telefon:      # telefonda tuş harfi yazmaz; Topla düğmesi yapılacak işi gösterir
+		for a in ["topla", "vur"]:
+			if txt.begins_with(_k(a) + " · "):
+				txt = txt.trim_prefix(_k(a) + " · ")
+				if a == "topla": is_adi = txt
+				else: vur_isi = true
 	if yazi.text != txt:
 		yazi.text = txt
 		yazi.reset_size()
-	yazi.add_theme_color_override("font_color", Color("#ffd27a") if r[1] else Color("#f4f0e0"))
+	yazi.add_theme_color_override("font_color", Color("#ffd27a") if r[1] else Tema.SOZ_YAZI)
 	# kemerin hemen üstünde
 	yazi.reset_size()
 	var V: Vector2 = yazi.get_viewport_rect().size
@@ -80,7 +86,7 @@ func _hesapla() -> Array:
 	var en = null
 	var bd: float = float(T.G.reach) * (1.5 if oyun.sk("H4") else 1.0)
 	var maden_uyari := ""
-	for d in oyun.dugumler:
+	for d in oyun.dugum_yakin(p, bd + 14.0):
 		if not d.canli or float(d.get_meta("kap", 0.0)) > 0.0: continue
 		var A: Dictionary = T.G.nodes.get(d.ad, {})
 		var mine: bool = A.get("mine", false)

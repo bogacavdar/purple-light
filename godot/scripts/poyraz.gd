@@ -103,7 +103,7 @@ func engel(p: Vector2) -> bool:
 
 # ------------------------------------------------------------------ konuşma
 func _soyle(metin: String, secs: Array) -> void:
-	oyun.konusma.ac("Gemici Poyraz", load("res://art/kisiler/portre_poyraz.png"), metin, secs)
+	oyun.konusma.ac("Gemici Poyraz", load("res://art/kisiler2x/portre_trader.png"), metin, secs)
 
 func konus(_n) -> void:
 	if not met:
@@ -171,7 +171,7 @@ func _ui() -> void:
 	deniz.visible = false
 	kat.add_child(deniz)
 	kahraman = Sprite2D.new(); kahraman.centered = false
-	poyraz_s = Sprite2D.new(); poyraz_s.centered = false; poyraz_s.texture = load("res://art/kisiler2x/kisi_poyraz_q.png")
+	poyraz_s = Sprite2D.new(); poyraz_s.centered = false; poyraz_s.texture = load("res://art/kisiler2x/kisi_trader_q.png")
 	deniz.add_child(poyraz_s); deniz.add_child(kahraman)
 	var ust := HBoxContainer.new()
 	ust.position = Vector2(10, 8)
@@ -406,11 +406,11 @@ func _yaz() -> void:
 	var fl := []
 	for a in Z.fish: fl.append(a[0] if caught.has(a[0]) else "?")
 	d_alt.text = "%s%s · %s" % [gn if gn != "" else "olta yok", (" · %d/%d" % [maxi(0, int(env.dayan.get(gn, env.G.tools[gn].dur))), int(env.G.tools[gn].dur)]) if gn != "" and env.G.tools.has(gn) else "", ", ".join(fl)]
-	d_yazi.text = "Olta hazır" if f == null else ("Şamandıra suda… bekle" if f.st == "wait" else ("Vurdu! Hemen E / Boşluk!" if f.st == "bite" else "İbre yeşildeyken E / Boşluk!"))
+	d_yazi.text = Kol.metin("Olta hazır" if f == null else ("Şamandıra suda… bekle" if f.st == "wait" else ("Vurdu! Hemen E / Boşluk!" if f.st == "bite" else "İbre yeşildeyken E / Boşluk!")))
 	d_yazi.add_theme_color_override("font_color", Color("#ffd84a") if f != null and f.st == "bite" else Color("#eaf4ff"))
 	d_bar.visible = f != null and f.st == "reel"
 	d_dugme.text = "Olta at" if f == null else ("Bekle…" if f.st == "wait" else ("Çek!" if f.st == "bite" else "Şimdi!"))
-	d_ipucu.text = "F ya da Boşluk: oltayı at" if f == null else ("Şamandıra dalınca hemen bas" if f.st == "wait" else ("Kaçırırsan balık gider" if f.st == "reel" else ""))
+	d_ipucu.text = Kol.metin("F ya da Boşluk: oltayı at") + " · %s: harita ve dönüş" % (Kol.ad("atil") if Kol.son else "Esc") if f == null else ("Şamandıra dalınca hemen bas" if f.st == "wait" else ("Kaçırırsan balık gider" if f.st == "reel" else ""))
 	d_bar.queue_redraw()
 
 func _bar_ciz() -> void:

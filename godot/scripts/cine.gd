@@ -155,8 +155,8 @@ func balon(x: float, y: float, s: String, koyu := false) -> void:
 	var f := Tema.yazi_tipi(k * get_window().content_scale_factor)
 	var w := ceilf(f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x) + 8.0
 	x = roundf(x - w / 2.0); y = roundf(y)
-	cp(x - 1, y - 1, w + 2, 12, Color("#11170f")); cp(x, y, w, 10, Color("#232d1f") if koyu else Color("#fff6e4")); cp(x + roundf(w / 2.0) - 1, y + 10, 3, 2, Color("#232d1f") if koyu else Color("#fff6e4"))
-	sahne.draw_string(f, Vector2(x + 4, y + 8), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#f2b84b") if koyu else Color("#2a1f08"))
+	cp(x - 1, y, w + 2, 10, Tema.SOZ_KENAR); cp(x, y - 1, w, 12, Tema.SOZ_KENAR); cp(x + roundf(w / 2.0) - 1, y + 11, 3, 1, Tema.SOZ_KENAR); cp(x, y, w, 10, Color("#19102b"))      # oyundaki balonlarla aynı aile
+	sahne.draw_string(f, Vector2(x + 4, y + 8), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#f2c94c") if koyu else Tema.SOZ_YAZI)
 
 func kalp(x: float, y: float, a: float) -> void:
 	var c := Color("#ff6a9a"); c.a = clampf(a, 0.0, 1.0)
@@ -166,7 +166,7 @@ func kalp(x: float, y: float, a: float) -> void:
 ## kişi: web drawChibi → sayfanın duruş karesi; ayak (x, y)
 func kisi(tx: Texture2D, x: float, y: float, sag: bool, a := 1.0) -> void:
 	var row := 1 if sag else 7      # SE · SW (sahnelerde yüzler hafif bize döner)
-	sahne.draw_texture_rect_region(tx, Rect2(roundf(x) - 13, roundf(y) - 35, 26, 40), Rect2(0, row * 40, 26, 40), Color(1, 1, 1, a))
+	Karakter.ciz(sahne, tx, roundf(x) - 13, roundf(y) - 34, row, a)
 
 func _parca_ilerlet(dt: float, under: bool) -> void:
 	for p in parts.duplicate():
@@ -281,7 +281,7 @@ func _gemi(dt: float) -> void:
 	if fall == null:
 		var H1: Vector2 = toW.call(hx, 52); var H2: Vector2 = toW.call(lx, 52)
 		if t > 9.3 and t < 10.5: balon(H1.x, H1.y - 4, "?", true); balon(H2.x, H2.y - 4, "?", true)
-		if t > 10.6 and t < 11.7: balon(H1.x, H1.y - 4, "!", true); balon(H2.x, H2.y - 4, "!", true)
+		if t > 10.6 and t < 11.7: balon(H1.x, H1.y - 17, "!", true); balon(H2.x, H2.y - 17, "!", true)
 		if t > 12.1: balon(H2.x, H2.y - 6, "Tut elimi!")
 		if t >= 13.2:
 			var A: Vector2 = toW.call(lx, 64); var B: Vector2 = toW.call(hx, 64)

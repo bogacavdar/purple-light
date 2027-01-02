@@ -16,7 +16,7 @@ var kuyruk: Array = []
 var cur = null               # {i, line, t, again}
 var son_tarif := -1
 var hepsi_a1 = null
-const CH := {"sleep": 0.4, "faint": 0.6, "quest": 0.3}
+const CH := {"sleep": 0.4, "faint": 0.2, "quest": 0.3}
 const MS := [10, 25, 50, 100, 175]
 const ARA := 480.0           # iki anı arasında geçen en az oyun süresi (sn)
 const GEC := 600.0           # izin çıkalı bu kadar olduysa ilk sakin anda kesin gelir
@@ -53,7 +53,7 @@ func kur(o) -> void:
 	D = o._json("res://data/ani.json")
 	A = D.anilar
 	ort = ColorRect.new(); ort.color = Color(0.02, 0.01, 0.05, 0.75); ort.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ort.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: _atla())
+	ort.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: _atla())
 	add_child(ort)
 	kutu = PanelContainer.new()
 	var st := StyleBoxFlat.new(); st.bg_color = Color("#140c24"); st.border_color = Color("#7a5ac8"); st.set_border_width_all(2); st.set_content_margin_all(12)
@@ -232,8 +232,8 @@ func _ac(i: int, again: bool, sonra: Callable) -> void:
 	if tam.uygun(A[i].n):
 		tam.oyna(A[i].n, _L(A[i]), _bitir)
 		return
-	hero_tx = Karakter.sayfa(oyun.gorunus)
-	love_tx = Karakter.sayfa(oyun.sevgili)
+	hero_tx = Karakter.eski_sayfa(oyun.gorunus)
+	love_tx = Karakter.eski_sayfa(oyun.sevgili)
 	ad_yazi.text = A[i].n
 	visible = true
 	_satir()
@@ -371,11 +371,7 @@ func sayi() -> int:
 	return mems.size()
 
 func liste_yaz(liste: VBoxContainer) -> void:
-	var not_ := Label.new()
-	not_.text = "%s ile anıların sırayla geri geliyor; ne zaman geleceği belli olmaz: yürürken, bir iş yaparken, rüyada, bayılınca. Adada yol aldıkça yenileri gelir. Sırası gelmiş bir anıyı Zümrüt iki mor kıymıkla hemen döndürür. Her anı bir kez gelir; buradan yeniden izlersin." % (oyun.ad_sevgili if oyun.ad_sevgili != "" else "Eşin")
-	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; not_.custom_minimum_size = Vector2(560, 0)
-	not_.add_theme_font_size_override("font_size", 12); not_.add_theme_color_override("font_color", Color("#b8b098"))
-	liste.add_child(not_)
+	liste.add_child(Pencere.not_("%s ile anıların sırayla geri geliyor; ne zaman geleceği belli olmaz: yürürken, bir iş yaparken, rüyada, bayılınca. Adada yol aldıkça yenileri gelir. Sırası gelmiş bir anıyı Zümrüt iki mor kıymıkla hemen döndürür. Her anı bir kez gelir; buradan yeniden izlersin." % (oyun.ad_sevgili if oyun.ad_sevgili != "" else "Eşin")))
 	if Ayarlar.butun_sahne: _butun_sahneler(liste)
 	var a1 := _a1()
 	var ka := 0
@@ -438,35 +434,25 @@ func _kucuk(a: Dictionary):
 	return load(p) if ResourceLoader.exists(p) else null
 
 func _baslik(liste: VBoxContainer, t: String) -> void:
-	var l := Label.new(); l.text = t; l.add_theme_font_size_override("font_size", 13); l.add_theme_color_override("font_color", Color("#e8dcc0"))
-	liste.add_child(l)
+	liste.add_child(Pencere.bolum(t))
 
 func _sira(liste: VBoxContainer, a: Dictionary, how: String) -> void:
-	var h := HBoxContainer.new()
-	var r := RichTextLabel.new(); r.bbcode_enabled = true; r.fit_content = true; r.custom_minimum_size = Vector2(470, 0)
-	r.add_theme_font_size_override("normal_font_size", 12)
-	if mems.has(a.n):
-		var ilk := yazi(str(_L(a)[0][1]))
-		var re := RegEx.new(); re.compile("\\[[^\\]]*\\]"); ilk = re.sub(ilk, "", true)
-		var k := ""
-		if tur.has(a.n): k = " [color=#c9a0ff]· %s[/color]" % {"sleep": "rüya", "faint": "bayılma", "quest": "görev", "an": "ansızın", "is": "iş yaparken"}.get(tur[a.n], "")
-		r.text = "[b]%s[/b]%s\n[font_size=11]%s[/font_size]" % [a.n, k, ilk]
-		var tx = _kucuk(a)
-		if tx != null:
-			var kr := TextureRect.new(); kr.texture = tx; kr.custom_minimum_size = Vector2(96, 54); kr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			kr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; kr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			if tam.uygun(a.n): kr.material = tam.boyali(); tam.boya(kr.material, tam.D[a.n].planlar[0])
-			h.add_child(kr)
-			r.custom_minimum_size.x = 390
-		h.add_child(r)
-		var b := Button.new(); b.text = "İzle"; b.size_flags_vertical = Control.SIZE_SHRINK_CENTER; b.pressed.connect(func():
-			oyun.el_yapimi.kapat()
-			izle(int(a.i)))
-		h.add_child(b)
-	else:
-		r.text = "[color=#8a8a7a][b]???[/b]\n[font_size=11]%s[/font_size][/color]" % how
-		h.add_child(r)
-	liste.add_child(h)
+	if not mems.has(a.n):
+		liste.add_child(Pencere.satir(null, "???", how, [], Callable(), false, true))
+		return
+	var ilk := yazi(str(_L(a)[0][1]))
+	var re := RegEx.new(); re.compile("\\[[^\\]]*\\]"); ilk = re.sub(ilk, "", true)
+	var k := ""
+	if tur.has(a.n): k = str({"sleep": "rüya", "faint": "bayılma", "quest": "görev", "an": "ansızın", "is": "iş yaparken"}.get(tur[a.n], ""))
+	var tx = _kucuk(a)
+	var r := Pencere.satir(tx, str(a.n) + (" · " + k if k != "" else ""), ilk, [Pencere.dugme("İzle", func():
+		oyun.el_yapimi.kapat()
+		izle(int(a.i)), "", Pencere.k(90, 64))])
+	if tx != null:
+		var kr: TextureRect = r.get_child(0).get_child(0)
+		kr.custom_minimum_size = Vector2(96, 54) * Pencere.k(1.25, 0.9)
+		if tam.uygun(a.n): kr.material = tam.boyali(); tam.boya(kr.material, tam.D[a.n].planlar[0])
+	liste.add_child(r)
 
 func kayit() -> Dictionary:
 	return {n = mems.keys(), k = tur, a = int(ara)}

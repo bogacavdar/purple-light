@@ -13,6 +13,7 @@ var KN := {}               # yenmiş (biliniyor)
 var meal := 0.0
 var meal_t := 0.0
 var bas_t := -1.0
+var C := {}
 var pen: PanelContainer
 var sekme: HBoxContainer
 var liste: VBoxContainer
@@ -66,6 +67,7 @@ func ekle(k: String, sure: float) -> void:
 		if k == "panzehir" and oyun.oyuncu.etkiler.has("zehir"): oyun.oyuncu.etkiler.erase("zehir")
 	oyun.oyuncu.hp_max = oyun.oyuncu.can_max()
 
+var sifa_t := -99.0
 ## bir şeyi ye (web eat + v63 eat)
 func ye(n: String) -> bool:
 	var env = oyun.env
@@ -73,15 +75,20 @@ func ye(n: String) -> bool:
 	var P: Dictionary = Y[n]
 	var O = oyun.oyuncu
 	env.eksilt(n)
-	var f := float(P.f)
+	var f: float = float(P.f) * (oyun.guc.tokluk_kat(n) if int(P.cig) == 0 else 1.0)
 	env.tokluk = minf(100.0, env.tokluk + f)
-	if float(P.h) > 0.0:
+	var t := Time.get_ticks_msec() / 1000.0
+	var sindir := float(P.h) > 0.0 and t - sifa_t < 5.0      # anlık şifa (çay ve merhem dâhil) 5 sn'de bir; erken yenenin canı da yayılarak gelir
+	if float(P.h) > 0.0 and not sindir:
+		sifa_t = t
 		O.hp = minf(O.hp_max, O.hp + float(P.h))
 		oyun.yazi(O.position + Vector2(0, -20), "+%d can" % int(P.h), Color("#8fd46b"), 8)
 	if f > 0.0:
-		meal += f * 0.8 * (1.5 if oyun.sk("D12") else 1.0)
+		meal = maxf(meal, f * 0.8 * (1.5 if oyun.sk("D12") else 1.0) + (float(P.h) if sindir else 0.0))      # art arda yenen yemek üst üste birikmez, büyüğü geçer
 		meal_t = 15.0
 		oyun.yazi(O.position + Vector2(0, -26), "+%d tokluk" % int(f), Color("#f2b84b"), 8)
+	elif sindir:
+		meal = maxf(meal, float(P.h)); meal_t = 15.0
 	for k in P.iy: ekle(str(k), float(P.dG))
 	if int(P.en) > 0:
 		O.st = minf(O.st_max, O.st + float(P.en))
@@ -191,53 +198,18 @@ func _etki_yaz() -> void:
 func _pencere() -> void:
 	pen = PanelContainer.new()
 	pen.visible = false
-	pen.custom_minimum_size = Vector2(520, 420)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.1, 0.08, 0.06, 0.96)
-	sb.border_color = Color("#c8a050")
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(12)
-	pen.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	pen.add_child(v)
-	var ust := HBoxContainer.new()
-	var b := Label.new()
-	b.text = "Yemek"
-	b.add_theme_font_size_override("font_size", 18)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ust.add_child(b)
-	var x := Button.new()
-	x.text = "✕"
-	x.pressed.connect(kapat)
-	ust.add_child(x)
-	v.add_child(ust)
-	bilgi = Label.new()
-	bilgi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	bilgi.add_theme_font_size_override("font_size", 12)
-	v.add_child(bilgi)
-	sekme = HBoxContainer.new()
-	var sk := ScrollContainer.new()
-	sk.custom_minimum_size = Vector2(0, 34)
-	sk.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sk.add_child(sekme)
-	v.add_child(sk)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.custom_minimum_size = Vector2(0, 300)
-	liste = VBoxContainer.new()
-	liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste)
-	v.add_child(sc)
 	oyun.hud.add_child(pen)
-	Boyut.bagla(pen, "yemek")
+	C = Pencere.cerceve(pen, oyun, "yemek", "Yemek", kapat, Vector2(740, 580))
+	Pencere.perde(pen, oyun)
+	bilgi = C.sayac
+	sekme = Pencere.sekme_yeri(C.v)
+	liste = Pencere.kayan(C.v)
+	Pencere.sigdir(pen, liste)
 
 func ac() -> void:
 	pen.visible = true
 	_liste_ciz()
-	pen.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	pen.reset_size()
-	pen.position = (pen.get_viewport_rect().size - pen.size) / 2.0
+	liste.get_meta("kayan").scroll_vertical = 0
 
 func kapat() -> void:
 	pen.visible = false
@@ -248,7 +220,7 @@ func acik() -> bool:
 func _input(e: InputEvent) -> void:
 	if not pen.visible: return
 	# dışına basmak ya da Esc kapatır (pencere seçim istemez)
-	if e is InputEventMouseButton and e.pressed and not pen.get_global_rect().has_point(e.position):
+	if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not pen.get_global_rect().has_point(e.position):
 		kapat()
 		get_viewport().set_input_as_handled()
 	elif e.is_action_pressed("ui_cancel"):
@@ -258,54 +230,30 @@ func _input(e: InputEvent) -> void:
 func _liste_ciz() -> void:
 	var env = oyun.env
 	var O = oyun.oyuncu
-	bilgi.text = "Tokluk %d / 100 · Can %d / %d. Bir şeyi ilk kez yiyene kadar ne yapacağını bilemezsin; yedikten sonra burada yazar. Değerli yemeklerin etkisi uzun sürer." % [ceili(env.tokluk), ceili(O.hp), int(O.hp_max)]
+	bilgi.text = "Tokluk %d / 100 · Can %d / %d" % [ceili(env.tokluk), ceili(O.hp), ceili(O.hp_max)]
 	var say := {}
 	for n in env.inv:
 		if env.adet(n) > 0 and Y.has(n):
 			var k: String = str(Y[n].kat)
 			say[k] = int(say.get(k, 0)) + 1
-	for c in sekme.get_children(): c.queue_free()
-	for c in liste.get_children(): c.queue_free()
+	Pencere.temizle(liste)
 	if say.is_empty():
-		var l := Label.new()
-		l.text = "Yiyecek bir şeyin kalmadı."
-		liste.add_child(l)
+		Pencere.temizle(sekme)
+		liste.add_child(Pencere.bos(env.ikon_al("Elma"), "Yiyecek bir şeyin kalmadı.\nMeyve topla ya da ateşte et ve balık közle."))
 		return
 	if not say.has(sec_kat):
 		for k in KATLAR:
 			if say.has(k):
 				sec_kat = k
 				break
-	for k in KATLAR:
-		if not say.has(k): continue
-		var b := Button.new()
-		b.text = "%s %d" % [k, say[k]]
-		b.toggle_mode = true
-		b.button_pressed = k == sec_kat
-		var kk: String = k
-		b.pressed.connect(func():
-			sec_kat = kk
-			_liste_ciz())
-		sekme.add_child(b)
+	Pencere.sekmeler(sekme, KATLAR.filter(func(k): return say.has(k)).map(func(k): return [k, "%s %d" % [k, say[k]]]), sec_kat, func(k):
+		sec_kat = k
+		_liste_ciz()
+		liste.get_meta("kayan").scroll_vertical = 0)
 	for n in env.inv:
 		if env.adet(n) <= 0 or not Y.has(n) or str(Y[n].kat) != sec_kat: continue
 		var P: Dictionary = Y[n]
-		var r := HBoxContainer.new()
-		var ik := TextureRect.new()
-		ik.texture = env.ikon_al(n)
-		ik.custom_minimum_size = Vector2(28, 28)
-		ik.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ik.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ik.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		r.add_child(ik)
-		var t := RichTextLabel.new()
-		t.bbcode_enabled = true
-		t.fit_content = true
-		t.scroll_active = false
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		t.add_theme_font_size_override("normal_font_size", 12)
-		t.add_theme_font_size_override("bold_font_size", 13)
-		var info := "[color=#ffffffbf]Bilgim yok[/color]"
+		var info := "İlk kez yiyince etkisi burada yazar"
 		if KN.has(n):
 			var a: Array = []
 			if float(P.f) > 0.0: a.append("+%d tokluk" % int(P.f))
@@ -318,14 +266,7 @@ func _liste_ciz() -> void:
 				for k in P.kt: ad.append(str(E[k].n))
 				a.append("[color=#ff8a6a]%s %s%s[/color]" % [", ".join(ad), _sure(float(P.dB)), "" if float(P.pK) >= 1.0 else " (olabilir)"])
 			info = " · ".join(a) if not a.is_empty() else "Bir etkisi yok"
-		t.text = "[b]%s[/b] ×%d\n%s" % [n, env.adet(n), info]
-		r.add_child(t)
-		var y := Button.new()
-		y.text = "Ye"
-		var nn: String = n
-		y.pressed.connect(func(): ye(nn))
-		r.add_child(y)
-		liste.add_child(r)
+		liste.add_child(Pencere.satir(env.ikon_al(n), "%s ×%d" % [n, env.adet(n)], info, [Pencere.dugme("Ye", ye.bind(n), "", Pencere.k(90, 64))]))
 
 func kayit() -> Dictionary:
 	return {kn = KN.keys(), pb = pb.duplicate()}

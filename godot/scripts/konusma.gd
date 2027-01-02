@@ -2,6 +2,7 @@
 ## Boğaç'ın kuralı (3 Kasım 2026): pencerenin dışına basmak, Esc ya da X "Anladım" sayılır: yalnız kapatan seçenek → tek seçenek → ana (pri) seçenek.
 extends Control
 
+var telefon := DisplayServer.is_touchscreen_available()
 var oyun
 var kutu: PanelContainer
 var portre: TextureRect
@@ -23,22 +24,26 @@ func kur(o) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	kutu = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.08, 0.07, 0.06, 0.96); st.border_color = Color("#c9a24a"); st.set_border_width_all(2)
-	st.set_content_margin_all(10)
+	kutu.set_meta("tema_yok", true)      # dünyadaki yazılarla aynı aile (belge Dünyadaki yazılar)
+	var st := Tema.soz_kutu(18, 14)
+	st.bg_color.a = 0.97
 	kutu.add_theme_stylebox_override("panel", st)
-	kutu.custom_minimum_size = Vector2(560, 0)
+	kutu.custom_minimum_size = Vector2(660, 0)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
+	h.add_theme_constant_override("separation", 16)
 	portre = TextureRect.new()
 	portre.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	portre.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portre.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portre.custom_minimum_size = Vector2(72, 78)
+	portre.custom_minimum_size = Vector2(92, 100) if telefon else Vector2(144, 152)      # bilgisayar ve televizyonda koltuktan okunsun
 	h.add_child(portre)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ad = Label.new(); ad.add_theme_color_override("font_color", Color("#f2c94c")); oyun._golge(ad)
-	yazi = RichTextLabel.new(); yazi.bbcode_enabled = true; yazi.fit_content = true; yazi.scroll_active = false; yazi.custom_minimum_size = Vector2(440, 0)
+	v.add_theme_constant_override("separation", 8)
+	ad = Label.new(); Tema.soz_yazi(ad, 17 if telefon else 23); ad.add_theme_color_override("font_color", Color("#d9b8ff"))
+	yazi = RichTextLabel.new(); yazi.bbcode_enabled = true; yazi.fit_content = true; yazi.scroll_active = false; yazi.custom_minimum_size = Vector2(516, 0)
+	yazi.add_theme_color_override("default_color", Tema.SOZ_YAZI)
+	for k in ["normal_font_size", "bold_font_size", "italics_font_size"]: yazi.add_theme_font_size_override(k, 16 if telefon else 22)
 	secenekler = VBoxContainer.new()
 	secenekler.add_theme_constant_override("separation", 8)
 	v.add_child(ad); v.add_child(yazi); v.add_child(secenekler)
@@ -56,16 +61,17 @@ func kur(o) -> void:
 	onay_kat.visible = false
 	add_child(onay_kat)
 	onay_kutu = PanelContainer.new()
-	var ks := StyleBoxFlat.new(); ks.bg_color = Color("#f6efdc"); ks.border_color = Color("#3a2a1a"); ks.set_border_width_all(3)
+	var ks := StyleBoxFlat.new(); ks.bg_color = Tema.SOZ_ZEMIN; ks.border_color = Tema.SOZ_KENAR; ks.set_border_width_all(2); ks.set_corner_radius_all(8)
 	ks.content_margin_left = 16; ks.content_margin_right = 16; ks.content_margin_top = 14; ks.content_margin_bottom = 14
 	ks.shadow_color = Color(0, 0, 0, 0.5); ks.shadow_size = 12; ks.shadow_offset = Vector2(0, 10)
 	onay_kutu.add_theme_stylebox_override("panel", ks)
-	onay_kutu.custom_minimum_size = Vector2(400, 0)
+	onay_kutu.set_meta("tema_yok", true)
+	onay_kutu.custom_minimum_size = Vector2(400 if telefon else 520, 0)
 	var ov := VBoxContainer.new(); ov.add_theme_constant_override("separation", 12)
 	onay_yazi = RichTextLabel.new(); onay_yazi.bbcode_enabled = true; onay_yazi.fit_content = true; onay_yazi.scroll_active = false
-	onay_yazi.custom_minimum_size = Vector2(368, 0)
-	onay_yazi.add_theme_color_override("default_color", Color("#2a1e14"))
-	for k in ["normal_font_size", "bold_font_size"]: onay_yazi.add_theme_font_size_override(k, 16)
+	onay_yazi.custom_minimum_size = Vector2(368 if telefon else 488, 0)
+	onay_yazi.add_theme_color_override("default_color", Tema.SOZ_YAZI)
+	for k in ["normal_font_size", "bold_font_size"]: onay_yazi.add_theme_font_size_override(k, 16 if telefon else 21)
 	var oh := HBoxContainer.new(); oh.add_theme_constant_override("separation", 8)
 	onay_evet = _onay_tus(true); onay_hayir = _onay_tus(false)
 	onay_evet.pressed.connect(_onay_kapat.bind(true)); onay_hayir.pressed.connect(_onay_kapat.bind(false))
@@ -77,19 +83,26 @@ func kur(o) -> void:
 
 func _onay_tus(pri: bool) -> Button:
 	var b := Button.new()
-	b.add_theme_font_size_override("font_size", 14)
-	b.custom_minimum_size = Vector2(0, 34)
-	for d in ["normal", "hover", "pressed", "focus"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color("#ffd23a") if pri else Color(0, 0, 0, 0.3)
-		if d == "hover": sb.bg_color = sb.bg_color.lightened(0.12)
-		sb.border_color = Color("#ffd23a") if pri else Color("#6a5a3a")
-		sb.set_border_width_all(2)
-		sb.content_margin_left = 14; sb.content_margin_right = 14
-		b.add_theme_stylebox_override(d, sb)
-	var yc := Color("#1a1408") if pri else Color("#f3ecd8")
-	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]: b.add_theme_color_override(k, yc)
+	_tus_giydir(b, pri)
 	return b
+
+## konuşma düğmesi: asıl seçenek dolu mor, öbürleri koyu mor
+func _tus_giydir(b: Button, pri: bool) -> void:
+	b.set_meta("tema_yok", true)
+	b.set_meta("pri", pri)
+	b.add_theme_font_size_override("font_size", 15 if telefon else 20)
+	b.custom_minimum_size = Vector2(0, 36 if telefon else 46)
+	for d in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var sb := Tema.soz_kutu(16, 5)
+		sb.shadow_size = 0
+		sb.bg_color = Color("#7a3fc4") if pri else Color("#2a1b45")
+		if d == "hover": sb.bg_color = sb.bg_color.lightened(0.14)
+		elif d == "pressed": sb.bg_color = sb.bg_color.darkened(0.2)
+		if pri or d == "hover": sb.border_color = Color("#c9a0ff")
+		if d == "focus": sb.border_color = Color("#ffe27a")
+		b.add_theme_stylebox_override(d, sb)
+	var yc := Color.WHITE if pri else Tema.SOZ_YAZI
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]: b.add_theme_color_override(k, yc)
 
 ## evet/vazgeç sorusu (web confirmBox): f yalnızca evet denince çalışır
 func onay(metin: String, f: Callable, evet := "Evet", hayir := "Vazgeç") -> void:
@@ -125,15 +138,16 @@ func ac(kim: String, por, metin: String, secs: Array = []) -> void:
 	ad.visible = kim != ""
 	portre.texture = por
 	portre.visible = por != null
-	yazi.text = metin.replace("<b>", "[b]").replace("</b>", "[/b]").replace("<i>", "[i]").replace("</i>", "[/i]").replace("<br>", "\n")
+	yazi.text = Kol.metin(metin.replace("<b>", "[b]").replace("</b>", "[/b]").replace("<i>", "[i]").replace("</i>", "[/i]").replace("<br>", "\n"))
 	for c in secenekler.get_children():
 		c.queue_free()
 	var sira: HBoxContainer = null
 	var en := 0.0
-	var sinir := maxf(440.0, get_viewport_rect().size.x - 180.0)
+	var sinir := maxf(516.0, get_viewport_rect().size.x - 180.0)
 	for s in secs:
 		var b := Button.new()
 		b.text = s.t
+		_tus_giydir(b, s.get("pri", false) or secs.size() == 1)
 		b.pressed.connect(_sec.bind(s))
 		if s.get("soluk", false):
 			b.disabled = true
@@ -149,8 +163,17 @@ func ac(kim: String, por, metin: String, secs: Array = []) -> void:
 		en += bw
 	visible = true
 	acildi = Time.get_ticks_msec()
+	if not telefon:      # ekranın yarısından biraz geniş
+		var w := clampf(get_viewport_rect().size.x * 0.54, 780.0, 1080.0)
+		kutu.custom_minimum_size.x = w
+		yazi.custom_minimum_size.x = w - 198.0
+	if telefon:      # telefonda kutu geniş, alçak ve en altta: konuşan karakterler görünür kalır
+		var genis := clampf(get_viewport_rect().size.x - 120.0, 340.0, 860.0)
+		kutu.custom_minimum_size.x = genis
+		yazi.custom_minimum_size.x = genis - 120.0
 	kutu.reset_size()
-	kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 70)
+	kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 6 if telefon else 70)
+	_otur()
 
 func _sira() -> HBoxContainer:
 	var h := HBoxContainer.new()
@@ -185,7 +208,7 @@ func _cik() -> void:
 
 func _dis(e: InputEvent) -> void:
 	var k: Control = onay_kutu if onay_kutu.visible else kutu
-	if e is InputEventMouseButton and e.pressed and not k.get_global_rect().has_point(e.position):
+	if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not k.get_global_rect().has_point(e.position):
 		_cik()
 
 ## konuşmayı kapatan tuş aynı karede oyuna da geçmesin (F yeniden konuşturmasın, Boşluk atılmasın, sayı kemeri değiştirmesin)
@@ -227,3 +250,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	if visible and e.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_cik()
+
+## yazının satır sayısı ancak çizilince belli olur: kutu sonraki karelerde içeriğine oturur, altında boşluk kalmaz
+func _otur() -> void:
+	for i in 2:
+		await get_tree().process_frame
+		if not kutu.is_visible_in_tree(): return
+		kutu.reset_size()
+		kutu.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 6 if telefon else 70)

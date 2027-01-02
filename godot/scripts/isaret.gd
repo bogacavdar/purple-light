@@ -33,24 +33,21 @@ func kur(o) -> void:
 	oyun.add_child(ok)
 	# işaret koyma penceresi
 	pen = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#1a2216"); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(10)
-	pen.add_theme_stylebox_override("panel", st)
-	pen.set_anchors_preset(Control.PRESET_CENTER)
-	pen.position = Vector2(-150, -70)
-	pen.custom_minimum_size = Vector2(300, 0)
 	pen.visible = false
 	add_child(pen)
-	var v := VBoxContainer.new()
-	pen.add_child(v)
-	var l := Label.new(); l.text = "Buraya işaret koy"; l.add_theme_color_override("font_color", Color("#f2c84b"))
-	v.add_child(l)
-	ad_kutu = LineEdit.new(); ad_kutu.max_length = 24
+	var C := Pencere.cerceve(pen, oyun, "isaret", "İşaret koy", _kapat, Vector2(440, 270))
+	var v: VBoxContainer = C.v
+	v.add_child(Pencere.etiket("Adı (istersen boş bırak)", Pencere.k(15, 13), Pencere.SOLUK))
+	ad_kutu = Pencere.arama(func(_t): pass, "İşaret")
+	ad_kutu.max_length = 24
+	ad_kutu.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	ad_kutu.text_submitted.connect(func(_t): _koy())
 	v.add_child(ad_kutu)
 	var rh := HBoxContainer.new()
+	rh.add_theme_constant_override("separation", 8)
 	for i in RENK.size():
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(32, 24)
+		b.custom_minimum_size = Vector2(44, 40)
 		b.focus_mode = Control.FOCUS_NONE
 		var k := i
 		b.pressed.connect(func():
@@ -60,13 +57,15 @@ func kur(o) -> void:
 		rh.add_child(b)
 	v.add_child(rh)
 	var bh := HBoxContainer.new()
-	var b1 := Button.new(); b1.text = "Koy"; b1.pressed.connect(_koy)
-	var b2 := Button.new(); b2.text = "Vazgeç"; b2.pressed.connect(_kapat)
-	bh.add_child(b1); bh.add_child(b2)
+	bh.add_theme_constant_override("separation", 8)
+	for a in [["Koy", _koy, "ana"], ["Vazgeç", _kapat, ""]]:
+		var b := Pencere.dugme(a[0], a[1], a[2])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bh.add_child(b)
 	v.add_child(bh)
 	# haritadaki işaret menüsü
 	menu = PanelContainer.new()
-	menu.add_theme_stylebox_override("panel", st)
+	menu.add_theme_stylebox_override("panel", Tema.panel_sb)
 	menu.visible = false
 	add_child(menu)
 	var mv := VBoxContainer.new()

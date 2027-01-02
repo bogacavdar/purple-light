@@ -130,6 +130,7 @@ func _merkez() -> Vector2:
 
 func _temizle() -> void:
 	var r := R + 40.0
+	if oyun.doga != null: oyun.doga.ac(Rect2(merkez - Vector2(r, r), Vector2(r, r) * 2.0))
 	for ag in oyun.agaclar:
 		if is_instance_valid(ag) and ag.position.distance_to(merkez) < r: ag.visible = false
 	for k in oyun.agac_izgara.keys():
@@ -240,12 +241,9 @@ func _stil(bg: Color, kenar: Color, k := 2) -> StyleBoxFlat:
 	return s
 
 func _btn(t: String, f: Callable, on := false) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 12)
-	b.add_theme_stylebox_override("normal", _stil(Color("#3a2f55") if on else Color("#221c2f"), Color("#c9a0ff") if on else Color("#3a2f55"), 1))
-	b.pressed.connect(f)
+	var b := Pencere.dugme(t, f)
+	b.add_theme_font_size_override("font_size", int(Pencere.k(14, 13)))
+	Pencere.secim(b, on)
 	return b
 
 func _arayuz() -> void:
@@ -271,40 +269,13 @@ func _arayuz() -> void:
 	pen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(pen)
 	var kutu := PanelContainer.new()
-	kutu.add_theme_stylebox_override("panel", _stil(Color("#1b1726"), Color("#b56aff"), 3))
-	kutu.set_anchors_preset(Control.PRESET_CENTER)
-	kutu.custom_minimum_size = Vector2(920, 560)
-	kutu.position = Vector2(-460, -280)
 	pen.add_child(kutu)
-	Boyut.sigdir(kutu)
-	var dik := VBoxContainer.new()
-	kutu.add_child(dik)
-	var ust := HBoxContainer.new()
-	dik.add_child(ust)
-	var bl := Label.new()
-	bl.text = "⚔ Arena · karakterini seç, bir rakip seç"
-	bl.add_theme_font_size_override("font_size", 18)
-	bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ust.add_child(bl)
-	ust.add_child(_btn("Kapat", kapat))
-	ust.add_child(_btn("Arenadan çık", cik))
-	var gov := HBoxContainer.new()
-	gov.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dik.add_child(gov)
-	var s1 := ScrollContainer.new()
-	s1.custom_minimum_size = Vector2(400, 0)
-	s1.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	gov.add_child(s1)
-	sol = VBoxContainer.new()
-	sol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s1.add_child(sol)
-	var s2 := ScrollContainer.new()
-	s2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s2.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	gov.add_child(s2)
-	sag = VBoxContainer.new()
-	sag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s2.add_child(sag)
+	var C := Pencere.cerceve(kutu, oyun, "arena", "Arena", kapat, Vector2(1080, 620))
+	C.sayac.text = "Karakterini kur, bir rakip seç"
+	C.arac.add_child(Pencere.dugme("Arenadan çık", cik))
+	var S := Pencere.iki_sutun(C.v)
+	sol = Pencere.kayan(S[0], 6)
+	sag = Pencere.kayan(S[1], 6)
 
 func ac() -> void:
 	pen.visible = true
@@ -316,15 +287,12 @@ func kapat() -> void:
 	get_tree().paused = false
 
 func _baslik(t: String) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.add_theme_color_override("font_color", Color("#c9a0ff"))
-	l.add_theme_font_size_override("font_size", 13)
-	return l
+	return Pencere.bolum(t)
 
 func _ikonlu(n: String, alt: String, on: bool, f: Callable) -> Button:
 	var b := _btn("%s\n%s" % [n, alt] if alt != "" else n, f, on)
 	b.icon = oyun.env.ikon_al(n)
+	b.add_theme_constant_override("icon_max_width", 24)
 	b.expand_icon = false
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size = Vector2(185, 34)
@@ -409,11 +377,7 @@ func _resim(k: String) -> Texture2D:
 	var D: Dictionary = oyun.canlilar.get(k, {})
 	if D.has("tex"):
 		var a := AtlasTexture.new(); a.atlas = D.tex; a.region = Rect2(0, 0, float(D.fw), float(D.fh)); return a
-	var f: String = str(D.get("file", D.get("png", "")))
-	if f == "" or not ResourceLoader.exists(f): return null
-	var t: Texture2D = load(f)
-	var at := AtlasTexture.new(); at.atlas = t; at.region = Rect2(0, 0, float(D.get("fw", 32)), float(D.get("fh", 32)))
-	return at
+	return CanliResim.resim(D)
 
 func _kart(k: String) -> Control:
 	var D: Dictionary = oyun.canlilar.get(k, {})

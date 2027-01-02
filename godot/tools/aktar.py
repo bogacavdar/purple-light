@@ -35,7 +35,7 @@ if 'exe' in sys.argv: sys.exit()
 
 SURUM = re.search(r'const SURUM := "([^"]+)"', open(j(GODOT, 'scripts', 'oyun.gd'), encoding='utf8').read()).group(1)
 # 3) aktarılacaklar: (kaynak, hedefteki yol)
-L = [(exe, 'Oyun (Windows)/PurpleLight.exe')] + BELGE
+L = [(exe, 'Oyun (Windows)/PurpleLight.exe'), (j(win, 'PurpleLight.ico'), 'Oyun (Windows)/PurpleLight.ico')] + BELGE
 for kok, ad in [(KOK, 'Kaynak/pl-godot'), (j(GEL, 'purple-light'), 'Kaynak/purple-light (web)'), (j(GEL, 'ani_ham'), 'Ham çizimler/anilar'), (j(GEL, 'model_ham'), 'Ham çizimler/modeller')]:
     for k, dl, fl in os.walk(kok):
         dl[:] = [x for x in dl if x not in ('.git', '.godot', 'build', '__pycache__', '.claude')]
@@ -75,3 +75,9 @@ open(j(HEDEF, 'BENIOKU.md'), 'w', encoding='utf8').write(f'''# Purple Light · e
 Sürüm geçmişi (git) burada değil, GitHub'dadır. Bu klasör `Purple Light Gelistirme` çalışma kopyasından `godot/tools/aktar.py` ile yenilenir.
 ''')
 print('kopyalanan', n, 'toplam', len(L), 'dokunulmayan', dokunma)
+
+# 4) masaüstü kısayolu (Boğaç, 30 Aralık 2026): hep bu klasördeki oyunu açar, her aktarımda yenilenir. Adsız "Purple Light" kısayolu Chrome'daki web sürümüdür, ona dokunulmaz.
+r = subprocess.run(['powershell', '-NoProfile', '-Command', '''$ErrorActionPreference='Stop'
+$k=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Purple Light (Windows).lnk'))
+$k.TargetPath="$env:PL_OYUN\\PurpleLight.exe"; $k.WorkingDirectory=$env:PL_OYUN; $k.IconLocation="$env:PL_OYUN\\PurpleLight.ico,0"; $k.Description='Purple Light'; $k.Save()'''], env=dict(ENV, PL_OYUN=j(HEDEF, 'Oyun (Windows)')), startupinfo=GIZLI, capture_output=True)
+print('masaüstü kısayolu', 'tamam' if r.returncode == 0 else 'OLMADI: ' + r.stderr.decode('utf8', 'replace')[-300:])

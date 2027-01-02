@@ -174,13 +174,14 @@ func at() -> void:
 		scd = 0.4
 		return
 	mana -= float(S.cost)
-	scd = float(S.cd)
+	scd = float(S.cd) * oyun.guc.hiz()
 	var dm := int(round(float(S.dmg) * _carpan()))
 	_ates(S, dm, _nisan(), P + Vector2(0, -10), [], float(S.range))
 
+var nisan_yon := Vector2.ZERO      # son vuruşun yönü (tıklanan yer)
 func _nisan() -> Vector2:
 	var P: Vector2 = oyun.oyuncu.position
-	var f: Vector2 = oyun.oyuncu.bakis.normalized()
+	var f: Vector2 = (nisan_yon if nisan_yon != Vector2.ZERO else oyun.oyuncu.bakis).normalized()
 	var en = null
 	var bd := 1e9
 	for a in oyun.canlilari_ver():
@@ -190,7 +191,7 @@ func _nisan() -> Vector2:
 		if d > 240.0 or d < 1.0: continue
 		var sal: bool = str(a.D.temper) == "saldırgan"
 		if dv.dot(f) / d < 0.3 and not (sal and d < 120.0): continue
-		var s := d - (60.0 if sal else 0.0)
+		var s := d - (60.0 if sal else 0.0) + 160.0 * (1.0 - dv.dot(f) / d)      # tıklanan yöne yakın olan önce
 		if s < bd:
 			bd = s
 			en = a
@@ -208,12 +209,12 @@ func _sapan(h: String) -> void:
 		scd = 0.4
 		return
 	if B.has("ammo"): oyun.env.eksilt(str(B.ammo), 1)
-	scd = float(B.cd)
+	scd = float(B.cd) * oyun.guc.hiz()
 	var dm := maxi(1, int(round(float(B.dmg) * _carpan())))
 	var S := {c1 = "#a8a29a" if h == "Sapan" else "#c8a878", c2 = "#6a6460", spd = float(B.spd), range = float(B.rng), sz = 2, trail = 0.1, sl = h}
 	var t := _nisan()
 	# sapan: önünde canlı yoksa en yakın meyveli ağaca (menzil içinde) atar
-	if h == "Sapan" and t.distance_to(P + oyun.oyuncu.bakis.normalized() * 100.0 + Vector2(0, -8)) < 1.0:
+	if h == "Sapan" and t.distance_to(P + (nisan_yon if nisan_yon != Vector2.ZERO else oyun.oyuncu.bakis).normalized() * 100.0 + Vector2(0, -8)) < 1.0:
 		var ag = _meyveli_agac(P, float(B.rng))
 		if ag != null:
 			t = ag.position + Vector2(0, -22)
@@ -238,7 +239,9 @@ func _ates(S: Dictionary, dm: int, t: Vector2, s: Vector2, hs: Array, menzil: fl
 	if dv.length() < 0.5: dv = oyun.oyuncu.bakis
 	var yon := dv.normalized()
 	if hs.is_empty(): oyun.oyuncu._yon_sec(yon)
-	shots.append({p = s, v = yon * float(S.spd), left = menzil, S = S, dm = dm, hs = hs})
+	var atis := {p = s, v = yon * float(S.spd), left = menzil, S = S, dm = dm, hs = hs}
+	if hs.is_empty(): oyun.guc.atis(atis)
+	shots.append(atis)
 
 func _process(dt: float) -> void:
 	if oyun == null: return
@@ -275,6 +278,10 @@ func _process(dt: float) -> void:
 		s.left -= m.length()
 		if hit != null:
 			_vur(s, hit, ln)
+			if int(s.get("del", 0)) > 0:      # Delici Atış: okun kendisi yoluna devam eder
+				s.del -= 1
+				s.hs = s.hs + [hit]
+				if int(s.del) >= 0 and s.left > 0.0 and s.hs.size() < 3: continue
 			shots.remove_at(i)
 			continue
 		if s.left <= 0.0 and S.has("agac"):
@@ -299,7 +306,7 @@ func _vur(s: Dictionary, a, ln: Array) -> void:
 			var fz: float = float(S.freeze) * (0.5 if a.boss else 1.0)
 			a.donuk = maxf(a.donuk, fz)
 			a.set_meta("fimm", now + fz + 3.0)
-	var dm2: int = oyun.kritik(int(s.dm), oyun.env.elde(), a) if not S.has("sl") else int(s.dm)
+	var dm2: int = oyun.kritik(oyun.guc.isabet(s, int(s.dm), a), oyun.env.elde(), a) if not S.has("sl") else int(s.dm)
 	a.vuruldu(dm2, s.v.normalized())
 	if S.has("efx"): a.etki_ver(str(S.efx), float(S.edm))
 	if S.get("sl", "") == "Sapan" and not a.boss and (bool(a.D.get("fly", false)) or _kus(a)): a.sersem = maxf(a.sersem, 3.0)

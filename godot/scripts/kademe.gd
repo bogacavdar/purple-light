@@ -142,7 +142,7 @@ func ok_ciz(c: CanvasItem, p: Vector2, v: Vector2, A: Dictionary, iz := true) ->
 	c.draw_line(at.call(-7, 0), at.call(2, 0), Color(P[2]), 1.0)
 	c.draw_colored_polygon(PackedVector2Array([at.call(6.8, 0), at.call(1.6, -2 * hw - 0.6), at.call(1.6, 2 * hw + 0.6)]), Color("#1a140c"))
 	c.draw_colored_polygon(PackedVector2Array([at.call(6, 0), at.call(2, -1.8 * hw), at.call(2, 1.8 * hw)]), Color(P[0]))
-	c.draw_colored_polygon(PackedVector2Array([at.call(-4, 0), at.call(-7.6, -2.2), at.call(-6.4, 0), at.call(-7.6, 2.2)]), Color(P[1]))
+	for sy in [-2.2, 2.2]: c.draw_primitive(PackedVector2Array([at.call(-4, 0), at.call(-7.6, sy), at.call(-6.4, 0)]), PackedColorArray([Color(P[1])]), PackedVector2Array())      # iki üçgen: haritanın uzak köşesinde tek çokgen bozuluyordu
 	if A.on != "": c.draw_line(at.call(-5, 0), at.call(-3, 0), Color(EFRGB[A.on][0]), 1.0)
 	if ARRG[t] != "":
 		var g := Color(ARRG[t]); g.a = 0.35

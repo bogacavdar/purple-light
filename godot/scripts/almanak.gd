@@ -33,7 +33,10 @@ var dugme: Button
 var rozet: Label
 var pen: Control
 var sol: VBoxContainer
-var izgara: GridContainer
+var izgara: VBoxContainer
+var ayrinti: VBoxContainer
+var secili := ""         # açık kartın anahtarı
+var karolar := {}
 var alt_yazi: Label
 var sayfa := ""
 
@@ -153,13 +156,13 @@ func avlandi(k: String, c = null) -> void:
 				L.append(k); konuk[b] = L
 	if _kills(k) != 1: return
 	if not _karti_var(k): return
-	_ilan(k, "Almanağa eklendi · U ile bak")
+	_ilan(k, "Almanağa eklendi" if Kol.son else "Almanağa eklendi · U ile bak")
 	if not acildi_hic: ilk_goster = true
 	_rozet()
 
 func balik_tutuldu(n: String) -> void:
 	if oyun.ada != 1 or _balik(n) != 1: return
-	_ilan(n, "Almanağa eklendi · U ile bak")
+	_ilan(n, "Almanağa eklendi" if Kol.son else "Almanağa eklendi · U ile bak")
 	_rozet()
 
 func boss_gordu(k: String) -> void:
@@ -192,7 +195,7 @@ func _stil(bg: Color, kenar: Color, k := 2) -> StyleBoxFlat:
 
 func _arayuz() -> void:
 	dugme = Button.new()
-	dugme.text = "Almanak" if DisplayServer.is_touchscreen_available() else "Almanak (U)"
+	dugme.text = "Almanak" if DisplayServer.is_touchscreen_available() else Kol.sade("Almanak (U)")
 	dugme.focus_mode = Control.FOCUS_NONE
 	dugme.add_theme_font_size_override("font_size", 13)
 	dugme.add_theme_stylebox_override("normal", _stil(Color(0.18, 0.14, 0.26, 0.9), Color("#6a5a94")))
@@ -214,48 +217,30 @@ func _arayuz() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: kapat())
 	add_child(pen)
 	var kutu := PanelContainer.new()
-	kutu.add_theme_stylebox_override("panel", _stil(Color("#1b1726"), Color("#4a3d6a"), 3))
-	kutu.set_anchors_preset(Control.PRESET_CENTER)
-	kutu.custom_minimum_size = Vector2(900, 560)
-	kutu.position = Vector2(-450, -280)
-	kutu.gui_input.connect(func(e): kutu.accept_event())
+	kutu.gui_input.connect(func(_e): kutu.accept_event())
 	pen.add_child(kutu)
-	Boyut.sigdir(kutu)
-	var dik := VBoxContainer.new()
-	kutu.add_child(dik)
-	var ust := HBoxContainer.new()
-	dik.add_child(ust)
-	var bl := Label.new()
-	bl.text = "Almanak"
-	bl.add_theme_font_size_override("font_size", 18)
-	ust.add_child(bl)
-	alt_yazi = Label.new()
-	alt_yazi.add_theme_color_override("font_color", Color("#b9aed6"))
-	alt_yazi.add_theme_font_size_override("font_size", 12)
-	alt_yazi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ust.add_child(alt_yazi)
-	var x := Button.new()
-	x.text = "X"; x.focus_mode = Control.FOCUS_NONE
-	x.pressed.connect(kapat)
-	ust.add_child(x)
+	var C := Pencere.cerceve(kutu, oyun, "almanak", "Almanak", kapat, Vector2(1080, 620))
+	alt_yazi = C.sayac
 	var gov := HBoxContainer.new()
 	gov.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dik.add_child(gov)
-	var sk := ScrollContainer.new()
-	sk.custom_minimum_size = Vector2(200, 0)
-	gov.add_child(sk)
-	sol = VBoxContainer.new()
-	sol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sk.add_child(sol)
-	var sg := ScrollContainer.new()
-	sg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sg.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	gov.add_child(sg)
-	izgara = GridContainer.new()
-	izgara.columns = 3
-	izgara.add_theme_constant_override("h_separation", 8)
-	izgara.add_theme_constant_override("v_separation", 8)
-	sg.add_child(izgara)
+	gov.add_theme_constant_override("separation", int(Pencere.k(14, 8)))
+	C.v.add_child(gov)
+	var a := VBoxContainer.new()
+	a.custom_minimum_size.x = Pencere.k(230, 190)
+	gov.add_child(a)
+	sol = Pencere.kayan(a)
+	var b := VBoxContainer.new()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gov.add_child(b)
+	izgara = Pencere.kayan(b, 6)
+	var p := PanelContainer.new()
+	p.set_meta("tema_yok", true)
+	p.add_theme_stylebox_override("panel", Pencere.kart(Color(Pencere.KOYU, 0.55), Color(Pencere.CIZGI, 0.55), Pencere.k(16, 10)))
+	p.custom_minimum_size.x = Pencere.k(320, 250)
+	gov.add_child(p)
+	var d := VBoxContainer.new()
+	p.add_child(d)
+	ayrinti = Pencere.kayan(d, 6)
 
 func acik() -> bool:
 	return pen.visible
@@ -289,57 +274,82 @@ func kapat() -> void:
 	get_tree().paused = false
 	_rozet()
 
+func _say(K: Array) -> Array:
+	var n := [0, 0, 0]      # açılan, toplam, yeni
+	for k in K:
+		if _yeni(k): n[2] += 1
+		if str(k[0]).begins_with("b:") or str(k[0]).begins_with("k:"): continue
+		n[1] += 1
+		if k[3] != "kapali": n[0] += 1
+	return n
+
+func _sayfa_ac(kod: String) -> void:
+	sayfa = kod
+	secili = ""
+	izgara.get_meta("kayan").scroll_vertical = 0
+	_ciz()
+
 func _ciz() -> void:
-	for c in sol.get_children(): c.queue_free()
-	for c in izgara.get_children(): c.queue_free()
-	var S := _sayfalar()
-	for s in S:
-		var b := Button.new()
-		var K := _kartlar(s[0])
-		var ac_n := 0
-		var top := 0
-		var yn := 0
-		for k in K:
-			if str(k[0]).begins_with("b:") or str(k[0]).begins_with("k:"): continue
-			top += 1
-			if k[3] != "kapali": ac_n += 1
-			if _yeni(k): yn += 1
-		b.text = "%s   %d/%d%s" % [s[1], ac_n, top, ("  · %d yeni" % yn) if yn > 0 else ""]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 13)
-		b.add_theme_stylebox_override("normal", _stil(Color("#3a2f55") if s[0] == sayfa else Color("#241e33"), Color("#c9a0ff") if s[0] == sayfa else Color("#3a2f55")))
-		var kod: String = s[0]
-		b.pressed.connect(func():
-			sayfa = kod
-			_ciz())
-		sol.add_child(b)
+	_sol_ciz()
+	Pencere.temizle(izgara)
+	Pencere.temizle(ayrinti)
+	karolar = {}
 	if sayfa == "":
-		alt_yazi.text = "  Henüz hiçbir canlı yok"
+		alt_yazi.text = ""
+		izgara.add_child(Pencere.bos(null, "Almanak henüz boş.\nYeni bir bölgeye girince ve bir canlı avlayınca sayfaları dolar."))
 		return
 	var K := _kartlar(sayfa)
-	var ac_n := 0
-	var top := 0
-	for k in K:
-		if str(k[0]).begins_with("b:") or str(k[0]).begins_with("k:"): continue
-		top += 1
-		if k[3] != "kapali": ac_n += 1
-	alt_yazi.text = "  %d / %d %s" % [ac_n, top, "balık" if sayfa == "su" else ("deniz canlısı" if sayfa == "deniz" else "canlı")]
+	var say := _say(K)
+	alt_yazi.text = "%d / %d %s" % [say[0], say[1], "balık" if sayfa == "su" else ("deniz canlısı" if sayfa == "deniz" else "canlı")]
+	if not K.any(func(k): return k[0] == secili):
+		secili = ""
+		for dur in [["acik", "altin", "gordu"], ["kapali"]]:
+			for k in K:
+				if secili == "" and k[3] in dur: secili = k[0]
 	var bolum := "-"
+	var g: GridContainer = null
 	for k in K:
 		var bb: String = str(k[4]) if k.size() > 4 else ""
-		if bb != bolum and bb != "":
-			# bölüm başlığı (mağara, su, deniz bölgesi): satırı tamamla, başlık koy
-			while izgara.get_child_count() % izgara.columns != 0: izgara.add_child(Control.new())
-			for i in izgara.columns:
-				var l := Label.new()
-				l.text = bb if i == 0 else ""
-				l.clip_text = true
-				l.custom_minimum_size = Vector2(205, 0)
-				l.add_theme_color_override("font_color", Color("#c9a0ff"))
-				izgara.add_child(l)
+		if g == null or (bb != bolum and bb != ""):
+			# bölüm başlığı (mağara, su, deniz bölgesi)
+			if bb != "": izgara.add_child(Pencere.bolum(bb))
+			g = GridContainer.new()
+			g.columns = 4
+			g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			for o in ["h_separation", "v_separation"]: g.add_theme_constant_override(o, 6)
+			izgara.add_child(g)
 		bolum = bb
-		izgara.add_child(_kart(k))
+		g.add_child(_kart(k))
+	_ac_kart(secili)
+
+func _sol_ciz() -> void:
+	Pencere.temizle(sol)
+	for s in _sayfalar():
+		var n := _say(_kartlar(s[0]))
+		var b: Button = Pencere.satir(null, s[1], "%d / %d%s" % [n[0], n[1], (" · %d yeni" % n[2]) if n[2] > 0 else ""], [], _sayfa_ac.bind(s[0]), s[0] == sayfa)
+		b.get_child(0).get_child(0).visible = false
+		sol.add_child(b)
+
+func _ac_kart(anahtar: String) -> void:
+	for x in karolar: Pencere.satir_sec(karolar[x], x == anahtar)
+	secili = anahtar
+	Pencere.temizle(ayrinti)
+	for K in _kartlar(sayfa):
+		if K[0] != anahtar: continue
+		var kapali: bool = K[3] == "kapali"
+		var tr := Pencere.ikon(_resim(K), Pencere.k(120, 80))
+		if kapali: tr.modulate = Color(0, 0, 0, 0.9)
+		ayrinti.add_child(tr)
+		var ad := Pencere.etiket("???" if kapali else str(K[1]), Pencere.k(20, 16), Pencere.ALTIN if K[3] == "altin" else Pencere.YAZI, true)
+		ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ayrinti.add_child(ad)
+		ayrinti.add_child(Pencere.zengin(_yazi(K), Pencere.k(15, 13)))
+		if _yeni(K):
+			_bak(K)
+			_rozet()
+			_sol_ciz.call_deferred()
+			if karolar.has(anahtar): karolar[anahtar].get_node("yeni").visible = false
+		return
 
 func _resim(K: Array) -> Texture2D:
 	var a: String = K[0]
@@ -349,58 +359,38 @@ func _resim(K: Array) -> Texture2D:
 		var at := AtlasTexture.new()
 		at.atlas = D.tex; at.region = Rect2(0, 0, float(D.fw), float(D.fh))
 		return at
-	var f: String = str(D.get("file", D.get("png", "")))
-	if f == "" or not ResourceLoader.exists(f): return null
-	var t: Texture2D = load(f)
-	var at2 := AtlasTexture.new()
-	at2.atlas = t
-	at2.region = Rect2(0, 0, float(D.get("fw", t.get_width())), float(D.get("fh", t.get_height())))
-	return at2
+	return CanliResim.resim(D)
 
+## ızgaradaki karo: resim ve ad; basınca sağda kartı açılır
 func _kart(K: Array) -> Control:
-	var a: String = K[0]
-	var dur: String = K[3]
-	var kart := PanelContainer.new()
-	kart.custom_minimum_size = Vector2(205, 300)
-	var altin := dur == "altin"
-	kart.add_theme_stylebox_override("panel", _stil(Color("#3a2e10") if altin else Color("#221c2f"), Color("#f2c94c") if altin else Color("#3a2f55")))
+	var kapali: bool = K[3] == "kapali"
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, Pencere.k(104, 82))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var v := VBoxContainer.new()
-	kart.add_child(v)
-	var tr := TextureRect.new()
-	tr.custom_minimum_size = Vector2(0, 90)
-	tr.texture = _resim(K)
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if dur == "kapali": tr.modulate = Color(0, 0, 0, 0.9)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	b.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 4)
+	var tr := Pencere.ikon(_resim(K), Pencere.k(60, 44))
+	if kapali: tr.modulate = Color(0, 0, 0, 0.9)
 	v.add_child(tr)
-	var ad := Label.new()
-	var yeni := _yeni(K)
-	ad.text = ("???" if dur == "kapali" else str(K[1])) + ("  · YENİ" if yeni else "")
-	ad.add_theme_font_size_override("font_size", 15)
-	ad.add_theme_color_override("font_color", Color("#ffe08a") if altin else (Color("#8d84a3") if dur == "kapali" else Color("#f3ecd8")))
+	var ad := Pencere.etiket("???" if kapali else str(K[1]), Pencere.k(14, 13), Pencere.ALTIN if K[3] == "altin" else (Pencere.SOLUK if kapali else Pencere.YAZI))
+	ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ad.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ad.tooltip_text = str(K[1]) if dur != "kapali" else ""
 	v.add_child(ad)
-	var sk := ScrollContainer.new()
-	sk.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sk.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sk)
-	var rt := RichTextLabel.new()
-	rt.bbcode_enabled = true
-	rt.fit_content = true
-	rt.scroll_active = false
-	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rt.add_theme_font_size_override("normal_font_size", 12)
-	rt.add_theme_font_size_override("bold_font_size", 12)
-	rt.text = _yazi(K)
-	sk.add_child(rt)
-	if yeni:
-		kart.mouse_entered.connect(func():
-			_bak(K)
-			ad.text = str(K[1])
-			_rozet())
-	return kart
+	var y := Pencere.etiket("Yeni", 12, Color.WHITE)
+	y.name = "yeni"
+	y.add_theme_stylebox_override("normal", Pencere.kart(Color("#c0392b"), Color(0, 0, 0, 0), 5))
+	y.position = Vector2(4, 4)
+	y.visible = _yeni(K)
+	b.add_child(y)
+	if not kapali: b.tooltip_text = str(K[1])
+	b.pressed.connect(_ac_kart.bind(K[0]))
+	Pencere.satir_sec(b, false)
+	karolar[K[0]] = b
+	return b
 
 func _yazi(K: Array) -> String:
 	var a: String = K[0]
@@ -419,7 +409,7 @@ func _yazi(K: Array) -> String:
 		return ("[color=#ffe08a]★ Yenildi[/color]\n" if dur == "altin" else "[color=#ff9a8a]Karşılaştın, henüz yenemedin[/color]\n") + s
 	if dur == "kapali":
 		if a.begins_with("y:"): return "[color=#7d7494]Mor ışık saldırısında yen.[/color]"
-		return "[color=#7d7494]Henüz avlamadın.[/color]"
+		return "[color=#dcc3a5]Henüz avlamadın. Avlayınca kartı açılır.[/color]"
 	var s2 := _degerler(k, D)
 	if a.begins_with("k:"): return s2 + "\nAvladığın: [b]%d[/b]\n[color=#b9aed6]Başka bölgenin canlısı · yan görevde karşına çıktı[/color]" % _kills(k)
 	if a.begins_with("y:"):
@@ -453,7 +443,7 @@ func _degerler(k: String, D: Dictionary) -> String:
 func _tarifler(n: String) -> String:
 	var L := []
 	for r in oyun.el_yapimi.R:
-		for m in oyun.el_yapimi.R[r].get("r", []):
+		for m in oyun.el_yapimi.R[r].i:
 			if str(m[0]) == n and not L.has(r): L.append(r)
 	if L.is_empty(): return ""
 	return "Tariflerde: " + ", ".join(L.slice(0, 5)) + ("…" if L.size() > 5 else "")

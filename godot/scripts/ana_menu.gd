@@ -1,5 +1,5 @@
 ## Ana menü: web'in ana menüsünün aynısı (belge: Oyun akışı › Açılış › Ana menü görünümü; Platformlar › Ana menü web'deki gibi).
-## Arkada gece sahnesi (menu_sahne.gd), üstte piksel logo ve neon parıltısı, solda mor düğme sütunu, sağ üstte simgeler.
+## Arkada üç boyutlu gece sahnesi (menu_3b.gd; telefonda iki boyutlu menu_sahne.gd), üstte piksel logo ve neon parıltısı, solda mor düğme sütunu, sağ üstte simgeler.
 ## Ortak ahşap temanın dışındadır: düğmeleri "tema_yok" işaretlidir. Yerleşim web'in CSS ölçüleriyle (_yerlestir).
 extends Control
 
@@ -26,6 +26,9 @@ var pen: ColorRect = null      # açık pencere (Hakkında, notlar, kapandı)
 var pen_kapat := Callable()
 var olcu := {yazi = 24, boy = 62.0, dikey = 14.0, yatay = 24.0, kose = 16}
 var rozet_t := 0.0
+var uc_boyut := false         # arkada üç boyutlu sahne var
+var geldi := true             # giriş bitti, menü basılabilir
+var gorunus: Button
 
 func kur(k) -> void:
 	kayit = k
@@ -34,7 +37,8 @@ func kur(k) -> void:
 	kalin = FontVariation.new()
 	kalin.base_font = ThemeDB.fallback_font
 	kalin.variation_embolden = 0.7
-	sahne = preload("res://scripts/menu_sahne.gd").new()
+	uc_boyut = true
+	sahne = (load("res://scripts/menu_3b.gd") if uc_boyut else load("res://scripts/menu_sahne.gd")).new()
 	add_child(sahne)
 	sahne.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	parilti = _logo_kat("logo_parilti", false)
@@ -69,9 +73,39 @@ func kur(k) -> void:
 	bilgi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bilgi.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(bilgi)
+	if uc_boyut: _giris_kur()
 	resized.connect(_yerlestir)
 	_yerlestir()
 	dugmeler()
+
+## üç boyutlu sahnenin girişi: ilk ışık inince logo yanar, sonra menü bir kerede gelir; bir tuş girişi geçer
+func _giris_kur() -> void:
+	geldi = false
+	for c in [logo, kenar, parilti, sutun, simgeler]: c.modulate.a = 0.0
+	sahne.baslik.connect(func():
+		var tw := create_tween().set_parallel()
+		for c in [logo, kenar, parilti]: tw.tween_property(c, "modulate:a", 1.0, 0.8))
+	sahne.menu_gelsin.connect(func():
+		geldi = true
+		var tw := create_tween().set_parallel()
+		for c in [sutun, simgeler, gorunus]: tw.tween_property(c, "modulate:a", 1.0, 0.35))
+	sahne.vurdu.connect(func(g: float):
+		if oyun.ses != null: oyun.ses.cal("magic", 0.22 * g, randf_range(0.8, 1.1)))
+	gorunus = _dugme("", func(): pass, false, true, true)
+	gorunus.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	gorunus.pressed.connect(func():
+		sahne.piksel = not sahne.piksel
+		sahne.boyut_yenile()
+		_gorunus_yaz())
+	gorunus.modulate.a = 0.0
+	gorunus.anchor_left = 1.0; gorunus.anchor_right = 1.0; gorunus.anchor_top = 1.0; gorunus.anchor_bottom = 1.0
+	gorunus.offset_left = -210; gorunus.offset_right = -18; gorunus.offset_top = -62; gorunus.offset_bottom = -18
+	gorunus.visible = not DisplayServer.is_touchscreen_available()
+	add_child(gorunus)
+	_gorunus_yaz()
+
+func _gorunus_yaz() -> void:
+	gorunus.text = "Görünüş: " + ("Piksel" if sahne.piksel else "Yumuşak")
 
 func _logo_kat(ad: String, keskin: bool) -> TextureRect:
 	var r := TextureRect.new()
@@ -104,7 +138,7 @@ func _process(dt: float) -> void:
 	if not is_visible_in_tree(): return
 	var v := Color(Ayarlar.vurgu)
 	sahne.vurgu(v)
-	parilti.modulate = v
+	parilti.modulate = Color(v, parilti.modulate.a)
 	rozet_t -= dt
 	if rozet_t <= 0.0:
 		rozet_t = 0.5
@@ -130,6 +164,12 @@ func _yerlestir() -> void:
 	var lx := W / 2.0
 	var ly := H * 0.1
 	olcu = {yazi = 24, boy = 62.0, dikey = 14.0, yatay = 24.0, kose = 16}
+	if uc_boyut:     # ada görünsün: sütun biraz küçük
+		olcu = {yazi = 20, boy = 52.0, dikey = 9.0, yatay = 22.0, kose = 14}
+		sw = clampf(W * 0.22, minf(230.0, W * 0.4), 330.0)
+		ara = 9.0
+		ly = H * 0.075
+		if genis: lw = minf(W - 300.0, minf(1280.0, minf(W * 0.66, H * 1.12)))
 	if alcak:
 		sw = minf(300.0, W * 0.3)
 		alt = clampf(H * 0.03, 10.0, 22.0)
@@ -154,9 +194,11 @@ func _yerlestir() -> void:
 	yuva_pan.offset_bottom = -maxf(H * 0.08, 14.0); yuva_pan.offset_top = yuva_pan.offset_bottom
 	simgeler.vertical = genis
 	simgeler.add_theme_constant_override("separation", 12 if genis else 10)
+	var sb := 72.0 if genis else 56.0
+	if uc_boyut: sb = 56.0
 	var sk := 18.0 if genis else 14.0
 	simgeler.offset_right = -sk; simgeler.offset_left = -sk; simgeler.offset_top = sk; simgeler.offset_bottom = sk
-	for b in simgeler.get_children(): b.custom_minimum_size = Vector2.ONE * (72.0 if genis else 56.0)
+	for b in simgeler.get_children(): b.custom_minimum_size = Vector2.ONE * sb
 	for b in sutun.get_children():
 		if b is Button: _giydir(b)
 
@@ -191,6 +233,10 @@ func _giydir(b: Button) -> void:
 	b.add_theme_font_size_override("font_size", 16 if kucuk else olcu.yazi)
 	var boy: float = 44.0 if kucuk else olcu.boy
 	if b.get_meta("kilitli", false): boy = maxf(boy, olcu.yazi * 1.55 + 22.0 + olcu.dikey * 2.0)     # kilit yazısı ikinci satır
+	if b.has_meta("ic"):     # iki satırlı düğme (Devam et): yazı da ışık çubuğuna yer açar
+		var ic: VBoxContainer = b.get_meta("ic")
+		ic.offset_left = uste.content_margin_left if secili or b.is_hovered() else normal.content_margin_left
+		boy = maxf(boy, olcu.yazi * 1.4 + 23.0 + olcu.dikey)
 	b.custom_minimum_size = Vector2(0, boy)
 
 func _isik_cubugu(b: Button) -> void:
@@ -213,11 +259,43 @@ func _dugme(yazi: String, f: Callable, dolu := false, kucuk := false, orta := fa
 	b.focus_entered.connect(_giydir.bind(b))
 	b.focus_exited.connect(_giydir.bind(b))
 	b.draw.connect(_isik_cubugu.bind(b))
+	if uc_boyut:
+		b.mouse_entered.connect(_odak.bind(b)); b.focus_entered.connect(_odak.bind(b))
+		b.mouse_exited.connect(_odak.bind(null)); b.focus_exited.connect(_odak.bind(null))
 	b.pressed.connect(func():
 		b.release_focus()     # açılan pencerenin arkasında Enter bu düğmeye basmasın
 		f.call())
 	_giydir(b)
 	return b
+
+## kamera, üzerine gelinen düğmeye göre hafifçe döner
+func _odak(b) -> void:
+	sahne.odakla(b.get_meta("odak", "") if b != null else "")
+
+func _odakli(b: Button, ad: String) -> Button:
+	b.set_meta("odak", ad)
+	return b
+
+## Devam et: büyük yazı, altında küçük yazıyla seviye ve gün
+func _iki_satir(b: Button, ust: String, alt: String) -> void:
+	var k := VBoxContainer.new()
+	k.alignment = BoxContainer.ALIGNMENT_CENTER
+	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	k.add_theme_constant_override("separation", -3)
+	b.add_child(k)
+	k.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for s in [[ust, olcu.yazi + 1, 1.0], [alt, 15, 0.92]]:
+		var l := Label.new()
+		l.text = s[0]
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.clip_text = true
+		l.add_theme_font_override("font", kalin)
+		l.add_theme_font_size_override("font_size", s[1])
+		l.add_theme_color_override("font_color", Color(Color("#fbf3ff"), s[2]))
+		k.add_child(l)
+	b.set_meta("ic", k)
+	b.mouse_entered.connect(_giydir.bind(b)); b.mouse_exited.connect(_giydir.bind(b))
+	_giydir(b)
 
 func _simge(ad: String, ipucu: String, f: Callable) -> Button:
 	var im := Image.create(16, 16, false, Image.FORMAT_RGBA8)
@@ -255,37 +333,56 @@ func dugmeler() -> void:
 	sutun.visible = true
 	var son: String = kayit.en_yeni()
 	if son != "":
-		sutun.add_child(_dugme("Devam et · Seviye %d" % int(Kayit.oku(son).env.sv), func():
+		var ky: Dictionary = Kayit.oku(son)
+		var gir := func():
 			Kayit.devam = true
-			kayit.yukle(kayit.en_yeni()), true))
-	sutun.add_child(_dugme("Yeni oyun", func(): kayit.yaratici.ac()))
-	var yk := _dugme("Yükle", _yukle_listesi)
+			kayit.yukle(kayit.en_yeni())
+		if uc_boyut:
+			var dv := _odakli(_dugme("", _dal.bind(gir), true), "devam")
+			_iki_satir(dv, "Devam et", "Seviye %d · %d. gün" % [int(ky.env.sv), int(ky.zaman_oyun.gun)])
+			sutun.add_child(dv)
+		else: sutun.add_child(_dugme("Devam et · Seviye %d" % int(ky.env.sv), gir, true))
+	sutun.add_child(_odakli(_dugme("Yeni oyun", func(): kayit.yaratici.ac()), "yeni"))
+	var yk := _odakli(_dugme("Yükle", _yukle_listesi), "yukle")
 	if son == "": _soldur(yk)
 	sutun.add_child(yk)
-	sutun.add_child(_arena())
+	sutun.add_child(_odakli(_arena(), "arena"))
 	if not WebKayit.oku().is_empty(): sutun.add_child(_dugme("Web oyunundaki kaydı aç", _web_listesi))
-	sutun.add_child(_dugme("Hakkında", _hakkinda))
+	sutun.add_child(_odakli(_dugme("Hakkında", _hakkinda), "hakkinda"))
 	var alt := VBoxContainer.new()
 	alt.add_theme_constant_override("separation", 10)
 	var v := Label.new()
 	v.text = "Versiyon " + str(oyun.SURUM).get_slice("· ", 1)
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_theme_font_size_override("font_size", 12)
-	v.add_theme_color_override("font_color", Color(0.953, 0.925, 0.847, 0.6))
+	v.add_theme_font_size_override("font_size", 14 if uc_boyut else 12)
+	v.add_theme_color_override("font_color", Color(0.953, 0.925, 0.847, 0.85 if uc_boyut else 0.6))
 	alt.add_child(v)
 	var n := LinkButton.new()
 	n.text = "Güncelleme notları"
 	n.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	n.add_theme_font_size_override("font_size", 13)
-	n.add_theme_color_override("font_color", Color(Color("#c9a0ff"), 0.9))
+	n.add_theme_font_size_override("font_size", 15 if uc_boyut else 13)
+	if uc_boyut:     # denizin üstünde okunsun
+		for y in [v, n]:
+			y.add_theme_constant_override("outline_size", 5)
+			y.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.12, 0.7))
+	n.add_theme_color_override("font_color", Color("#dcc2ff") if uc_boyut else Color(Color("#c9a0ff"), 0.9))
 	n.add_theme_color_override("font_hover_color", Color("#e2c8ff"))
 	n.pressed.connect(_notlar)
 	alt.add_child(n)
 	sutun.add_child(alt)
 
+## Devam et: menü söner, kamera adaya dalar, ekran kararınca oyun açılır
+func _dal(f: Callable) -> void:
+	if not geldi: return
+	geldi = false
+	var tw := create_tween().set_parallel()
+	for c in [logo, kenar, parilti, sutun, simgeler, gorunus]: tw.tween_property(c, "modulate:a", 0.0, 0.35)
+	sahne.dal(f)
+
 ## karakter yaratma açıkken menünün yazıları ve düğmeleri arkadan görünmesin
 func yazilar(ac: bool) -> void:
 	for c in [logo, kenar, parilti, sutun, simgeler, bilgi]: c.visible = ac
+	if gorunus != null: gorunus.visible = ac
 	if not ac: yuva_pan.visible = false
 
 func _soldur(b: Button) -> void:
@@ -310,7 +407,7 @@ func _arena() -> Button:
 	var b := _dugme("", _arena_gir, false, false, true)
 	b.set_meta("kilitli", not acik)
 	_giydir(b)
-	b.tooltip_text = "Dövüş mekaniklerini dene" if acik else "Kilitli: oyunu bitir ya da hile modunu aç"
+	if acik: b.tooltip_text = "Dövüş mekaniklerini dene"     # kilitliyken neden kapalı olduğu düğmenin içinde yazar
 	var k := VBoxContainer.new()
 	k.alignment = BoxContainer.ALIGNMENT_CENTER
 	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -318,7 +415,7 @@ func _arena() -> Button:
 	b.add_child(k)
 	k.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var satir := [["⚔ Arena", olcu.yazi, 1.0]]
-	if not acik: satir.append(["Kilitli · oyunu bitir ya da hile modunu aç", 11, 0.85])
+	if not acik: satir.append(["Kilitli · oyunu bitir ya da hile modunu aç", 13 if uc_boyut else 11, 0.92])
 	for s in satir:
 		var l := Label.new()
 		l.text = s[0]
@@ -366,7 +463,7 @@ func _pencere(genislik: float, dugme: String, kapaninca := Callable()) -> VBoxCo
 	pen = ColorRect.new()
 	pen.color = Color(0.02, 0.016, 0.055, 0.72)
 	pen.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed: _kapat())
+		if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: _kapat())
 	var orta := CenterContainer.new()
 	orta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var p := PanelContainer.new()
@@ -405,6 +502,11 @@ func _klavye(e: InputEvent) -> void:
 				return
 
 func _input(e: InputEvent) -> void:
+	if not geldi and is_visible_in_tree():     # giriş sürerken: basış girişi geçer, düğmelere gitmez
+		if (e is InputEventKey or e is InputEventMouseButton or e is InputEventJoypadButton) and e.is_pressed():
+			sahne.gec()
+			get_viewport().set_input_as_handled()
+		return
 	if is_visible_in_tree(): _klavye(e)
 	if pen != null and is_visible_in_tree() and e.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

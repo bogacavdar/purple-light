@@ -26,6 +26,7 @@ var t := 0.0
 var por: ImageTexture
 var pen_kat: CanvasLayer
 var pen: PanelContainer
+var pen_c := {}
 var pen_v: VBoxContainer
 var balon_t := -1.0
 
@@ -44,19 +45,13 @@ func kur(o) -> void:
 	pen_kat = CanvasLayer.new(); pen_kat.layer = 6; pen_kat.visible = false
 	add_child(pen_kat)
 	var arka := ColorRect.new(); arka.color = Color(0.03, 0.04, 0.06, 0.55); arka.set_anchors_preset(Control.PRESET_FULL_RECT)
-	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: kapat())
+	arka.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: kapat())
 	pen_kat.add_child(arka)
 	pen = PanelContainer.new()
-	var sb := StyleBoxFlat.new(); sb.bg_color = Color("#1d2418"); sb.border_color = Color("#9a7ad8"); sb.set_border_width_all(2); sb.set_corner_radius_all(8)
-	sb.content_margin_left = 14; sb.content_margin_right = 14; sb.content_margin_top = 10; sb.content_margin_bottom = 10
-	pen.add_theme_stylebox_override("panel", sb)
-	pen.custom_minimum_size = Vector2(600, 0)
 	pen_kat.add_child(pen)
-	Boyut.sigdir(pen)
-	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(580, 420)
-	pen.add_child(sc)
-	pen_v = VBoxContainer.new(); pen_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(pen_v)
+	pen_c = Pencere.cerceve(pen, oyun, "kopek", "Robot köpekler", kapat, Vector2(820, 580))
+	pen_v = Pencere.kayan(pen_c.v, 8)
+	Pencere.sigdir(pen, pen_v)
 
 func _portre() -> ImageTexture:
 	var im := Image.create(24, 26, false, Image.FORMAT_RGBA8)
@@ -334,19 +329,9 @@ func acik() -> bool:
 func ac() -> void:
 	pen_kat.visible = true
 	_yaz()
-	pen.position = pen.get_viewport_rect().size / 2.0 - Vector2(300, 240)
 
 func kapat() -> void:
 	pen_kat.visible = false
-
-func _etiket(s: String, boy := 13, c := Color("#f3ecd8")) -> Label:
-	var l := Label.new()
-	l.text = s
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(560, 0)
-	l.add_theme_font_size_override("font_size", boy)
-	l.add_theme_color_override("font_color", c)
-	return l
 
 func _durum(d: Dictionary) -> String:
 	match d.st:
@@ -360,42 +345,44 @@ func _durum(d: Dictionary) -> String:
 	return ""
 
 func _yaz() -> void:
-	for c in pen_v.get_children(): c.queue_free()
-	var bas := HBoxContainer.new()
-	var hl := _etiket("Robot köpekler · %d/%d" % [kopekler.size(), DOG_MAX], 17)
-	hl.custom_minimum_size = Vector2(470, 0)
-	bas.add_child(hl)
-	var bx := Button.new(); bx.text = "Kapat"; bx.pressed.connect(kapat); bas.add_child(bx)
-	pen_v.add_child(bas)
-	pen_v.add_child(_etiket("Köpekler senin seçtiğin malzemeyi kendi başına toplar; sırtlarında en çok %d eşya taşırlar. Sırtı dolan köpek sana gelip topladığını teslim eder; dolmadan Yanıma çağır dersen o ana kadar topladığını getirir. Senin ilk günkü hızının yarısıyla çalışırlar; yeteneklerinden ve seviyenden etkilenmezler. Bir köpeği yanına çağırıp sevebilirsin." % KAP, 11, Color("#b8b098")))
+	Pencere.temizle(pen_v)
+	pen_c.sayac.text = "%d / %d köpek" % [kopekler.size(), DOG_MAX]
+	pen_v.add_child(Pencere.not_("Köpek seçtiğin malzemeyi kendi toplar, %d eşya taşır. Sırtı dolunca sana getirir; yanına çağırırsan taşıdığını hemen verir." % KAP))
 	var mats := _malzemeler()
 	for d in kopekler:
-		var kutu := VBoxContainer.new()
 		var bag := []
 		for n in d.bag:
 			if int(d.bag[n]) > 0: bag.append("%d %s" % [int(d.bag[n]), n])
-		kutu.add_child(_etiket("%s · %s · taşıdığı: %d/%d%s" % [d.ad, _durum(d), _torba(d), KAP, (" · " + ", ".join(bag)) if not bag.is_empty() else ""], 13, Color("#7fe0ff")))
+		var p := PanelContainer.new()
+		p.set_meta("tema_yok", true)
+		p.add_theme_stylebox_override("panel", Pencere.kart(Color(Pencere.SATIR, 0.6), Color(0, 0, 0, 0), Pencere.k(16, 10)))
+		var kutu := VBoxContainer.new()
+		p.add_child(kutu)
+		kutu.add_child(Pencere.zengin("[b]%s[/b][color=#7fe0ff] · %s[/color][color=#dcc3a5] · %d / %d eşya%s[/color]" % [d.ad, _durum(d), _torba(d), KAP, (": " + ", ".join(bag)) if not bag.is_empty() else ""]))
 		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
 		var ob := OptionButton.new()
+		ob.custom_minimum_size = Vector2(Pencere.k(200, 150), Pencere.k(42, 40))
+		ob.add_theme_font_size_override("font_size", int(Pencere.k(16, 14)))
 		ob.add_item("Ne toplasın?")
 		for m in mats: ob.add_item(m)
 		ob.selected = mats.find(d.mat) + 1 if d.mat != "" else 0
 		ob.item_selected.connect(func(i): if i > 0: _sec(d, mats[i - 1]))
 		h.add_child(ob)
-		var b1 := Button.new(); b1.text = "Yanıma çağır"; b1.pressed.connect(_cagir_kopek.bind(d)); h.add_child(b1)
-		var b2 := Button.new(); b2.text = "İşe gönder"; b2.pressed.connect(_gonder.bind(d)); b2.disabled = d.mat == ""; h.add_child(b2)
-		var b3 := Button.new(); b3.text = "Sev ♥"; b3.pressed.connect(_sev.bind(d)); b3.disabled = d.p.distance_to(oyun.oyuncu.position) > 40.0; h.add_child(b3)
+		var b2 := Pencere.dugme("İşe gönder", _gonder.bind(d)); b2.disabled = d.mat == ""; h.add_child(b2)
+		h.add_child(Pencere.dugme("Yanıma çağır", _cagir_kopek.bind(d)))
+		var b3 := Pencere.dugme("Sev ♥", _sev.bind(d)); b3.disabled = d.p.distance_to(oyun.oyuncu.position) > 40.0; h.add_child(b3)
+		if b3.disabled: b3.tooltip_text = "Yanında değil"
 		kutu.add_child(h)
-		pen_v.add_child(kutu)
+		pen_v.add_child(p)
 	if wiz.sig:
-		pen_v.add_child(_etiket("Mor sinyal · Yıldızsız Gezgin", 14, Color("#c9a0ff")))
+		pen_v.add_child(Pencere.bolum("Mor sinyal · Yıldızsız Gezgin"))
 		var son: Array = mesajlar.slice(maxi(0, mesajlar.size() - 6))
-		if son.is_empty(): pen_v.add_child(_etiket("Bir köpek daha istersen yaz, dünyalı.", 12, Color("#c9a0ff")))
-		for m in son: pen_v.add_child(_etiket(("Sen: " if m[0] == "sen" else "O: ") + str(m[1]), 12, Color("#f3ecd8") if m[0] == "sen" else Color("#c9a0ff")))
+		if son.is_empty(): pen_v.add_child(Pencere.etiket("Bir köpek daha istersen yaz, dünyalı.", Pencere.k(15, 13), Color("#d8b0ff"), true))
+		for m in son: pen_v.add_child(Pencere.etiket(("Sen: " if m[0] == "sen" else "O: ") + str(m[1]), Pencere.k(15, 13), Pencere.YAZI if m[0] == "sen" else Color("#d8b0ff"), true))
 		var hb := HBoxContainer.new()
-		hb.add_child(_etiket("En çok %d köpek: gemi daha fazlasını taşımaz." % DOG_MAX if kopekler.size() >= DOG_MAX else "Bir köpek daha iste · %d/%d" % [kopekler.size(), DOG_MAX], 12))
-		var bb := Button.new(); bb.text = "Gönder · %d Vio" % fiyat(); bb.disabled = kopekler.size() >= DOG_MAX; bb.pressed.connect(_ismarla)
-		hb.get_child(0).custom_minimum_size = Vector2(380, 0)
+		hb.add_child(Pencere.etiket("En çok %d köpek: gemi daha fazlasını taşımaz." % DOG_MAX if kopekler.size() >= DOG_MAX else "Bir köpek daha iste", Pencere.k(16, 13), Pencere.YAZI, true))
+		var bb := Pencere.dugme("Gönder · %d Vio" % fiyat(), _ismarla, "ana"); bb.disabled = kopekler.size() >= DOG_MAX
 		hb.add_child(bb)
 		pen_v.add_child(hb)
 

@@ -63,12 +63,8 @@ class Adim3 extends "res://scripts/is_adim2.gd".Adim2:
 	func _daire(p: Vector2, r := 190.0) -> Dictionary: return {daire = p, r = r, ad = str(D.yer)}
 	## küçük güve: gerçek güvenin karelerinden
 	func guve_ciz(n: Node2D, p: Vector2, i: int, olc := 0.5) -> void:
-		var tx: Texture2D = I.doku("res://art/canli_mor_guve.png")
-		var fr := int(t * 10.0 + i * 2.3) % 6
-		var w := 32.0 * olc
-		var h := 39.0 * olc
 		n.draw_circle(p, 4.0, Color(0.78, 0.55, 1.0, 0.14))
-		n.draw_texture_rect_region(tx, Rect2(p.x - w / 2.0, p.y - h / 2.0, w, h), Rect2(fr * 32, 0, 32, 39))
+		CanliResim.ciz(n, "mor_guve", p + Vector2(0, 11.0 * olc), 4 + int(t * 11.0 + i * 2.3) % 8, olc)
 
 # ------------------------------------------------------------------ kor (ME6): lavdan kazanın altına üç kor; koşarsan söner
 class Kor extends Adim3:
@@ -324,7 +320,7 @@ class Yem extends Adim3:
 						x.st = 3; x.t = 0.0
 						x.h.bak(x.p.x - x.h.p.x)
 				3:
-					x.h.r.frame = int(t * 6.0) % 2
+					x.h.kare(int(t * 6.0) % 2)
 					if fmod(x.t, 0.6) < dt: oyun.ses.cal("pick", 0.2, 0.7)
 					if x.t > 2.2: x.st = 4; x.t = 0.0
 				4:
@@ -709,7 +705,7 @@ class Bulus extends "res://scripts/is_adim2.gd".Bul:
 				x.n = dugum(p, _gomlek_ciz.bind(x))
 				if int(x.i) % 2 == 1:
 					x.h = hayvan("isik_engeregi", p + Vector2(-26, 3), 31.0, 30.0)
-					x.h.r.frame = 0
+					x.h.kare(0)
 					x.h.ek = func(n: Node2D):
 						if x.hal == 0 and fmod(t + x.i, 2.4) < 1.5: n.draw_string(Tema.dunya, Vector2(4, -25 - fmod(t + x.i, 2.4) * 5.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.9, 0.94, 1.0, 0.8))
 			"sizinti": x.n = dugum(p + Vector2(0, 40), _sizinti_ciz.bind(x))
@@ -761,7 +757,7 @@ class Bulus extends "res://scripts/is_adim2.gd".Bul:
 		if cesit() == "yildiz": x.h.energy = clampf((190.0 - d) / 60.0, 0.0, 1.0) * (0.9 + 0.18 * sin(t * 2.6 + x.i)) if vakit() and not x.al else 0.0
 		if cesit() == "kehribar": x.h.energy = (0.75 + 0.1 * sin(t * 2.2 + x.i)) if vakit() and not x.al else 0.0
 		if cesit() != "gomlek" or x.h == null or x.hal != 0: return
-		x.h.r.scale.y = 0.80 + 0.04 * sin(t * 2.0 + x.i)      # kıvrılmış uyuyor
+		x.h.r.scale.y = (0.80 + 0.04 * sin(t * 2.0 + x.i)) * x.h.r.scale.x      # kıvrılmış uyuyor
 		if not x.h.usulca(dt): return
 		x.hal = 1
 		I.is_dur()
@@ -903,7 +899,7 @@ class Suru extends Adim3:
 			if h.p.distance_to(N[i] + YER[k]) > 2.0:
 				yolda = true
 				h.yuru(N[i] + YER[k], 92.0, dt)
-			else: h.r.frame = 0 if fmod(t + k * 1.7, 4.0) < 2.8 else 1
+			else: h.kare(0 if fmod(t + k * 1.7, 4.0) < 2.8 else 1)
 		if d < 52.0 or (d < 150.0 and kosuyor()):
 			kacti = 3.0; goz = 0.0
 			oyun.yazi(N[i] + Vector2(0, -56), "Ürktüler!", Color("#ff9a7a"), 11)
@@ -984,7 +980,7 @@ class Gecis extends Adim3:
 			var d: float = x.h.p.distance_to(P())
 			if d > 86.0 or x.t > 0.0: continue
 			x.t = 1.5 + randf() * 0.5
-			x.h.r.frame = 3
+			x.h.kare(3)
 			oyun.ses.dosya("canli/atk_isik_engeregi", 0.35, 1.0 + randf() * 0.2)
 			Z.append({b = x.h.p + Vector2(0, -20), t = 0.0})
 		if son().distance_to(P()) < 20.0:

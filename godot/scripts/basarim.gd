@@ -86,6 +86,9 @@ var kart_A: Array = []
 var kuyruk: Array = []
 var pen: ColorRect
 var izgara: GridContainer
+var liste: VBoxContainer
+var sekme_y: HBoxContainer
+var suz := "hepsi"
 var ust_yazi: Label
 var t_chk := 0.0
 var degisti := false
@@ -339,13 +342,7 @@ func _ikon(A: Array) -> Texture2D:
 	return oyun.env.ikon_al(A[3])
 
 func _arayuz() -> void:
-	dugme = Button.new()
-	dugme.text = "Başarımlar"
-	dugme.focus_mode = Control.FOCUS_NONE
-	dugme.add_theme_font_size_override("font_size", 13)
-	dugme.add_theme_stylebox_override("normal", _stil(Color(0.24, 0.19, 0.05, 0.9), Color("#a87a1a")))
-	dugme.add_theme_stylebox_override("hover", _stil(Color(0.32, 0.25, 0.07, 0.95), Color("#f2c84b")))
-	dugme.add_theme_stylebox_override("pressed", _stil(Color(0.32, 0.25, 0.07, 0.95), Color("#f2c84b")))
+	dugme = preload("res://scripts/hud_menu.gd")._dugme("Başarımlar", Color(0.12, 0.14, 0.12, 0.9), Color("#6a7a5a"))      # Çıkış ve Ayarlar ile aynı düğme
 	dugme.pressed.connect(ac)
 	oyun.hud.add_child(dugme)
 	rozet = Label.new()
@@ -363,7 +360,7 @@ func _arayuz() -> void:
 	kart.pivot_offset = Vector2(100, 90)
 	kart.visible = false
 	kart.gui_input.connect(func(e):
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE:
 			kart_t = 0.0
 			kart.accept_event())
 	add_child(kart)
@@ -397,39 +394,18 @@ func _arayuz() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: kapat())
 	add_child(pen)
 	var kutu := PanelContainer.new()
-	kutu.add_theme_stylebox_override("panel", _stil(Color("#1a2216"), Color("#f2c84b"), 3))
-	kutu.set_anchors_preset(Control.PRESET_CENTER)
-	kutu.custom_minimum_size = Vector2(700, 540)
-	kutu.position = Vector2(-350, -270)
 	kutu.gui_input.connect(func(_e): kutu.accept_event())
 	pen.add_child(kutu)
-	Boyut.sigdir(kutu)
-	var dik := VBoxContainer.new()
-	kutu.add_child(dik)
-	var ust := HBoxContainer.new()
-	dik.add_child(ust)
-	var bl := Label.new()
-	bl.text = "Başarımlar"
-	bl.add_theme_color_override("font_color", Color("#f2c84b"))
-	bl.add_theme_font_size_override("font_size", 20)
-	ust.add_child(bl)
-	ust_yazi = Label.new()
-	ust_yazi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ust_yazi.add_theme_font_size_override("font_size", 13)
-	ust.add_child(ust_yazi)
-	var x := Button.new()
-	x.text = "X"; x.focus_mode = Control.FOCUS_NONE
-	x.pressed.connect(kapat)
-	ust.add_child(x)
-	var sk := ScrollContainer.new()
-	sk.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sk.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	dik.add_child(sk)
+	var C := Pencere.cerceve(kutu, oyun, "basarim", "Başarımlar", kapat, Vector2(980, 610))
+	ust_yazi = C.sayac
+	sekme_y = Pencere.sekme_yeri(C.v)
 	izgara = GridContainer.new()
-	izgara.columns = 5
+	izgara.columns = 2
+	izgara.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	izgara.add_theme_constant_override("h_separation", 8)
-	izgara.add_theme_constant_override("v_separation", 8)
-	sk.add_child(izgara)
+	izgara.add_theme_constant_override("v_separation", 6)
+	liste = Pencere.kayan(C.v)
+	liste.add_child(izgara)
 
 func acik() -> bool:
 	return pen.visible
@@ -441,6 +417,9 @@ func ac() -> void:
 	_ciz()
 
 func kapat() -> void:
+	if pen.visible:      # bakıldı: "Yeni" yazısı ve kırmızı sayı gider
+		for id in got: seen[id] = true
+		_kaydet_cihaz()
 	pen.visible = false
 	get_tree().paused = false
 	_rozet()
@@ -449,55 +428,38 @@ func _yeni(id: String) -> bool:
 	return got.has(id) and not seen.has(id)
 
 func _ciz() -> void:
-	for c in izgara.get_children(): c.queue_free()
-	ust_yazi.text = "   %d / %d kazanıldı" % [got.size(), ACH.size()]
-	for A in ACH:
+	Pencere.temizle(izgara)
+	ust_yazi.text = "%d / %d kazanıldı" % [got.size(), ACH.size()]
+	Pencere.sekmeler(sekme_y, [["hepsi", "Hepsi %d" % ACH.size()], ["var", "Kazandıkların %d" % got.size()], ["yok", "Kalanlar %d" % (ACH.size() - got.size())]], suz, func(k):
+		suz = k
+		liste.get_meta("kayan").scroll_vertical = 0
+		_ciz())
+	var L := ACH.filter(func(A): return suz == "hepsi" or got.has(A[0]) == (suz == "var"))
+	L = L.filter(func(A): return _yeni(A[0])) + L.filter(func(A): return not _yeni(A[0]))
+	if L.is_empty(): izgara.add_child(Pencere.bos(null, "Burada henüz bir şey yok."))
+	for A in L:
 		var id: String = A[0]
 		var on := got.has(id)
 		var gizli := GIZLI.has(id) and not on
-		var c := PanelContainer.new()
-		c.custom_minimum_size = Vector2(124, 124)
-		c.add_theme_stylebox_override("panel", _stil(Color("#3a2c08") if on else Color("#202a1c"), Color("#f2c84b") if on else Color("#3a4a32")))
-		var v := VBoxContainer.new()
-		v.alignment = BoxContainer.ALIGNMENT_CENTER
-		c.add_child(v)
-		var tr := TextureRect.new()
-		tr.custom_minimum_size = Vector2(40, 40)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if not gizli: tr.texture = _ikon(A)
-		if not on: tr.modulate = Color(0.75, 0.75, 0.75, 0.5)
-		v.add_child(tr)
-		var ad := Label.new()
-		ad.text = "???" if gizli else (str(A[1]) + ("  · Yeni" if _yeni(id) else ""))
-		ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		ad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ad.add_theme_font_size_override("font_size", 12)
-		ad.add_theme_color_override("font_color", Color("#f2c84b") if on else Color("#c8c0a8"))
-		v.add_child(ad)
 		var p: Array = ilerleme(id)
 		var b = PB.get(id, null)
 		if not p.is_empty() and b != null and int(b[0]) > int(p[0]): p = b
-		if not on and not gizli and not p.is_empty() and int(p[1]) > 1:
-			var pr := ProgressBar.new()
-			pr.custom_minimum_size = Vector2(100, 6)
-			pr.max_value = int(p[1]); pr.value = clampi(int(p[0]), 0, int(p[1]))
-			pr.show_percentage = false
-			v.add_child(pr)
-			var pl := Label.new()
-			pl.text = "%d / %d" % [clampi(int(p[0]), 0, int(p[1])), int(p[1])]
-			pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			pl.add_theme_font_size_override("font_size", 10)
-			v.add_child(pl)
-		c.tooltip_text = "Gizli başarım" if gizli else str(A[2])
-		if _yeni(id):
-			c.mouse_entered.connect(func():
-				seen[id] = true
-				ad.text = str(A[1])
-				_kaydet_cihaz()
-				_rozet())
-		izgara.add_child(c)
+		var D := []
+		if on: D.append(Pencere.sayi("Yeni ✓" if _yeni(id) else "✓", Ayarlar.tamam()))
+		elif not gizli and not p.is_empty() and int(p[1]) > 1:
+			var c := clampi(int(p[0]), 0, int(p[1]))
+			var v := VBoxContainer.new()
+			v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			v.custom_minimum_size.x = Pencere.k(96, 70)
+			v.add_child(Pencere.sayi("%d / %d" % [c, int(p[1])]))
+			v.add_child(Pencere.cubuk(c, int(p[1])))
+			D.append(v)
+		var r := Pencere.satir(null if gizli else _ikon(A), "???" if gizli else str(A[1]), "Gizli başarım: kazanınca görünür" if gizli else str(A[2]), D)
+		r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		r.custom_minimum_size.y = Pencere.k(64, 50)
+		if on: r.add_theme_stylebox_override("panel", Pencere.kart(Color("#5e4420"), Color(Pencere.ALTIN, 0.55)))
+		else: r.get_child(0).get_child(0).modulate = Color(0.75, 0.75, 0.75, 0.55)
+		izgara.add_child(r)
 
 func _rozet() -> void:
 	var n := 0

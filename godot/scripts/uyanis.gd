@@ -38,16 +38,25 @@ func kur(o) -> void:
 	add_child(kart)
 	# isim penceresi
 	ad_kutu = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.08, 0.05, 0.12, 0.96); st.border_color = Color("#CFA6F6"); st.set_border_width_all(2); st.set_corner_radius_all(8); st.set_content_margin_all(16)
+	ad_kutu.set_meta("tema_yok", true)      # konuşma penceresiyle aynı aile
+	var st := Tema.soz_kutu(22, 18)
 	ad_kutu.add_theme_stylebox_override("panel", st)
-	var av := VBoxContainer.new(); av.add_theme_constant_override("separation", 10); av.custom_minimum_size = Vector2(420, 0)
-	ad_baslik = Label.new(); ad_baslik.add_theme_font_size_override("font_size", 20); ad_baslik.add_theme_color_override("font_color", Color("#CFA6F6"))
-	ad_yazi = RichTextLabel.new(); ad_yazi.bbcode_enabled = true; ad_yazi.fit_content = true; ad_yazi.scroll_active = false; ad_yazi.custom_minimum_size = Vector2(420, 0)
-	ad_giris = LineEdit.new(); ad_giris.max_length = 14; ad_giris.add_theme_font_size_override("font_size", 20)
+	var av := VBoxContainer.new(); av.add_theme_constant_override("separation", 10); av.custom_minimum_size = Vector2(480 if oyun.konusma.telefon else 600, 0)
+	ad_baslik = Label.new(); ad_baslik.add_theme_font_size_override("font_size", 20 if oyun.konusma.telefon else 25); ad_baslik.add_theme_color_override("font_color", Color("#d9b8ff"))
+	ad_yazi = RichTextLabel.new(); ad_yazi.bbcode_enabled = true; ad_yazi.fit_content = true; ad_yazi.scroll_active = false; ad_yazi.custom_minimum_size = Vector2(480 if oyun.konusma.telefon else 600, 0)
+	ad_yazi.add_theme_color_override("default_color", Tema.SOZ_YAZI)
+	for k in ["normal_font_size", "bold_font_size"]: ad_yazi.add_theme_font_size_override(k, 16 if oyun.konusma.telefon else 20)
+	ad_giris = LineEdit.new(); ad_giris.max_length = 14; ad_giris.add_theme_font_size_override("font_size", 20 if oyun.konusma.telefon else 24)
+	for d in ["normal", "focus"]:
+		var gs := Tema.soz_kutu(12, 7); gs.shadow_size = 0; gs.bg_color = Color("#0f0920")
+		if d == "focus": gs.draw_center = false; gs.border_color = Color("#c9a0ff")
+		ad_giris.add_theme_stylebox_override(d, gs)
 	ad_giris.text_submitted.connect(func(_s): _ad_tamam())
 	var h := HBoxContainer.new(); h.alignment = BoxContainer.ALIGNMENT_END
 	var zar := Button.new(); zar.text = "Rastgele"; zar.pressed.connect(_zar)
 	var ok_ := Button.new(); ok_.text = "Tamam"; ok_.pressed.connect(_ad_tamam)
+	h.add_theme_constant_override("separation", 10)
+	oyun.konusma._tus_giydir(zar, false); oyun.konusma._tus_giydir(ok_, true)
 	h.add_child(zar); h.add_child(ok_)
 	av.add_child(ad_baslik); av.add_child(ad_yazi); av.add_child(ad_giris); av.add_child(h)
 	ad_kutu.add_child(av); ad_kutu.visible = false
@@ -184,7 +193,7 @@ func _son() -> void:
 		_de("Dur bakalım, yüzün kireç gibi; kim bilir kaç gündür ağzına lokma girmedi. Şuradaki çalıda [b]böğürtlen[/b] var. Git, [b]üç tane[/b] topla da gel; sofrayı birlikte kuralım.", "Böğürtlen toplayacağım", _bitti)
 		return
 	oyun.env.tokluk = 25.0
-	_de("Dur bakalım, yüzün kireç gibi; kim bilir kaç gündür ağzına lokma girmedi. Bu adada [b]ilk iş yemek bulmaktır[/b]: aç kalırsan canın hızla tükenir. Şuradaki çalıda [b]böğürtlen[/b] var. Git, [b]üç tane[/b] topla ve ye. Çalının [b]yanına git[/b] ve [b]F[/b]'ye bas; her basışta bir böğürtlen yere düşer, üstünden yürüyünce alırsın. Bir çalı üç böğürtlen verir. Ada cömerttir evlat; yeter ki yemek aramayı unutma.", "Böğürtlen toplayacağım", _bitti)
+	_de("Dur bakalım, yüzün kireç gibi; kim bilir kaç gündür ağzına lokma girmedi. Bu adada [b]ilk iş yemek bulmaktır[/b]: aç kalırsan canın hızla tükenir. Şuradaki çalıda [b]böğürtlen[/b] var; [b]üç tane[/b] topla ve ye.", "Böğürtlen toplayacağım", _bitti)
 
 func _bitti() -> void:
 	acik = false

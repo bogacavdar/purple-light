@@ -6,7 +6,7 @@ extends Node
 ##    oyuncuya en yakın 12 tanesi ışık alır (her 0,4 sn'de yeniden seçilir), gündüz kapalı.
 ## 4) Gölge: maden kayalarının ve çalıların altında yumuşak, yassı bir gölge (ağaçların ve canlıların gölgesi zaten var).
 ## 5) Ortam parçacıkları (ekranda görülen yerde, en çok 46): gece Orman'da ve Bataklık'ta (yazın Çayır'da da) yanıp sönen ateş böcekleri,
-##    ilkbahar-yaz gündüzü Çayır'da uçuşan tohum tüyleri, sonbaharda Orman'da düşen yapraklar, Kül'de yükselen kor kıvılcımları,
+##    ilkbahar-yaz gündüzü Çayır'da uçuşan tohum tüyleri, Orman'da gündüz düşen yapraklar (sonbaharda çok ve kızıl, öbür mevsimlerde seyrek ve yeşil), Kayalık Dağ'da savrulan kar taneleri, Kül'de yükselen kor kıvılcımları,
 ##    Mor Kristal'de süzülen mor pırıltılar. Gece karanlığından etkilenmez (kendi katında çizilir); mağarada yok.
 ## 6) Kabartmalı ışık: ağaçların, yerdeki şeylerin ve kahramanın ışık haritası (art/…_n.png, tools/normal_uret.py) vardır;
 ##    meşale, kamp ateşi, parıltı gibi ışıklar onlara yandan vurunca hacimli görünürler (gündüz fark yoktur). Işıklar 150 px yükseklikten vurur (gölge tarafı hafif kararır, okunurluk korunur).
@@ -81,14 +81,14 @@ func kabart(tex: Texture2D) -> Texture2D:
 	_nm[yol] = r
 	return r
 
-## kahramanın sayfası (görünüşü değişince yeniden üretilir, yolu olmaz): aynı yerleşimdeki kahraman_n.png kullanılır
+## kahramanın sayfası (görünüşü değişince yeniden üretilir, yolu olmaz): saçın kendi kabartması (art/kahraman2x/*_n.png) kullanılır
 var _kah_n: Texture2D
 var kabart_kapali := false
 func _kahraman() -> void:
 	if kabart_kapali: return
 	var sp: Sprite2D = oyun.oyuncu.spr if oyun.oyuncu != null else null
 	if sp == null or sp.texture == null or sp.texture is CanvasTexture: return
-	if _kah_n == null: _kah_n = load("res://art/kahraman_n.png")
+	_kah_n = Karakter.kabartma(oyun.gorunus)
 	if _kah_n == null or _kah_n.get_size() != sp.texture.get_size(): return
 	var ct := CanvasTexture.new()
 	ct.diffuse_texture = sp.texture
@@ -98,11 +98,14 @@ func _kahraman() -> void:
 var YUKSEK := 150.0
 var _isik_t := 0.0
 func _isik_yukseklik(dt: float) -> void:
-	_isik_t -= dt
-	if _isik_t > 0.0: return
-	_isik_t = 2.0
-	for l in oyun.find_children("*", "PointLight2D", true, false):
-		if l.height == 0.0 or l.height == 48.0: l.height = YUKSEK
+	# bütün sahne bir kez taranır; sonra doğan ışık kendisi bildirir (2 saniyede bir tarama takılma yapıyordu)
+	if _isik_t != 0.0: return
+	_isik_t = 1.0
+	for l in oyun.find_children("*", "PointLight2D", true, false): _isik_ayar(l)
+	get_tree().node_added.connect(func(n): if n is PointLight2D: _isik_ayar.call_deferred(n))
+
+func _isik_ayar(l) -> void:
+	if is_instance_valid(l) and (l.height == 0.0 or l.height == 48.0): l.height = YUKSEK
 
 func ot_ver(d) -> void:
 	if not is_instance_valid(d): return
@@ -151,7 +154,7 @@ func _parilti(dt: float) -> void:
 		_sec_t = 0.4
 		var P: Vector2 = oyun.oyuncu.position
 		var L: Array = []
-		for d in oyun.dugumler:
+		for d in oyun.dugum_yakin(P, 600.0):
 			if d.canli and d.visible and PARILTI.has(d.ad):
 				var q: float = d.position.distance_squared_to(P)
 				if q < 360000.0: L.append([q, d])
@@ -222,7 +225,8 @@ func _ortam_tur() -> String:
 	if b == 5: return "pirilti"
 	if gece and (b == 1 or b == 2 or (b == 0 and m == 1)) and m != 3: return "bocek"
 	if not gece and b == 0 and m <= 1: return "tohum"
-	if not gece and b == 1 and m == 2: return "yaprak"
+	if not gece and b == 1 and m != 3: return "yaprak"
+	if b == 3: return "tane"
 	return ""
 
 func _ortam(dt: float) -> void:
@@ -230,7 +234,7 @@ func _ortam(dt: float) -> void:
 	var tur := _ortam_tur()
 	var vs: Vector2 = get_viewport().get_visible_rect().size / oyun.kamera.zoom
 	var c0: Vector2 = oyun.kamera.get_screen_center_position() - vs / 2.0
-	var hiz := {"bocek": 6.0, "tohum": 5.0, "yaprak": 4.0, "kor": 14.0, "pirilti": 8.0}
+	var hiz := {"bocek": 6.0, "tohum": 5.0, "yaprak": 4.0 if oyun.hava.mevsim() == 2 else 2.0, "tane": 9.0, "kor": 14.0, "pirilti": 8.0}
 	if tur != "" and ortam.P.size() < 46:
 		_ortam_t -= dt * float(hiz[tur])
 		var den := 0
@@ -244,7 +248,8 @@ func _ortam(dt: float) -> void:
 			match tur:
 				"bocek": q.v = Vector2(randf_range(-6, 6), randf_range(-4, 4)); q.life = 4.0 + randf() * 4.0; q.c = Color("#e8ff7a")
 				"tohum": q.v = Vector2(randf_range(6, 14), randf_range(-3, 2)); q.life = 5.0 + randf() * 3.0; q.c = Color("#fffdf0")
-				"yaprak": p.y = c0.y + randf() * vs.y * 0.6; q.p = p; q.v = Vector2(randf_range(-4, 8), randf_range(10, 18)); q.life = 4.0 + randf() * 2.0; q.c = [Color("#e0802a"), Color("#c8501e"), Color("#e8b040")][randi() % 3]
+				"yaprak": p.y = c0.y + randf() * vs.y * 0.6; q.p = p; q.v = Vector2(randf_range(-4, 8), randf_range(10, 18)); q.life = 4.0 + randf() * 2.0; q.c = ([Color("#e0802a"), Color("#c8501e"), Color("#e8b040")] if oyun.hava.mevsim() == 2 else [Color("#a8d860"), Color("#78b848"), Color("#d8e080")])[randi() % 3]
+				"tane": q.v = Vector2(randf_range(-16, -6), randf_range(9, 20)); q.life = 3.5 + randf() * 2.5; q.c = Color("#f4faff")
 				"kor": q.v = Vector2(randf_range(-4, 4), randf_range(-22, -12)); q.life = 1.8 + randf() * 1.5; q.c = [Color("#ff7a2a"), Color("#ffc040")][randi() % 2]
 				"pirilti": q.v = Vector2(randf_range(-3, 3), randf_range(-8, -3)); q.life = 2.5 + randf() * 2.0; q.c = [Color("#d8b0ff"), Color("#ffffff"), Color("#a070ff")][randi() % 3]
 			ortam.P.append(q)

@@ -118,7 +118,7 @@ func _mag_kur(MM: Dictionary) -> void:
 	# canlılar
 	for k in M.canlilar:
 		var A: Dictionary = M.canlilar[k].duplicate(true)
-		if A.has("kind"):
+		if A.has("kind") and not A.has("kat"):
 			A.file = A.png
 			A.ox = int(A.fw) / 2
 			A.shadow = 24.0 if A.kind == "w" and float(A.fh) > 40.0 else (12.0 if A.kind == "w" else (float(A.r) + 2.0) * 2.0)
@@ -206,6 +206,7 @@ func etkiles() -> bool:
 				cur = C
 				_sor_gir()
 				return true
+	if icinde and oyun.magara_is.f(): return true
 	if kaya_yakin():
 		kaya_konus()
 		return true
@@ -252,7 +253,7 @@ func _sor_gir() -> void:
 	var t := "Mağaraya girmek ister misin?\n"
 	t += "[color=%s]%s En az %d. seviye (sen %d)[/color]\n" % ["#9fe07a" if ok_l else "#ff9a8a", "✓" if ok_l else "✗", int(M.lv), lv]
 	if ok_t: t += "[color=#9fe07a]✓ Elinde yanan bir meşale var[/color]"
-	elif oyun.mesale.var_mi(): t += "[color=#ff9a8a]✗ Meşalen yanmıyor: meşale yuvasından \" tuşuyla yak[/color]"
+	elif oyun.mesale.var_mi(): t += "[color=#ff9a8a]✗ Meşalen yanmıyor: meşale yuvasından %s yak[/color]" % ("sağ yön tuşuyla" if Kol.son else "\" tuşuyla")
 	else: t += "[color=#ff9a8a]✗ Meşalen yok[/color]"
 	var secs := [{t = "Vazgeç", kapat = true}]
 	if ok_l and ok_t:
@@ -293,6 +294,7 @@ func _gir() -> void:
 	_toplanirlar()
 	_harita_ac()
 	kaya.visible = true
+	oyun.magara_is.gir()
 	fener = _isik(kaya.position + Vector2(0, -8), 70.0, Color(1.0, 0.85, 0.55), 0.65)
 	damla_t = 1.5; damla_ara = Vector2(2.0, 5.0)
 	var ilk := not gorulen
@@ -318,6 +320,7 @@ func _cik(sessiz: bool = false, yerinde: bool = false) -> void:
 	ic.visible = false
 	cikis.visible = false
 	kaya.visible = false
+	oyun.magara_is.temizle()
 	oyun.kamera_sinir()
 	oyun.taban_renk = Color.WHITE
 	oyun.renk_guncelle()
@@ -370,7 +373,7 @@ func kralice_oldu(c) -> void:
 	damla_t = 2.0; damla_ara = Vector2(0.9, 1.6)
 	var s := Sprite2D.new()
 	s.texture = load("res://art/magara/kralice_tac.png")
-	s.scale = c.scale
+	s.scale = c.scale * 0.5
 	var y: Vector2 = c.position + Vector2(0, 6)
 	s.position = y + Vector2(0, -80)
 	oyun.nesneler.add_child(s)
@@ -619,7 +622,8 @@ func _kaya_kur() -> void:
 	var sp := Sprite2D.new()
 	sp.texture = load(K.png)
 	sp.centered = false
-	sp.offset = Vector2(-float(K.ox), -float(K.oy))
+	if str(K.png).contains("kisiler2x"): sp.scale = Vector2(0.5, 0.5); sp.offset = Vector2(-floorf(sp.texture.get_width() / 2.0), 8.0 - sp.texture.get_height())      # iki kat ayrıntılı çizim
+	else: sp.offset = Vector2(-float(K.ox), -float(K.oy))
 	ky.add_child(sp)
 	ky.draw.connect(_kaya_ciz.bind(cur))
 	oyun.nesneler.add_child(ky)
@@ -661,7 +665,7 @@ func _yan_kart() -> void:
 			sat = ("%s'i çağır (%s ile konuş)" % [M.boss, Y.name]) if kaya_denedi else "%d/%d %s · %s" % [mini(int(it[1]), oyun.env.adet(str(it[0]))), int(it[1]), it[0], Y.steps[0].tx]
 		2: sat = str(Y.steps[1].tx)
 		3: sat = str(Y.steps[2].tx)
-	yan_yazi.text = "[color=#7fc8ff][font_size=11]%s · Yan görev[/font_size][/color]\n[b]%s[/b]\n%s" % [Y.name, Y.title, sat]
+	yan_yazi.text = "[color=#7fc8ff][font_size=11]%s · Yan görev[/font_size][/color]\n[b]%s[/b]\n%s" % [Y.name, Y.title, sat + (("\n" + oyun.magara_is.satir()) if icinde and kaya_durum == 1 and not oyun.magara_is.bitti() else "")]
 
 func kaya_yakin() -> bool:
 	return icinde and kaya.position.distance_to(oyun.oyuncu.position) < 34.0
@@ -675,7 +679,9 @@ func kaya_konus() -> void:
 				kaya_durum = 1
 				oyun.env.mesaj("Yan görev: " + str(Y.title)))
 		1:
-			if kaya_denedi:
+			if oyun.env.adet(str(Y.steps[0].items[0][0])) >= int(Y.steps[0].items[0][1]) and not oyun.magara_is.bitti():
+				oyun.konusma.ac(Y.name, por, "Getirdiklerin tamam, sağ ol. Ama %s uyanmadan önce bir iş daha var: [b]%s[/b]. Girişle burası arasında; halledince gel." % [M.boss, str(oyun.magara_is.AD[M.id]).to_lower()])
+			elif kaya_denedi:
 				oyun.konusma.ac(Y.name, por, Y.again, [{t = Y.againBtn, pri = true, f = func(): _boss_cagir()}, {t = "Sonra", kapat = true}])
 			elif oyun.env.adet(str(Y.steps[0].items[0][0])) >= int(Y.steps[0].items[0][1]):
 				oyun.env.eksilt(str(Y.steps[0].items[0][0]), int(Y.steps[0].items[0][1]))
@@ -778,6 +784,7 @@ func _boss_gel(k: String, p: Vector2) -> void:
 		fener_ayar(FENER_MAVI, 250.0, 1.3, 0.8)
 		oyun.env.mesaj("%s · Mağaranın boss'u!" % k, true)
 		return
+	preload("res://scripts/sef_magara.gd").new().kur(oyun, c)
 	for i in 26:
 		oyun.parca(p + Vector2(0, -10), Vector2(randf_range(-45, 45), -20 - randf() * 60), 0.8, Color("#b44aff") if i % 2 else Color.WHITE)
 	oyun.env.mesaj("%s · Mağaranın boss'u!" % k, true)
@@ -792,7 +799,7 @@ func boss_oldu() -> void:
 
 # ------------------------------------------------------------------ kayıt: Yankı Mağarası eski biçimde ("magara"), öbürleri "magaralar"
 func _durum(C: Dictionary) -> Dictionary:
-	return {gorulen = C.gorulen, acilan = Marshalls.raw_to_base64(C.acilan), kaya = 1 if int(C.durum) == 2 else int(C.durum), denedi = bool(C.denedi) or int(C.durum) == 2, boss = C.boss}
+	return {mek = bool(C.get("mek", false)), gorulen = C.gorulen, acilan = Marshalls.raw_to_base64(C.acilan), kaya = 1 if int(C.durum) == 2 else int(C.durum), denedi = bool(C.denedi) or int(C.durum) == 2, boss = C.boss}
 
 func kayit() -> Dictionary:
 	return _durum(MAGS[0])
@@ -804,6 +811,7 @@ func kayit2() -> Dictionary:
 
 func _yukle1(C: Dictionary, mg: Dictionary) -> void:
 	C.gorulen = bool(mg.get("gorulen", false))
+	C.mek = bool(mg.get("mek", false))
 	if mg.has("acilan"):
 		var a := Marshalls.base64_to_raw(mg.acilan)
 		if a.size() == C.acilan.size(): C.acilan = a

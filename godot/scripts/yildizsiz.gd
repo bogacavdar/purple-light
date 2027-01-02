@@ -154,6 +154,7 @@ func _process(dt: float) -> void:
 			if _bekle(): return
 			if _siginak() or oyun.gizli.yildizli():
 				sira = _serbest(Z.gun + 1)
+				erte = mini(erte + 1, 2)      # sığınarak atlatılan saldırı birikir: sıradaki biraz daha kalabalık gelir (PL-36)
 				return
 			basla()
 		return
@@ -223,6 +224,9 @@ func _sira_ekle(C: Dictionary, list: Array) -> void:
 func guc_ayarla() -> void:
 	var w: Dictionary = oyun.oyuncu.silah_v()
 	var P := maxf(6.0, float(w.get("dmg", 0)))
+	# taşıdığın en güçlü silah sayılır: saat 20.00’de baltaya geçip beklemek işgali kolaylaştırmaz (PL-36)
+	for h in oyun.kusanma.silah:
+		if oyun.env.adet(h) > 0 or str(oyun.kusam.get("silah", "")) == h: P = maxf(P, float(oyun.kusanma.silah[h].get("dmg", 0)))
 	var H: float = oyun.oyuncu.can_max()
 	var dk := 1.0 + minf(0.8, oyun.zaman.gun * 0.02)
 	for k in YD:
@@ -232,11 +236,12 @@ func guc_ayarla() -> void:
 		D[k].xp = roundi(d.hits * 3 * (1.0 + oyun.env.sv * 0.15))
 		oyun.canlilar[k] = D[k]
 
+var erte := 0      # sığınakta atlatılan saldırı sayısı
 func basla() -> void:
 	guc_ayarla()
 	if oyun.ses != null: oyun.ses.cal("horn")
 	var gun: int = oyun.zaman.gun
-	var n := clampi(roundi((4 + gun / 5 + oyun.env.sv / 6) * 0.75), 3, 9)
+	var n := clampi(roundi((4 + gun / 5 + oyun.env.sv / 6) * 0.75) + erte, 3, 10)
 	var list := _turler(n)
 	var yari := ceili(n / 2.0)
 	ATK = {t = 0.0, a = 0.0, pend = [], w2 = list.slice(yari), w2done = false, k = 0}
@@ -247,7 +252,7 @@ func basla() -> void:
 func bitir(kazandi: bool, sure: bool = false) -> void:
 	if ATK == null: return
 	var C: Dictionary = ATK
-	ATK = null
+	ATK = null; erte = 0
 	FADE = 1.0
 	var sakin: bool = not kazandi and sure and int(C.k) == 0 and not oyun.oyuncu.bayildi
 	for c in _canli():
@@ -376,12 +381,13 @@ func _ciz() -> void:
 			ciz.draw_line(Y.isin.a, Y.isin.b, Color("#e0a0ff"), 1.0)
 
 func kayit() -> Dictionary:
-	return {n = sira, c = sayi, o = oldurulen, k = konuk}
+	return {n = sira, c = sayi, o = oldurulen, k = konuk, e = erte}
 
 func yukle(d: Dictionary) -> void:
 	ATK = null
 	sayi = int(d.get("c", 0))
 	oldurulen = d.get("o", {})
 	konuk = bool(d.get("k", false))
+	erte = int(d.get("e", 0))
 	if int(d.get("n", 0)) > 0: sira = int(d.n)
 	else: sira = _siradan(oyun.zaman.gun + 1 if oyun.zaman.dk >= 1260.0 else oyun.zaman.gun)

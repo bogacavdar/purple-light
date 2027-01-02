@@ -7,6 +7,7 @@ var oyun
 var env
 var ey                 # el_yapimi.gd (tarif tablosu ve bilinenler)
 var pencere: PanelContainer
+var sag_pen: Control
 var liste: VBoxContainer
 var ayrinti: VBoxContainer
 var baslik: Label
@@ -25,10 +26,10 @@ func ac(k: String, sahip := "") -> void:
 	kip = k
 	kazan_sahibi = sahip
 	secili = ""
+	suz_malz = ""; suz_hazir = false; ara.text = ""
 	pencere.visible = true
 	ciz()
-	pencere.reset_size()
-	pencere.position = ((get_viewport().get_visible_rect().size - pencere.size) / 2.0).floor()
+	liste.get_meta("kayan").scroll_vertical = 0
 
 func _process(_d: float) -> void:
 	if pencere.visible and (Input.is_action_just_pressed("ui_cancel") or oyun.oyuncu.yuruyor):
@@ -36,14 +37,13 @@ func _process(_d: float) -> void:
 
 ## pencerenin dışına basmak kapatır (Boğaç, 3 Kasım 2026)
 func _input(e: InputEvent) -> void:
-	if pencere.visible and e is InputEventMouseButton and e.pressed and not pencere.get_global_rect().has_point(e.position):
+	if pencere.visible and e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not pencere.get_global_rect().has_point(e.position):
 		pencere.visible = false
 		get_viewport().set_input_as_handled()
 
 func sec(r: String) -> void:
 	secili = r
 	ciz()
-	_ayrinti()
 
 func _acik(r: String) -> bool:
 	if ey.verilen.has(r): return true
@@ -97,7 +97,7 @@ func _dovemez_notu() -> String:
 ## öğreticinin baltasından işçilik alınmaz: o ana kadar yalnız 3 Vio kazanılmıştır (belge ACT 1 › Yeni mekanik dersleri)
 func iscilik(r: String) -> int:
 	if oyun.ogr.tz == 13 and r == "Taş balta": return 0
-	return int(env.G.iscilik.get(r, 0))
+	return int(ceil(float(env.G.iscilik.get(r, 0)) * (0.7 if oyun.sk("Z6") else (0.85 if oyun.sk("Z4") else 1.0))))      # Değerli işçilik I/II
 
 func _islem() -> void:
 	var r := secili
@@ -135,128 +135,165 @@ func _islem() -> void:
 	secili = ""
 	ciz()
 
-var canta: HFlowContainer
+# ------------------------------------------------------------------ arayüz (ortak kalıp: pencere.gd)
+var C := {}
+var canta: HBoxContainer      # kazanda: çantandaki malzemeler
+var canta_k: VBoxContainer
+var ara: LineEdit
+var hazir_d: Button
+var ayrinti_alt: VBoxContainer
+var suz_hazir := false
+var suz_malz := ""            # yalnızca bu malzemeyi kullanan tarifler
+var satirlar := {}
 
-func _canta_ciz() -> void:
-	for c in canta.get_children(): c.queue_free()
-	canta.visible = kip == "kazan" and kazan_sahibi == "" and oyun.ada == 1
-	if not canta.visible: return
-	var bl := Label.new()
-	bl.text = "Çantan:"
-	bl.add_theme_font_size_override("font_size", 12)
-	canta.add_child(bl)
-	var L := []
-	for n in env.inv:
-		if int(env.inv[n]) <= 0 or oyun.kusanma.esya.has(n) or oyun.kusanma.silah.has(n) or oyun.toplama_veri.tools.has(n): continue
-		L.append(n)
-	L.sort()
-	for n in L.slice(0, 48):
-		var b := Button.new()
-		b.icon = env.ikon_al(n)
-		b.flat = true
-		b.focus_mode = Control.FOCUS_NONE
-		b.tooltip_text = "%s ×%d" % [n, int(env.inv[n])]
-		b.expand_icon = false
-		b.custom_minimum_size = Vector2(26, 26)
-		var ad: String = n
-		b.pressed.connect(func():
-			if oyun.gizli.copluk(ad):
-				oyun.gizli.cop_at(ad)
-				if pencere.visible: ciz()
-				return
-			for r in _adlar():
-				for p in ey.R[r].i:
-					if str(p[0]) == ad:
-						secili = r; _ayrinti(); return)
-		canta.add_child(b)
+func _kapat() -> void:
+	pencere.visible = false
 
 func _arayuz() -> void:
 	pencere = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.07, 0.06, 0.09, 0.96); st.border_color = Color("#a07ad8"); st.set_border_width_all(2)
-	st.set_content_margin_all(10)
-	pencere.add_theme_stylebox_override("panel", st)
-	pencere.custom_minimum_size = Vector2(620, 380)
-	var v := VBoxContainer.new()
-	baslik = Label.new(); oyun._golge(baslik)
-	v.add_child(baslik)
-	var h := HBoxContainer.new()
-	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(280, 330)
-	liste = VBoxContainer.new()
-	liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste)
-	h.add_child(sc)
-	ayrinti = VBoxContainer.new()
-	ayrinti.custom_minimum_size = Vector2(300, 330)
-	h.add_child(ayrinti)
-	v.add_child(h)
-	# çantandakiler (kazanda): dokununca o malzemeyi kullanan tarif seçilir
-	canta = HFlowContainer.new()
-	canta.custom_minimum_size = Vector2(600, 0)
-	v.add_child(canta)
-	pencere.add_child(v)
 	pencere.visible = false
 	oyun.hud.add_child(pencere)
-	Boyut.bagla(pencere, "kazan")
-	pencere.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	C = Pencere.cerceve(pencere, oyun, "kazan", "", _kapat, Vector2(940, 600))
+	Pencere.perde(pencere, oyun)
+	baslik = C.baslik
+	var v: VBoxContainer = C.v
+	var S := Pencere.iki_sutun(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	ara = Pencere.arama(func(_t): _liste(), "Tarif ara…")
+	h.add_child(ara)
+	hazir_d = Pencere.dugme("", func(): suz_hazir = not suz_hazir; _liste())
+	h.add_child(hazir_d)
+	S[0].add_child(h)
+	liste = Pencere.kayan(S[0])
+	ayrinti = Pencere.kayan(S[1], 6)
+	sag_pen = S[2]
+	ayrinti_alt = VBoxContainer.new()
+	S[1].add_child(ayrinti_alt)
+	canta_k = VBoxContainer.new()
+	canta_k.add_theme_constant_override("separation", 2)
+	if not Pencere.tel: canta_k.add_child(Pencere.etiket("Çantandaki malzemeler · birine bas, onu kullanan tarifler kalsın", 14, Pencere.SOLUK))
+	var sc := ScrollContainer.new()
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	canta = HBoxContainer.new()
+	canta.add_theme_constant_override("separation", 4)
+	sc.add_child(canta)
+	canta_k.add_child(sc)
+	v.add_child(canta_k)
 
-func ciz() -> void:
-	for c in liste.get_children():
-		c.queue_free()
-	var adlar := _adlar()
-	if kip == "kazan":
-		baslik.text = (oyun.iyelik(kazan_sahibi) + " kazanı · tarif öğren") if kazan_sahibi != "" else ("Yıldız'ın kazanı · tarif öğren" if oyun.ada == 2 else "Zümrüt'ün kazanı · tarif öğren")
-	else:
-		var u: Dictionary = oyun.usta_bilgi(kip)
-		baslik.text = "%s örsü · %s" % [oyun.iyelik(u.ad), "zırh" if u.rol == "a" else "alet ve silah"]
-		var nt := _dovemez_notu()
-		if nt != "":
-			var rl := RichTextLabel.new(); rl.bbcode_enabled = true; rl.fit_content = true; rl.text = nt
-			rl.add_theme_font_size_override("normal_font_size", 12); rl.add_theme_font_size_override("bold_font_size", 12)
-			liste.add_child(rl)
-	if adlar.is_empty():
-		var l := Label.new()
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD
-		l.text = "Kazanda öğrenilecek yeni tarif yok: yeni malzemeler buldukça tarifler burada açılır." if kip == "kazan" else "Burada dövülecek bir tarif bilmiyorsun. Tarifleri Zümrüt'ün kazanında öğren."
-		liste.add_child(l)
-	for r in adlar:
+func _canta_ciz() -> void:
+	Pencere.temizle(canta)
+	var L := []
+	if kip == "kazan" and kazan_sahibi == "" and oyun.ada == 1:
+		for n in env.inv:
+			if int(env.inv[n]) <= 0 or oyun.kusanma.esya.has(n) or oyun.kusanma.silah.has(n) or oyun.toplama_veri.tools.has(n): continue
+			L.append(n)
+	canta_k.visible = not L.is_empty()
+	L.sort()
+	var boy := Pencere.k(44, 36)
+	for n in L:
 		var b := Button.new()
-		b.flat = true
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.icon = env.ikon_al(r)
-		b.text = r
-		b.add_theme_font_size_override("font_size", 12)
-		if ey.eksik(r) == "" and Ayarlar.rk: b.text = "✓ " + b.text
-		b.add_theme_color_override("font_color", Ayarlar.tamam() if ey.eksik(r) == "" else Color("#e8e2cc"))
-		b.pressed.connect(func(): secili = r; _ayrinti())
-		liste.add_child(b)
-	if secili == "" and not adlar.is_empty():
-		secili = adlar[0]
-	_ayrinti()
+		b.focus_mode = Control.FOCUS_NONE
+		b.tooltip_text = "%s ×%d" % [n, int(env.inv[n])]
+		b.custom_minimum_size = Vector2(boy, boy)
+		Pencere.satir_sec(b, n == suz_malz)
+		var i := Pencere.ikon(env.ikon_al(n), boy - 14.0)
+		b.add_child(i)
+		i.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+		var a := Pencere.etiket(str(int(env.inv[n])), Pencere.k(12, 10))
+		a.add_theme_color_override("font_outline_color", Color.BLACK)
+		a.add_theme_constant_override("outline_size", 4)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(a)
+		a.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 3)
+		a.grow_horizontal = Control.GROW_DIRECTION_BEGIN; a.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		b.pressed.connect(_malzeme_bas.bind(n))
+		canta.add_child(b)
+
+func _malzeme_bas(ad: String) -> void:
+	if oyun.gizli.copluk(ad):
+		oyun.gizli.cop_at(ad)
+		if pencere.visible: ciz()
+		return
+	suz_malz = "" if suz_malz == ad else ad
+	_liste()
 	_canta_ciz()
 
-func _ayrinti() -> void:
-	for c in ayrinti.get_children():
-		c.queue_free()
-	if secili == "":
-		return
-	var x: Dictionary = ey.R[secili]
-	ayrinti.add_child(ey._ikonlu(secili, secili + "  · " + str(x.c), Color("#fff2c0")))
-	for p in x.i:
-		var var_: int = env.adet(str(p[0]))
-		ayrinti.add_child(ey._ikonlu(str(p[0]), Ayarlar.isaret(var_ >= int(p[1])) + "%d× %s  (sende %d)" % [int(p[1]), p[0], var_], Ayarlar.tamam() if var_ >= int(p[1]) else Ayarlar.eksik()))
-	for t in x.t:
-		ayrinti.add_child(ey._ikonlu(str(t), "alet: %s %s" % [t, "✓" if env.adet(str(t)) > 0 else "(yok)"], Ayarlar.tamam() if env.adet(str(t)) > 0 else Ayarlar.eksik()))
-	var b := Button.new()
+func ciz() -> void:
 	if kip == "kazan":
-		b.text = "Öğren (malzemeler %s · +%d XP)" % ["sende kalır" if secili == "Gemi" else "kazana gider", int(env.G.ogrenXP)]
+		baslik.text = (oyun.iyelik(kazan_sahibi) + " kazanı") if kazan_sahibi != "" else ("Yıldız'ın kazanı" if oyun.ada == 2 else "Zümrüt'ün kazanı")
 	else:
-		b.text = "Döv (işçilik %d Vio)" % iscilik(secili)
-	b.disabled = ey.eksik(secili) != ""
-	b.pressed.connect(_islem)
-	ayrinti.add_child(b)
-	var e: String = ey.eksik(secili)
-	if e != "":
-		var en := Label.new(); en.text = "Eksik: " + e; en.autowrap_mode = TextServer.AUTOWRAP_WORD
-		en.add_theme_color_override("font_color", Ayarlar.eksik()); en.add_theme_font_size_override("font_size", 12)
-		ayrinti.add_child(en)
+		baslik.text = oyun.iyelik(oyun.usta_bilgi(kip).ad) + " örsü"
+	if suz_malz != "" and env.adet(suz_malz) <= 0: suz_malz = ""
+	_liste()
+	_canta_ciz()
+
+func _liste() -> void:
+	Pencere.liste_bos(liste)
+	satirlar = {}
+	var hepsi := _adlar()
+	var hazir := {}
+	for r in hepsi:
+		if ey.eksik(r) == "": hazir[r] = true
+	var isim := "öğren" if kip == "kazan" else "döv"
+	C.sayac.text = "" if hepsi.is_empty() else ("%d tarif · %d tanesini şimdi %sebilirsin" % [hepsi.size(), hazir.size(), isim] if not hazir.is_empty() else "%d tarif" % hepsi.size())
+	ara.get_parent().visible = not hepsi.is_empty()
+	hazir_d.text = ("✓ " if suz_hazir else "") + "Hazır %d" % hazir.size()
+	hazir_d.tooltip_text = "Yalnızca malzemesi tamam olanlar"
+	Pencere.secim(hazir_d, suz_hazir)
+	var L: Array = hepsi.filter(func(r): return (not suz_hazir or hazir.has(r)) and Pencere.uyar(r, ara.text) and (suz_malz == "" or ey.R[r].i.any(func(p): return str(p[0]) == suz_malz)))
+	L.sort_custom(func(a, b): return [0 if hazir.has(a) else 1, ey.kat_sira[ey.R[a].c], a] < [0 if hazir.has(b) else 1, ey.kat_sira[ey.R[b].c], b])
+	if hepsi.is_empty():
+		liste.add_child(Pencere.bos(env.ikon_al("Taş balta"), "Öğrenilecek yeni tarif yok.\nYeni malzemeler buldukça tarifler burada açılır." if kip == "kazan" else "Burada dövülecek bir tarif bilmiyorsun.\nTarifler Zümrüt'ün kazanında öğrenilir."))
+	elif L.is_empty():
+		liste.add_child(Pencere.bos(null, ("%s kullanan, öğrenmediğin bir tarif yok." % suz_malz) if suz_malz != "" and ara.text == "" and not suz_hazir else "Uyan tarif yok."))
+	if not L.has(secili): secili = L[0] if not L.is_empty() else ""
+	sag_pen.visible = not hepsi.is_empty()
+	var parca := []
+	var son := "-"
+	for r in L:
+		var bb := ("Şimdi %sebilirsin" % isim) if hazir.has(r) else str(ey.R[r].c)
+		if bb != son:
+			son = bb
+			parca.append("#" + bb)
+		parca.append(r)
+	if kip != "kazan" and _dovemez_notu() != "": parca.append("!")
+	Pencere.parcali(liste, parca, _satir.bind(hazir))
+	_ayrinti()
+
+func _satir(r: String, hazir: Dictionary) -> Control:
+	if r.begins_with("#"): return Pencere.bolum(r.substr(1))
+	if r == "!": return Pencere.zengin("[color=#d7bea0]%s[/color]" % _dovemez_notu(), Pencere.k(15, 13))
+	var b: Button = Pencere.satir(env.ikon_al(r), r, "", [Pencere.sayi("✓", Ayarlar.tamam())] if hazir.has(r) else [], func(): _tarif_sec(r), r == secili)
+	satirlar[r] = b
+	return b
+
+func _tarif_sec(r: String) -> void:
+	for x in satirlar:
+		if is_instance_valid(satirlar[x]): Pencere.satir_sec(satirlar[x], x == r)
+	secili = r
+	_ayrinti()
+
+func _ayrinti() -> void:
+	Pencere.temizle(ayrinti)
+	Pencere.temizle(ayrinti_alt)
+	if secili == "" or not ey.R.has(secili): return
+	ey.tarif_karti(ayrinti, secili)
+	var tamam: bool = ey.eksik(secili) == ""
+	var fee := iscilik(secili)
+	var para: bool = kip == "kazan" or env.vio >= fee
+	var b := Pencere.dugme("", _islem, "ana")
+	b.custom_minimum_size.y = Pencere.k(50, 40)
+	b.size_flags_vertical = Control.SIZE_FILL
+	b.add_theme_font_size_override("font_size", int(Pencere.k(20, 16)))
+	b.disabled = not tamam or not para
+	if not tamam: b.text = "Malzeme eksik"
+	elif not para: b.text = "%d Vio eksik" % (fee - env.vio)
+	else: b.text = "Öğren" if kip == "kazan" else "Döv"
+	var t := ""
+	if kip == "kazan": t = "Malzemeler %s · +%d XP" % ["sende kalır" if secili == "Gemi" else "kazana gider", int(env.G.ogrenXP) + (10 if oyun.sk("Z8") else 0)]
+	else: t = ("İşçilik %d Vio · sende %s Vio" % [fee, Pencere.binlik(env.vio)]) if fee > 0 else "İşçilik ücretsiz"
+	var l := Pencere.etiket(t, Pencere.k(15, 13), Pencere.SOLUK if para else Ayarlar.eksik())
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ayrinti_alt.add_child(l)
+	ayrinti_alt.add_child(b)

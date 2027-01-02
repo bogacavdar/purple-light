@@ -57,17 +57,19 @@ func kur(o) -> void:
 	oyun.pazar.P.esya[BELT] = {f = 140, s = 0, h = 0, y = 0, a = 0, t = 0}
 	oyun.env.ikon[BELT] = _kemer_ikon()
 	klon_spr = Sprite2D.new()
-	klon_spr.hframes = 5; klon_spr.vframes = 8
-	klon_spr.offset = Vector2(0, -20)
+	klon_spr.hframes = Karakter.KARE; klon_spr.vframes = 8
+	klon_spr.offset = Vector2(0, -34)
+	klon_spr.scale = Vector2(0.5, 0.5)
+	klon_spr.material = Karakter.denge()
 	klon_spr.visible = false
 	add_child(klon_spr)
 	klon_ad = Label.new()
 	klon_ad.add_theme_font_size_override("font_size", 8)
-	klon_ad.add_theme_color_override("font_color", Color("#e8c8ff"))
-	klon_ad.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
-	klon_ad.add_theme_constant_override("outline_size", 3)
+	Tema.soz_yazi(klon_ad, 8)
+	var ks := Tema.soz_kutu(5, 1); ks.set_border_width_all(1); ks.set_corner_radius_all(3); ks.shadow_size = 0
+	klon_ad.add_theme_stylebox_override("normal", ks)
 	klon_ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	klon_ad.size = Vector2(80, 12); klon_ad.position = Vector2(-40, -46)
+	klon_ad.size = Vector2(80, 12); klon_ad.position = Vector2(-80, -92); klon_ad.scale = Vector2(2, 2)      # figür yarı boyda durur
 	klon_spr.add_child(klon_ad)
 	# soluk mor ışık (karanlıkta görünsün diye, web 40 px)
 	var li := PointLight2D.new()
@@ -79,12 +81,13 @@ func kur(o) -> void:
 	li.texture = g
 	li.texture_scale = 80.0 / 128.0
 	li.energy = 1.0
-	li.position = Vector2(0, -6)
+	li.position = Vector2(0, -12); li.scale = Vector2(2, 2)
 	klon_spr.add_child(li)
 	ayna_spr = Sprite2D.new()
-	ayna_spr.hframes = 5; ayna_spr.vframes = 8
+	ayna_spr.hframes = Karakter.KARE; ayna_spr.vframes = 8
+	ayna_spr.scale = Vector2(0.5, 0.5)
 	ayna_spr.flip_v = true
-	ayna_spr.offset = Vector2(0, 20)
+	ayna_spr.offset = Vector2(0, 40)
 	ayna_spr.visible = false
 	add_child(ayna_spr)
 	kat = CanvasLayer.new()
@@ -115,13 +118,9 @@ func kur(o) -> void:
 	yz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	siyah.add_child(yz)
 	satir = Label.new()
-	satir.add_theme_font_size_override("font_size", 22)
-	satir.add_theme_color_override("font_color", Color("#ecdcff"))
-	satir.add_theme_color_override("font_outline_color", Color(0.1, 0.02, 0.2))
-	satir.add_theme_constant_override("outline_size", 6)
+	Tema.soz_yazi(satir, 18 if DisplayServer.is_touchscreen_available() else 23)
+	satir.add_theme_stylebox_override("normal", Tema.soz_kutu(18, 7))
 	satir.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	satir.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	satir.position = Vector2(-400, 170); satir.size = Vector2(800, 40)
 	satir.modulate.a = 0.0
 	kat.add_child(satir)
 
@@ -389,6 +388,9 @@ func devam_satiri() -> void:
 	_cihaz_kaydet()
 	await get_tree().create_timer(2.6).timeout
 	satir.text = LINES[i]
+	satir.reset_size()
+	var V := get_viewport().get_visible_rect().size
+	satir.position = Vector2((V.x - satir.size.x) / 2.0, V.y * 0.64).floor()      # alt orta: ismin, görev kartının ve tuş ipucunun dışında
 	satir_t = 4.0
 
 # ------------------------------------------------------------------ 9 · Seni hatırlıyorum: aynı karakterle yeni oyun
@@ -547,6 +549,7 @@ func _klon(dt: float) -> void:
 				L.eye = "#d070ff"
 				klon_spr.texture = Karakter.sayfa(L)
 				klon_ad.text = oyun.ad_sevgili
+				klon_ad.reset_size(); klon_ad.position.x = -klon_ad.size.x
 	if not K.on:
 		klon_spr.visible = false
 		return
@@ -565,7 +568,7 @@ func _klon(dt: float) -> void:
 	klon_spr.position = K.p
 	klon_spr.modulate.a = minf(1.0, K.yas / 0.25)
 	var v: Vector2 = oyun.oyuncu.position - K.p
-	klon_spr.frame = 0 if absf(v.y) >= absf(v.x) and v.y > 0 else (4 * 5 if absf(v.y) >= absf(v.x) else (2 * 5 if v.x > 0 else 6 * 5))
+	klon_spr.frame = 0 if absf(v.y) >= absf(v.x) and v.y > 0 else (4 if absf(v.y) >= absf(v.x) else (2 if v.x > 0 else 6)) * Karakter.KARE
 	if randf() < dt * 6.0: oyun.parca(K.p + Vector2(randf_range(-8, 8), -4), Vector2(0, -20), 1.0, Color("#e0b0ff") if randf() < 0.5 else Color("#a050ff"))
 
 func _klon_yer():

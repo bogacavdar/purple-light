@@ -18,6 +18,7 @@ var _kipirda := 0.0            # fare oynatılınca anı sahnesinde ok kısa sü
 
 ## son yolculukta, son gecede ve bekleyen resimde fare oku hiç yok; öbür anılarda yalnız fare oynayınca görünür. "Otur" düğmesi çıkınca geri gelir
 func _ok_gizle() -> bool:
+	if Kol.son: return true      # kolla oynarken kolun kendi seçimi ve imleci var
 	if oyun.basta or oyun.konusma.visible: return false
 	if oyun.ani.tam.acik: return oyun.ani.tam.bekleme or not oyun.hud.visible or _kipirda <= 0.0
 	return not oyun.hud.visible and not oyun.ogr.otur.visible
@@ -93,7 +94,7 @@ func _process(dt: float) -> void:
 		var mw: Vector2 = oyun.get_global_mouse_position()
 		v = _ustunde(mw)
 		if get_viewport().get_visible_rect().has_point(get_viewport().get_mouse_position()): w = _ne(mw)
-	_ipucu(w)
+	_ipucu(null if Kol.son else w)
 	if acik == null or v != acik:
 		acik = v
 		Input.set_custom_mouse_cursor(el_a if v else el_p, Input.CURSOR_ARROW, HOT)
@@ -102,11 +103,11 @@ func _process(dt: float) -> void:
 func _ustunde(w: Vector2) -> bool:
 	for d in oyun.toplama.dusenler:
 		if d.node.position.distance_to(w) < 10.0: return true
-	for d in oyun.dugumler:
+	for d in oyun.dugum_yakin(w, 20.0):
 		if d.canli and d.position.distance_to(w + Vector2(0, 4)) < 12.0: return true
 	for n in oyun.kisiler:
 		if n.visible and n.position.distance_to(w + Vector2(0, 12)) < 14.0: return true
-	for ag in oyun.agaclar:
+	for ag in oyun.agac_yakin(w, 30.0):
 		if is_instance_valid(ag) and ag.visible and ag.position.distance_to(w + Vector2(0, 14)) < 14.0: return true
 	if oyun.kamp != null:
 		for c in oyun.kamp.camps:
@@ -173,13 +174,13 @@ func _ne(w: Vector2):
 		if c.hp > 0 and c.visible and c.position.distance_to(w + Vector2(0, 6)) < 12.0:
 			var t: String = str(c.D.get("temper", ""))
 			return [str(c.tur), "saldırgan · sol tık ya da %s ile vur" % KQ if t == "saldırgan" else ("zararsız" if t == "zararsız" else "kızdırırsan saldırır")]
-	for d in oyun.dugumler:
+	for d in oyun.dugum_yakin(w, 20.0):
 		if d.canli and d.position.distance_to(w + Vector2(0, 4)) < 12.0:
 			var A: Dictionary = oyun.env.G.nodes.get(d.ad, {})
 			if A.get("mine", false): return [str(A.get("ad", d.ad)), _kazma(int(A.get("tier", 1)))]
 			if A.get("bush", false): return [str(d.ad) + " çalısı", "%s ile topla · %d kez daha" % [KE, d.kalan]]
 			return [str(d.ad), KE + " ile topla"]
-	for ag in oyun.agaclar:
+	for ag in oyun.agac_yakin(w, 30.0):
 		if is_instance_valid(ag) and ag.visible and ag.position.distance_to(w + Vector2(0, 14)) < 14.0:
 			var T: Dictionary = oyun.env.G.trees.get(ag.tur, {})
 			var nm: String = ag.tur if ag.tur.ends_with("ağacı") else ag.tur + " ağacı"

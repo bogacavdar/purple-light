@@ -121,6 +121,7 @@ class Hayvan extends RefCounted:
 	var fw := 21.0
 	var ust := 24.0
 	var adim_t := 0.0
+	var V := {}               # canlının ölçüsü (canli_resim.gd)
 	var ek: Callable          # üstüne çizilecek (yara, top…)
 	func kur(i, ad: String, pp: Vector2, w: float, oy: float) -> void:
 		I = i; oyun = i.oyun; p = pp; fw = w; ust = oy
@@ -128,9 +129,9 @@ class Hayvan extends RefCounted:
 		n.position = p
 		n.draw.connect(func(): I._golge(n, fw * 0.32))
 		r = Sprite2D.new()
-		r.texture = I.doku("res://art/canli_%s.png" % ad)
-		r.hframes = 6; r.centered = false
-		r.offset = Vector2(-floorf(fw / 2.0), -oy)
+		V = CanliResim.olcu(ad)
+		fw = float(V.fw); ust = float(V.top)
+		CanliResim.kur(r, V)
 		n.add_child(r)
 		on = Node2D.new()
 		on.draw.connect(_on_ciz)
@@ -163,12 +164,17 @@ class Hayvan extends RefCounted:
 		adim_t += dt
 		n.position = p
 		bak(v.x)
-		r.frame = 1 + int(adim_t * 11.0) % 4
-		r.position.y = -absf(sin(adim_t * 11.0)) * 2.0
+		r.frame = CanliResim.yuru(V, adim_t, 1.6)
+		r.position.y = -absf(sin(adim_t * 11.0)) * (2.0 if CanliResim.kat(V) < 2.0 else 0.5)
 		return false
 	func bak(x: float) -> void:
-		r.flip_h = x < 0.0
-		r.offset.x = -floorf(fw / 2.0) if x >= 0.0 else floorf(fw / 2.0) - fw
+		CanliResim.yon(r, V, 1 if x >= 0.0 else -1)
+	## eski düzenin karesi (0 duruş, 1–4 adım, 5 hamle); yeni çizimde karşılığı
+	func kare(i: int) -> void:
+		if CanliResim.kat(V) < 2.0: r.frame = i
+		elif i <= 0: r.frame = CanliResim.dur(V, Time.get_ticks_msec() / 1000.0 + p.x)
+		elif i >= 5: r.frame = CanliResim.hamle(V)
+		else: r.frame = 4 + (i - 1) * 2
 	func dur() -> void:
 		r.frame = 0; r.position.y = 0.0
 	func _on_ciz() -> void:
@@ -691,7 +697,7 @@ class Kirpi extends Adim:
 			var h := Hayvan.new()
 			h.kur(I, "dikenli_kirpi", p, 25.0, 22.0)
 			h.ek = _ek.bind(h)
-			h.r.frame = 1
+			h.kare(1)
 			h.r.draw.connect(_goz.bind(h.r))
 			h.bak(1.0 if i % 2 == 0 else -1.0)
 			dugumler.append(h.n)
@@ -725,7 +731,7 @@ class Kirpi extends Adim:
 			var d: float = x.p.distance_to(P)
 			x.n.modulate.a = clampf((120.0 - d) / 40.0, 0.0, 1.0)
 			x.r.visible = x.urktu <= 0.0
-			x.r.scale.y = 0.84 + 0.05 * sin(t * 2.6 + x.p.x)      # büzülmüş, soluk alıp veriyor
+			x.r.scale.y = (0.84 + 0.05 * sin(t * 2.6 + x.p.x)) * x.r.scale.x      # büzülmüş, soluk alıp veriyor
 			if x.usulca(dt):
 				I.is_dur()
 				oyun.ses.dosya("canli/atk_dikenli_kirpi", 0.45, 1.1)

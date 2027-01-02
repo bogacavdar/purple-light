@@ -18,6 +18,9 @@ var hp_max := 100.0
 var atk_cd := 0.0
 var bekleyen_vurus := -1.0  # vuruş tamponu: bekleme bitince son basılan yöne vurulur (en çok 0,8 sn)
 var bekleyen_yon := Vector2.ZERO
+var atil_bek := -1.0         # takla tamponu: bekleme bitmeden basılan takla 0,22 sn hatırlanır
+var atil_yon := Vector2.ZERO
+var itme := Vector2.ZERO     # güçlü darbenin itmesi: ışınlamaz, kaydırır
 var savrulus := -1.0        # kavisin ilerlemesi (0..0,16 sn)
 var savrulus_yon := Vector2(0, 1)
 var savrulus_r := 16.0
@@ -25,6 +28,9 @@ var savrulus_dur := 0.0    # isabette silahın kısacık durması
 var savrulus_s := 0.2      # savuruşun süresi (ağır silahta uzun)
 var savrulus_ters := 1.0   # bir soldan, bir sağdan
 var savrulus_tip := ""     # yay, saplama, yumruk
+var savrulus_b := "yay"   # düz vuruşun biçimi: yay, genis, capraz, tepe, durt, uzun, yumruk, kanca
+var duz_i := 0            # art arda düz vuruş sayacı: her silahın üç hareketi sırayla gelir
+var duz_t := 0.0          # bu süre bitmeden vurulmazsa sıra başa döner
 var savrulus_ac := Vector2(-1.45, 1.25)   # yayın başı ve sonu (radyan, nişan yönüne göre)
 var geri_v := Vector2.ZERO # vurulunca kayarak itilme
 var geri_t := 0.0
@@ -69,12 +75,13 @@ func _ready() -> void:
 	hp_max = float(V.hp)
 	hp = hp_max
 	spr = Sprite2D.new()
-	spr.texture = load("res://art/kahraman.png")
-	spr.hframes = 5
+	spr.texture = Karakter.sayfa(Karakter.gorunus(Karakter.varsayilan("e")))
+	spr.hframes = Karakter.KARE
 	spr.vframes = 8
 	spr.centered = false
-	# web heroAt: hücre (x - CW/2, y + 5 - CH) noktasına çizilir
-	spr.offset = Vector2(-float(V.heroCell.w) / 2.0, 5.0 - float(V.heroCell.h))
+	spr.scale = Vector2(0.5, 0.5)      # iki kat ayrıntılı çizim dünyada aynı boyda durur
+	spr.material = Karakter.denge()
+	spr.offset = Karakter.OFS
 	add_child(spr)
 
 ## yetenekler: en yüksek enerji ve can (web maxSt, maxHP); alınınca ve kayıt açılınca yeniden hesaplanır
@@ -88,7 +95,7 @@ func yetenek_uygula() -> void:
 ## web maxHP, maxSt, stRegen (seviye puanı + yetenek + takı)
 func can_max(r: int = -1) -> float:
 	var S = oyun
-	return roundf((S.stat("hp", r) + (350.0 if S.sk("C10") else (250.0 if S.sk("C8") else (175.0 if S.sk("C5") else (100.0 if S.sk("C3") else (50.0 if S.sk("D1") else 0.0)))))) * (1.25 if r < 0 and S.kusam.get("govde", null) == "Meka zırh" else 1.0))   # web v79: Meka zırh canı %25 artırır
+	return roundf((S.stat("hp", r) + (100.0 if S.sk("C10") else (80.0 if S.sk("C8") else (60.0 if S.sk("C5") else (40.0 if S.sk("C3") else (20.0 if S.sk("D1") else 0.0)))))) * (1.25 if r < 0 and S.kusam.get("govde", null) == "Meka zırh" else 1.0))   # web v79: Meka zırh canı %25 artırır
 
 func enerji_max(r: int = -1) -> float:
 	var S = oyun
@@ -96,7 +103,7 @@ func enerji_max(r: int = -1) -> float:
 
 func enerji_dolma(r: int = -1) -> float:
 	var S = oyun
-	return S.stat("stRe", r) * (2.0 if S.sk("K8") else (1.5 if S.sk("K3") else 1.0))
+	return S.stat("stRe", r) * (2.0 if S.sk("K8") else (1.5 if S.sk("K3") else 1.0)) * (S.guc.enerji_kat() * S.bolge.enerji_kat() if r < 0 and S.guc != null and S.bolge != null else 1.0)
 
 func _hp_yenile(r: int = -1) -> float:
 	var S = oyun
@@ -122,9 +129,9 @@ func silah_v() -> Dictionary:
 		if oyun.mesale != null and oyun.mesale.elde() != null: return {dmg = 7, reach = 19, cd = 0.48, kind = "", torch = true}
 		return V.fist
 	var w: Dictionary = K.silah[h]
-	if w.kind == "hunt": return {dmg = w.dmg, reach = 30, cd = 0.5, kind = "hunt", n = h}
+	if w.kind == "hunt": return {dmg = w.dmg, reach = 30, cd = 0.45, kind = "hunt", n = h}
 	if h == "Işın kılıcı": return {dmg = w.dmg, reach = 32, cd = 0.3, kind = "sword", n = h}   # web v80: plazma kılıç hızlı vurur, uzağa uzanır
-	if w.mace == "gurz": return {dmg = w.dmg, reach = 24, cd = 0.62, kind = "sword", n = h, mace = "gurz"}
+	if w.mace == "gurz": return {dmg = w.dmg, reach = 24, cd = 0.55, kind = "sword", n = h, mace = "gurz"}
 	if w.mace != null: return {dmg = w.dmg, reach = 20, cd = 0.4, kind = "sword", n = h, mace = "topuz"}
 	return {dmg = w.dmg, reach = 22, cd = 0.42, kind = "sword", n = h}
 
@@ -162,20 +169,31 @@ func _unhandled_input(e: InputEvent) -> void:
 		var d: Vector2 = get_global_mouse_position() - (position + Vector2(0, -6))
 		var y := d.normalized() if d.length() > 0.5 else bakis
 		if not e.pressed:
-			if oyun.ozel != null: oyun.ozel.birak()
+			if oyun.ozel != null: oyun.ozel.birak(y)
 			return
-		if oyun.kontrol != null and not oyun.pencere_acik() and oyun.kontrol.tikla(get_global_mouse_position()): return
+		if oyun.kontrol != null and not oyun.pencere_acik() and not _kavgada(get_global_mouse_position()) and oyun.kontrol.tikla(get_global_mouse_position()): return
 		if oyun.ozel != null: oyun.ozel.bas(y)
 		else: vur(y)
 
+## kavgadayken sol tık hep vuruştur: imlecin altında canlı ya da 90 px içinde saldırgan varsa yerdeki ot, eşya seçilmez
+func _kavgada(w: Vector2) -> bool:
+	for a in oyun.canlilari_ver():
+		if a.olu >= 0.0 or a.has_meta("evcil"): continue
+		if a.position.distance_to(w + Vector2(0, 6)) < float(a.D.r) + 8.0: return true
+		if str(a.D.temper) == "saldırgan" and a.position.distance_to(position) < 90.0: return true
+	return false
+
 func _process(dt: float) -> void:
 	if not sirada.is_empty(): _sirayla(dt)
+	if not oyun.gorunus.is_empty() and not is_same(takla_g, oyun.gorunus):      # ilk taklada takılmasın diye sayfası oyun açılırken boyanır
+		takla_g = oyun.gorunus; Karakter.takla(takla_g)
 	if kombo_t > 0.0:
 		kombo_t -= dt
 		if kombo_t <= 0.0: kombo = 0
 	if bayildi:
 		return
 	atk_cd -= dt
+	duz_t -= dt
 	dokunulmaz -= dt
 	atilma_cd -= dt
 	siyrilma_cd -= dt
@@ -216,6 +234,11 @@ func _process(dt: float) -> void:
 	if Input.is_action_just_released("vur") and oyun.ozel != null: oyun.ozel.birak()
 	if Input.is_action_just_pressed("atil") and tus and not oyun.balik.aktif():
 		_atil(g)
+	if atil_bek > 0.0:
+		atil_bek -= dt
+		if atilma <= 0.0 and atilma_cd <= 0.0:
+			atil_bek = -1.0
+			_atil(atil_yon)
 	if bekleyen_vurus > 0.0:
 		bekleyen_vurus -= dt
 		if atk_cd <= 0.0:
@@ -258,38 +281,41 @@ func _process(dt: float) -> void:
 		if st_dinlen > 0.6:
 			st = minf(st_max, st + enerji_dolma() * (0.6 if yuruyor else 1.0) * dt)
 	hiz_kip = 0 if not yuruyor else (2 if kos else 1)
-	if not bayildi: _etkiler(dt)
-	if hp < hp_max and not bayildi:
+	if not bayildi and not oyun.sahne.acik: _etkiler(dt)
+	if hp < hp_max and not bayildi and oyun.bolge.doluluk < 1.0:      # gaz ya da sıcak doluyken yara kapanmaz
 		hp = minf(hp_max, hp + _hp_yenile() * dt)
 		oyun.can_guncelle(hp, hp_max)
+	if itme != Vector2.ZERO:
+		var iq := itme * minf(1.0, dt * 16.0)
+		_kay(iq)
+		itme = Vector2.ZERO if itme.length() < 0.5 else itme - iq
 	if yorgun and st >= st_max * 0.3: yorgun = false
 	oyun.enerji_guncelle(st, st_max, yorgun)
 	if yuruyor:
 		var n := g.normalized()
 		var sp: float = float(V.speed) * oyun.stat("move") * (1.15 if oyun.insa.yolda(position) else 1.0) * minf(1.0, g.length() * 1.15) * (float(V.runMult) if kos else 1.0) * (0.45 if kalkan else 1.0) * (0.6 if atk_cd > 0.2 and str(silah_v().get("mace", "")) == "gurz" else 1.0) * oyun.evcil.hiz() * _camur() * (1.0 + (0.4 if oyun.sk("H7") else (0.3 if oyun.sk("H3") else (0.2 if oyun.sk("H2") else (0.1 if oyun.sk("H1") else 0.0)))))
 		_kay(n * sp * dt)
-		_yon_sec(n)
+		if savrulus < 0.0: _yon_sec(n)      # savuruş bitene kadar yüz vurduğu yönde kalır
+	if oyun.kol != null and oyun.kol.nisan != Vector2.ZERO and not kilit: _yon_sec(oyun.kol.nisan.normalized())      # sağ çubuk: yürürken başka yöne bakar
+	if yuruyor:
+		var n := g.normalized()
 		adim += dt * (1.7 if kos else 1.0)
 		if kos and randf() < dt * 14.0:
 			var c := Color("#e8d4a0") if oyun.tile_at(position) == 2 else Color("#c8d8a8")
 			oyun.parca(position + Vector2(-n.x * 5 + randf_range(-2, 2), 1), Vector2(-n.x * 14, -10 - randf() * 8), 0.35, c)
-	# kare: duruş 0; yürürken adımın evresine göre 1–4 (web: ph = step*10 mod 2π)
-	var fr := 0
-	if yuruyor:
-		var ph := fposmod(adim * 10.0, TAU)
-		fr = 1 + mini(3, int(floor(ph / (PI / 2.0))))
-	spr.frame = yon * 5 + fr
+	# kare: duruş 0; yürürken adımın evresine göre 1–8
+	spr.frame = yon * Karakter.KARE + (adim_kare(adim) if yuruyor else 0)
 	var a := 1.0
 	_takla_ciz()
 	_elde_ciz()
-	spr.offset = Vector2(-float(V.heroCell.w) / 2.0, 5.0 - float(V.heroCell.h)) + _yaslan()
+	spr.offset = Karakter.OFS + _yaslan() * 2.0
 	# gard: çömelir, genişler, darbelere yaslanır (web v124)
 	if kalkan and atilma <= 0.0:
 		var up := minf(1.0, (Time.get_ticks_msec() / 1000.0 - kalkan_t0) / 0.08)
-		spr.scale = Vector2(1.0 + 0.06 * up, 1.0 - 0.12 * up)
+		spr.scale = Vector2(1.0 + 0.06 * up, 1.0 - 0.12 * up) * 0.5
 		spr.position.x = -bakis.x * (1.5 * up + (blok_fx / 0.15) * 2.0)
 	else:
-		spr.scale = Vector2.ONE; spr.position.x = 0.0
+		spr.scale = Vector2(0.5, 0.5); spr.position.x = 0.0
 	if oyun.gizli != null and oyun.gizli.gorunmez(): a *= 0.18   # Görünmezlik iksiri
 	spr.modulate = Color(1, 1 - kirmizi * 2.5, 1 - kirmizi * 2.5, a)
 	if savrulus >= 0.0:
@@ -297,8 +323,16 @@ func _process(dt: float) -> void:
 		else: savrulus += dt
 		if savrulus > savrulus_s: savrulus = -1.0
 
+## yürüyüşün karesi: bir tam adım (iki ayak) 0,5 sn
+func adim_kare(a: float) -> int:
+	return 1 + int(fposmod(a * 2.0, 1.0) * 8.0) % 8
+
 ## web: x ve y ayrı ayrı denenir, engel varsa o eksende durur
 func _kay(d: Vector2) -> void:
+	var adet_ := ceili(maxf(absf(d.x), absf(d.y)) / 4.0)
+	if adet_ > 1:      # uzun itmeler ve atılmalar duvarın, çitin içinden geçmez
+		for i in adet_: _kay(d / adet_)
+		return
 	var h: float = float(V.halfBox)
 	if not oyun.engel(Vector2(position.x + d.x, position.y), h):
 		position.x += d.x
@@ -307,14 +341,16 @@ func _kay(d: Vector2) -> void:
 
 ## 8 yön: çapraz tutulurken çapraz poz; bir eksen açıkça baskın olunca düz poz
 func _yon_sec(n: Vector2) -> void:
-	var ang := atan2(n.y, n.x)  # 0 = sağ (E), +y aşağı
-	var k := int(round(ang / (PI / 4.0)))  # -4..4
-	var tablo := {0: 2, 1: 1, 2: 0, 3: 7, 4: 6, -4: 6, -3: 5, -2: 4, -1: 3}
-	yon = tablo[k]
+	var k := int(round(atan2(n.y, n.x) / (PI / 4.0)))  # -4..4; 0 = sağ (E), +y aşağı
+	yon = _yon_no(k)
 	bakis = Vector2(cos(k * PI / 4.0), sin(k * PI / 4.0))
+
+func _yon_no(k: int) -> int:
+	return {0: 2, 1: 1, 2: 0, 3: 7, 4: 6, -4: 6, -3: 5, -2: 4, -1: 3}[k]
 
 ## Bataklık çamuru ×0,6 (çizme önler), ayaktan çamur sıçrar
 func _camur() -> float:
+	if oyun.magara.icinde: return oyun.magara_is.hiz()
 	if oyun.evcil.binilen != null or not oyun.camur_mu(position) or oyun.camur_gecmez(): return 1.0
 	if randf() < get_process_delta_time() * 8.0: oyun.parca(position + Vector2(randf_range(-3, 3), 1), Vector2(randf_range(-5, 5), -8), 0.3, Color("#4a3a22"))
 	if not oyun.camur_dedi:
@@ -371,7 +407,7 @@ func _elde_ciz() -> void:
 	elde_spr.show_behind_parent = false
 	elde_spr.z_index = -1 if arka else 1
 	var k := z / float(tx.get_width())
-	elde_spr.position = Vector2(sg * 5.0, -3.0)
+	elde_spr.position = Vector2(sg * 5.5, -6.0)
 	elde_spr.rotation = (-0.5 + sw) * sg
 	elde_spr.scale = Vector2(k * sg, k)
 	elde_spr.offset = Vector2(-2.0 / k, -float(tx.get_height()))
@@ -380,29 +416,44 @@ func _elde_ciz() -> void:
 		var k0: float = oyun.vurus.hizli(savrulus / (savrulus_s * 0.6))
 		var th := savrulus_yon.angle()
 		var ileri := 5.0
-		if savrulus_tip == "yay": th += lerpf(savrulus_ac.x, savrulus_ac.y, k0) * savrulus_ters
-		else: ileri = 2.0 + 11.0 * sin(minf(1.0, savrulus / savrulus_s + 0.2) * PI)
-		elde_spr.scale = Vector2(k, k) * 1.15
+		var boy := 1.15
+		var yana := Vector2.ZERO
+		var g := clampf(savrulus / savrulus_s, 0.0, 1.0)
+		match savrulus_b:
+			"durt", "uzun":
+				ileri = 2.0 + (11.0 if savrulus_b == "durt" else 15.0) * sin(minf(1.0, g + 0.2) * PI)
+				if savrulus_b == "durt": yana = savrulus_yon.orthogonal() * 3.5 * savrulus_ters * (1.0 - g)
+			"capraz": th += lerpf(-1.1, 1.1, 1.0 - absf(minf(1.0, g * 1.25) * 2.0 - 1.0)) * savrulus_ters
+			"tepe":
+				# tepeden iner: önce göğe kalkar (sana yaklaşır gibi büyür), sonra önüne çakılır
+				th += lerpf(-1.7, 0.1, minf(1.0, g * g * 2.4)) * savrulus_ters
+				boy = 1.15 + 0.4 * sin(minf(1.0, g * 1.6) * PI)
+			_: th += lerpf(savrulus_ac.x, savrulus_ac.y, k0) * savrulus_ters
+		elde_spr.scale = Vector2(k, k) * boy
 		elde_spr.rotation = th + PI / 4.0
-		elde_spr.position = Vector2(0, -6) + Vector2(cos(th), sin(th) * 0.8) * ileri
+		elde_spr.position = Vector2(0, -6) + Vector2(cos(th), sin(th) * 0.8) * ileri + yana
 		elde_spr.z_index = -1 if sin(th) < -0.5 else 1
-	elde_spr.modulate = spr.modulate
+	elde_spr.modulate = spr.modulate * (1.0 + 1.6 * oyun.ozel.parilti()) if oyun.ozel != null else spr.modulate
+	elde_spr.modulate.a = spr.modulate.a
 	elde_spr.visible = spr.visible
 
-# ------------------------------------------------------------------ takla (web v113-roll + v315roll: 16 poz, kahramanın kendi çiziminden)
+# ------------------------------------------------------------------ takla (8 yön × 8 kare, oyuncunun kendi modelinden; Karakter.takla)
 const TAKLA_T := 0.46
 const TAKLA_D := 50.0
 var takla_spr: Sprite2D
 var takla_iz: Sprite2D
-var takla_up: Array = []
+var takla_yon := 0
+var takla_g: Dictionary = {}
 
 func _takla_kur() -> void:
-	var J: Dictionary = oyun._json("res://data/takla.json")
-	takla_up = J.get("up", [])
 	for i in 2:
 		var s := Sprite2D.new()
-		s.texture = load("res://art/takla.png")
-		s.hframes = 16; s.vframes = 3
+		s.texture = Karakter.takla(oyun.gorunus)
+		s.hframes = Karakter.TKARE; s.vframes = 8
+		s.material = Karakter.denge()
+		s.centered = false
+		s.scale = Vector2(0.5, 0.5)
+		s.offset = Vector2(-Karakter.TW / 2.0, Karakter.OFS.y)
 		s.visible = false
 		add_child(s)
 		if i == 0: takla_spr = s
@@ -410,12 +461,8 @@ func _takla_kur() -> void:
 	move_child(takla_iz, spr.get_index())
 
 func _takla_poz(s: Sprite2D, st: int, ofs: Vector2) -> void:
-	var yan := absf(atilma_v.x) >= absf(atilma_v.y) * 0.35
-	var row := 0 if yan else (1 if atilma_v.y > 0.0 else 2)
-	s.frame = row * 16 + st
-	s.flip_h = yan and atilma_v.x < 0.0
-	var up := float(takla_up[st]) if st < takla_up.size() else 0.0
-	s.position = ofs + Vector2(0, -7.0 - up)
+	s.frame = takla_yon * Karakter.TKARE + st
+	s.position = ofs
 	s.visible = true
 
 func _takla_ciz() -> void:
@@ -424,7 +471,7 @@ func _takla_ciz() -> void:
 		takla_spr.visible = false; takla_iz.visible = false; spr.visible = true
 		return
 	spr.visible = false
-	var st := clampi(int(floor((1.0 - atilma / TAKLA_T) * 16.0)), 0, 15)
+	var st := clampi(int(floor((1.0 - atilma / TAKLA_T) * Karakter.TKARE)), 0, Karakter.TKARE - 1)
 	_takla_poz(takla_spr, st, Vector2.ZERO)
 	if st > 0: _takla_poz(takla_iz, st - 1, -atilma_v * 0.04)
 	else: takla_iz.visible = false
@@ -433,7 +480,9 @@ func _takla_ciz() -> void:
 	takla_iz.modulate = Color(1, 1, 1, 0.35 * g)
 
 func _atil(g: Vector2) -> void:
-	if atilma > 0.0 or atilma_cd > 0.0 or sersem > 0.0 or bayildi:
+	if sersem > 0.0 or bayildi: return
+	if atilma > 0.0 or atilma_cd > 0.0:
+		atil_bek = 0.22; atil_yon = g
 		return
 	if oyun.ders.atil_engel() or oyun.yapi.yerlestiriyor(): return
 	if not bilir("S1"):
@@ -452,8 +501,11 @@ func _atil(g: Vector2) -> void:
 	son_atilma = Time.get_ticks_msec() / 1000.0
 	# web v113-roll: takla 0,46 sn, her yöne 50 piksel (Usta takla S5 ×1,25); hız başta 1,7 kat, sonda 0,3 kat
 	atilma = TAKLA_T
+	takla_yon = _yon_no(int(round(atan2(d.y, d.x) / (PI / 4.0))))
+	for s in [takla_spr, takla_iz]:
+		if s != null: s.texture = Karakter.takla(oyun.gorunus)      # görünüş değişmiş olabilir
 	atilma_v = d * (TAKLA_D / TAKLA_T) * (1.25 if oyun.sk("S5") else 1.0)
-	atilma_cd = TAKLA_T + (0.02 if oyun.sk("S4") else (0.1 if oyun.sk("S3") else (0.19 if oyun.sk("S2") else 0.3)))      # bekleme taklanın bitişinden sayılır
+	atilma_cd = TAKLA_T + (0.16 if oyun.sk("S4") else (0.2 if oyun.sk("S3") else (0.24 if oyun.sk("S2") else 0.3)))      # bekleme taklanın bitişinden sayılır
 
 func vur(d: Vector2) -> void:
 	if bayildi or atilma > 0.0:
@@ -478,7 +530,9 @@ func vur(d: Vector2) -> void:
 		oyun.evcil.in_()
 		return
 	if oyun.buyu != null and oyun.buyu.asa_mi(oyun.env.elde()):
-		if not kalkan and sersem <= 0.0: oyun.buyu.at()
+		if not kalkan and sersem <= 0.0:
+			if d != Vector2.ZERO: _yon_sec(d); oyun.buyu.nisan_yon = d      # tıklanan yöne atar
+			oyun.buyu.at()
 		return
 	var w := silah_v()
 	if oyun.env.elde() == "" and atk_cd <= 0.0 and oyun.gizli != null: oyun.gizli.yumruk()
@@ -490,7 +544,7 @@ func vur(d: Vector2) -> void:
 		return
 	# her vuruş enerji ister (web P4K: yumruk 4, kılıç 8, mızrak 9, balta ve öteki aletler 10)
 	var kt: String = str(w.get("kind", ""))
-	var cost := 4.0 if kt == "" else (8.0 if kt == "sword" else (9.0 if kt == "hunt" else 10.0))
+	var cost := 4.0 if kt == "" else (8.0 if kt == "sword" else (7.0 if kt == "hunt" else 10.0))
 	if yorgun or st < cost:
 		yorgun = true
 		atk_cd = 0.35
@@ -500,13 +554,15 @@ func vur(d: Vector2) -> void:
 			oyun.env.mesaj("Her vuruş enerji (yeşil çubuk) harcar. Biraz geri çekil, nefeslen; enerji dolunca yine vur.")
 		return
 	st -= cost; st_dinlen = 0.0
-	if oyun.ses != null: oyun.ses.cal("swing", 0.6, randf_range(0.92, 1.08))
+	if oyun.ses != null: oyun.ses.cal("swing", 0.6, randf_range(0.94, 1.04) * [1.08, 0.9, 1.0][duz_i])
 	if oyun.kademe_k != null: oyun.kademe_k.savur(str(w.get("n", "")))
-	atk_cd = float(w.cd)
+	atk_cd = float(w.cd) * oyun.guc.hiz()
 	if d != Vector2.ZERO:
 		_yon_sec(d)
 	var f := d.normalized() if d != Vector2.ZERO else bakis   # silah tam nişan alınan yöne savrulur
-	_savur(w, f)
+	duz_i = 0 if duz_t <= 0.0 else (duz_i + 1) % 3
+	duz_t = float(w.cd) + 0.7
+	_savur(w, f, _bicim(w, duz_i))
 	if str(w.get("n", "")) == "Işın kılıcı":
 		var a0 := atan2(f.y, f.x)
 		for k in 10:
@@ -579,7 +635,7 @@ func _carp(x: Dictionary) -> void:
 	var w: Dictionary = x.w
 	var n: String = str(w.get("n", ""))
 	var yon: Vector2 = (a.position + Vector2(0, 6.0 - minf(8.0, float(a.D.r))) - position).normalized()
-	a.vuruldu(int(x.dm) if x.cevre else int(oyun.kritik(int(x.dm), n, a)), yon)
+	a.vuruldu(int(x.dm) if x.cevre else int(oyun.kritik(oyun.guc.darbe(int(x.dm)), n, a)), yon)
 	if x.cevre: return
 	if oyun.kademe_k != null:
 		var p: Vector2 = position + Vector2(0, -6) + (a.position - position) * 0.6
@@ -660,8 +716,21 @@ func _topuz(a, dm: int) -> void:
 			en.vuruldu(maxi(1, int(round(dm * 0.8))), (en.position - a.position).normalized())
 			for k in 8: oyun.parca(a.position.lerp(en.position, k / 7.0) + Vector2(0, -6), Vector2.ZERO, 0.25, Color("#bfe8ff"))
 
+## her silahın düz vuruşunun üç hareketi (belge Dövüş › Üç hareket, 1 Ocak 2027, Boğaç); hasar, hız ve değdiği yer aynıdır
+const BICIM := {"sword": ["yay", "yay", "capraz"], "axe": ["yay", "tepe", "genis"], "gurz": ["genis", "yay", "tepe"], "topuz": ["yay", "durt", "yay"],
+	"spear": ["durt", "durt", "uzun"], "torch": ["yay", "yay", "genis"], "fist": ["yumruk", "yumruk", "kanca"]}
+func _bicim(w: Dictionary, i: int) -> String:
+	var k := str(w.get("mace", ""))
+	if k == "":
+		match str(w.get("kind", "")):
+			"hunt": k = "spear"
+			"sword": k = "sword"
+			"": k = "torch" if w.get("torch", false) else "fist"
+			_: k = "axe"
+	return BICIM[k][i]
+
 ## savuruş başlar: silahın izi (kademe renginde) ve hareketi
-func _savur(w: Dictionary, f: Vector2) -> void:
+func _savur(w: Dictionary, f: Vector2, bicim := "") -> void:
 	var kt: String = str(w.get("kind", ""))
 	var agir: bool = kt == "axe" or str(w.get("mace", "")) == "gurz"
 	savrulus = 0.03   # darbe basışla aynı anda değer: silah yolun başını almış olur
@@ -679,10 +748,29 @@ func _savur(w: Dictionary, f: Vector2) -> void:
 		if not I.is_empty(): renk = Color(oyun.kademe_k.RGB[int(I.t)])
 	var C := position + Vector2(0, -6)
 	var a := f.angle()
-	match savrulus_tip:
-		"saplama": oyun.vurus.cizgi(C + f * 6.0, f, savrulus_r - 6.0, 5.0, 0.12, renk)
-		"yumruk": oyun.vurus.yay(C, a - 0.7 * savrulus_ters, a + 0.5 * savrulus_ters, savrulus_r * 0.7, 3.0, 0.08, renk)
-		_: oyun.vurus.yay(C, a + savrulus_ac.x * savrulus_ters, a + savrulus_ac.y * savrulus_ters, savrulus_r, 11.0 if agir else 9.0, savrulus_s * 0.6, renk)
+	savrulus_b = bicim if bicim != "" else {"saplama": "durt", "yumruk": "yumruk"}.get(savrulus_tip, "yay")
+	if savrulus_b == "tepe" and absf(f.x) > 0.3: savrulus_ters = 1.0 if f.x > 0.0 else -1.0      # hep yukarıdan iner
+	var V = oyun.vurus
+	var ts := savrulus_ters
+	var kal := 11.0 if agir else 9.0
+	match savrulus_b:
+		"durt": V.cizgi(C + f * 6.0 + f.orthogonal() * 3.5 * ts, (f * (savrulus_r - 6.0) - f.orthogonal() * 3.5 * ts).normalized(), savrulus_r - 6.0, 5.0, 0.12, renk)
+		"uzun":
+			V.cizgi(C + f * 4.0, f, savrulus_r - 4.0, 9.0, 0.16, renk)
+			for y in [1.0, -1.0]: V.cizgi(C + f * (savrulus_r - 16.0), f.rotated(2.5 * y), 11.0, 3.0, 0.14, renk)
+		"yumruk": V.yay(C, a - 0.7 * ts, a + 0.5 * ts, savrulus_r * 0.7, 3.0, 0.08, renk)
+		"kanca": V.yay(C, a + 1.3 * ts, a - 0.5 * ts, savrulus_r * 0.8, 6.0, 0.12, renk)
+		"capraz":
+			savrulus_s *= 1.25
+			V.yay(C, a - 1.1 * ts, a + 1.1 * ts, savrulus_r, 6.0, savrulus_s * 0.38, renk)
+			V.yay(C, a + 1.1 * ts, a - 1.1 * ts, savrulus_r - 2.0, 6.0, savrulus_s * 0.38, renk, savrulus_s * 0.4)
+		"genis":
+			savrulus_ac = Vector2(-2.3, 1.35)
+			V.yay(C, a + savrulus_ac.x * ts, a + savrulus_ac.y * ts, savrulus_r, kal + 2.0, savrulus_s * 0.6, renk)
+		"tepe":
+			V.yay(C, a - 1.0 * ts, a + 0.1 * ts, savrulus_r, kal + 5.0, savrulus_s * 0.5, renk)
+			V.toz(C + f * (savrulus_r - 4.0) + Vector2(0, 6), 11.0 if str(w.get("mace", "")) == "gurz" else 6.0)
+		_: V.yay(C, a + savrulus_ac.x * ts, a + savrulus_ac.y * ts, savrulus_r, kal, savrulus_s * 0.6, renk)
 
 ## vuruşa yaslanma: 3 piksel ileri, sonra geri
 func _yaslan() -> Vector2:
@@ -719,6 +807,7 @@ func savusturdu(a = null) -> void:
 	oyun.ult_ekle(10.0)
 	pr_flash = 0.25
 	pr_cd = minf(pr_cd, 0.15)
+	oyun.guc.savusturdu()
 	st = minf(st_max, st + 6.0)
 	dokunulmaz = maxf(dokunulmaz, 0.3)
 	if a != null and is_instance_valid(a):
@@ -736,14 +825,16 @@ func savusturdu(a = null) -> void:
 ## bir saldırının içinden taklayla geçti (web p4Perfect): yazı, enerji, kısacık donma
 func _siyrildi() -> void:
 	if siyrilma_cd > 0.0: return
-	siyrilma_cd = 0.5
+	siyrilma_cd = 0.8
 	atilma_dur = 0.04
-	st = minf(st_max, st + (14.0 if oyun.sk("V3") else 6.0))
+	st = minf(st_max, st + (8.0 if oyun.sk("V3") else 4.0))
 	oyun.yazi(position + Vector2(0, -28), "Sıyrıldın!", Color("#9ad8ff"), 9)
+	oyun.guc.siyrildi()
 
 ## web biteHit / hurt: atılırken ya da az önce ısırıldıysa dokunmaz; ısırık oyuncuyu 10 px iter.
 ## renk boş değilse bu bir canlının darbesidir (n beyaz, y sarı, r kırmızı): pencere açıksa savuşturulur, gardda yumuşar.
 func isirildi(dmg: int, from: Vector2, a = null, renk: String = "", koru: float = 0.7) -> void:
+	if oyun.sahne.acik: return   # sahnede oyuncu kilitlidir, darbe işlemez
 	if atilma > 0.0 and renk != "" and not bayildi and not oyun.sakin():
 		_siyrildi()
 		return
@@ -774,6 +865,7 @@ func isirildi(dmg: int, from: Vector2, a = null, renk: String = "", koru: float 
 			oyun.yazi(position + Vector2(0, -34), "Kalkan düştü!", Color("#ff9a6a"), 9)
 	# Son nefes: canın dörtte birinin altındayken fiziksel darbe %25 daha az
 	if renk != "" and oyun.sk("D8") and hp < hp_max * 0.25: n *= 0.75
+	n *= oyun.hasar_kat() * oyun.guc.korur()
 	if renk != "": n *= oyun.zirh_carpan()
 	else: n *= deri_carpani()
 	if renk != "" and atk_cd > 0.2 and str(silah_v().get("mace", "")) == "gurz": n *= 0.75   # savaş çekici: sağlam duruş
@@ -789,6 +881,7 @@ func isirildi(dmg: int, from: Vector2, a = null, renk: String = "", koru: float 
 		return
 	dokunulmaz = koru
 	hp = maxf(0.0, hp - dmg)
+	oyun.guc.can_dustu()
 	kirmizi = 0.25
 	oyun.yazi(position + Vector2(0, -24), "-%d" % dmg, Color("#ff6a5a"), 9)
 	oyun.can_guncelle(hp, hp_max)
@@ -804,7 +897,7 @@ func etki_ekle(k: String, dps: float, sure: float) -> void:
 	if not ETKI.has(k): return
 	var S = oyun
 	var res := 0.4 if S.sk("D14") else (0.6 if (k == "zehir" and S.sk("D3")) or (k == "yanık" and S.sk("D4")) or (k == "kanama" and S.sk("D6")) else 1.0)
-	dps *= 1.3 * res * (1.0 - oyun.direnc(k)) * (1.0 - (1.0 - oyun.zirh_carpan()) / 2.0)
+	dps *= minf(1.0, oyun.hasar_kat()) * 0.65 * res * (1.0 - oyun.direnc(k)) * (1.0 - (1.0 - oyun.zirh_carpan()) / 2.0)
 	if oyun.yemek != null: dps *= (0.0 if k == "zehir" and oyun.yemek.var_mi("panzehir") else 1.0) * (0.3 if k == "yanık" and oyun.yemek.var_mi("ateşsiz") else 1.0) * (0.4 if k == "kanama" and oyun.yemek.var_mi("pıhtı") else 1.0)
 	sure *= 1.6 * (0.5 if S.sk("D9") else 1.0)
 	if dps <= 0.05: return
@@ -818,13 +911,13 @@ func etki_ekle(k: String, dps: float, sure: float) -> void:
 		oyun.env.mesaj("Zehirlendin! Bir süre can yakar, sonra geçer. Yemek yiyip canını doldur; kırmızı \"!\" gördüğünde yana atıl ya da uzaklaş." if k == "zehir" else "%s! Bir süre can yakar, sonra geçer." % ETKI[k][0], true)
 
 func _etkiler(dt: float) -> void:
+	var yaz: Array = oyun.guc.yazilar() + oyun.bolge.yazilar() + oyun.magara_is.yazilar() + oyun.gemi_sav.yazilar()
 	if etkiler.is_empty():
-		oyun.etki_yazi.text = ""
+		oyun.etki_yazi.text = "  ".join(yaz)
 		return
-	var yaz := []
 	for k in etkiler.keys():
 		var f: Dictionary = etkiler[k]
-		var dm: float = f.dps * dt
+		var dm: float = f.dps * dt * oyun.guc.korur()
 		hp -= dm
 		f.acc += dm
 		f.t -= dt
@@ -837,6 +930,7 @@ func _etkiler(dt: float) -> void:
 		else: yaz.append("[color=%s]%s %s %d sn[/color]" % [ETKI[k][1], ETKI[k][2], ETKI[k][0], ceili(f.t)])
 	oyun.etki_yazi.text = "  ".join(yaz)
 	oyun.can_guncelle(hp, hp_max)
+	oyun.guc.can_dustu()
 	if hp <= 0.0:
 		hp = 0.0
 		etkiler.clear()

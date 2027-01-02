@@ -96,12 +96,12 @@ func _process(dt: float) -> void:
 			_ciz()
 	var n = elde()
 	var lb: bool = n == null and oyun.isikci != null and oyun.isikci.lamba()
-	var guc: float = 1.0 if oyun.magara.icinde else oyun.zaman.isik_gucu()      # dışarıda hava karardıkça güçlenir
+	var guc: float = 1.0 if oyun.magara.icinde else maxf(oyun.zaman.isik_gucu(), oyun.bolge.karart if oyun.bolge != null else 0.0)      # dışarıda hava karardıkça güçlenir
 	isik.enabled = (n != null or lb) and guc > 0.0
 	isik.energy = 0.72 * guc
 	if lb: isik.texture_scale = 125.0 * (2.0 if oyun.magara.icinde else 1.3) / 128.0
 	if n != null:
-		isik.texture_scale = yaricap() * (1.0 if oyun.magara.icinde else 1.3) / 128.0
+		isik.texture_scale = yaricap() * (1.0 if oyun.magara.icinde else 1.3 * (oyun.bolge.isik_kat() if oyun.bolge != null else 1.0)) / 128.0
 		isik.energy *= 1.0 + 0.07 * sin(Time.get_ticks_msec() * 0.012)
 		if not oyun.magara.icinde: isik.energy = minf(isik.energy, maxf(0.12 * guc, oyun.zaman.ISIK_TAVAN - oyun.zaman.isik_toplam(oyun.oyuncu.position)))      # ateşin yanında kısılır, beyaz leke olmaz
 		var mx := float(V.sure.get(n, 170))

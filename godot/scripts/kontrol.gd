@@ -30,7 +30,7 @@ func _input(e: InputEvent) -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if Ayarlar.tam_ekran else DisplayServer.WINDOW_MODE_WINDOWED)
 		get_viewport().set_input_as_handled()
 		return
-	if menu.visible and ((e is InputEventMouseButton and e.pressed and not menu.get_global_rect().has_point(e.position)) or (e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE)):
+	if menu.visible and ((e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE and not menu.get_global_rect().has_point(e.position)) or (e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE)):
 		menu.visible = false
 		get_viewport().set_input_as_handled()
 
@@ -55,11 +55,11 @@ func _hedef(w: Vector2):
 	for n in oyun.kisiler:
 		if n.visible and n.position.distance_to(w + Vector2(0, 12)) < 14.0: return {p = n.position, r = 24.0}
 	var tur: String = oyun.env.elde_tur()
-	for d in oyun.dugumler:
+	for d in oyun.dugum_yakin(w, 20.0):
 		if not d.canli or d.position.distance_to(w + Vector2(0, 4)) >= 12.0: continue
 		if T.G.nodes.get(d.ad, {}).get("mine", false) and tur != "pick": return null
 		return {p = d.position, r = 18.0}
-	for ag in oyun.agaclar:
+	for ag in oyun.agac_yakin(w, 30.0):
 		if not is_instance_valid(ag) or not ag.visible or ag.position.distance_to(w + Vector2(0, 14)) >= 14.0: continue
 		if tur != "axe" and T.G.trees[ag.tur].fruit == null: return null
 		return {p = ag.position, r = 18.0}
@@ -119,6 +119,7 @@ func yuva_menu(i: int, at: Vector2) -> void:
 		var b := Button.new()
 		b.text = n + ("  (%d. yuvada)" % (env.kemer.find(n) + 1) if env.kemer.find(n) >= 0 else "")
 		b.icon = env.ikon_al(n)
+		b.add_theme_constant_override("icon_max_width", 24)
 		b.expand_icon = false
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", 12)

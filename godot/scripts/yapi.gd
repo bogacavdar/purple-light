@@ -66,6 +66,7 @@ func uygun(n: String, rot: int, tx: int, ty: int) -> bool:
 			var c := Vector2(x * T + 8, y * T + 8)
 			var tl: int = oyun.tile_at(c)
 			if tl < 0 or tl > 2: return false
+			if oyun.doga != null and oyun.doga.engel(c, 5.0): return false
 			for ag in oyun.agaclar:
 				if is_instance_valid(ag) and ag.visible and absf(ag.position.x - c.x) < 12.0 and absf(ag.position.y + 2.0 - c.y) < 12.0: return false
 			for o in kurulu:
@@ -85,7 +86,7 @@ func uygun(n: String, rot: int, tx: int, ty: int) -> bool:
 func _yerlestir() -> void:
 	var p = yer
 	if not uygun(p.n, p.rot, p.tx, p.ty):
-		env.mesaj("Buraya konmaz: su, ağaç, başka bir eşya ya da birinin yeri", true)
+		env.mesaj("Buraya konmaz: su, ağaç, kaya, başka bir eşya ya da birinin yeri", true)
 		return
 	var f := ayak(p.n, p.rot)
 	var P: Vector2 = oyun.oyuncu.position
@@ -141,6 +142,13 @@ func _kur_dugum(o: Dictionary) -> void:
 		n.draw.connect(_atolye_ciz.bind(n, o, w, h))
 	oyun.nesneler.add_child(n)
 	o.dugum = n
+	doga_ac(o)
+
+## yapının altındaki doğa süsleri kalkar
+func doga_ac(o: Dictionary) -> void:
+	if oyun.doga == null: return
+	var f := ayak(o.n, o.rot)
+	oyun.doga.ac(Rect2(o.tx * T, o.ty * T, f.x * T, f.y * T))
 
 ## atölyenin üstünde ilerleme çubuğu ve biriken ürün (web drawPlacedObj ws)
 func _atolye_ciz(n: Node2D, o: Dictionary, w: float, h: float) -> void:

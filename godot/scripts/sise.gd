@@ -73,10 +73,7 @@ func _oku() -> void:
 	_sayfa(sayfalar, 0)
 
 func _por() -> Texture2D:
-	var at := AtlasTexture.new()
-	at.atlas = Karakter.sayfa(oyun.gorunus)
-	at.region = Rect2(0, 0, 26, 22)
-	return at
+	return Karakter.kesit(oyun.gorunus, 0, true)
 
 func _sayfa(S: Array, i: int) -> void:
 	var son := i == S.size() - 1
@@ -104,20 +101,9 @@ func _process(dt: float) -> void:
 func liste_yaz(liste: VBoxContainer) -> void:
 	var F := LET.filter(func(l): return bulunan.has(l[0]))
 	if F.is_empty(): return
-	var b := Label.new()
-	b.text = "Kıyıya vuran mektuplar %d/%d" % [F.size(), LET.size()]
-	b.add_theme_font_size_override("font_size", 15)
-	liste.add_child(b)
+	liste.add_child(Pencere.bolum("Kıyıya vuran mektuplar %d / %d" % [F.size(), LET.size()]))
 	for l in F:
-		var t := RichTextLabel.new()
-		t.bbcode_enabled = true
-		t.fit_content = true
-		t.scroll_active = false
-		t.custom_minimum_size = Vector2(560, 0)
-		t.add_theme_font_size_override("normal_font_size", 12)
-		t.add_theme_font_size_override("bold_font_size", 12)
-		t.text = "[b]%s → %s[/b]\n%s\n[i]— %s[/i]" % [l[1], l[2], "\n".join(l[3]), l[4]]
-		liste.add_child(t)
+		liste.add_child(Pencere.yazi_karti("[b]%s → %s[/b]\n%s\n[i]— %s[/i]" % [l[1], l[2], "\n".join(l[3]), l[4]]))
 
 func kayit() -> Dictionary:
 	return {f = bulunan.keys(), o = out}

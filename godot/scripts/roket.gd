@@ -138,4 +138,4 @@ func _ciz() -> void:
 	ekran.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _kisi(tx: Texture2D, x: float, y: float, row: int) -> void:
-	ekran.draw_texture_rect_region(tx, Rect2(x - 13, y - 35, 26, 40), Rect2(0, row * 40, 26, 40))
+	Karakter.ciz(ekran, tx, x - 13, y - 34, row)

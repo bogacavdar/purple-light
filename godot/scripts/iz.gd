@@ -81,23 +81,13 @@ func _sonra(c: Dictionary, son: bool) -> void:
 ## kitabın İzler sayfası (web İzler sekmesi)
 func liste_yaz(kutu: VBoxContainer) -> void:
 	var ad: String = oyun.ad_sevgili
-	var not_ := Label.new()
-	not_.text = "Adada %s kalan izler. Mor parıltıları ara: ikisi yurtta, ikisi bataklıkta, ikisi Kül Diyarı'nda." % ((ad + "'den") if ad != "" else "eşinden")
-	not_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	not_.custom_minimum_size = Vector2(260, 0)
-	not_.add_theme_font_size_override("font_size", 12)
-	kutu.add_child(not_)
+	kutu.add_child(Pencere.not_("Adada %s kalan izler. Mor parıltıları ara: ikisi yurtta, ikisi bataklıkta, ikisi Kül Diyarı'nda." % ((ad + "'den") if ad != "" else "eşinden")))
 	var BAD := ["Çayır", "Orman", "Bataklık", "Kayalık Dağ", "Kül Diyarı", "Mor Kristal Vadisi"]
 	for c in V:
 		var ok: bool = bulunan.has(c.id)
-		var l := RichTextLabel.new()
-		l.bbcode_enabled = true
-		l.fit_content = true
-		l.custom_minimum_size = Vector2(260, 0)
 		var b: int = oyun.bio_at(Vector2(c.x, c.y))
-		l.text = "[b]%s[/b] [color=#a8a090]· %s[/color]\n[font_size=11]%s[/font_size]" % [c.n if ok else "???", BAD[b] if b >= 0 and b < 6 else "", metin(c.id) if ok else "Henüz bulunmadı."]
-		l.modulate.a = 1.0 if ok else 0.6
-		kutu.add_child(l)
+		var yer: String = BAD[b] if b >= 0 and b < 6 else ""
+		kutu.add_child(Pencere.yazi_karti("[b]%s[/b][color=#dcc3a5] · %s[/color]\n%s" % [c.n, yer, metin(c.id)], Color("#c9a0ff")) if ok else Pencere.yazi_karti("[color=#dcc3a5][b]???[/b] · %s · henüz bulunmadı[/color]" % yer))
 
 func _r(n: Node2D, x: float, y: float, w: float, h: float, c: Color) -> void:
 	n.draw_rect(Rect2(x, y, w, h), c)

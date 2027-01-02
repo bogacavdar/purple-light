@@ -51,7 +51,7 @@ func kur(o) -> void:
 		b.pressed.connect(d[1])
 		sag.add_child(b)
 	# sağ alt: Tarif kitabı (Başarımlar'ın eski yeri)
-	kitap_d = _dugme("Tarif kitabı" if DisplayServer.is_touchscreen_available() else "Tarif kitabı (K)", Color(0.2, 0.16, 0.08, 0.9), Color("#a8843a"))
+	kitap_d = _dugme("Tarif kitabı" if DisplayServer.is_touchscreen_available() else Kol.sade("Tarif kitabı (K)"), Color(0.2, 0.16, 0.08, 0.9), Color("#a8843a"))
 	kitap_d.pressed.connect(func(): _tus("kitap"))
 	oyun.hud.add_child(kitap_d)
 	if DisplayServer.is_touchscreen_available():
@@ -80,7 +80,7 @@ func _esc() -> void:
 func _boy() -> float:
 	return clampf(oyun.get_viewport().get_visible_rect().size.x * 0.042, 56.0, 84.0)
 
-func _dugme(t: String, bg: Color, kenar: Color) -> Button:
+static func _dugme(t: String, bg: Color, kenar: Color) -> Button:
 	var b := Button.new()
 	b.text = t
 	b.focus_mode = Control.FOCUS_NONE

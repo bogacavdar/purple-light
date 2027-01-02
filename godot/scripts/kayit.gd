@@ -12,6 +12,7 @@ static var dogrudan := false  # menüyü atla (Yeni oyun / Devam et / Yükle son
 const YUVALAR := ["oto", "1", "2", "3"]
 var oyun
 var ana
+var ic_c := {}
 var ic: Control
 var ic_liste: VBoxContainer
 var oto_t := 60.0
@@ -79,13 +80,17 @@ func kaydet(y: String) -> bool:
 func sil(y: String) -> void:
 	if FileAccess.file_exists(yol(y)): DirAccess.remove_absolute(yol(y))
 
+var son_kare := 0
+
 func _process(dt: float) -> void:
 	if oyun.basta: return
 	oto_t -= dt
 	if oto_t <= 0.0:
 		oto_t = 60.0
 		kaydet("oto")
-	var acik := _pencere_acik()
+	var acik: bool = _pencere_acik() or oyun.pencere_acik() or oyun.harita_k.acik() or oyun.almanak.acik() or oyun.basarim.acik() or oyun.ayarlar.acik()
+	if Engine.get_process_frames() - son_kare > 1: onceki_pencere = true      # harita gibi oyunu durduran pencere yeni kapandı: aynı Esc menüyü açmasın
+	son_kare = Engine.get_process_frames()
 	if Input.is_action_just_pressed("ui_cancel"):
 		if ic.visible:
 			ic.visible = false
@@ -153,31 +158,27 @@ func ana_gizle() -> void:
 # ------------------------------------------------------------------ oyun içi menü (Esc)
 func _ic_kur() -> void:
 	ic = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.08, 0.05, 0.12, 0.95); st.border_color = Color("#CFA6F6"); st.set_border_width_all(2)
-	st.set_corner_radius_all(8); st.set_content_margin_all(14)
-	ic.add_theme_stylebox_override("panel", st)
-	ic_liste = VBoxContainer.new()
-	ic_liste.add_theme_constant_override("separation", 6)
-	ic.add_child(ic_liste)
-	add_child(ic)
-	Boyut.sigdir(ic)
-	ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	ic.visible = false
+	add_child(ic)
+	ic_c = Pencere.cerceve(ic, oyun, "menu", "", func(): ic.visible = false, Vector2(560, 520))
+	ic_liste = Pencere.kayan(ic_c.v, 8)
+	Pencere.sigdir(ic, ic_liste)
 
 func ic_ac() -> void:
 	ic.visible = true
 	_ic_ana()
 
-func _ic_temizle(baslik: String) -> void:
-	for c in ic_liste.get_children(): c.queue_free()
-	var l := Label.new(); l.text = baslik; l.add_theme_font_size_override("font_size", 18); l.add_theme_color_override("font_color", Color("#CFA6F6"))
-	ic_liste.add_child(l)
+func _ic_temizle(baslik: String, soru := "") -> void:
+	Pencere.temizle(ic_liste)
+	ic_c.baslik.text = baslik
+	if soru != "": ic_liste.add_child(Pencere.zengin(soru, Pencere.k(18, 14)))
 
 func _ic_ana() -> void:
 	_ic_temizle("Duraklatıldı")
 	ic_liste.add_child(_dugme("Devam et", func(): ic.visible = false, true))
 	ic_liste.add_child(_dugme("Kaydet", _ic_kaydet))
 	ic_liste.add_child(_dugme("Kayıttan yükle", _ic_yukle))
+	ic_liste.add_child(_dugme("Karakter, yetenek, almanak…", _ic_pencereler))
 	ic_liste.add_child(_dugme("Ayarlar", func():
 		ic.visible = false
 		oyun.ayarlar.ac()))
@@ -187,6 +188,26 @@ func _ic_ana() -> void:
 		dogrudan = false
 		bekleyen = {}
 		get_tree().reload_current_scene()))
+	_ic_ortala()
+
+## kolla (ve fareyle) tuşu olmayan bütün pencerelere giden yol
+func _ic_pencereler() -> void:
+	oyun.kol.secili = null; oyun.kol.sec_yer = Vector2.ZERO      # seçim ilk düğmeden başlasın
+	_ic_temizle("Pencereler ve işler")
+	var g := GridContainer.new(); g.columns = 2
+	g.add_theme_constant_override("h_separation", 6); g.add_theme_constant_override("v_separation", 6)
+	for a in [["Görevler", "gorevler"], ["Karakter", "karakter"], ["Yetenekler", "yetenek"], ["Çanta", "canta"], ["El yapımı", "el_yapimi"], ["Tarif kitabı", "kitap"], ["Almanak", "almanak"], ["Harita", "harita"], ["İşaret koy", "isaret"],
+			["İnşa et", "insa"], ["Kamp ateşi yak", "kamp"], ["Bin / in", "bin"], ["Robot köpekler", "kopek"], ["Meşaleye reçine sür", "recine"], ["Eli boşalt", "eli_bosalt"]]:
+		if a[1] == "kopek" and (oyun.gezgin == null or oyun.gezgin.kopekler.is_empty()): continue      # ilk köpek gelene kadar görünmez
+		var b := _dugme(a[0], func():
+			ic.visible = false
+			if a[1] == "gorevler": oyun.yan.ac.call_deferred()
+			else: oyun.hud_menu._tus(a[1]))
+		b.custom_minimum_size = Vector2(230, 42)
+		b.add_theme_font_size_override("font_size", 16)
+		g.add_child(b)
+	ic_liste.add_child(g)
+	ic_liste.add_child(_dugme("‹ Geri", _ic_ana))
 	_ic_ortala()
 
 func _ic_kaydet() -> void:
@@ -208,7 +229,7 @@ func _yuvaya(y: String) -> void:
 	if d.is_empty():
 		_kaydet_bildir(y)
 		return
-	_ic_temizle("Bu yuvada bir kayıt var (Seviye %d, Gün %d). Yeni kaydı üzerine yazayım mı?" % [int(d.env.sv), int(d.zaman_oyun.gun)])
+	_ic_temizle("Kaydet", "Bu yuvada bir kayıt var (Seviye %d, Gün %d). Yeni kaydı üzerine yazayım mı?" % [int(d.env.sv), int(d.zaman_oyun.gun)])
 	ic_liste.add_child(_dugme("Üzerine yaz", func(): _kaydet_bildir(y), true))
 	ic_liste.add_child(_dugme("Vazgeç", _ic_kaydet))
 	_ic_ortala()
@@ -219,7 +240,7 @@ func _kaydet_bildir(y: String) -> void:
 	oyun.env.mesaj("Kaydedildi: Kayıt %s" % y if ok_ else "Şu an kaydedilemiyor.", not ok_)
 
 func _sil_sor(y: String) -> void:
-	_ic_temizle("Kayıt %s silinecek. Emin misiniz? Bu geri alınamaz." % y)
+	_ic_temizle("Kaydı sil", "Kayıt %s silinecek. Emin misiniz? Bu geri alınamaz." % y)
 	ic_liste.add_child(_dugme("Eminim, sil", func():
 		sil(y)
 		_ic_kaydet()))
@@ -238,6 +259,4 @@ func _ic_yukle() -> void:
 	_ic_ortala()
 
 func _ic_ortala() -> void:
-	await get_tree().process_frame
-	ic.reset_size()
-	ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	ic_liste.get_meta("kayan").scroll_vertical = 0

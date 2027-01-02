@@ -179,10 +179,10 @@ func gerek() -> Array:
 	if tz == 12:
 		var L2 := []
 		var ks: int = h.call("Keskin taş"); var ip: int = h.call("İp"); var so: int = h.call("Sopa")
-		var need_ks := 2 + (0 if so > 0 else 2)
+		var need_ks := 2 + (0 if so > 0 else 1)
 		var need_tas := 2 + maxi(0, need_ks - ks) * 2
-		if so == 0 and h.call("Dal") < 3: L2.append("Dal")
-		if ip < 2 and h.call("Lif") < (2 - ip) * 4: L2.append("Lif")
+		if so == 0 and h.call("Dal") < 2: L2.append("Dal")
+		if h.call("Lif") < (2 - mini(ip, 2)) * 3 + (0 if so > 0 else 1): L2.append("Lif")
 		if h.call("Taş") < need_tas: L2.append("Taş")
 		return L2
 	return []
@@ -248,7 +248,7 @@ func _kart() -> Array:
 
 func ciz() -> void:
 	var C := _kart()
-	if tz == 0 or C.is_empty() or oyun.sahne.acik:
+	if tz == 0 or C.is_empty() or oyun.sahne.acik or oyun.konusma.visible:
 		kart.visible = false
 		return
 	kart.visible = true
@@ -257,7 +257,7 @@ func ciz() -> void:
 	# web v307tut: ▾/▸ kartı başlık satırına katlar (cihazda hatırlanır); katlıyken yeni adım başlığı parlatır
 	if kart_baslik.text != C[1] and Ayarlar.ders_kucuk and kart_baslik.text != "": parla = 1.6
 	kart_baslik.text = C[1]
-	kart_yazi.text = C[2]
+	kart_yazi.text = preload("res://scripts/dokun.gd").yazi(Kol.yazi(C[2]))
 	kart_kucult.text = "▸" if Ayarlar.ders_kucuk else "▾"
 	kart_kucult.tooltip_text = "Öğretici kartını aç" if Ayarlar.ders_kucuk else "Öğretici kartını küçült"
 	kart_yazi.visible = not Ayarlar.ders_kucuk
@@ -350,7 +350,7 @@ func yapti(r: String) -> void:
 		tz = 6
 		oyun.el_yapimi.pencere.visible = false
 		_koy("Taş", 4, _kazan())
-		soyle("witch", "İlk meşalen! Kulağını aç evlat: bu adada [b]geceler zifiri karanlıktır[/b] ve karanlıkta bir şey dolaşır. Gece gelmeden elinde bir meşale olsun. Meşalen kemerin solundaki [b]meşale yuvasında[/b]; [b]1[/b]'in solundaki tuşla yakar, söndürürsün. Neyse ki ada halkı her gece [b]ateş yakar[/b]; ateşin yanı güvenlidir. Meşalen yoksa ve geceye yakalanırsan, biri sana yardım eder… ama buna güvenme.\n\nŞimdi kazanın yanındaki [b]dört taşı[/b] topla.", [{t = "Taşları toplayayım", pri = true, kapat = true}])
+		soyle("witch", "İlk meşalen! Kemerin solundaki [b]meşale yuvasında[/b] duruyor; [b]1[/b]'in solundaki tuşla yakar, söndürürsün. Yandıkça tükenir, geceye sakla: bu adada [b]geceler zifiri karanlıktır[/b]. Işık ya da ateş yanında kal.\n\nŞimdi kazanın yanındaki [b]dört taşı[/b] topla.", [{t = "Taşları toplayayım", pri = true, kapat = true}])
 	elif tz == 8 and r == "Keskin taş":
 		tz = 9
 		oyun.el_yapimi.pencere.visible = false
@@ -362,7 +362,7 @@ func satti(adlar: Array) -> void:
 		tz = 11
 		await get_tree().create_timer(0.7).timeout
 		oyun.pazar.pencere.visible = false
-		soyle("market", "Hah! Hesabı göstereyim: bir [b]taş[/b] bana [b]1 Vio[/b] eder, iki taş 2 Vio. Ama sen o iki taşı [b]birleştirip[/b] keskin taş yaptın; keskin taş [b]3 Vio[/b] eder. Aradaki 1 Vio senin emeğin! Kural hep böyle: yaptığın şeyleri de yeniden birleştirdikçe değerleri [b]katlanır[/b]. Taştan keskin taş, keskin taştan alet… Her adımda daha çok para eder.\n\nAma dinle beni: bu adada [b]geceler sert geçer[/b]. Domuzlar, kurtlar… [b]Çıplak ellerle[/b] hayatta kalamazsın. Doğuda [b]Savaşçı Börü[/b] var, git ona; sana kendini korumayı öğretsin.", [{t = "Börü'ye gidiyorum", pri = true, kapat = true}])
+		soyle("market", "Hah! İki çıplak taş bana [b]2 Vio[/b] ederdi; sen birleştirdin, [b]3 Vio[/b] etti. Kural hep bu: birleştirdikçe [b]değeri artar[/b].\n\nAma geceler burada sert geçer, [b]çıplak elle[/b] dayanamazsın. Doğudaki [b]Savaşçı Börü[/b]'ye git; kendini korumayı o öğretir.", [{t = "Börü'ye gidiyorum", pri = true, kapat = true}])
 	ciz()
 
 func dovuldu(r: String) -> void:
@@ -418,7 +418,7 @@ func _alp_bitti() -> void:
 	var bt := _liste(B)
 	axe = _balta_adim()
 	ciz()
-	soyle("alp", "Aferin! Artık atılmayı biliyorsun, Koşu'nun yerini de gördün. Şimdi işe yarar bir şey yapalım.", [{t = "Anladım", pri = true, f = _alp_bitti2.bind(bt)}])
+	_alp_bitti2(bt)
 
 func _alp_bitti2(bt: String) -> void:
 	soyle("alp", "Şimdi bir [b]Taş balta[/b] yapacağız; tarifini sana veriyorum. Parçaları [b]teker teker[/b] yapalım: önce sopa için 1 keskin taş, sonra sopa, sonra baltanın ağzı için 2 keskin taş daha, en son 2 ip. %sal, şu altı taş da benden. Hepsi bitince [b]Demirci Dursun[/b] döver." % ("Yanına " + bt + " bıraktım; " if bt != "" else "Gerisi zaten sende ya da yakında; "), [{t = "Başlayalım", pri = true, kapat = true}])
@@ -437,6 +437,10 @@ func konus(k: String) -> bool:
 				soyle("witch", "Ooo, bak sen! Kemal'in kumsalda bulduğu kazazede. Gel gel, ısın biraz; kazanımın buharı iyi gelir. Ben [b]Zümrüt[/b]. Gözlerin yorgun ama içinde bir ateş var, beğendim.", [{t = "Merhaba Zümrüt", pri = true, f = _zumrut2}])
 				return true
 			if tz >= 4 and tz <= 8:
+				if tz in [4, 7] and gerek().is_empty():      # malzeme tamam: F doğrudan kazanı açar
+					oyun.istasyon.ac("kazan")
+					oyun.istasyon.sec("Kaba meşale" if tz == 4 else "Keskin taş")
+					return true
 				var C2 := _kart()
 				soyle("witch", C2[2], [{t = "Kazanı aç", pri = true, f = func(): oyun.istasyon.ac("kazan")}, {t = "Tamam", kapat = true}])
 				return true

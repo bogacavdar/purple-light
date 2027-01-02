@@ -8,12 +8,12 @@ var oyun
 var env
 const FISHT := {
 	0: {"sea": [["Tatlısu kefali", 30], ["Çapak", 26], ["Sazan", 22], ["Kızılkanat", 12], ["Mersin balığı", 3]],
-		"river": [["Alabalık", 28], ["Kızılkanat", 20], ["Tatlısu levreği", 20], ["Çapak", 16], ["Sazan", 14], ["Tatlısu kefali", 12]]},
-	1: {"any": [["Yayın", 24], ["Turna balığı", 18], ["Kadife balığı", 24], ["Kerevit eti", 22], ["Sazan", 10]]},
+		"river": [["Alabalık", 28], ["Kızılkanat", 20], ["Tatlısu levreği", 20], ["Çapak", 16], ["Sazan", 14], ["Tatlısu kefali", 12], ["Yılan balığı", 9]]},
+	1: {"any": [["Yayın", 24], ["Turna balığı", 18], ["Kadife balığı", 24], ["Kerevit eti", 22], ["Yılan balığı", 12], ["Sazan", 10]]},
 	2: {"any": [["Mersin balığı", 22], ["Yayın", 30], ["Turna balığı", 22], ["Kadife balığı", 14]]}}
 const FISH_HARD := {"Mersin balığı": 1.7, "Turna balığı": 1.35, "Yayın": 1.25, "Alabalık": 1.15, "Tatlısu levreği": 1.1}
 const FISH_W := {"Ağ": 0.31, "Olta": 0.27, "Kemik zıpkın": 0.23, "Deniz oltası": 0.29, "Makaralı olta": 0.31, "Derin su oltası": 0.33, "Fırtına oltası": 0.35, "Yıldız oltası": 0.37}
-const BALIKLAR := ["Tatlısu kefali", "Çapak", "Sazan", "Kızılkanat", "Mersin balığı", "Alabalık", "Tatlısu levreği", "Yayın", "Turna balığı", "Kadife balığı", "Kerevit eti"]
+const BALIKLAR := ["Tatlısu kefali", "Çapak", "Sazan", "Kızılkanat", "Mersin balığı", "Alabalık", "Tatlısu levreği", "Yayın", "Turna balığı", "Kadife balığı", "Kerevit eti", "Yılan balığı"]
 const TRAP_MAX := 6
 
 var fish := {}            # st: wait|bite|reel, t, need, p, tool, from, catch, miss, pos, dir, z0, z1, spd
@@ -300,7 +300,7 @@ func _balik_tik(dt: float) -> void:
 func _ui() -> void:
 	ui_kutu.visible = aktif()
 	if not aktif(): return
-	ui_yazi.text = "Şamandıra suda… bekle" if fish.st == "wait" else ("Vurdu! Hemen E / Boşluk!" if fish.st == "bite" else "İbre yeşildeyken E / Boşluk!")
+	ui_yazi.text = Kol.metin("Şamandıra suda… bekle" if fish.st == "wait" else ("Vurdu! Hemen E / Boşluk!" if fish.st == "bite" else "İbre yeşildeyken E / Boşluk!"))
 	ui_yazi.add_theme_color_override("font_color", Color("#ffd84a") if fish.st == "bite" else Color("#eaf4ff"))
 	ui_bar.visible = fish.st == "reel"
 	ui_alt.text = ("%s · yürürsen olta çekilir" % fish.tool) if fish.st == "wait" else ("Kaçırırsan balık gider" if fish.st == "reel" else "")

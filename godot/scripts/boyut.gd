@@ -8,6 +8,7 @@ extends RefCounted
 const KENAR := 7.0
 static var hafiza := {}
 static var olcekli := false
+static var yenile := func(): pass      # televizyon seçeneği değişince ölçeği yeniden kurar
 const TEL := 480.0      # telefonda kısa kenar kaç birim sayılır
 const KAPAT_EN := 56.0  # telefonda pencerenin sağında ✕ için kalan yer
 
@@ -21,8 +22,10 @@ static func olcek_kur(w: Window) -> void:
 		var kisa := float(mini(w.size.x, w.size.y))
 		var yogun := maxf(1.0, DisplayServer.screen_get_scale())
 		var k := kisa / TEL if kisa / yogun < TEL else yogun
-		if not dok: k = maxf(1.0, minf(snappedf(maxf(yogun, w.size.y / 860.0) - 0.12, 0.25), minf(w.size.x / 960.0, w.size.y / 600.0)))
+		if not dok: k = maxf(1.0, minf(snappedf(maxf(yogun, w.size.y / (650.0 if Ayarlar.tv else 860.0)) - 0.12, 0.25), minf(w.size.x / 960.0, w.size.y / 600.0)))
 		if kisa > 0.0 and not is_equal_approx(k, w.content_scale_factor): w.content_scale_factor = k
+	yenile = f
+	Ayarlar.yukle()
 	w.size_changed.connect(f)
 	f.call()
 	w.get_tree().node_added.connect(_kaydir)

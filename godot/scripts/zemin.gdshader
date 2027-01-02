@@ -3,12 +3,13 @@ shader_type canvas_item;
 // kazanır; basamaklı karo kenarları kıvrılan kıyılara ve çim sınırlarına dönüşür. Ayrıntı yarım dünya pikseline yaslanır.
 uniform sampler2D harita : filter_nearest;                       // R: tür × 8 + çeşit
 uniform sampler2D kara : filter_linear_mipmap;                   // R: kara 1, su 0; mip basamakları kıyıya uzaklık gibi kullanılır
-uniform sampler2DArray doku : filter_nearest, repeat_enable;     // 0-5: açık çim, koyu çim, kum, tatlı su, derin deniz, sığ deniz
+uniform sampler2DArray doku : filter_nearest, repeat_enable;     // türün kendi sırasında (0-19); dokusu olmayan tür eski karo setinden
 uniform sampler2D eski : filter_nearest;                         // öbür türlerin karo seti (tür satır, çeşit sütun)
 uniform sampler2D gurultu : filter_linear, repeat_enable;
 uniform ivec2 boy = ivec2(790, 568);
 uniform vec2 kose = vec2(0.0);
 uniform bool ayrintili = true;
+uniform int dokulu = 63;          // dokusu olan türler (ikili bayrak)
 uniform vec3 pirilti = vec3(1.0);
 uniform float pirilti_ok = 0.5;
 uniform float pirilti_esik = 0.90;     // düştükçe sıklaşır
@@ -26,7 +27,7 @@ bool su(int k) { return (k >= 3 && k <= 5) || k == 10; }
 bool cim(int k) { return k == 0 || k == 1 || k == 6 || k == 7; }
 
 vec3 kare(int k, int v, vec2 p) {
-	if (ayrintili && k < 6) return texture(doku, vec3(p / 128.0, float(k))).rgb;
+	if (ayrintili && ((dokulu >> k) & 1) == 1) return texture(doku, vec3(p / 128.0, float(k))).rgb;
 	vec2 i = mod(floor(p), 16.0);
 	return texelFetch(eski, ivec2(v * 16 + int(i.x), k * 16 + int(i.y)), 0).rgb;
 }

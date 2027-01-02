@@ -68,15 +68,15 @@ func kur(oy) -> void:
 	anlatim.add_theme_color_override("font_color", Color("#f0e6c8")); anlatim.add_theme_font_size_override("font_size", 15)
 	ust.add_child(anlatim)
 	balon = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#fff6d6"); st.border_color = Color("#7a5a1a"); st.set_border_width_all(2); st.set_content_margin_all(6)
-	st.corner_radius_top_left = 3; st.corner_radius_top_right = 3; st.corner_radius_bottom_left = 3; st.corner_radius_bottom_right = 3
-	balon.add_theme_stylebox_override("panel", st)
+	balon.set_meta("tema_yok", true)
+	balon.add_theme_stylebox_override("panel", Tema.soz_kutu(14, 9))
+	Tema.soz_ok(balon)
 	var bv := VBoxContainer.new()
 	balon_yazi = Label.new(); balon_yazi.autowrap_mode = TextServer.AUTOWRAP_WORD; balon_yazi.custom_minimum_size = Vector2(300, 0)
-	balon_yazi.add_theme_color_override("font_color", Color("#2a1e14")); balon_yazi.add_theme_font_size_override("font_size", 15)
+	Tema.soz_yazi(balon_yazi)
 	balon_yazi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	balon_ip = Label.new(); balon_ip.text = "devam için tıkla"; balon_ip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	balon_ip.add_theme_color_override("font_color", Color(0.4, 0.3, 0.2, 0.8)); balon_ip.add_theme_font_size_override("font_size", 10)
+	balon_ip.add_theme_color_override("font_color", Color("#c9a0ff")); balon_ip.add_theme_font_size_override("font_size", 12)
 	bv.add_child(balon_yazi); bv.add_child(balon_ip)
 	balon.add_child(bv)
 	add_child(balon)
@@ -298,7 +298,7 @@ func _adim(l: Dictionary) -> float:
 		balon.visible = true
 		balon_ip.visible = l.w == "n" or i < L.size() - 1
 		var st := balon.get_theme_stylebox("panel") as StyleBoxFlat
-		st.bg_color = Color("#fff6d6") if l.w == "n" else Color("#fffcf0")
+		st.bg_color = Tema.SOZ_ZEMIN if l.w == "n" else Tema.SOZ_ZEMIN.lightened(0.1)      # yazı açık renk: zemin hep koyu
 		balon.reset_size()
 		return clampf(0.9 + str(l.t).length() * 0.045, 1.8, 5.2)
 	if l.has("nar"):
@@ -352,7 +352,8 @@ func _kamera(yer, sn: float) -> void:
 		var sol := Vector2(k.limit_left, k.limit_top) + yari
 		var sag := Vector2(k.limit_right, k.limit_bottom) - yari
 		var c := Vector2(clampf(yer.x, sol.x, maxf(sol.x, sag.x)), clampf(yer.y, sol.y, maxf(sol.y, sag.y)))
-		hedef = c - (k.get_screen_center_position() - k.offset)
+		var g := k.global_position      # kamera oyuncuya doğru hâlâ kayıyorsa bile duracağı yerden hesaplanır
+		hedef = c - Vector2(clampf(g.x, sol.x, maxf(sol.x, sag.x)), clampf(g.y, sol.y, maxf(sol.y, sag.y)))
 	if kam_tw != null: kam_tw.kill()
 	kam_tw = create_tween()
 	kam_tw.tween_property(k, "offset", hedef, maxf(0.05, sn)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

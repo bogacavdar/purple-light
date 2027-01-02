@@ -17,6 +17,7 @@ var kh_isaret: Control
 var pencere: PanelContainer
 var alan: Control
 var bilgi: Label
+var kesif_yazi: Label
 var zoom := 1.0
 var merkez := Vector2.ZERO        # karo cinsinden, ekranın ortasındaki yer
 var surukle := false
@@ -51,19 +52,24 @@ func kur(o) -> void:
 		if o.kamp != null: o.kamp.harita_ciz(kh_isaret, Vector2.ZERO, o.kh_olcek, false))
 	o.kh_resim.add_child(kh_isaret)
 	# büyük harita
+	var arka := ColorRect.new()
+	arka.color = Color(0.04, 0.02, 0.01, 0.55)
+	arka.visible = false
+	add_child(arka)
+	arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pencere = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.03, 0.04, 0.05, 0.96); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(8)
-	pencere.add_theme_stylebox_override("panel", st)
-	var v := VBoxContainer.new()
-	alan = Control.new(); alan.clip_contents = true; alan.size_flags_vertical = Control.SIZE_EXPAND_FILL; alan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	alan.custom_minimum_size = Vector2(780, 500); alan.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	alan.draw.connect(_buyuk_ciz); alan.gui_input.connect(_alan_girdi)
-	bilgi = Label.new(); bilgi.add_theme_font_size_override("font_size", 12); bilgi.add_theme_color_override("font_color", Color("#c8bc9c"))
-	v.add_child(alan); v.add_child(bilgi)
-	pencere.add_child(v)
+	pencere.visibility_changed.connect(func(): arka.visible = pencere.visible)
 	add_child(pencere)
-	Boyut.sigdir(pencere)
-	pencere.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	var C := Pencere.cerceve(pencere, oyun, "harita", "Harita", kapat, Vector2(1080, 640))
+	kesif_yazi = C.sayac
+	for a in [["−", 0.8], ["+", 1.25]]:
+		C.arac.add_child(Pencere.dugme(a[0], _yakin.bind(a[1]), "", Pencere.k(46, 38)))
+	alan = Control.new(); alan.clip_contents = true; alan.size_flags_vertical = Control.SIZE_EXPAND_FILL; alan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	alan.custom_minimum_size = Vector2(300, 200); alan.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	alan.draw.connect(_buyuk_ciz); alan.gui_input.connect(_alan_girdi)
+	bilgi = Pencere.etiket("", Pencere.k(14, 13), Pencere.SOLUK)
+	bilgi.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	C.v.add_child(alan); C.v.add_child(bilgi)
 	pencere.visible = false
 
 func acik() -> bool:
@@ -131,7 +137,15 @@ func kapat() -> void:
 	get_tree().paused = false
 
 func _bilgi() -> void:
-	bilgi.text = "Keşif %%%d · tekerlek: yakınlaştır · sürükle: kaydır · işarete ya da kişiye tıkla: yol göster · sağ tık: sil / oku kaldır · M ya da Esc: kapat" % yuzde()
+	kesif_yazi.text = "%%%d keşfedildi" % yuzde()
+	if Kol.son: bilgi.text = "%s yakınlaştır · sağ çubuk imleç · %s işaret koy, yol göster" % ["L2 / R2" if Kol.ps else "LT / RT", Kol.ad("topla")]
+	elif Pencere.tel: bilgi.text = "Sürükle: kaydır · işarete ya da kişiye dokun: yol göster"
+	else: bilgi.text = "Tekerlek: yakınlaştır · sürükle: kaydır · işarete ya da kişiye tıkla: yol göster · sağ tık: sil"
+
+func _yakin(kat: float) -> void:
+	zoom = clampf(zoom * kat, 1.0, 8.0)
+	if zoom <= 1.0: merkez = Vector2(oyun.bw, oyun.bh) / 2.0
+	alan.queue_redraw()
 
 func _olcek() -> float:
 	var A := alan.size
@@ -161,7 +175,7 @@ func _alan_girdi(e: InputEvent) -> void:
 func _buyuk_ciz() -> void:
 	var s := _olcek()
 	var o := _koken()
-	alan.draw_rect(Rect2(Vector2.ZERO, alan.size), Color("#1e4f86"))
+	alan.draw_rect(Rect2(Vector2.ZERO, alan.size), Color("#2a6bb0"))
 	alan.draw_set_transform(o, 0.0, Vector2(s, s))
 	alan.draw_texture(oyun.kh_resim.texture, Vector2.ZERO)
 	alan.draw_texture(fog_tx, Vector2.ZERO)

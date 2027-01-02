@@ -146,6 +146,8 @@ func seviye_gorundu() -> bool:
 func _sessiz() -> bool:
 	if dovus or oyun.tus_kapali(): return true
 	if oyun.harita_k != null and oyun.harita_k.acik(): return true
+	# açık pencerenin üstüne binmez; kapanınca sırası gelir
+	if oyun.pencere_acik() or (oyun.el_yapimi != null and oyun.el_yapimi.acik_mi()): return true
 	if oyun.ev != null and oyun.ev.acik and oyun.ev.duzen: return true
 	for m in [oyun.sahne, oyun.cine, oyun.uyanis]:
 		if m != null and m.acik: return true

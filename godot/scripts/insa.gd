@@ -174,6 +174,7 @@ func neden(c: Vector2i, n: String) -> String:
 	if int(p.g) == 0 and G0.has(c): return "Burada zaten bir parça var"
 	for ag in oyun.agaclar:
 		if is_instance_valid(ag) and ag.visible and absf(ag.position.x - x) < 12.0 and absf(ag.position.y + 2.0 - y) < 12.0: return "Burada ağaç var"
+	if oyun.doga != null and oyun.doga.engel(P, 5.0): return "Burada kaya ya da kütük var"
 	for d in oyun.dugumler:
 		if d.canli and oyun.toplama_veri.nodes.has(d.ad) and oyun.toplama_veri.nodes[d.ad].get("mine", false) and absf(d.position.x - x) < 12.0 and absf(d.position.y - y) < 12.0: return "Burada kaya var"
 	for o in oyun.yapi.kurulu:
@@ -222,6 +223,7 @@ func koy(c: Vector2i, n: String, sessiz := false) -> bool:
 	# karodaki toplanabilir kalkar
 	for d in oyun.dugumler:
 		if d.canli and karo(d.position) == c: d.oldur(1e9)
+	_doga_ac(c)
 	_serit()
 	return true
 
@@ -472,6 +474,7 @@ func _serit() -> void:
 		var_ = true
 		var b := Button.new()
 		b.icon = env.ikon_al(n)
+		b.add_theme_constant_override("icon_max_width", 24)
 		b.text = "%d\n%s" % [env.adet(n), n]
 		b.add_theme_font_size_override("font_size", 10)
 		b.disabled = env.adet(n) <= 0
@@ -525,7 +528,7 @@ func _hayalet_ciz() -> void:
 		return
 	var ok := neden(c, sec) == ""
 	hayalet.draw_rect(Rect2(c.x * T, c.y * T, T, T), Ayarlar.konur(ok, 0.35 if ok else 0.4))
-	hayalet.draw_texture(env.ikon_al(sec), Vector2(c.x * T, c.y * T), Color(1, 1, 1, 0.7))
+	hayalet.draw_texture_rect(env.ikon_al(sec), Rect2(c.x * T, c.y * T, 16, 16), false, Color(1, 1, 1, 0.7))
 
 func _isle_karo(c: Vector2i) -> void:
 	if surukle == 1 and sec != "": koy(c, sec)
@@ -581,6 +584,9 @@ func kayit() -> Dictionary:
 	for c in G1: b.append([c.x, c.y, int(G1[c].k), 1 if G1[c].turn else 0, int(LAMBA[c].f) if LAMBA.has(c) else 0, 1 if G1[c].get("kirik", false) else 0, float(HP.get(c, 0.0))])
 	return {g0 = a, g1 = b}
 
+func _doga_ac(c: Vector2i) -> void:
+	if oyun.doga != null: oyun.doga.ac(Rect2(c.x * T, c.y * T, T, T))
+
 func yukle(d: Dictionary) -> void:
 	for c in duvar_dugum: duvar_dugum[c].queue_free()
 	duvar_dugum = {}
@@ -595,6 +601,7 @@ func yukle(d: Dictionary) -> void:
 		G1[c] = {k = int(x[2]), turn = int(x[3]) == 1, kirik = x.size() > 5 and int(x[5]) == 1}
 		if x.size() > 6 and float(x[6]) > 0.0: HP[c] = float(x[6])
 		if int(x[2]) == 5: _lamba_ekle(c, int(x[4]))
-	for c in G1: _duvar_yenile(c)
+	for c in G1: _duvar_yenile(c); _doga_ac(c)
+	for c in G0: _doga_ac(c)
 	avlu_hesapla()
 	zemin_cizim.queue_redraw()

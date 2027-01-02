@@ -9,6 +9,12 @@ var pencere: PanelContainer
 var liste: VBoxContainer
 var ara: LineEdit
 var cubuk: ProgressBar
+var C := {}
+var sol: VBoxContainer
+var ayrinti: VBoxContainer
+var ayrinti_alt: HBoxContainer
+var secili := ""
+var satirlar := {}
 
 func kur(oy) -> void:
 	oyun = oy
@@ -17,19 +23,19 @@ func kur(oy) -> void:
 	var arka := ColorRect.new(); arka.color = Color(0, 0, 0, 0.45)
 	add_child(arka); arka.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	arka.gui_input.connect(func(e):
-		if e is InputEventMouseButton and e.pressed: visible = false)
+		if e is InputEventMouseButton and e.pressed and e.button_index <= MOUSE_BUTTON_MIDDLE: visible = false)
 	pencere = PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color("#1c2419"); st.border_color = Color("#c9a24a"); st.set_border_width_all(2); st.set_content_margin_all(10)
-	pencere.add_theme_stylebox_override("panel", st)
 	add_child(pencere)
-	Boyut.sigdir(pencere)
-	var v := VBoxContainer.new(); pencere.add_child(v)
-	var b := Label.new(); b.text = "Atölye"; b.add_theme_font_size_override("font_size", 17); b.add_theme_color_override("font_color", Color("#f2c94c"))
-	v.add_child(b)
-	var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(560, 400)
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	liste = VBoxContainer.new(); liste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(liste); v.add_child(sc)
+	C = Pencere.cerceve(pencere, oyun, "atolye", "Atölye", func(): visible = false, Vector2(940, 600))
+	var S := Pencere.iki_sutun(C.v)
+	sol = S[0]
+	ara = Pencere.arama(func(_t): _tarifler(), "Tarif ara…")
+	sol.add_child(ara)
+	liste = Pencere.kayan(sol)
+	ayrinti = Pencere.kayan(S[1], 6)
+	ayrinti_alt = HBoxContainer.new()
+	ayrinti_alt.add_theme_constant_override("separation", 8)
+	S[1].add_child(ayrinti_alt)
 	visible = false
 
 static func yeni() -> Dictionary:
@@ -40,76 +46,74 @@ func ac(x) -> void:
 	visible = true
 	ciz()
 
-func _lbl(t: String, boy := 12, renk := Color("#e8e2cc")) -> Label:
-	var l := Label.new(); l.text = t; l.add_theme_font_size_override("font_size", boy); l.add_theme_color_override("font_color", renk)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD; l.custom_minimum_size = Vector2(380, 0)
-	return l
+func _ana(t: String, f: Callable, ok: bool, tur := "ana") -> void:
+	var b := Pencere.dugme(t, f, tur)
+	b.custom_minimum_size.y = Pencere.k(50, 40)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.disabled = not ok
+	ayrinti_alt.add_child(b)
 
 func ciz() -> void:
-	for c in liste.get_children():
-		liste.remove_child(c); c.queue_free()
 	cubuk = null
 	var ws: Dictionary = o.ws
-	var ey = oyun.el_yapimi
+	sol.visible = ws.r == null
+	Pencere.temizle(ayrinti)
+	Pencere.temizle(ayrinti_alt)
 	if ws.r == null:
-		liste.add_child(_lbl("Atölye bir tarifi kendi kendine üretir: tarifi seç, bileşenleri içine koy; her %d saniyede bir ürün çıkar (en fazla 50 birikir). Sen uzaktayken de çalışır. Aletler gerekmez." % int(SURE), 11, Color("#b8ac90")))
-		ara = LineEdit.new(); ara.placeholder_text = "Ara…"; ara.text_changed.connect(func(_t): _tarifler())
-		liste.add_child(ara)
+		C.sayac.text = "Seçtiğin tarifi kendi kendine, %d saniyede bir üretir" % int(SURE)
 		_tarifler()
-	else:
-		var x: Dictionary = ey.R[ws.r]
-		var h := HBoxContainer.new()
-		var t := TextureRect.new(); t.texture = env.ikon_al(ws.r); t.custom_minimum_size = Vector2(32, 32); t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		h.add_child(t)
-		h.add_child(_lbl("%s · %s · her ürün %d sn" % [ws.r, "Çalışıyor" if hazir(ws) else ("Çıkış dolu: ürünleri al" if int(ws.out) >= 50 else "Bileşen bekliyor"), int(SURE)], 13, Color("#fff2c0")))
-		liste.add_child(h)
-		cubuk = ProgressBar.new(); cubuk.show_percentage = false; cubuk.custom_minimum_size = Vector2(520, 12); cubuk.max_value = SURE; cubuk.value = float(ws.t)
-		liste.add_child(cubuk)
-		for i in x.i.size():
-			var p: Array = x.i[i]
-			var r := HBoxContainer.new()
-			var ic := TextureRect.new(); ic.texture = env.ikon_al(str(p[0])); ic.custom_minimum_size = Vector2(24, 24); ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			r.add_child(ic)
-			var ic2 := _var(ws, i)
-			r.add_child(_lbl("%s · %d içeride · ürün başına %d · sende %d" % [p[0], ic2, int(p[1]), env.adet(str(p[0]))], 12, Color("#a8e08a") if ic2 >= int(p[1]) else Color("#e8e2cc")))
-			var b := Button.new(); b.text = "+"; b.tooltip_text = "Çantadan koy"; b.disabled = env.adet(str(p[0])) <= 0
-			b.pressed.connect(_koy_tek.bind(i))
-			r.add_child(b)
-			liste.add_child(r)
-		var hb := HBoxContainer.new()
-		var b1 := Button.new(); b1.text = "Hepsini koy (10 ürünlük)"; b1.pressed.connect(_hepsi); hb.add_child(b1)
-		var b2 := Button.new(); b2.text = "%d ürünü al" % int(ws.out); b2.disabled = int(ws.out) <= 0; b2.pressed.connect(_al); hb.add_child(b2)
-		var b3 := Button.new(); b3.text = "Tarifi değiştir"; b3.pressed.connect(_degistir); hb.add_child(b3)
-		liste.add_child(hb)
-	_yerles.call_deferred()
-
-func _yerles() -> void:
-	pencere.reset_size()
-	pencere.position = ((get_viewport().get_visible_rect().size - pencere.size) / 2.0).floor().max(Vector2.ZERO)
+		return
+	var x: Dictionary = oyun.el_yapimi.R[ws.r]
+	C.sayac.text = "Çalışıyor" if hazir(ws) else ("Çıkış dolu: ürünleri al" if int(ws.out) >= 50 else "Malzeme bekliyor")
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.add_child(Pencere.ikon(env.ikon_al(ws.r), Pencere.k(68, 44)))
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(Pencere.etiket(str(ws.r), Pencere.k(22, 17)))
+	v.add_child(Pencere.etiket("%d ürün hazır · en çok 50 birikir" % int(ws.out), Pencere.k(15, 13), Pencere.SOLUK))
+	cubuk = Pencere.cubuk(float(ws.t), SURE)
+	v.add_child(cubuk)
+	h.add_child(v)
+	ayrinti.add_child(h)
+	ayrinti.add_child(Pencere.bolum("İçindeki malzemeler"))
+	for i in x.i.size():
+		var n := str(x.i[i][0])
+		var ic := _var(ws, i)
+		var ok := ic >= int(x.i[i][1])
+		var b := Pencere.dugme("Koy", _koy_tek.bind(i), "", Pencere.k(76, 60))
+		b.disabled = env.adet(n) <= 0
+		ayrinti.add_child(Pencere.satir(env.ikon_al(n), n, "Ürün başına %d · sende %d" % [int(x.i[i][1]), env.adet(n)], [Pencere.sayi("%d içeride %s" % [ic, "✓" if ok else "✗"], Ayarlar.tamam() if ok else Ayarlar.eksik()), b]))
+	_ana("Tarifi değiştir", _degistir, true, "")
+	_ana("10 ürünlük koy", _hepsi, true, "")
+	_ana("%d ürünü al" % int(ws.out), _al, int(ws.out) > 0)
 
 func _tarifler() -> void:
 	var ey = oyun.el_yapimi
-	for c in liste.get_children():
-		if c.has_meta("tarif"):
-			liste.remove_child(c); c.queue_free()
-	var f: String = ara.text.to_lower() if ara != null else ""
-	var n := 0
-	var adlar: Array = ey.R.keys()
+	Pencere.liste_bos(liste)
+	satirlar = {}
+	var adlar: Array = ey.R.keys().filter(func(r): return not ey.R[r].forged and not oyun.yapi.yapi_mi(r) and (ey.bilinen.has(r) or oyun.istasyon._acik(r)) and Pencere.uyar(r, ara.text))
 	adlar.sort()
-	for r in adlar:
-		var x: Dictionary = ey.R[r]
-		if x.forged or oyun.yapi.yapi_mi(r) or not (ey.bilinen.has(r) or oyun.istasyon._acik(r)): continue
-		if f != "" and not r.to_lower().contains(f): continue
-		n += 1
-		if n > 80: break
-		var h := HBoxContainer.new(); h.set_meta("tarif", true)
-		var t := TextureRect.new(); t.texture = env.ikon_al(r); t.custom_minimum_size = Vector2(24, 24); t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		h.add_child(t)
-		var a := []
-		for p in x.i: a.append("%d %s" % [int(p[1]), p[0]])
-		h.add_child(_lbl("%s · %s" % [r, ", ".join(a)], 12))
-		var b := Button.new(); b.text = "Seç"; b.pressed.connect(_sec.bind(r)); h.add_child(b)
-		liste.add_child(h)
+	if not adlar.has(secili): secili = adlar[0] if not adlar.is_empty() else ""
+	if adlar.is_empty(): liste.add_child(Pencere.bos(null, "Uyan tarif yok."))
+	Pencere.parcali(liste, adlar, func(r):
+		var b: Button = Pencere.satir(env.ikon_al(r), r, "", [], func(): _tarif(r), r == secili)
+		satirlar[r] = b
+		return b)
+	_kart()
+
+func _tarif(r: String) -> void:
+	secili = r
+	for x in satirlar: Pencere.satir_sec(satirlar[x], x == r)
+	_kart()
+
+func _kart() -> void:
+	Pencere.temizle(ayrinti)
+	Pencere.temizle(ayrinti_alt)
+	if secili == "": return
+	oyun.el_yapimi.tarif_karti(ayrinti, secili)
+	ayrinti.add_child(Pencere.not_("Atölyede alet gerekmez. Sen uzaktayken de çalışır."))
+	_ana("Bunu üret", _sec.bind(secili), true)
 
 static func _var(ws: Dictionary, i: int) -> int:
 	if i >= ws.store.size() or ws.store[i] == null: return 0
