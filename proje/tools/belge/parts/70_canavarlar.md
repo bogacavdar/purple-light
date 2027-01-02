@@ -22,11 +22,11 @@ Her canlı türünün bir **Reisi** vardır (ör. *Kurt Reisi*). Bir türden yet
 | Geyik Reisi | ACT 1 · Çayır | 15 | 440 | 15 | 86 | Geyik eti ×2; Geyik derisi ×2; Geyik boynuzu ×2; Sinir ×2; Kemik ×2; Hayvan yağı ×2 |
 | Keklik Reisi | ACT 1 · Çayır | 9 | 100 | 10 | 38 | Keklik eti ×2; Keklik tüyü ×2; Keklik yumurtası ×2 |
 | Kerevit Reisi | ACT 1 · Çayır | 10 | 240 | 11 | 86 | Kerevit eti ×2 |
-| Kurt Reisi | ACT 1 · Çayır | 15 | 500 | 16 | 158 | Kurt eti ×2; Kurt derisi ×2; Kurt dişi ×2; Kemik ×2; Sinir ×2 |
+| Kurt Reisi | ACT 1 · Çayır | 15 | 380 | 17 | 158 | Kurt eti ×2; Kurt derisi ×2; Kurt dişi ×2; Kemik ×2; Sinir ×2 |
 | Tavşan Reisi | ACT 1 · Çayır | 12 | 100 | 10 | 44 | Tavşan eti ×2; Tavşan derisi ×2; Kemik ×2; Sinir ×2 |
 | Yaban Atı Reisi | ACT 1 · Çayır | 12 | 600 | 17 | 116 | Yaban atı eti ×2; Yaban atı derisi ×2; Kemik ×2; Sinir ×2 |
 | Dikenli Kirpi Reisi | ACT 1 · Orman | 7 | 520 | 15 | 116 | Kirpi dikeni ×2; Kemik ×2 |
-| Engerek Reisi | ACT 1 · Orman | 7 | 640 | 24 | 176 | Zehir bezesi ×2; Kemik ×2 |
+| Engerek Reisi | ACT 1 · Orman | 7 | 580 | 23 | 176 | Zehir bezesi ×2; Kemik ×2 |
 | Karaca Reisi | ACT 1 · Orman | 12 | 600 | 19 | 92 | Karaca eti ×2; Karaca derisi ×2; Kemik ×2; Sinir ×2 |
 | Kunduz Reisi | ACT 1 · Orman | 7 | 480 | 15 | 80 | Kunduz eti ×2; Kunduz derisi ×2; Kemik ×2 |
 | Oklu Kirpi Reisi | ACT 1 · Orman | 5 | 1.320 | 30 | 386 | İri diken ×2; Kirpi dikeni ×2; Kemik ×2 |
@@ -35,16 +35,16 @@ Her canlı türünün bir **Reisi** vardır (ör. *Kurt Reisi*). Bir türden yet
 | Bataklık Kurdu Reisi | ACT 1 · Bataklık | 10 | 1.200 | 46 | 422 | Bataklık kurdu postu ×2; Kurt dişi ×2; Kemik ×2 |
 | Ördek Reisi | ACT 1 · Bataklık | 12 | 120 | 10 | 38 | Ördek eti ×2; Ördek tüyü ×2; Ördek yumurtası ×2 |
 | Su Samuru Reisi | ACT 1 · Bataklık | 5 | 1.360 | 36 | 158 | Su samuru eti ×2; Su samuru derisi ×2 |
-| Timsah Reisi | ACT 1 · Bataklık | 7 | 3.000 | 66 | 794 | Timsah derisi ×2; Timsah dişi ×2; Timsah eti ×2 |
+| Timsah Reisi | ACT 1 · Bataklık | 7 | 2.430 | 69 | 794 | Timsah derisi ×2; Timsah dişi ×2; Timsah eti ×2 |
 | Turna Kuşu Reisi | ACT 1 · Bataklık | 7 | 1.200 | 32 | 146 | Turna kuşu eti ×2; Turna kuşu tüyü ×2; Turna kuşu yumurtası ×2 |
 | Yaban Kazı Reisi | ACT 1 · Bataklık | 7 | 1.040 | 30 | 116 | Yaban kazı eti ×2; Yaban kazı tüyü ×2; Yaban kazı yumurtası ×2 |
 | Zehirli Kurbağa Reisi | ACT 1 · Bataklık | 10 | 1.400 | 36 | 374 | Zehir bezesi ×2; Kurbağa ×2 |
 | Dağ Keçisi Reisi | ACT 1 · Kayalık Dağ | 10 | 1.460 | 42 | 218 | Dağ keçisi eti ×2; Dağ keçisi derisi ×2; Kemik ×2 |
-| Kartal Reisi | ACT 1 · Kayalık Dağ | 6 | 2.460 | 90 | 806 | Kartal eti ×2; Kartal tüyü ×2; Kartal pençesi ×2 |
+| Kartal Reisi | ACT 1 · Kayalık Dağ | 6 | 1.905 | 54 | 806 | Kartal eti ×2; Kartal tüyü ×2; Kartal pençesi ×2 |
 | Mağara Ayısı Reisi | ACT 1 · Kayalık Dağ | 5 | 4.500 | 85 | 1.328 | Mağara ayısı eti ×2; Mağara ayısı derisi ×2; Ayı pençesi ×2; Hayvan yağı ×2; Kemik ×2 |
 | Muflon Reisi | ACT 1 · Kayalık Dağ | 9 | 1.720 | 43 | 236 | Muflon eti ×2; Muflon derisi ×2; Kemik ×2; Sinir ×2 |
 | Ur Kekliği Reisi | ACT 1 · Kayalık Dağ | 8 | 100 | 10 | 56 | Ur kekliği eti ×2; Ur kekliği tüyü ×2; Ur kekliği yumurtası ×2 |
-| Vaşak Reisi | ACT 1 · Kayalık Dağ | 6 | 2.640 | 85 | 776 | Vaşak eti ×2; Vaşak derisi ×2; Kemik ×2 |
+| Vaşak Reisi | ACT 1 · Kayalık Dağ | 6 | 1.905 | 54 | 776 | Vaşak eti ×2; Vaşak derisi ×2; Kemik ×2 |
 | Yaban Öküzü Reisi | ACT 1 · Kayalık Dağ | 9 | 2.580 | 65 | 452 | Yaban öküzü eti ×2; Yaban öküzü derisi ×2; Öküz boynuzu ×2; Kemik ×2; Sinir ×2; Hayvan yağı ×2 |
 | Ateş Akrebi Reisi | ACT 1 · Kül Diyarı | 6 | 4.560 | 148 | 1.796 | Akrep iğnesi ×2; Akrep kabuğu ×2 |
 | Kor Yarasası Reisi | ACT 1 · Kül Diyarı | 6 | 2.490 | 115 | 1.526 | Yarasa kanadı ×2; Ateş bezesi ×2 |

@@ -1,6 +1,6 @@
 # Purple Light · Giriş ve kurallar
 
-Sürüm: **Versiyon 5.59** ile birebir (30 Aralık 2026). Bu sürümün ve önceki sürümlerin değişiklikleri: [Güncelleme notları](https://bogacavdar.github.io/purple-light/GUNCELLEME_NOTLARI.html).
+Sürüm: **Versiyon 5.60** ile birebir (2 Ocak 2027). Bu sürümün ve önceki sürümlerin değişiklikleri: [Güncelleme notları](https://bogacavdar.github.io/purple-light/GUNCELLEME_NOTLARI.html).
 
 > **KURAL: OYUNCUYA İŞ YAPTIRILMAZ (Boğaç, 5 Kasım 2026):** oyun oyuncuya asla "şuna bas, şunu güncelle, şu klasörü bul, kısayol oluştur, başka tarayıcıda aç, kabloyla bağla" gibi adım adım iş tarif etmez (pencere, bildirim, yardım metni, güncelleme notu dahil). Bir şeyi oyun **otomatik** yapabiliyorsa yapar (tek tıkla yükleme gibi); yapamıyorsa o özellik o cihazda **hiç gösterilmez**. Oyunun kendi kontrolleri (hangi tuş ne yapar) bu kuralın dışındadır.
 
@@ -221,6 +221,13 @@ Bu bölüm oyunu baştan sona, oyuncunun yapacağı sırayla anlatır. Ayrıntı
 **Yükleme ekranı:** oyun açılırken yükleme ekranı **yoktur**. Giriş sahnesinden sonra "ACT 1 · Yıldızsız Ada" kartı ekrandayken oyun durur ve arkada kıyı hazırlanır: yer görüntüleri çizilir, Kemal, ateş ve çevredeki her şey ekran kartına yüklenir, yazı tipi ve konuşma penceresi hazırlanır, sonra birkaç kare beklenir (zemin çizildikten sonra 6 kare; her durumda en çok 2,5 sn — önce 7 sn'ye kadar bekliyordu ve telefonda her açılışta o kadar sürüyordu). Bu sürerken kartın altında dönen halkayla **"Yükleniyor…"** yazar. Bitince kart kalkar, kıyı oynanmaya hazır açılır; uyanış ve Kemal'in yürüyüşü ancak o zaman başlar. Adalar arasında geçerken ve kayıt yüklerken yükleme ekranının arkasında aynı hazırlık yapılır; bir oyun oynandıktan sonra Yeni oyun sayfayı yeniden açtığında karakter ekranı gelene kadar "Yükleniyor…" görünür.
 
 1. **Ana menü:** Yeni oyun, Devam et, Kayıttan yükle, Ayarlar, Kayıtları dışa/içe aktar, Arena (kilitli), Çıkış. Menünün altında sürüm etiketi (ör. "Versiyon "). **Temiz dünya:** bu sekmede bir oyun oynandıktan sonra menüden **Yeni oyun**, **Devam et** ya da **Yükle** (oyun içi menüden yüklemek dahil) sayfayı kısa bir "Yükleniyor…" ekranıyla yeniden açar; harita her seferinde baştan kurulur. Önceki oyunun haritada bıraktıkları (öğreticinin koyduğu böğürtlen ve taşlar, kesilen ağaçlar, kazılan madenler) yeni oyuna ya da yüklenen kayda taşınmaz.
+   - **Üç boyutlu açılış ekranı (Windows; 30 Aralık 2026, 5.60):** ana menünün arkasındaki sahne gerçek üç boyutludur, piksel görünümde çizilir. Aşağıdaki kararlar (hep gece, ışığın kaynağı görünmez, adada hayvan yok, vurgu rengi, düğmelerin yeri ve tasarımı) geçerli kalır; burada yazan sayılar bu ekranda önceliklidir. Telefonda ve telefon tarayıcısında şimdilik iki boyutlu sahne durur.
+     - **Sahne:** karlı tek tepe, çam ve yuvarlak ağaçlarla kaplı ada (330 ağaç) ekranın biraz sağındadır; önünde kum kıyı, kamp ateşi, sağ kumsalda kırık direkli kayık, 11 ateş böceği ve gece çiçekleri. Solda, başlığın altında ay. Deniz adayı, göğü ve ışıkları gerçekten yansıtır. Çam ve yapraklar rüzgârda hafifçe sallanır, kıyıda sis gezer, gökte iki ışık şeridi dalgalanır, 7–14 saniyede bir yıldız kayar.
+     - **Piksel görünüm:** sahne yaklaşık 300 piksel yükseklikte çizilir, ekrana keskin büyütülür. Sağ alttaki **Görünüş** düğmesi Yumuşak (tam çözünürlük) görünüme geçirir; bu düğme seçim yapılana kadar durur.
+     - **Açılış anı:** oyun açılınca ekran karanlıktan aydınlanır ve kamera adaya yaklaşır; 1,5 saniyede ilk mor ışık adaya iner, ardından başlık yanar, 1,5 saniye sonra menü bir kerede gelir. Bir tuşa ya da fareye basmak bunu geçer. Oyundan menüye dönünce beklemeden açılır.
+     - **Mor ışık:** 9–17 saniyede bir düşer; 1/3 denize, 2/3 adaya, en çok ±46° eğimle. Düştüğü yeri mor aydınlatır, zerreler yükselir, denize düşünce halkalar açılır, adaya düşünce kıyıdan denize ince mor bir halka yayılır (ışığın yankısı), çiçekler bir süre daha parlak kalır. Oyuncu adaya ya da denize tıklarsa ışık oraya iner. Işık hep mordur.
+     - **Kamera:** fareyi çok hafif izler; üzerine gelinen düğmeye göre yumuşakça yaklaşır ya da döner. Sallanma ve hareket bulanıklığı yoktur. **Devam et**'e basınca ışık iner, kamera 1,2 saniyede adaya dalar, ekran mordan karanlığa döner ve kayıt açılır.
+     - **Düğmeler:** tasarım aynıdır, biraz küçülür (en çok 330 px, yazı 20 px). Devam et'in altında küçük yazıyla seviye ve gün yazar.
    - **Ana menü görünümü (5 turda 45 önizleme arasından seçildi, renkler Boğaç'ın "Purple Light — Ana Ekran Renk Paleti"nden):**
      - **Ana menünün sesi ("menüye döndüyse oyunla işim kalmadı, menünün sesi çalmalı"):** ana menüde yalnızca menünün kendi sesleri çalar: müzik, rüzgâr, mor ışığın uğultusu ve düğmelere basınca çıkan sesler. Oyundan menüye dönünce oyun içi bütün sesler (bölge ve hava döngüleri, sahne ve anı müzikleri, sinematik sesleri) yarım saniyede susar; menü açıkken arkada çizilen dünyanın sesleri (örs, hayvanlar, adımlar, konuşma blipleri, karın guruldaması…) hiç çalmaz. Müzik oyunda bir bölge ya da sahne yüzünden kısıldıysa menüde tam sesine döner.
      - **Başlık ("yazı tipi olarak eskiye döndür"):** PURPLE LIGHT yeniden oyunun ilk piksel harfleridir (kalın, koyu konturlu, yukarıdan aşağı açık mordan mora geçen harfler). Neon parıltısı ve yeri aynı kalır. Eski tarif: PURPLE LIGHT yazısı **Cinzel** yazı tipinde, iki kat iri piksellere dökülmüş bir resimdir; üstünde ve altında başka bir şey yoktur (üstteki süs çizgisi ve yıldız kaldırıldı). Renkleri üç basamaktır: beyaz #FFFFFF, açık mor #CFA6F6, mor #9A6AD8; harflerin altında keskin koyu gölge yerine **yumuşak, bulanık bir gölge** vardır. Arkasında tabela yoktur. Ekranın üstünde ortadadır (yeri ve boyu logo gibi), gece etrafında mor bir parıltı olur. Eski logonun arkasından gece arada bir geçen ışık şeridi kaldırıldı (yeni yazının üstünü kapatıyordu).
@@ -254,7 +261,8 @@ Bu bölüm oyunu baştan sona, oyuncunun yapacağı sırayla anlatır. Ayrıntı
    - **Kehribar gözlüm (gizli):** sevdiğin kişinin göz rengini **Kehribar** seçersen bazı anılarda ona **"kehribar gözlüm"** diye seslenirsin (Boğaç: her anıya değil, bazılarına; ilk 5 ve son 5 anı hariç, aralarda); başka bir göz rengi seçenlerde bu hitap hiç yoktur. Oyunun hiçbir yerinde (seçim ekranı, ipucu, kitap, güncelleme notları) bunun izi verilmez; yalnızca anıların kendisinde duyulur. Her anıda değil, **yalnızca bazılarında**: ilk 5 ve son 5 anıda hiç geçmez, yalnızca aradaki anılarda (6–17) ve onların da dördünde geçer (hepsi senin sözlerin): Bir mesaj ("Kehribar gözlüm… Yarın yanıma sevgilim olarak gelir misin?"), Yağmurda şemsiye ("Bunu senin için aldım, kehribar gözlüm."), Kardan kalp ("Bu sana, kehribar gözlüm. Ama atmak yok!"), Şatonun önünde ("Dur, kıpırdama, kehribar gözlüm… şimdi gülümse!"). Gizli başarımı: **Kehribar gözlüm** (Başarımlar).
    - **Teklif anısı** ("Çay kıyısında söz", ACT 1'in son anısı, gece): biri erkek biri kadınsa **erkek** teklif eder (yüzük onun elindedir, diz çöker); iki erkek ya da iki kadınsa **oynadığın karakter** teklif eder.
    - **Eski kayıtlar:** sevdiğin kişinin cinsiyeti kayıtta yoksa eski kural sürer (erkek kahraman uzun kızıl saçlı bir kadını, kadın kahraman kısa kahverengi saçlı bir erkeği kaybeder).
-3. **Zorluk:** Hikâye, Normal ya da Zor. **Hikâye** adayı ve anıları kısa, tehlikesiz bir yolla anlatır (ayrıntı: "Hikâye modu"). Zor modda tarifler kapalıdır ve kazanda "Dene" ile deneyerek bulunur (ayrıntı: "Sistemler › Gelişim › Zorluk").
+   - **Görünüş (Godot, 31 Aralık 2026, 5.60; Boğaç ekranı 10 üzerinden 2'nin altında buldu):** karakterin, sevdiğin kişi ve oyun türü ekranları ana menünün mor ailesindedir, ahşap yalnızca oyunun içindedir. Üstte üç adım ve ortalı başlık, ortada tek panel, altında **solda büyük Geri, sağda mor Devam**. Panelin solunda büyük önizleme, Döndür ve Rastgele; sağında seçenekler. Saç biçimleri yazı değil, seçilen renklerle çizilmiş küçük başlardır (adı üstüne gelince çıkar). Arkadaki ada seçilecek kadar aydınlıktır. Esc bir önceki adıma döner.
+3. **Oyun türü ("Nasıl oynayacaksın?"):** Hikâye, Normal ya da Zor; **yan yana üç kart**, her birinde resmi (kamp ateşi, çadır, kazan), adı, bir cümle ve üç kısa özellik. Karta basınca seçilir, **Başla** ya da çift tık oyunu açar; açılışta Hikâye seçilidir. **Hikâye** adayı ve anıları kısa, tehlikesiz bir yolla anlatır (ayrıntı: "Hikâye modu"). Zor modda tarifler kapalıdır ve kazanda "Dene" ile deneyerek bulunur (ayrıntı: "Sistemler › Gelişim › Zorluk").
 4. **Giriş sahnesi** (gemi, fırtına, mor ışık) ve **kumsalda uyanış**: Yaşlı Kemal seni bulur, adını sorar. **İsim penceresi telefonda ve tablette:** telefonun kendi klavyesi açılmaz (yatay ekranda ikiye bölünüp pencereyi kapatıyordu); pencerenin içinde oyunun kendi **Türkçe klavyesi** çıkar: üç sıra harf (Q W E R T Y U I O P Ğ Ü · A S D F G H J K L Ş İ · Z X C V B N M Ö Ç), **Boşluk**, **Sil**, **Rastgele** ve **Tamam**. İlk harf büyük, sonrakiler küçük yazılır; en çok 14 harf. Uzun açıklama yazısı telefonda gizlenir, pencere ekrana sığar. Bilgisayarda eskisi gibi klavyeyle yazılır.
 
 ## Hikâye modu
@@ -473,6 +481,16 @@ Oyun bir **oyun kolu** ile de oynanır (Xbox, PlayStation ve çoğu Bluetooth ko
 
 - **Pencerelerde ve menülerde** (ana menü, karakter yaratma, konuşma, envanter, ayarlar…) sol çubuk ya da yön tuşları seçili düğmeyi o yöndeki düğmeye taşır (basılı tutunca tekrarlar). Önce **aynı satırdaki** (sağ/sol) ya da **aynı sütundaki** (yukarı/aşağı) en yakın düğmeye gidilir; orada düğme yoksa o yöne bakan 45°lik açı içindeki en yakın düğmeye; o da yoksa seçim yerinde kalır (yiyecek listesinde sağdaki "Ye"den sola basınca yukarıdaki sekmeye çıkıyordu). seçili düğme mavi bir çerçeveyle görünür. **A** seçili düğmeye basar (seçili düğme yoksa F'ye basılmış gibi ilerletir: anılar, balık tutma), **B** Esc gibi kapatır/geri döner, kaydırıcıda sol/sağ değeri değiştirir. **Nişan yardımı (v3.25, Boğaç: "vuruşlar gittiğim yöne vurmuyor; yakında biri varsa telefondaki gibi otomatik ona vursun"):** yalnızca kolla vururken; fareyle oynarken yoktur. Vur'a basınca vuruş şuraya gider: (1) yakın dövüşte 150 piksel içindeki **saldırgan** bir canlıya (seni kovalayan, saldıran, saldırgan huylu ya da reis; çubuğun yönüne en yakın olan seçilir), (2) yoksa önündeki en yakın canlıya (yakın dövüşte 110, yay, asa ve tabancada 240 piksel; çubuğun yönüne bakanlar önce), (3) hiçbiri yoksa **sol çubuğun gösterdiği yöne**, çubuk bırakılmışsa baktığın yöne. Karakter vurduğu yöne döner. Vuruş fareyle tıklamanın aynısıdır: basılı tutmak ağır vuruş, art arda basmak kombo, yayda ok o noktaya gider. Bu kurallar telefondaki Vur düğmesiyle aynıdır. **Seçim yerinde kalır (v3.25, Boğaç: böğürtlen yerken her seferinde aşağı inmek gerekiyordu):** bir düğmeye A ile basınca pencere yeniden çizilse de (ör. yiyecek listesinde "Ye") seçim aynı düğmede ya da o düğme gittiyse onun yerindeki en yakın düğmede kalır. **Ad yazmak (v3.25, Boğaç: A rastgele ad veriyordu):** ad kutusundayken A **ekran klavyesini** açar (Türkçe harfler, Boşluk, Sil, Tamam; ilk harf ve boşluktan sonraki harf büyük, gerisi küçük yazılır). Klavyede çubuk ya da yön tuşlarıyla gez, **A** harfi yazar, **X** siler, **B** klavyeyi kapatıp ad kutusuna döner, **Start** ya da **Tamam** klavyeyi kapatıp seçimi ekranın Tamam düğmesine taşır. Rastgele ad için ekrandaki "Rastgele" düğmesine A ile basılır.
 - **Pencere açılınca ilk kullanılabilir şey seçili gelir (v3.32, Boğaç):** kolla bir pencere açılınca (ya da pencerenin bir sekmesine geçilince) seçim kapatma düğmesinde ya da sekmelerde değil, **listedeki ilk kullanılabilir şeyde** başlar: kazanda/örste ilk tarif, El yapımı'nda yapılabilen ilk eşya, yemekte ilk yenilebilir şey (Ye düğmesi), envanterde ilk eşya; başka pencerelerde içerikteki ilk düğme.
+**Godot sürümünde kol (31 Aralık 2026, 5.60; Boğaç: "oyun koluyla TV de oynayabilelim").** Kolu tek yer yönetir (`scripts/kol.gd`). Üstteki düzen geçerlidir; Godot'daki farklar:
+- **Yön tuşları:** yukarı El yapımı · aşağı Çanta · sol Tarif kitabı · **sağ Meşale (yak / söndür)**. X'i basılı tutmak ağır vuruştur, meşaleyi yakmaz.
+- **Menu / Options:** duraklatma menüsü. İçindeki "Karakter, yetenek, almanak…" satırı kendi tuşu olmayan bütün pencere ve işleri açar.
+- **View / Create:** büyük harita (basılı tutma kipi yok).
+- **Pencere açıkken:** sol çubuk ve yön tuşları düğmeler arasında gezer (seçili olanın çevresinde altın halka), A basar, B kapatır, LB / RB sekme değiştirir, LT / RT kaydırır (haritada yakınlaştırır), **sağ çubuk serbest imleçtir** ve A imlecin gösterdiği yere basar. Sol altta o an geçerli tuşlar yazar (ana menünün ilk ekranında görünmez). Kolla oynarken "(K)", "(Tab)" gibi klavye harfleri başlıklardan kalkar. Çantada eşyaya A basınca seçim o eşyanın düğmelerine geçer, sola basınca listeye döner. Tuş adları kola göre Xbox ya da PlayStation yazılır. Konuşma, bildirim, ders ve balık yazılarındaki klavye tuşları da kolun tuşuyla görünür. Oynarken kol kapanırsa ya da pili biterse oyun duraklar.
+- **Yerleştirirken (yapı, inşa, ev döşeme):** sağ çubuk imleci taşır, A koyar, X kaldırır, Y döndürür, B bitirir.
+- **Ad yazma ve arama:** A basınca ekranda Türkçe harfler açılır.
+- **Tuş adları:** Xbox'ta A, B, X, Y; PlayStation'da Çarpı, Yuvarlak, Kare, Üçgen.
+- **Televizyonda büyük yazı:** Ayarlar'da açılır; bütün yazılar, düğmeler ve pencereler koltuktan okunacak kadar büyür.
+
 - **Tuş yazıları son kullanılan aygıta göre (7 Kasım 2026, Boğaç):** öğretici kartları, istemler ("F Taş topla"), ders kartları, yetenek açıklamaları, ipuçları ve ekrandaki bütün tuş yazıları **en son kullanılan giriş aygıtına** göre yazılır ve aygıt değişince **hemen** değişir. Kol yazıları kolun ilk girdisiyle başlar, klavye ya da farenin ilk girdisiyle biter; kol bağlı ama dokunulmamışsa klavye yazıları kalır; çubuğun ölü bölge içindeki titremesi geçiş sayılmaz:
   - **Klavye/fare:** klavye tuşu (ayarlardaki atamaya göre; ör. "F'ye bas", "sol tık").
   - **Kol:** kolun tuşu (ör. "A'ya bas"). Kolun türü adından anlaşılır: **Xbox** → A/B/X/Y, LB/RB, LT/RT, Start, View (Select); **PlayStation/DualSense** → ✕/○/□/△, L1/R1, L2/R2, Options, Create. Tür bilinmiyorsa Xbox adları kullanılır. Kola özel yazılar: sayı tuşlarıyla yuva seçimi "LB / RB ile"; "X'e tıkla ya da yanında F'ye bas" türü yazılar "X'e gidip A'ya bas"; kemer ipucu "çantada seç (A), yanıp sönen yuvada A".
@@ -505,6 +523,32 @@ Oyun bir **oyun kolu** ile de oynanır (Xbox, PlayStation ve çoğu Bluetooth ko
 
 > Bu maddeler v3.43'e kadar "Tarifler: kazan, el yapımı, örs, ustalar" başlığının içindeydi; ekran düzeniyle ilgili oldukları için buraya taşındı. "Konuşma penceresi" ayrı başlık olarak aşağıdadır.
 
+### Ortak pencere kalıbı (Godot, 1 Ocak 2027, 5.60; Boğaç: "bütün açılır pencereleri kullanıcı dostu yap")
+
+Açılır pencerelerin hepsi aynı kalıptan çıkar (kod: `pencere.gd`). Aşağıdaki eski maddelerle çelişirse bu bölüm geçerlidir.
+
+- **Çerçeve:** ahşap zemin, üstte başlık satırı: solda altın renkli başlık (bilgisayarda 26, telefonda 19 birim) ve yanında soluk tek satır bilgi ("42 tarif · 7 tanesini şimdi yapabilirsin"), sağda **✕** (46 × 42; telefonda ekranın sağ üstündeki büyük ✕). Altında ince çizgi, varsa tek sekme satırı, sonra içerik. Asıl iş düğmesi (Yap, Öğren, Döv…) altın renklidir, kartın altında sabit durur, içerikle kaymaz.
+- **Yer ve boy:** pencere her açılışta ortadadır, alet kemerinin üstünde biter; sekmeli ve iki sütunlu pencerelerin boyu değişmez. Tek listeli olanlar (Görevler, Yemek, Ateş, Robot köpekler, Ağıl, duraklatma menüsü) kısa listede kısalır, altları boş kalmaz. Ders kartı açıksa pencere kartın altından başlar. İki sütunlu pencereler (el yapımı, tarif kitabı, kazan, örs, yapı siparişi) 940 × 600, tek listeliler (pazar, yemek) 720 genişliktedir. Arkası kararır; görev kartı, küçük harita ve düğmeler pencerenin üstüne çıkmaz.
+- **Ölçü:** satır 48–54, düğme 42, asıl düğme 50, resim 36 birim; gövde yazısı 16–17, açıklama 14–15. Telefonda satır 40–46, düğme 40, yazı 13–14, açıklama 13.
+- **Renk:** seçili olan (sekme, süzgeç, satır) açık kahverengi ve altın çerçeveli; seçili olmayan koyu. Yeterli ✓, eksik ✗ işaretiyle birlikte gösterilir (renk körü modunun renkleri geçerlidir). Basılamayan düğme soluk ve düzdür.
+- **Uzun listeler:** üstte arama kutusu (büyük küçük harfe ve ı/i ayrımına takılmaz) ve süzgeç. Yazarken oyunun tuşları çalışmaz.
+- **El yapımı ve tarif kitabı:** solda arama, **Yapılabilir** süzgeci, kategori düğmesi ve liste; şimdi yapılabilenler en üstte kendi başlığıyladır. Sağda seçilen tarifin kartı: büyük resim, sende kaç tane olduğu, her malzeme kendi satırında "sende / gerekli" ve ✓ / ✗. Malzemenin tarifini biliyorsan satırına basınca o tarif açılır.
+- **Kazan ve örs:** aynı düzen. Kazanda altta çantandaki malzemeler sıralanır; birine basınca liste yalnızca onu kullanan tarifleri gösterir, bir daha basınca hepsi döner.
+- **Pazar:** tek liste; birim fiyat, − adet +, Sat ve Hepsi her satırda aynı sütundadır. Vio başlık satırındadır.
+- **Pazarda "Hepsini sat"** ilk basışta "Emin misin?" diye sorar, ikinci basışta satar; 4 saniye basılmazsa eski hâline döner.
+- **Almanak:** solda bölge ve su sayfaları (açılan / toplam, kaç yeni), ortada canlıların kareleri, sağda basılan canlının kartı. Kırmızı "Yeni" yazısı karta bakınca gider.
+- **Başarımlar:** Hepsi / Kazandıkların / Kalanlar sekmeleri; her satırda ne yapılacağı ve ilerleme çubuğu yazar. Gizli başarım yalnızca "???" görünür.
+- **Yetenekler:** düğüme basınca sağda kartı açılır: ne işe yarar, nasıl kullanılır, altta **Al · N Vio** düğmesi. Satın alma yalnızca bu düğmeyle olur, yanlışlıkla Vio gitmez. Yalnız kök açıkken kök ortada durur.
+- **Envanter:** solda liste, sağda figür, karakter ve seçili eşya; ilk iş (Ye, Giy, Eline al…) altın düğmedir.
+- **Ayarlar** dört sekmedir: Ses ve görüntü, Erişilebilirlik, Kontroller, (tarayıcıda) Kayıtlar. Aç / kapa ayarlarında satırın her yerine basılır, açıklama altında yazar.
+- **Harita:** sağ üstte − ve + ile de yakınlaşır.
+- **Boş sayfa** düz bir satır yerine ne yapılacağını söyler.
+- **Kolla:** LB / RB sekmeyi değiştirir, A seçer, B kapatır.
+- **Duyurular:** pencere açıkken gün, seviye ve "yeni tarif" kartları bekler, pencere kapanınca çıkar; kısa bildirimler tek tek, pencerenin başlığını örtmeden ekranın en tepesinde çıkar.
+- **Kapanma:** ✕, Esc, kolun B'si ve pencerenin dışına tıklamak her pencereyi kapatır; farenin tekerleği kapatmaz. **Yetenek ağacı** kendi içinde kayar (düğümler birbirine girmez), kökünden açılır; kökten başka bir şey görünmüyorsa kaymaz.
+
+### Önceki kararlar
+
 - **Tarif ve sipariş listelerinde satır düzeni (7 Kasım 2026, Boğaç):** bütün tarif ve sipariş listelerinde her satırda **solda** küçük resim, adı ve "sende N", **sağda** düğmeler durur (düğmeler her satırda aynı sırada ve aynı genişlikte, alt alta tek sütun). Bu düzen şu listelerin hepsinde geçerlidir: el yapımı, kazanın tarif listesi, örs paneli, Usta Sinan'ın yapı/ev eşyası siparişi ve ev listesi, ACT 2 ustalarının listeleri (Efsun, Tufan, Işın, Tomris, Gökay) ve ekranın üstündeki takip şeridi.
 - **Bilgisayarda görev kartı büyük, konuşma yazısı küçük:** genişliği 900 pikselden fazla ve fareyle oynanan ekranda sağ üstteki görev kartı daha geniştir (en çok 540 px; yazı 17 px, başlık 13,5 px, düğmeler 15 px); kişilerin konuşma kutusunda metin 16,5 px, ad 15,5 px, seçenek düğmeleri 15 px'tir (önce 19 / 17 / 17 px). Bir menü açıkken görev kartı eskisi gibi daralır. Telefon düzeni değişmedi.
 - **Bilgisayarda kart yazıları daha büyük:** fareyle oynanan ve 720 pikselden geniş ekranda (telefon görünümü değilken) öğretici/ana görev kartı 18 px (bir menü açıkken 16 px, 3 satır), yan görev kartı 16 px (alt satırı 15 px, genişliği 480 px) ve takip çipleri 17 px yazıyla gösterilir. Alttaki **1-2-3-4-5 alet kemeri** iki kat büyür: kutular 92 px, simgeler 64 px, tuş numarası 18 px. Telefon görünümü değişmez.
@@ -522,6 +566,7 @@ Oyun bir **oyun kolu** ile de oynanır (Xbox, PlayStation ve çoğu Bluetooth ko
 - **Toplama bildirimi birikir:** yerden bir şey toplayınca köşede çıkan "+1 Odun" bildirimi ekrandayken aynı şeyden bir daha toplarsan yeni "+1" çıkmaz, aynı bildirim **+2, +3 Odun** diye güncellenir ve süresi baştan başlar. Bildirim kaybolduktan sonra toplanan yeniden +1'den sayılır.
 - **Telefonda bütün pencereler:** telefon yatay tutulunca kişilerin ve menülerin bütün pencereleri (Nazlı'nın pazarı, demirciler, Usta Sinan, El yapımı, envanter, yetenek ağacı, tarif kitabı, yemek, köpekler…) **bütün ekranı** kaplar; üstte boşluk kalmaz (öğretici kartı varsa yalnızca ~40 piksel). Başlık satırı ve araç satırı incedir (başlık solda, Kapat sağda), içerik kendi içinde kayar.
 - **Telefonda boyut ve kapatma (v5.57, Godot):** ekran yoğunluğu ne olursa olsun telefonda oyun, kısa kenarı 480 birim sayılarak ölçeklenir; yazılar, düğmeler ve harita her telefonda aynı oranda görünür. Tablette ölçek ekran yoğunluğudur. Sığmayan pencere oranı bozulmadan küçülür. Pencere açıkken görev kartı, küçük harita, dövüş düğmeleri ve köşe düğmeleri gizlenir; sağ üstte büyük bir **✕** pencereyi kapatır. Anılarda yazı telefonda daha büyüktür.
+- **Dünyadaki yazılar tek aile (Godot, 31 Aralık 2026, 5.60; Boğaç ad ile balonun birbirine uymadığını gösterdi):** kişi adı, düşünce balonu, görevdeki kişinin sözü, sahne balonu, eylem ipucu, **konuşma penceresi** (asıl seçenek dolu mor) ve görev işareti ("!") aynı koyu mor zemini, ince mor çerçeveyi ve krem yazıyı kullanır. Yazılar kameranın yakınlığından bağımsız olarak ekranda aynı boydadır. Balonun altında küçük bir ok vardır; "!" levhasında yalnızca işaret altın rengidir. Uyanışta ve düşünce balonu görünürken "!" gizlenir; balonla üst üste binmez. Bildirimler ve "Devam et"ten sonra çıkan söz de bu ailedendir; bildirim uzunsa satıra bölünür, görev kartının altına girmez. Bilgisayar ve televizyonda konuşma kutusu ekranın yarısından biraz geniştir, yazısı 22, isimler 20 birimdir; telefonda yer dar olduğu için 16 kalır.
 - **Yazıların netliği (v5.57, Godot):** dünyadaki yazılar (kişi adları, uçan sayılar, tabelalar, balonlar) ve resimlerin içindeki yazılar, ekranda göründükleri boyda çizilir; küçük çizilip büyütülmez, tırtıklı görünmez. Bilgisayarda arayüz, ekran yoğunluğuna ve büyük pencereye göre %25'lik adımlarla büyür (yükseklik yaklaşık 860 birim, pencere en az 960 × 600 birim). Arayüzde en küçük yazı 10, listelerde 12'dir. Kişinin adı görünürken başındaki **!** adın üstüne çıkar.
 - **Telefona göre sıkı düzen:** telefon yatay tutulunca bütün pencerelerde sekmeler (Hepsi/Yiyecekler…, Sat/Satın al, Savaş/Ekonomi…, Tarifler/Keşif defteri…) tek ve ince bir satırdır, sığmazsa yana kayar; düğmeler ve satırlar alçak, yazılar küçüktür; uzun açıklama yazıları gizlenir. Ekran ekran:
   - **Telefonda sürükleme:** telefonda ve tablette sürükleme parmak olaylarıyla çalışır, tarayıcının kaydırması ya da uzun basış menüsü sürüklemeyi kesmez. **Envanter:** taşınabilir bir eşyaya (ya da dolu bir alet yuvasına) parmağını koyup **kaydırdığın an** eşya parmağının ucunda gelir (beklemek gerekmez); alttaki yuvalardan birinin (çantadaki ya da ekranın altındaki) üstünde bırakınca oraya girer, dolu bir yuvayı yuvaların dışına bırakınca yuva boşalır. **Kazan ve örs:** alttaki eşya kutularından birini kaydırınca eşya parmakla gelir; **kazanın (örsün) üstünde** bırakınca bir tane konur (Zor modda denemeye atılır). Sürüklerken parmak pencerenin üst ya da alt kenarına gelirse liste kendiliğinden kayar, kazan görünmüyorsa ona ulaşılır. Dokun (1 tane koy / seç) ve basılı tut (gerekenin hepsini koy) eskisi gibidir. Eşyaların arasındaki boşluktan ya da eşya olmayan yerden kaydırınca liste kayar.
@@ -580,7 +625,7 @@ Ayarlar penceresinde Titreşim'in hemen üstünde iki seçenek vardır. İkisi d
 
 ### Can, tokluk, enerji
 
-**Seviye puanları (v3.40, Boğaç: "otomatik level ile bunların artmasını oyundan kaldırıcaz… kullanıcı kendi kararı ile arttıracak"):** özellikler artık seviyeyle kendiliğinden artmaz. Her seviye atlayışta **seviye puanı** kazanılır ve oyuncu Karakter penceresinde (C) dilediği özelliğin yanındaki **+** düğmesine basıp puanı oraya verir. Verilen puan geri alınmaz.
+**Seviye puanları (v3.40, Boğaç: "otomatik level ile bunların artmasını oyundan kaldırıcaz… kullanıcı kendi kararı ile arttıracak"):** özellikler artık seviyeyle kendiliğinden artmaz. Her seviye atlayışta **seviye puanı** kazanılır ve oyuncu Karakter penceresinde (C) dilediği özelliğin yanındaki **+** düğmesine basıp puanı oraya verir. **Sıfırlama (2 Ocak 2027, Boğaç):** Savaşçı Börü, dersler bittikten sonra "Puanlarımı sıfırla" ile verilen puanların hepsini geri verir; ücreti **seviye × 50 Vio** (20. seviyede 1.000, 60. seviyede 3.000). Yetenekler sıfırlanmaz. Seçenek yalnız verilmiş puan varken çıkar.
 
 - **Puan (v3.41, Boğaç: "hepsine %2-3 vermesi ile 1'ine vermesi dengeleri bozmamalı, çok geç gelişim hissi de vermemeli"):** 2–10. seviyeye çıkarken her seviye **2**, 11–30. seviyeye çıkarken her seviye **3**, 31. seviyeden sonra her seviye **4** puan. Toplam: 10. seviyede 18, 16. seviyede 36, 30. seviyede 78, 60. seviyede **198** puan.
 - **En üst seviye 60** (eskiden 50). 11 özelliğin her biri en çok **18 puan** alır; 11 × 18 = 198, yani **60. seviyede bütün özellikler tam dolar**.
@@ -602,17 +647,17 @@ Ayarlar penceresinde Titreşim'in hemen üstünde iki seçenek vardır. İkisi d
 | Hareket hızı | 1,00 | +0,025 | 1,45 | |
 | Satış değeri | 1,00 | +0,05 | 1,90 | |
 | Şans (tüm ihtimallere) | +%0 | +%0,8 | +%14,4 | |
-| En yüksek can | 100 | +24 | 532 | + Dayanıklılık ağacındaki can yetenekleri |
-| Can yenilenmesi (/sn) | 0,10 | +0,05 | 1,00 | tokluk > 70 iken ×1,5; tokluk 0 iken yenilenmez; Hızlı iyileşme ×2/×3/×4 |
+| En yüksek can | 100 | +10 | 280 | + Dayanıklılık ağacındaki can yetenekleri |
+| Can yenilenmesi (/sn) | 0,10 | +0,05 | 1,00 | tokluk > 70 iken ×1,5; tokluk 0 iken yenilenmez; Hızlı iyileşme ×2/×3/×4/×5 |
 | En yüksek enerji | 100 | +19 | 442 | + Derin nefes yetenekleri |
 | Enerji yenilenmesi (/sn) | 14 | +2,5 | 59 | harcamadan 0,6 sn sonra başlar; yürürken ×0,6 |
-| Güç (vuruş hasarı çarpanı) | 1,00 | +0,08 | 2,44 | bütün silahlar, oklar, asalar; Güçlü kol ×1,10/×1,25/×1,40 |
+| Güç (vuruş hasarı çarpanı) | 1,00 | +0,05 | 1,90 | bütün silahlar, oklar, asalar; Güçlü kol ×1,10/×1,25/×1,40/×1,55 |
 | Zırh (temel) | 5 | +2,5 (yuvarlanır) | 50 | çıplak karakterin de zırhı vardır (v3.40, Boğaç); + Zırh I–IV yetenekleri |
 | En yüksek mana | 100 | +8 | 244 | |
 
 - Kritik vuruş ihtimalinin seviye payı (aşağıda) seviyeye bağlı kalır.
 - **Tokluk** 100'den 0'a **12 dakikada** iner (Tok karın ile 16 dakikada; kışın %25 daha hızlı, bkz. Mevsimler) (öğreticide ve ilk 2 gün yarı hızda, 3–4. gün ¾ hızda; pencere açıkken ve konuşurken durur). 35'in altına ilk inişte **"Karnın guruldadı"** duyurusu ve ne yapacağını anlatan bildirim çıkar; 25'in altında tokluk çubuğu kırmızı yanıp söner, ara ara başının üstünde "Midem kazınıyor!" gibi bir balon belirir (açlık arttıkça sıklaşır). **0 olunca saniyede 1,6 can** gider.
-- **Yemek** yiyince tokluk değerinin %80'i kadar (Doyurucu sofra ile %120'si) can 15 saniyeye yayılarak dolar. Tıka basa tokken de yemek yenir: tokluk 100'ü geçmez ama yemeğin canı ve yan etkileri (güçlendirmeler, çiğ etin mide bulantısı) yine işler; tanrı modunda da yenir.
+- **Yemek** yiyince tokluk değerinin %80'i kadar (Doyurucu sofra ile %120'si) can 15 saniyeye yayılarak dolar. **Art arda yenen yemek birikmez (2 Ocak 2027):** kalan ile yeni yemeğin büyüğü geçer; yemeğin, çayın ve merhemin anlık canı ortak olarak 5 saniyede bir gelir, daha erken yenenin canı da yayılan kısma eklenir. Böylece dövüşün ortasında dört ekmekle can dolmaz. Tıka basa tokken de yemek yenir: tokluk 100'ü geçmez ama yemeğin canı ve yan etkileri (güçlendirmeler, çiğ etin mide bulantısı) yine işler; tanrı modunda da yenir.
 - **Enerji**: koşu saniyede 18, atılma 14, savuşturma 5, her vuruş 4 (yumruk) – 10 (balta/kazma) yer. Enerji biterse "Yoruldun": %30'a dolana kadar koşamaz, vuramazsın. Enerji %35'in altındaysa vuruşlar yavaşlar.
 - **Kamp ateşinin** 64 piksel yakınında saniyede +1,4 can (Kamp ateşi ustası ile +2,8).
 - **Toplamak can yakmaz** (böğürtlenin dikeni, çakmaktaşının keskin kenarı hasar vermez). Kirpiye çıplak elle vurmak 3 can.
@@ -622,7 +667,7 @@ Ayarlar penceresinde Titreşim'in hemen üstünde iki seçenek vardır. İkisi d
 - **Oyunda ölüm yok:** karakter hiçbir zaman ölmez, oyun hiç bitmez. Canavar, açlık, zehir, gece mor ışık: hepsi **bayıltır** ve her bayılmadan sonra uyanırsın. Oyundaki ve belgedeki bütün yazılar "öl" değil "bayıl" der. (Canavarları öldürmek, av ve Reis avı bundan ayrıdır.)
 - **Can 0 olunca bayılırsın.** Taşıdığın her yığının (aletler ve kurulabilir yapılar hariç) **%20'si ve Vio’ların %20'si kaybolur** (Deri çanta taşıyorsan %10, Kenevir torba taşıyorsan %15; Kemal uyandığında gerçek oranı söyler, çantan varsa işe yaradığını da) (oyunun **ilk gecesinde**, 1. günün akşamından 2. gün 06:00'ya kadar, hangi yolla bayılırsan bayıl, canavar dahil, **hiçbir şey kaybolmaz**); kalan her şey düştüğün yerde bir **çantada** kalır (haritada kurukafa). Çantanın üstüne yürüyünce her şey geri gelir. Kumsaldaki uyanış yerinde can %50 ile uyanırsın.
 - Görev eşyaları kaybolmaz (Kaya patlatıcı, Ejder kalbi, Yakıt hücresi, roket parçaları; Kemal'in külçe görevi sırasında o külçe).
-- Bayıldıktan sonra 60 sn Reis çıkmaz. Bayılmak %60 ihtimalle bir anı açar.
+- Bayıldıktan sonra 60 sn Reis çıkmaz. Bayılmak %20 ihtimalle bir anı açar.
 - **Tanrı modu** (hile) açıkken canavar, açlık ya da zehirle bayılmazsın. **Mor ışık ise tanrı modunda bile bayıltır** (Boğaç'ın kararı, bilinçli: oyunun adı Mor Işık). Gece ışıksız kalırsan tanrı modu seni korumaz.
 
 ### Gün, gece ve mor ışık
@@ -681,7 +726,7 @@ Oyunun hiçbir yerinde anlatılmaz; oyuncu kendisi bulur.
 
 | Işık | Yarıçap | Süre | Not |
 |---|---|---|---|
-| Kaba meşale | 80 px | 220 sn (yalnızca eldeyken yanar) | 2 Dal + 2 Lif + 2 Yaprak, el yapımı |
+| Kaba meşale | 80 px | 110 sn (yalnızca eldeyken yanar) | 2 Dal + 2 Lif + 2 Yaprak, el yapımı |
 | Meşale | 115 px | 340 sn | Dursun döver |
 
 - **Meşale yuvası:** meşale alet kemerine **takılmaz**; kemerin hemen solunda ona ayrılmış tek bir **meşale yuvası** vardır (boşken soluk bir meşale simgesi görünür). Meşale envanterden bu yuvaya sürüklenir ya da meşaleye dokunup yuvaya dokunulur; kemerin bir yuvasına bırakılan meşale de bu yuvaya geçer, yuvaya meşale dışında bir şey takılmaz. **Yuvaya basmak** (bilgisayarda tıklama ya da **"** tuşu, 1'in solundaki tuş; Ayarlar → Kontroller'den değişir) meşaleyi **yakar** ve sol ele alır; bir daha basmak **söndürür**. Meşale yalnızca yanarken tükenir; yuvada sönük dururken azalmaz. Yuvada kalan miktar (sağ üst köşede, beyaz ve siyah kenarlı) ve yanma çubuğu (altta) görünür. Yanan meşale elde başka silah yoksa **vurur** (7 hasar). Fare tekerleği yalnızca kemerde gezer. Eski kayıtta kemerdeki meşale kendiliğinden meşale yuvasına taşınır. İlk karanlıkta Kemal'in verdiği meşale de doğrudan yuvaya konur. **Envanterde de görünür (v3.37, Boğaç):** envanterin "Alet yuvaları" sırasında, 1. yuvanın solunda aynı meşale yuvası durur (içindeki meşale, sayısı, yanıyorsa turuncu çerçeve). Envanterde meşaleye dokunup bu yuvaya dokunmak (ya da sürüklemek) meşaleyi yuvaya koyar; meşale seçili değilken dokunmak yakar/söndürür. Yuvaya meşale dışında bir şey konmaz. **Biten meşalenin yerine öbürü (v3.37, Boğaç):** yanan meşale tükenince elinde **başka bir meşale** varsa (önce aynı türden, yoksa öbür tür: Meşale ↔ Kaba meşale) o meşale kendiliğinden yuvaya geçer ve **yanmaya devam eder**; ekranda "{Biten} bitti · {Yeni} yandı" yazar. Elinde hiç meşale kalmadıysa yuva boşalır ve karanlıkta kalırsın.
@@ -723,6 +768,7 @@ Havanın sırası, sıklığı ve süresi mevsime göre değişir (bkz. Hava, s�
 - **Kişiler (14 Kasım 2026, Boğaç: "Ana NPC lerimizi ve efectlerini de comfy ile çizelim"; karakterlerin kendisi de; "diğerlerine geç"):** ana kişiler Boğaç'ın ComfyUI'sinden çizilmiştir: **Yaşlı Kemal, Cadı Zümrüt, Pazarcı Nazlı, Demirci Dursun, Zırhçı Durmuş, Savaşçı Börü, Çiftçi Ekin, Usta Sinan, Avcı Doğan**. Her biri dört kare: önden duruş, yarım yandan (ya da yandan) duruş, yandan duruş ve yürüyüş adımı; sola bakar çizilir, sağa bakarken aynalanır. Uzaktayken önden durur, oyuncu yanına gelince ona döner; işini yaparken (kazan, örs, kılıç) işine döner; yürürken yan duruş ile adım karesi sırayla gelir ve hafifçe sekerek yürür. Boyları 27–32 piksel (şapka dahil). Çevrelerindeki her şey eskisi gibi: Kemal'in kampı ve ateşi, kazan ve alevi, ocak, örs ve kıvılcımlar, Nazlı'nın tezgâhı, Sinan'ın tezgâhı, Doğan'ın kulübesi, kılıç savurma, pipo dumanı, "!" işareti. Eski çizimin gövdenin üstüne koyduğu şapka, önlük, kalkan, alet gibi küçük parçalar çizilmez (yeni çizimde zaten var). Konuşma kutusundaki resimleri de aynı çizimden (yüzü). Kuzenler (Yakut, Safir, Firuze, Mercan, İnci; Durdu, Ali, Kaya, Turan, Kudret; Duran, Veli, Kayhan, Tufan, Kuvvet; "hepsi bana benzer") Zümrüt, Dursun ve Durmuş'un çizimiyle görünür, konuşma resimleri de onlarınki. Ara sahnelerde de bu çizimle görünürler (19 Kasım 2026, Boğaç: "tüm karakterlerin geçtiği yerlere"); arkadan görünüşleri çizilmediği için arkası dönük oldukları sahnelerde eski çizim kalır.
 - **Kişilerin eşyaları (14 Kasım 2026, Boğaç: "NPC lerin etrafındaki eşyaları da çizdir kazan örs vs"):** Boğaç'ın ComfyUI'sinden: Zümrüt'ün **kazanı** (yeşil iksirli, üç ayaklı), Dursun'un **ocağı** (taş, bacalı) ve **örsü** (kütük üstünde), Durmuş'un örsü ve **zırh askısı** (zincir zırh ve miğfer), Nazlı'nın **tezgâhı** (kırmızı-beyaz tenteli, mallı), Sinan'ın **tezgâhı** ve **kereste yığını**, Doğan'ın **kulübesi** (saz damlı kütük ev), Börü'nün **talim kuklası** (kılıç değince sarsılır), Kemal'in kamp ateşinin **taş halkası ve odunları**. Hareketli olanlar eskisi gibi kodla çizilir: kazanın altındaki ateş ve kabarcıklar, ocağın titreyen ışığı ve dumanı, örsün kızgın çizgisi ve kıvılcımlar, Sinan'ın testeresi ve talaşı, Kemal'in ateşinin alevleri, Doğan'ın kurutma ipi. Kuzen cadıların kazanı aynı çizim, iksiri her kuzenin kendi renginde; kuzen demircilerin ve zırhçıların biyoma göre değişen ocak ve örsleri eski çizimle kalır.
 - **Oyuncunun karakteri (19–22 Kasım 2026, Boğaç: "8 yöne de mükemmel yürüsün karakter zıplayarak değil adımlayarak"; "tüm karakterlerin geçtiği yerlere"; 21 Kasım: "Ana 2 karakterimiz olacak 8 yönlü biri kadın diğeri erkek"; 22 Kasım: "NPC lerden çok uzun da olmamalı ... çok net bir 8 yönlü adımlama olması lazım", "hepsini comfy da çizdir"; 22 Kasım 17:50: "çok detaylı yapmamıza gerek yok basit 2 tane karakter tasarlayıp 8 yönde çizdiricez üstüne de saç göz rengi vs ekleticez 8 açıdan da saç düzgün gözüküyor olmalı bir de yeni eklediğin bu yüzü yakınlaştırma olayını kaldır. tatlı pembe yanaklı karakterler olmalı bunlar."; 19:46: "çok kötü olmuşlar" → NPC'ler gibi; ilk iki karakter için: "Olmuş, devam et"):** oyuncu ve sevdiği kişi **Kemal ve öbür kişiler gibi** Boğaç'ın ComfyUI'sinde **tek parça** çizilir: bir **erkek** ve bir **kadın**, büyükçe başlı, beyaz tişörtlü, koyu gri pantolonlu, kahve botlu; boyları NPC'ler kadardır (gövde 30 piksel). **Her saç biçimi karakterin kendi bütün çizimidir** (üstüne giydirilen ayrı bir parça değil), bu yüzden saç her yönde başa düzgün oturur: erkekte Kısa, Dağınık, Yana taranmış, Dikleştirilmiş, Uzun, At kuyruğu, Kel; kadında Uzun, At kuyruğu, Örgü, Topuz, Küt, Kısa, İki kuyruk, Kel. Her biri için önden, yandan ve arkadan tek bir dönüş sayfası (aynı kişi) ve ön-çapraz, arka-çapraz çizimleri vardır; çaprazlarda gövde, ön görünüşteki baş-gövde oranına getirilir; sağa bakan üç yön soldakilerin aynasıdır. Küçültme NPC'lerdeki gibidir: ortak palet, tek koyu çerçeve; gözler birer koyu piksel. **Boyanan renkler:** ten, saç, göz, tişört/elbise ve pantolon seçilen renge boyanır; bot kendi rengindedir. **Pembe yanaklar** her yüzde vardır. **Yüz** (Sakin, Güler yüzlü, Çilli, Ciddi) önden, ön-çaprazdan ve yandan birkaç pikselle değişir: Sakin küçük ağız; Güler yüzlü geniş gülen ağız; Çilli yanaklarda çiller; Ciddi kaşlar ve düz ağız. **Elbise** (kadında): bacakların üst kısmı elbise renginde etek olur, eteğin ucu bir piksel geniş, altında bacaklar ten rengi. **Şapka, gözlük, bıyık, sakal, buff ve saç tokası şimdilik gizli, sonra çizilecek (22 Kasım 2026, Boğaç):** karakter yaratmada satırları görünmez, Rastgele bunları seçmez, karakterin üstünde çizilmez; eski kayıtlardaki seçimler silinmez, okunur. Bir sonraki sürümde ComfyUI'de yeni tarzda çizilip geri gelecek. **8 yön ve yürüyüş:** S, GD, D, KD, K, KB, B, GB; yön, Kontroller'deki 8 yönlü poz kuralıyla seçilir. Her yönde bir duruş ve **dört adım karesi** (bir bacak önde; bacaklar yan yana, öbür bacak kalkık; öbür bacak önde; bacaklar yan yana, ilk bacak kalkık); kareler yürüme adımına bağlıdır, gövde ve baş yerinde kalır, **zıplamaz**. Bacak uyluk ve baldır diye iki katı parça halinde öne/arkaya kayar ve adım atmayan ayak kalkar; yakın bacak uzak bacağın önünde, arada koyu bir çizgi vardır. **Ara sahnelerde** yana bakan kişi tam profil değil ön-çapraz duruşla görünür. Giyilen gövde zırhı üstün rengini değiştirir; miğfer, eldiven ve çizme bu çizimde görünmez; eldeki alet ve sırttaki silah görünür. Bu çizim karakterin göründüğü **her yerde** kullanılır: oyun dünyası, karakter yaratma ekranı (yalnız tam boy önizleme, yüz yakınlaştırması yok), envanter ve karakter penceresindeki figür, arenadaki figür, uyanma, ara sahneler ve konuşma resmi (baş, iki kat büyütülmüş). **Sevdiğin kişi** de aynı çizimlerden, kendi seçimleriyle. Ara sahnede oturma, kapalı göz, el uzatma gibi pozlar bu çizimde yoktur; karakter o anki yönüne bakan duruşla görünür.
+- **Oyuncunun karakteri, yeni çizim (31 Aralık 2026, Boğaç: "karakterleri çok iyi çizmeliyiz… hangisi 8 yönde daha iyi gözükecek ise öyle yapalım"; Godot sürümünde bir önceki maddenin çiziminin yerine geçer):** oyuncu ve sevdiği kişi tek bir üç boyutlu modelden **8 yönün her birinden ayrı ayrı** piksel çizime dökülür; oranlar her yönde aynıdır, sağ yönler ayna değildir. Çizim iki kat ayrıntılıdır (hücre 52 × 80), dünyada eskisi kadar yer kaplar. **Yürüyüş:** her yönde duruş ve 8 adım; önde topuk basar, arkada topuk kalkar, kollar bacakların tersine sallanır; baş ve gövde zıplamaz. **Takla:** her yönde 8 kare; toplanıp öne bir tam tur döner, seçilen saç ve giysiyle. **Seçenekler aynıdır:** erkekte Kısa, Dağınık, Yana taranmış, Dikleştirilmiş, Uzun, At kuyruğu, Kel; kadında Uzun, At kuyruğu, Örgü, Topuz, Küt, Kısa, İki kuyruk, Kel; ten, göz, saç, üst ve pantolon rengi; dört yüz (Sakin, Güler yüzlü, Çilli, Ciddi); kadında tişört ya da elbise. Yanaklar hep pembedir. Kadındaki **Uzun** saç bele kadar iner ve uçlara doğru incelir; arkadan ve arka çaprazdan omuzlar, kollar ve giysi görünür (31 Aralık 2026, Boğaç üç çizim arasından seçti). Giriş sahnesi, roket sahnesi, çanta, konuşma resmi, gece beliren sevdiği kişi ve yazılımcı da bu çizimi kullanır. Anılar değişmez.
 
 **Sol üstteki gün, saat, hava ve mevsim (9 Kasım 2026, Boğaç):** bilgisayarda can çubuğunun hemen üstünde, kutusuz, tek satır:
 - **Gün:** yalnızca yazı ("12. gün"); hava adı ve mevsim adı burada yazmaz.
@@ -796,7 +842,7 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
 
 - **Biyom XP çarpanları:** canlı XP'si biyomuna göre çarpılır: Çayır ve Orman ×1, **Bataklık ×1,5**, Kayalık Dağ ×2, Kül Diyarı ×1,5, Mor Kristal Vadisi ×1,5. Biyom tablolarındaki XP sütunu çarpan uygulanmış değerdir. Bataklık kurdunun temel XP'si 76'dır (sabit; çarpanla 114).
 
-- En üst seviye **60** (v3.41; eskiden 50). Gereken XP 16. seviyeye kadar her seviye %35 artar (1→2: 40, 5: 133, 10: 596, 16: 3.606), sonra yavaş artar (25: 5.553, 49: 10.746, 59: 12.909). Seviye atlayınca özellikler değil **seviye puanı** gelir (yukarıda "Seviye puanları").
+- En üst seviye **60** (v3.41; eskiden 50). Gereken XP 16. seviyeye kadar her seviye %35 artar (1→2: 40, 5: 133, 10: 596, 16: 3.606), sonra yavaş artar; 17. seviyeden başlayarak yarıya indirildi (2 Ocak 2027, Boğaç; 17: 1.911, 25: 2.777, 49: 5.373, 59: 6.455). Seviye atlayınca özellikler değil **seviye puanı** gelir (yukarıda "Seviye puanları").
 
 | Kaynak | XP |
 |---|---|
@@ -822,6 +868,17 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
 - **Yetenek ağacı** (Y): üç renkli ağaç — **Savaş** (kırmızı), **Ekonomi** (altın) ve **Dayanıklılık** (yeşil); her birinde 30 yetenek (toplam 90). Yetenekler sade, iki renkli ikonlu yuvarlaklardır; hepsi açılınca bir ağaç silüeti çizer. Başta yalnızca kök yetenek görünür; bir yetenek alınınca **yalnızca ona bağlı üstündekiler** açılır. Satın alma ikona tıklayarak. Fiyat ve seviye şartı kata göre: 100 (–), 250 (Sv 2), 400 (Sv 3), 600 (Sv 4), 1.000 (Sv 6), 1.800 (Sv 8), 3.000 (Sv 11), 5.000 (Sv 14). Tam liste "Yetenekler · Yetenek ağacı" bölümünde.
 - **Koşu** Savaş ağacının ilk yeteneğidir: yalnızca 100 Vio; seviye, köprü ya da Atılma şartı yok.
 - **Atılma** yetenek ağacında değildir: öğreticide Börü ücretsiz öğretir (bkz. "Oyun akışı › Öğretici").
+
+### Seviye güçleri (2 Ocak 2027, Boğaç)
+
+20, 30, 40 ve 50. seviyede **iki güçten biri** seçilir. Seçim Çayır'daki **Savaşçı Börü**'de yapılır ("Seviye gücü seç"); ilk seçim ücretsizdir, değiştirmek **100 × o gücün seviyesi** kadar Vio tutar. Seviye gelince bir kez haber verilir. Süren güç, durum satırında kalan süresiyle yazar. Seçilenler karakter penceresinde açıklamasıyla durur. Yetenek puanından ayrıdır, puan harcamaz. Hikâye modunda teklif edilmez.
+
+| Seviye | Yakın dövüşçü | Avcı |
+|---|---|---|
+| 20 | **Karşı Hamle:** savuşturduktan sonra 1,6 sn içindeki ilk darbe %45 daha sert iner, +8 enerji (3 sn'de bir) | **Avcı Mesafesi:** 140 pikselden uzaktaki hedefe atış +%30; aynı hedefe her üçüncü isabet +10 enerji |
+| 30 | **Demir İrade:** can %35'in altına inince 6 sn alınan hasar −%40, +25 enerji (60 sn'de bir) | **Doğanın Sofrası:** pişmiş yemek +%40 tokluk; tokluk 70'in üstündeyken enerji +%30 hızlı dolar, bölge tehlikeleri %35 geç etkiler |
+| 40 | **Kasırga:** yakın dövüşte ritmin üçüncü vuruşu 70 piksel çevreye %120 hasarlı bir dalga daha savurur; ritmin üçüncü vuruşu dersi gerekir, yoksa Börü seçimde söyler (4 sn'de bir) | **Delici Atış:** her dördüncü atış ilk hedefe ×1,4 vurur, arkasındaki iki canlıya ×0,8 ile geçer (pompalının saçmaları tek atıştır, delmez) |
+| 50 | **Savaşın Ritmi:** 6 sn içinde hem savuşturma hem sıyrılma: 8 sn saldırı aralığı ×0,72, yani %40 hızlı (25 sn'de bir) | **Son Sığınak:** düşürecek darbede 1 canla kalırsın, canın %35'i 8 sn'de geri gelir (300 sn'de bir) |
 
 ### Evcil hayvanlar (v3.42, 6 Kasım 2026, Boğaç)
 
@@ -854,11 +911,13 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
 
 ### Zorluk
 
-Üç mod vardır; ekranda alt alta üç büyük kart olarak durur, öne çıkan Hikâye'dir. **Hikâye modu** tehlikesiz ve kısadır ("Oyun akışı › Hikâye modu"). **Zor mod** yalnızca tarif keşfini değiştirir (canavarlar, açlık, ekonomi aynı):
+Üç mod vardır; ekranda yan yana üç kart olarak durur, açılışta seçili olan Hikâye'dir. **Hikâye modu** tehlikesiz ve kısadır ("Oyun akışı › Hikâye modu"). **Zor mod** yalnızca tarif keşfini değiştirir (canavarlar, açlık, ekonomi aynı):
 
 - Tarif kitabı kapalıdır; malzemeleri görmek tarifi açmaz.
 - Kazanda iki sekme olur: **Tarifle kaynat** ve **Deneyerek bul**. "Dene"ye en çok 7 farklı malzeme atılır; hiçbir şey harcanmaz. Bir malzemeye kazandayken yeniden dokununca adedi 1 artar (elindeki kadar; kazandaki çipte "×N" yazar), çipin × işareti onu kazandan çıkarır. Cevaplar yol gösterir: "yeni tarif buldun", "en yakın tarife N malzeme eksik", "bildiğin bir tarifte birlikte", "tek başına bir şey olmuyor", "yanlış yer (örs)". Çoğu tarifin malzeme türü kümesi benzersizdir; o zaman adetler önemli değildir. Aynı malzeme türleriyle birden çok tarif varsa (ör. Tunç balta ve Tunç topuz, Tabure/Sandalye/Raf) kazan adetlere de bakar: atılan adetler bir tarifle tam tutuyorsa o tarif bulunur; tutmuyorsa "Bu malzemelerle birden çok tarif var; adetleri değiştirerek dene" der, tarifleri söylemez (en yakın tarife kaç adet fark olduğunu söyler). Malzeme türü, adedi ve yeri birebir aynı olan tarifler (Öğütme taşı ile Bileği taşı; Bakır, Çelik, Kara çelik ve Mor kristal balta ile topuzu) **birlikte bulunur**: kazan "İki tarif buldun: Bakır balta ve Bakır topuz" der, ikisi birden öğrenilir, her biri için ayrı XP verilir. Böylece her tarif kazanda bulunabilir (Boğaç: her tarif kazandan çıkar).
 - Kitapta **Tarif satın al**: rastgele kapalı bir tarif 50 Vio.
+
+**Tehlike ayarı (2 Ocak 2027, Boğaç):** Ayarlar › Ses ve görüntü'nün en üstünde, oyun açıkken üç düğme: **Rahat** (alınan hasar ×0,6, açlık ×0,7), **Normal** (×1, ×1), **Zor** (×1,4, ×1,2). Hasar çarpanı darbelere işler; zehir, yanık ve kanama Rahat ayarında azalır, Zor ayarında artmaz. Oyun sırasında istenen an değişir, kayıtta saklanır; eski kayıt Normal açılır. Hikâye modunda görünmez.
 
 ## Üretim ve ekonomi
 
@@ -866,7 +925,7 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
 
 - **Satış** yalnızca Pazarcı Nazlı'ya (ve kuzenlerinin yanındaki pazara).
 - **Tek parça eşyalar satılmaz:** takılıp kullanılan, yığılmayan tek parça eşyalar hiçbir satıcıya satılmaz: **silahlar** (kılıç, savaş çekici, topuz, mızrak, yay, bıçak, asa, ateşli silah), **zırhlar** (miğfer, gövde zırhı, eldiven, çizme, kalkan), **takılar** (kolye, yüzük) ve **aletler** (balta, kazma, kürek, olta, ağ, zıpkın, tırpan, tırmık, sulama kabı gibi alet kemerine takılanlar). Pazarın satış listesinde hiç görünmezler, envanterde bu eşyaların menüsünde **Sat** yoktur, toplu satış düğmeleri onları saymaz. Yığılan şeyler (oklar, ok uçları, meşaleler, malzemeler, yemekler, iksirler) satılmaya devam eder. Bu eşyaların fiyatı yine vardır: işçilik, bileme ve eşyanın değeri (kitapta, pazarda bilgi satırında) ondan hesaplanır.
-- **Birim fiyat** = temel fiyat × satış çarpanı. Satış çarpanı = (1 + Ticaret yüzdesi + Değerli işçilik (yapılmış eşyada) + Toptancı (Hepsini sat) + Keşif defteri ustalığı) × seviye çarpanı; **en çok 2,3**.
+- **Birim fiyat (2 Ocak 2027, Boğaç):** **toplanan ve avlanan** eşyada temel fiyat × (1 + Usta tüccar + Toptancı (Hepsini sat) + Keşif defteri ustalığı) × Satış değeri özelliği, **en çok 2,3 kat**. **Tarifle yapılan eşya düz temel fiyatına satılır**, hiçbir satış bonusu ve çift ödeme işlemez. Kural: pazardan malzeme alıp yapıp satmak hiçbir yetenekle kâr bırakmaz; yeni tarifin fiyatı buna göre konur.
 - **Fiyatsız eşya satılmaz:** her eşyanın bir fiyatı olmalı; fiyatı bulunmayan bir eşya pazarda **satılmaz** ("Bu eşyayı Nazlı almıyor"), "Hepsini sat" onu atlar. Meyve ağacı odunları (Elma, Armut, Mürver) **3 Vio** (satınca Vio **NaN** oluyordu).
 - **Bozuk Vio onarımı:** kayıt açılırken ya da oyun sırasında Vio sayı değilse (NaN), oyun bunu düzeltir: kayıttaki en son geçerli Vio miktarına (otomatik ve elle kayıtların içinden en yenisi, yoksa 0) döner ve "Vio’ların onarıldı" der. Görev sayaçlarındaki bozuk değerler de 0'dan sürer.
 - **Miktarla satış:** Nazlı'nın satış listesinde her satırda bir **miktar kutusu** var: aşağı (▼) ve yukarı (▲) okları ile birer birer azalır/artar, ya da kutuya sayı elle yazılır; **Sat** düğmesi yazılan kadarını satar (yanında o miktarın tutarı yazar), **Hepsi** eskisi gibi tümünü. Miktar 1 ile eldeki adet arasında tutulur. Oklara (dokunmatikte de) **basılı tutunca** sayı kendiliğinden değişmeye başlar ve hızlanır: 0,4 sn sonra saniyede ~5 adım, giderek saniyede ~20 adıma çıkar; **2,5 sn'den uzun** basılı tutunca **10'ar 10'ar** değişir. Bilgisayarda kutu seçiliyken klavyenin ↑/↓ tuşları da aynısını yapar (basılı tutunca 2,5 sn sonra 10'ar). Kutuda Enter satar.
@@ -878,8 +937,8 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
   - **Ara parçalar da sayılır (v3.36, Boğaç):** bir tarif kendisi de bir tarif olan bir parça istiyorsa (ör. Sopa), çantanda o parçadan eksik kalan kadarı yapmak için gereken malzemeler de (Sopa'nın Dal'ı, Lif'i…) ayrılır, zincir boyunca (parçanın parçası da). Elindeki hazır parçalar bu ihtiyaçtan düşülür.
   - Hesap: bir tarif bir malzemeyi "şunlardan biri" diye istiyorsa (ör. herhangi bir odun) o adet o gruptaki her malzeme için ayrılır (fazla değil, eksik satılsın diye). Öğrendiğin tarifler sayılmaz. Satıştan sonra "N çeşidin fazlası satıldı · +X Vio" yazar; satılacak fazla yoksa "Tariflerin ihtiyacından fazla satılık bir şeyin yok." 
 - **Tuncay'ın halat yolları (22 Kasım 2026, Boğaç):** Kayalık Dağ'a varınca (T6 bitince) kuzenlerin ocağındaki Dağcı Tuncay'a Vio'yla üç kestirme kurdurulur: Giriş halatı 2.500, Kazan halatı 3.500, Geçit halatı 4.500 (Mağaralar › Rüzgâr Mağarası).
-- **Şanslı müşteri** satışta %5 (II ile toplam %12) + şans ihtimalle iki kat öder.
-- **Satın alma:** yalnızca Nazlı, yalnızca daha önce eline geçmiş **doğal** malzemeler (tohumlar dahil). Alış fiyatı temel fiyatın 2,6 ile 5,6 katı arası (pahalı ve tehlikeli bölge malzemesi daha pahalı).
+- **Şanslı müşteri** toplanan ve avlanan eşyanın satışında %5 (II ile toplam %12) + şans ihtimalle iki kat öder.
+- **Satın alma:** yalnızca Nazlı, yalnızca daha önce eline geçmiş **doğal** malzemeler (tohumlar dahil). Alış fiyatı temel fiyatın 3,2 ile 5,6 katı arası (pahalı ve tehlikeli bölge malzemesi daha pahalı).
 - Başka hiçbir kişi Vio’yla eşya satmaz; ustalar malzemeyi senden alıp **işçilik** ister: Dursun, Durmuş ve silahçı/zırhçı kuzenleri eşya fiyatının %15'i (en az 2), Sinan %20'si (en az 3), ACT 2 ustaları sabit ücret. Yükseltme zincirindeki parçada işçilik yalnız parçanın **kendi** fiyatından alınır (önceki kademe parçasının fiyatına işçilik istenmez; Aletler › Yükseltme zinciri). Alet bilemenin tam ücreti aletin değerinin onda biri, silahlarda beşte biri; ödenen, aletin ne kadar körelmiş olduğuna göre o kadarı (bkz. Aletler, dayanıklılık, kademe). Usta Sinan evleri de Vio’yla yapar.
 - **Robot köpekler ne toplar (9 Kasım 2026, Boğaç: "robota neden havuç toplatamıyorum; benim yerden toplayabildiğim şeyleri taşıması gerekmiyor mu"):** elle yerden toplayabildiğin **her şeyi** (dal, taş, bitkiler, meyveler, Havuç, mantarlar, kil… hangi biyomda olursa olsun); yalnızca kazma isteyen madenleri ve mağaradakileri toplamaz. Köpek menüsünde yalnızca daha önce eline geçmiş olanlar seçilebilir (Dal her zaman).
 - **Robot köpeklerin taşıma kapasitesi:** köpekler topladıklarını artık hemen envanterine koymaz; **sırtlarında en çok 20 eşya** taşırlar. Sırtı dolan köpek işi bırakıp **sana koşar**, yanına gelince taşıdıklarını teslim eder: köpeğin üstünde küçük "+8 Dal", "+12 Taş" gibi satırlar belirir, ekranda "Karabaş getirdi: +8 Dal, +12 Taş" bildirimi çıkar ve eşyalar ancak o anda envantere geçer; sonra köpek işine döner. Köpekler menüsünde her köpeğin **taşıdığı** (ör. "taşıdığı: 7/20 · 4 Dal, 3 Taş") görünür. Sırtı dolmadan **Yanıma çağır** dersen köpek gelir ve o ana kadar topladığını yine aynı şekilde teslim eder. Taşınan eşyalar kayda yazılır; eski kayıtta köpeklerin sırtı boş başlar.
@@ -933,7 +992,7 @@ Yıl **28 gündür**: her mevsim **7 gün** sürer ve sırayla döner. 1–7. g�
 
 - Yedi yuva: baş, gövde, eller, ayaklar, silah, boyun (kolye), yüzük (Aletler › Kolye ve yüzükler). Giyilen eşyaların toplamı **savunma**dır; Keşif defterinin Giyim ve Zırh ustalıkları +5'er savunma verir.
 - **Zırh** karakterin temel özelliğidir: **5 + 2,5 × Zırh puanı** (seviye puanlarıyla artar; Sistemler › Gelişim) + Dayanıklılık ağacındaki Zırh I–IV yetenekleri (+5 / toplam +12 / +20 / +30). Eşyaya bağlı değildir, hiç çıkmaz.
-- Alınan **fiziksel hasar × 25 / (25 + savunma + zırh)**. Zehir, yanık ve kanama da bu oranın yarısı kadar yumuşar. Karakter ekranında "Zırh", "Savunma" ve toplam hasar azalması ayrı ayrı yazar. (Kemal'in "Savunmanı 60'a çıkar" görevi yalnızca eşya savunmasını sayar.)
+- Alınan **fiziksel hasar × K / (K + savunma + zırh)**, **K = 25 + 5 × bölge seviyesi** (2 Ocak 2027, Boğaç). Bölge seviyesi durduğun yerden okunur: Çayır 1, Orman 10, Bataklık 18, Kayalık Dağ 21, Kül Diyarı 34, Mor Kristal Vadisi 42; mağarada mağaranın bölgesi; ikinci adada K = 25. Aynı zırh ileri bölgede daha az korur, böylece yeni zırh gerekli kalır. Zehir, yanık ve kanama da bu oranın yarısı kadar yumuşar; saniyelik hasarları tablodaki değerin 0,65 katıdır ve Zor ayarında artmaz. Karakter ekranında "Zırh", "Savunma" ve toplam hasar azalması ayrı ayrı yazar.
 - **Çamur:** Bataklık çamurunda yavaşlarsın (×0,6); Kamış çizme, Demir çizme, Çelik çizme, Kara çelik çizme, Mor kristal çizme, Hurda çizme ve Meka çizme bunu önler.
 - **Durum etkileri** canavarlardan, alev/zehir gölünden ve zehirli yemekten gelir: **zehir**, **kanama**, **yanık** belirli süre saniyede can yakar; zırh bunu da yarı oranda yumuşatır. Dirençler: Demir zırh (kanama %30), Çelik zırh (kanama %35), Kara çelik zırh (yanık %40, kanama %30), Mor kristal zırh (kanama, yanık, zehir %30), Ejder zırhı (yanık %60), Mantar lifi eldiven (zehir %40), Kristal miğfer (kanama %30), Ejder pulu eldiven (yanık %40), Meka çizme (kanama %20), Meka zırh (üçü de %50); kuzenlerin zırhları: Meşe kabuk zırh (kanama %15), Timsah pulu zırh (kanama %40), Gümüş pullu zırh (kanama %35), Ejder zırhı (yanık %60), Kristal ipek zırh (üçü de %25), Işık pulu eldiven (zehir %35). Dayanıklılık ağacındaki Zehre/Ateşe/Kanamaya dayanıklı yetenekleri ilgili hasarı ayrıca %40 azaltır (çarpılarak birleşir); Çelik beden üçünün süresini yarıya indirir; Son nefes canın dörtte birinin altındayken fiziksel hasarı %25 azaltır.
 - **Canavarlara etki:** alevli, zehirli ve keskin silahlar ve oklar canavarı yakar, zehirler ya da kanatır (ayrıntı: Aletler · Alevli, zehirli, keskin silahlar). Meşale de eskisi gibi yakar.
@@ -1145,7 +1204,7 @@ Sağ altta, küçük haritanın hemen üstünde **Tarif kitabı**'nın solunda k
   - **Resimlerdeki yazılar ("bu yazı hiç okunmuyor"):** anı resimlerindeki kelimeler (mesaj balonları, tahtadaki "İyi ki doğdun!", sinemadaki mesaj, PERON 7, BURGER, LOSER) küçük resmin içine çizilmez; resmin üstüne **gerçek yazı** olarak konur, resim ne kadar büyürse büyüsün keskin okunur (resimle birlikte büyür). Mesaj balonları uzun cümleye göre geniştir.
   - **Nasıl gelir (27 Aralık 2026, Boğaç: "rastgele yerlerde girmeli, ama ACT 1'in başında hepsi verilmemeli, sonunda tamamlanmış olmalı"; Godot):** anılar sırayla gelir, zamanı belli değildir.
     - **Ne kadarı açık:** ACT 1'in biten payı = yarısı Barbaros'un son işine giden 56 ana görevden, yarısı seviyeden (36'da dolar). 21 anı bu paya eşit yayılır; payın yetmediği anı hiçbir yolla gelmez.
-    - **Ne zaman:** sırası gelen anı yürürken ya da dururken (saniyede 1/300), bir şey toplarken el yarıda (saniyede %8), **uyurken %40**, **bayılınca %60**, **görev bitince %30** ya da kazanda **10, 25, 50, 100, 175.** tarifte gelir. 10 dakika gelmezse ilk sakin anda gelir.
+    - **Ne zaman:** sırası gelen anı yürürken ya da dururken (saniyede 1/300), bir şey toplarken el yarıda (saniyede %8), **uyurken %40**, **bayılınca %20**, **görev bitince %30** ya da kazanda **10, 25, 50, 100, 175.** tarifte gelir. 10 dakika gelmezse ilk sakin anda gelir.
     - **Aralık:** iki anı arasında en az 8 dakika oyun süresi vardır (uyku, bayılma, görev ve tarifte 4). Barbaros'un son işi bitince 90 saniyeye iner.
     - **Gelmeyeceği anlar:** kovalanırken, son hasardan sonraki 10 saniyede, konuşurken, pencere açıkken, mağarada, arenada, balık tutarken.
     - **Zümrüt'e 2 Mor kıymık** sırası gelmiş anıyı hemen getirir; sırası gelmediyse seçenek çıkmaz.
@@ -1206,7 +1265,7 @@ Sağ altta, küçük haritanın hemen üstünde **Tarif kitabı**'nın solunda k
 |---|---|---|---|
 | Toprak yol | yol | 2 Taş, 1 Kum → 4 | 1 |
 | Çakıl yol | yol | 3 Nehir çakılı, 1 Kum → 4 | 2 |
-| Ahşap parke | zemin | 1 Sert odun kalası → 4 | 10 |
+| Ahşap parke | zemin | 1 Sert odun kalası → 4 | 8 |
 
 ### Çit, duvar ve kapı
 
@@ -1217,7 +1276,7 @@ Her parça **tahta** ya da **taş** sınıfındadır; kırma kuralı buna göre 
 | Dal çit | tahta | 4 Dal, 2 Lif → 2 | **Yavaşlatır:** canlı ×0,35 hızla geçer; oyuncuyu yavaşlatmaz | 60 | 4 |
 | Çit | tahta | 1 Sert odun sapı, 2 Sarmaşık ipi, 2 Dal → 2 | Durdurur | 240 | 82 |
 | Taş duvar | taş | 4 Taş, 1 Kireçtaşı, 1 Kum → 1 | Durdurur | 800 | 8 |
-| Tahta kapı | tahta | 2 Çit, 1 İp → 1 | Oyuncu, evcil hayvan ve görev kişileri geçer | 240 | 227 |
+| Tahta kapı | tahta | 2 Çit, 1 İp → 1 | Oyuncu, evcil hayvan ve görev kişileri geçer | 240 | 212 |
 
 - **Kapı:** oyuncu 1 karo yakına gelince kendiliğinden açılır, uzaklaşınca kapanır; düğmesi yoktur.
 - **Taş duvar** Çayır malzemesiyle yapılır ama ağırdır: erken oyuncu birkaç duvar karosuyla kapısının çevresini korur; geniş bir avluyu taşla çevirmek ilerleyen biyomların işidir.
@@ -1303,15 +1362,15 @@ Durduran parçalarla (Çit, Taş duvar) ve kapılarla **tamamen çevrili** alan�
 | Yumruk | 4 | 16 | 0,45 sn |
 | Meşale (başka silah yoksa) | 7 | 19 | 0,48 sn |
 | Kılıç | Taş 12 · Bakır 16 · Çakmaktaşı 18 · Tunç 22 · Granit 25 · Demir 34 · Timsah dişi kılıcı 38 · Çelik 46 · Gümüş kılıç 52 · Kara çelik 58 · Işın kılıcı 60 · Ejder kılıcı 65 · Mor kristal 72 · Ametist kılıcı 81 | 22 | 0,42 sn |
-| Savaş çekici | Taş 13 · Bakır 18 · Çakmaktaşı 20 · Tunç 25 · Granit 28 · Demir 39 · Timsah dişi 44 · Çelik 53 · Kuvars 59 · Kara çelik 67 · Ejder 75 · Mor kristal 83 · Ametist 93 | 24 | 0,62 sn |
+| Savaş çekici | Taş 13 · Bakır 18 · Çakmaktaşı 20 · Tunç 25 · Granit 28 · Demir 39 · Timsah dişi 44 · Çelik 53 · Kuvars 59 · Kara çelik 67 · Ejder 75 · Mor kristal 83 · Ametist 93 | 24 | 0,55 sn |
 | Topuz | Taş 9 · Bakır 12 · Çakmaktaşı 14 · Tunç 17 · Granit 19 · Demir 26 · Timsah dişi 29 · Çelik 35 · Kuvars 39 · Kara çelik 44 · Ejder 49 · Mor kristal 54 · Ametist 61 | 20 | 0,40 sn |
-| Mızrak | Mızrak 10 · Bakır 15 · Çakmaktaşı 17 · Tunç 20 · Granit 22 · Demir 30 · Timsah dişi 34 · Çelik 41 · Kuvars 46 · Kara çelik 52 · Ejder 58 · Mor kristal 64 · Obsidyen 72 | 30 | 0,5 sn |
+| Mızrak | Mızrak 10 · Bakır 15 · Çakmaktaşı 17 · Tunç 20 · Granit 22 · Demir 30 · Timsah dişi 34 · Çelik 41 · Kuvars 46 · Kara çelik 52 · Ejder 58 · Mor kristal 64 · Obsidyen 72 | 30 | 0,45 sn |
 | Balta | Taş 9 · Bakır 12 · Çakmaktaşı 13 · Granit 19 · Tunç 17 · Demir 26 · Timsah dişi 29 · Çelik 35 · Kuvars 39 · Kara çelik 44 · Ejder 49 · Mor kristal 54 · Obsidyen 61 | 20 | 0,5 sn |
 | Kazma | Taş 8 · Bakır 11 · Çakmaktaşı 12 · Tunç 17 · Granit 19 · Demir 26 · Timsah dişi 29 · Çelik 34 · Kuvars 38 · Kara çelik 44 · Ejder 49 · Mor kristal 52 · Obsidyen 58 | 20 | 0,5 sn |
 | Yay | Basit 8 · Odun 12 · Kemik 13 · Sert odun 17 · Granit 19 · Sağlam odun 26 · Timsah dişi 29 · Güçlü odun 35 · Gümüş 39 · Kor odun 45 · Ejder 50 · Kadim odun 56 · Ametist 63 (× okun çarpanı) | 240–370 | 0,75–0,57 sn |
 | Asalar, ateşli silahlar | ACT 2 bölümündeki tablo | 210–340 | |
 
-- **Emek–güç kuralı (silah türleri):** aynı setin kılıcı saniyede en çok hasarı verir. Daha ucuz ve daha az malzemeyle yapılan topuzun hasarı kılıcın %75'idir: saniyede kombosuz kılıcın ~%80'i, gerçek dövüşteki ortalama komboyla (+%20; vurulunca sayaç sıfırlanır) ~%95'i; kılıcı ancak vurulmadan art arda 4'ten çok isabetle geçer. Menzili uzun (30) mızrak ~%80'ini, yavaş savaş çekici ~%74'ünü verir (çevre hasarı ve sersemletmeyle telafi eder). Örnek Çakmaktaşı seti: kılıç 18 × 2,4 = 43 · topuz 14 × 2,5 = 35 · mızrak 17 × 2 = 34 · savaş çekici 20 × 1,6 = 32 hasar/sn. Başlangıç setinde Taş kılıç 12 × 2,4 = 29, Taş topuz 9 × 2,5 = 22,5. **Balta ve kazma** silah değil alettir, her oyuncu zaten yapar: canlıya vuruşları **en çok aynı kademenin topuzu kadardır** (kritik vuramaz, menzil 20), saniyede kılıcın ~%65'i; böylece aletle dövüşmek ayrıca yapılan mızraktan az vurur (Demir seti: kılıç 34 × 2,4 = 81 · topuz 65 · savaş çekici 62 · mızrak 60 · balta 26 × 2 = 52). Ağaç kesme ve kazma hızı bundan etkilenmez (alet tablosundaki iş süresi).
+- **Emek–güç kuralı (silah türleri):** aynı setin kılıcı saniyede en çok hasarı verir. Daha ucuz ve daha az malzemeyle yapılan topuzun hasarı kılıcın %75'idir: saniyede kombosuz kılıcın ~%80'i, gerçek dövüşteki ortalama komboyla (+%20; vurulunca sayaç sıfırlanır) ~%95'i; kılıcı ancak vurulmadan art arda 4'ten çok isabetle geçer. Menzili uzun (30) mızrak ~%88'ini, yavaş savaş çekici ~%85'ini verir (çevre hasarı ve sersemletmeyle telafi eder). Örnek Çakmaktaşı seti: kılıç 18 × 2,4 = 43 · topuz 14 × 2,5 = 35 · mızrak 17 × 2,2 = 38 · savaş çekici 20 × 1,8 = 36 hasar/sn. Başlangıç setinde Taş kılıç 12 × 2,4 = 29, Taş topuz 9 × 2,5 = 22,5. **Balta ve kazma** silah değil alettir, her oyuncu zaten yapar: canlıya vuruşları **en çok aynı kademenin topuzu kadardır** (kritik vuramaz, menzil 20), saniyede kılıcın ~%65'i; böylece aletle dövüşmek ayrıca yapılan mızraktan az vurur (Demir seti: kılıç 34 × 2,4 = 81 · topuz 65 · savaş çekici 62 · mızrak 60 · balta 26 × 2 = 52). Ağaç kesme ve kazma hızı bundan etkilenmez (alet tablosundaki iş süresi).
 
 - **Vuruş ne zaman değer:** vuruşun çizildiği yer (karakterin göğsü) ile canlının **gövdesi** arasındaki uzaklık, silahın menzili + canlının boyu + 3 pikseli geçmiyorsa ve canlı vuruş yönünün en çok ~95° yanındaysa (çaprazlar dahil, geniş bir koni) vuruş değer ve hasar verir. Vuruş efekti canlının görseline değdiği an hasar sayılır; çok yakındaki (gövdesine yapışık) canlı yönden bağımsız vurulur. Bir vuruşun kaç canlıya değdiğini silah belirler (aşağıda: Savuruş).
 - **Canlının her yeri sayılır:** uzaklık canlının gövde noktasına değil, **çiziminin kapladığı kutuya** (kıskaçlar, kuyruk, boynuz, kanat dahil; gölge ve can çubuğu hariç; her tür ilk vuruşta bir kez ölçülür, yöne göre aynalanır, büyük Reislerde boyla çarpılır) ölçülür: göğüsten kutunun en yakın noktasına uzaklık silahın menzili + 3 pikseli geçmiyorsa ve o nokta vuruş yönünün en çok ~95° yanındaysa vuruş değer. Böylece kerevitin kıskacına, geyiğin boynuzuna değen vuruş da hasar verir. **Bütün canlılarda** (iki adada da, Reisler dahil) geçerlidir; çizimi ölçülemeyen bir canlı olursa yukarıdaki eski kural kullanılır.
@@ -1324,10 +1383,21 @@ Durduran parçalarla (Çit, Taş duvar) ve kapılarla **tamamen çevrili** alan�
   - Silahın izi ve kendisi 8 yönden birine değil, tam nişan aldığın yöne savrulur.
 - **Sıkışan canlı çıkar (9 Kasım 2026, Boğaç: "reis suda takıldı, hiçbir şey yapmıyor"):** bir canlı (Reisler dahil) giremeyeceği bir yerde (su, duvar) kalırsa olduğu yerde donmaz; en yakın girebileceği yere yürüyüp devam eder.
 
-- Gerçek hasar = silah × Güç özelliği (1 + 0,08 × Güç puanı) × Güçlü kol yeteneği × Güç etkisi 1,2 × Güçsüzlük 0,8. **Seviye hasarı doğrudan artırmaz**; artış seviye puanlarından ve yeteneklerden gelir. Silah yuvasındaki silah, elde silah yokken kullanılır. **Eldeki silah doğrudan kullanılır, "sırt" yoktur:** alet kemerinden bir silahı eline aldığında vuruşlar o silahla yapılır; silah kemerde ve çantada yerinde kalır, hiçbir yuvaya taşınmaz. Kemerde tekerlekle ya da 1–5 tuşlarıyla gezinmek yalnızca eldekini değiştirir, kemerdeki eşyaları yerinden oynatmaz. Kemerdeki bir yuvanın eşyasını değiştirmek için yuvaya sağ tıklanır ya da basılı tutulur.
+- Gerçek hasar = silah × Güç özelliği (1 + 0,05 × Güç puanı) × Güçlü kol yeteneği × Güç etkisi 1,2 × Güçsüzlük 0,8. **Seviye hasarı doğrudan artırmaz**; artış seviye puanlarından ve yeteneklerden gelir. Silah yuvasındaki silah, elde silah yokken kullanılır. **Eldeki silah doğrudan kullanılır, "sırt" yoktur:** alet kemerinden bir silahı eline aldığında vuruşlar o silahla yapılır; silah kemerde ve çantada yerinde kalır, hiçbir yuvaya taşınmaz. Kemerde tekerlekle ya da 1–5 tuşlarıyla gezinmek yalnızca eldekini değiştirir, kemerdeki eşyaları yerinden oynatmaz. Kemerdeki bir yuvanın eşyasını değiştirmek için yuvaya sağ tıklanır ya da basılı tutulur.
 - Vuruş üç evrelidir (hazırlık, darbe, takip); isabette kısa bir donma olur, ıskalarsan bir an açık kalırsın. Her isabet silahı 1 köreltir.
 - **Vuruş hissi (23 Aralık 2026, Boğaç: "vuruş hislerini efektleri falan geliştir"):** ekran hiçbir zaman sallanmaz, bulanıklaşmaz, oyun yavaşlamaz; his silahtan, canlıdan ve ışıktan gelir.
   - **Silah gerçekten savrulur:** eldeki (elin boşsa yuvadaki) silah vuruş yönünde yay çizer, bir vuruş soldan bir vuruş sağdan gelir; mızrak ileri saplanır, yumruk kısa ve hızlıdır. Ağır silah (savaş çekici, balta, kazma) daha yavaş ve geniş savrulur. Karakter vuruşa 3 piksel yaslanıp geri gelir. Arkasında silahın kademe renginde, ucu parlak, kuyruğu sönen hilal bir iz kalır.
+  - **Üç hareket (1 Ocak 2027, Boğaç: "silahların vuruş mekanikleri…"):** art arda düz vuruşlar her silahta sırayla üç ayrı harekettir; 1,2 saniye kadar ara verince birinciden başlar. Hasar, hız ve değdiği yer değişmez, savuruş sesinin tonu her harekette farklıdır.
+
+    | Silah | 1. | 2. | 3. |
+    |---|---|---|---|
+    | Kılıç | Soldan kesiş | Sağdan kesiş | Çapraz (X) |
+    | Balta, kazma | Yandan | Tepeden indirme, yerden toz kalkar | Geniş dönüş |
+    | Savaş çekici | Geniş savuruş | Karşıdan savuruş | Tepeden yere çakma |
+    | Topuz | Kısa savuruş | Dürtme | Karşıdan savuruş |
+    | Mızrak | Sağdan saplama | Soldan saplama | Uzun saplama |
+    | Meşale | Soldan | Sağdan | Geniş |
+    | Yumruk | Sağ | Sol | Kanca |
   - **Darbe anı:** isabette vurulan canlı ve silah çok kısa donar (normal 0,05 sn, ağır silah 0,08, kritik 0,10, son vuruş 0,12), değdiği yerde yıldız biçimli bir ışık çakar, canlı bembeyaz parlar, ezilip esner ve darbenin tersine yatar. Donma bitince hızlı başlayıp yavaşlayarak geri kayar (toplam yol aynı).
   - **Saçılan parçalar canlının yapıldığı şeydendir:** hayvandan kırmızı damla, golem ve kaplumbağadan taş kırığı, robot ve drondan kıvılcım, kristal canlılardan kristal kırığı, Yıldızsız ve cinden mor ya da kor ışık. Yere düşer, bir kez seker, söner.
   - **Hasar yazısı** büyüyüp yerine oturur, üst üste binmez; kritikte tek yazı çıkar: "KRİTİK! -toplam". Can çubuğunda az önce giden pay açık renkte kalır, sonra erir.
@@ -1337,7 +1407,7 @@ Durduran parçalarla (Çit, Taş duvar) ve kapılarla **tamamen çevrili** alan�
 
 ### Atılma, savuşturma, savunma
 
-- **Atılma / takla** (Boşluk; öğreticide Börü ücretsiz öğretir): **0,46 sn** (animasyon biraz uzasın; önce 0,38), 50 piksel; boyunca **dokunulmazsın**. 14 enerji; bekleme taklanın **bitişinden** sayılır: 0,30 sn (Çevik atılma I/II/III: 9/7/5 enerji, 0,19/0,10/0,02 sn; Uzun atılma: %25 daha uzağa). Bir saldırının içinden taklayla geçersen **"Sıyrıldın!"** yazar, +6 enerji gelir (Sıyrılma ustası ile +14) ve karakter 0,04 sn donar; art arda gelen darbelerde yarım saniyede bir kez.
+- **Atılma / takla** (Boşluk; öğreticide Börü ücretsiz öğretir): **0,46 sn** (animasyon biraz uzasın; önce 0,38), 50 piksel; boyunca **dokunulmazsın**. 14 enerji; bekleme taklanın **bitişinden** sayılır: 0,30 sn (Çevik atılma I/II/III: 9/7/5 enerji, 0,24/0,20/0,16 sn; Uzun atılma: %25 daha uzağa). Bir saldırının içinden taklayla geçersen **"Sıyrıldın!"** yazar, +4 enerji gelir (Sıyrılma ustası ile +8) ve karakter 0,04 sn donar; art arda gelen darbelerde 0,8 saniyede bir kez.
 - **Takla görüntüsü:** takla artık karakterin döndürülmüş resmi değil, **16 adımlık** bir animasyon: 8 ana poz (çömelme, öne atılma, top olma, üç top hâlinde yuvarlanma pozu, diz üstü açılma, doğrulma) ve her ikisinin arasında bir ara poz. Pozlar karakterin kendi çiziminden (ten, saç, şapka/miğfer, gövde zırhı, eldiven, çizme) parça parça kurulur: baş, gövde ve bacaklar ayrı ayrı yer değiştirir; elde tutulan alet/silah ve meşale takla boyunca görünmez. Sağa/sola taklada karakter yan döner ve yuvarlanır; yukarı/aşağı taklada öne doğru takla (baş aşağı geçerken sırtı görünür). Arkasında bir önceki adımın soluk izi kalır. **Piksel bütünlüğü ("sağa sola gözleri pörtletiyor"):** poz, karakterin kendi piksel boyunda küçük bir tuvalde döndürülüp bütün olarak ekrana konur; böylece her piksel aynı boyda kalır (büyük ekran resmini döndürmek bazı satırları uzatıp gözleri büyütüyordu). Dönüş 11,25°'lik adımlarla yapılır, 12°'den küçük eğiklik dik çizilir. süre **0,46 sn** (mesafe yine 50 piksel, takla biraz daha yavaş). **Gözler:** top hâlindeki dört pozda (ve aralarındaki adımlarda) gözler sıkıca kapalı çizilir; dönen açık gözler kapkara büyümüş gibi görünüyordu. Geri almak istenirse bu sürümün değişikliği geri alınır (eski 4 pozlu dönme geri gelir).
 - **Savuşturma da öğrenilir:** oyunun başında savuşturma ve gard (sağ tık / E, telefonda Savuş düğmesi) **kapalıdır**; Börü takla dersinin hemen ardından ücretsiz öğretir (öğretici, 11. adım). Öğreticiyi atlayan Börü ile konuşunca ücretsiz öğrenir. Bilmeden basınca "Savuşturmayı henüz bilmiyorsun: Savaşçı Börü öğretir" der; telefonda Savuş düğmesi öğrenilince görünür.
 - **Savuşturma** (sağ tık, darbe değmeden hemen önce): 0,2 sn pencere (telefonda 0,25; Savuşturma ustası I/II ile ×1,3 / ×1,6), 5 enerji. Başarılıysa hasar almazsın, canavar geri savrulur ve **1,6 sn sersemler**, +6 enerji, ulti +10. Fırlatılan diken, ateş ve büyüler de savuşturulur.
@@ -1346,6 +1416,13 @@ Durduran parçalarla (Çit, Taş duvar) ve kapılarla **tamamen çevrili** alan�
 
 ### Özel vuruşlar (kombolar)
 
+- **Erken basış hatırlanır (2 Ocak 2027):** vuruş beklemesi bitmeden, takla sırasında ya da hamle toparlanırken basılan vuruş en çok 0,5 sn hatırlanır ve sırası gelince kendiliğinden düz vuruş olarak iner; ritmi sürdürmez, yeni ritmi başlatır. Ritim anında (parıltı varken) basılan kaybolmaz. Erken basılan takla 0,22 sn hatırlanır. Süreler ve hasarlar değişmez.
+- **Dövdürme görevinde ok (2 Ocak 2027):** malzeme tamamlanınca ok, o eşyayı dövebilen en alt kademedeki ustayı gösterir; zırhta zırhçı, silah ve alette silahçı.
+- **İlk işlerde yol gösterme (2 Ocak 2027):** öğreticide yakın hedefin üstünde küçük sarı ok zıplar; öğretici bitince ilk üç görev boyunca ok "!" bekleyen kişiyi gösterir. Dersin istediği satış "Emin misin?" diye sorulmaz.
+- **Kavgada sol tık hep vuruştur:** imlecin altında canlı ya da 90 px içinde saldırgan varsa yerdeki ot ve eşya seçilmez. Yay, asa, tabanca ve sapan tıklanan yöne atar.
+- **Yerdeki uyarı neyse vuran odur:** Reis'in yer vuruşu çizilen elipsin içini vurur, sersem ya da donmuş Reis vuramaz; hücum ve yuvarlanma çizgisi son 0,12 sn'de kilitlenir, yana kaçan kurtulur; pençenin yayı yerde görünür. Canlı mermileri duvarda durur. Güçlü itmeler kaydırır, duvardan geçirmez.
+
+
 | Giriş | Hamle |
 |---|---|
 | Çift tık (0,18 sn içinde) | **Çift vuruş** |
@@ -1353,6 +1430,8 @@ Durduran parçalarla (Çit, Taş duvar) ve kapılarla **tamamen çevrili** alan�
 | Takla sırasında ya da hemen sonra tık | **Takla vuruşu** (en çok **3,5 sn**'de bir; arada aynı giriş normal vuruş olur ve karakterin üstünde gri "… N sn" yazar. 10 Kasım 2026, Boğaç: "ard arda spamleyince çok güçlü oluyor") |
 | Tık → takla (0,9 sn içinde) → tık | **Bitirici** |
 | Vuruşun hareketi bittiği an tık (0,26 sn pencere) | **Ritimli 2. vuruş**; onun bitişinde yine tık: **Ritimli 3. vuruş** |
+
+- **Ritim anı görünür ve duyulur (1 Ocak 2027, Boğaç):** tık penceresi açılınca silah parlar, ucunda dört kollu bir ışık belirip söner ve kısa bir tık sesi çıkar; 3. vuruşun anında ışık altın renkli ve daha iri, ses daha incedir. Yeni tuş ve yeni kural yoktur. Öğrenilmemiş ritim vuruşunun anı gösterilmez.
 
 Her silahın kendi hamleleri vardır (parantezde hasar çarpanı ve enerji):
 
@@ -1422,11 +1501,16 @@ Savaşçı Börü ile konuşup "Dövüş dersleri" (yalnızca ACT 1'de, öğreti
 
 ### Canavarlar nasıl savaşır
 
+- **Kişilerin çizimi (1 Ocak 2027, Boğaç: "NPC'leri puanlat, değişmesi gerekenleri düzenle"):** ACT 1'in 74 kişisi (köylüler, bölgelerin ustaları, yan görev kişileri, mağara kişileri) ana karakterle aynı oranda (büyük baş, kısa gövde) ve aynı piksel sıklığında çizildi: önden, yandan ve konuşma portresi. **Kuzenler bilerek benzer:** cadılar, demirciler, zırhçılar ve pazarcılar diyalogda geçtiği gibi aynı yüzü taşır; bölgelerine göre yalnız renkleri ve ellerindeki eşya değişir.
+- **Ağaçlar, toplanabilirler ve eşya simgeleri (1 Ocak 2027):** meyve ağaçlarının meyvesi dalında görünür. Yerdeki toplanabilirler ağaçlarla aynı sıklıkta çizilir, hangi bitki olduğu uzaktan anlaşılır. Eşya simgeleri 32 × 32'dir (önceden 16 × 16) ve her eşyanın kendi resmi vardır; Alevli, Zehirli, Keskin silahlar ve tütsülenmiş yiyecekler temel resmin üstünde kendi işaretini taşır. Ekranda kapladıkları yer değişmez.
+- **Canlıların çizimi (1 Ocak 2027, Boğaç: "ACT 1'in canlılarının tamamını yenile"):** ACT 1'in 67 canlısı (biyomlar, mağaralar, mağara şefleri) baştan çizildi. Hepsi ana karakter ve ağaçlarla aynı piksel sıklığındadır (dünya pikseli başına 2 × 2), ışık sol üstten gelir, koyu ve renkli bir dış çizgisi vardır; her tür siluetinden tanınır.
+  - **15 kare:** 4 nefes, 8 adım, 1 hazırlık (çömelir), 1 hamle (uzanır), 1 toplanma. Dört ayaklılar bacaklarını çapraz atar, kurbağa zıplar, yılan dalgalanır, kuş ve yarasa kanat çırpar.
+  - **Oynanış değişmez:** can, hasar, hız ve menzil aynıdır; vurulan yer yine çizimin kapladığı kutudur.
 - **Mizaç:** *zararsız* kaçar; *nötr* vurulunca ya da dibinde uyarısına rağmen kalırsan karşılık verir (bkz. Hayvanların tutumu), 220 piksel uzaklaşınca sakinleşir; **ilk vuruşta hemen sana döner ve saldırır:** yakınındayken (110 piksel içinde) vurulduğu an sana bakar ve saldırısına başlar (vurmayı sürdürmen gerekmez); uzaktan (ok, büyü) vurulduysa seni kovalar. Eskiden vurulan nötr canlı yavaş kalkıyordu, sen art arda vurdukça geri savruluyor, uzun süre karşılık veremiyordu. **Kıyıdaki Kerevit (nötr)** artık kızınca saniyede 46 piksel koşar (eskiden 14); *saldırgan* fark etme menziline girince saldırır, menzilin iki katı uzaklaşınca bırakır. Güvenli bölgede saldırgan canavar saldırmaz. Aynı anda en çok 4 canavar kovalar.
 - **Fareyle canlının üstüne gelince:** yalnızca **kısa tek etiket** çıkar: canlının adı ve altında ne yaptığı (zararsız / kızdırırsan saldırır / saldırgan · vur). İmlecin yanında can, huy ve düşürdüklerini sayan ikinci kutu artık çıkmaz (bunlar Almanak'ta).
   - **Etiketin görünüşü (9 Kasım 2026, Boğaç: "daha şık bir tasarımda olsun"):** koyu yarı saydam, köşeleri hafif yuvarlak küçük bir kart; solunda ince renkli bir şerit (canlıda huyuna göre: saldırgan kırmızı, kızdırırsan saldırır turuncu, zararsız yeşil; ağaç, maden, kişi ve yerdeki eşyada oyunun altın rengi). Ad kalın, altındaki satır küçük ve soluk. İmlecin sağ üstünde durur, ekranın kenarından taşmaz.
   - **Dövüşte çıkmaz (9 Kasım 2026, Boğaç: "bir hayvana vurduğumda ya da saldırı altındayken yazmasınlar"):** bir canlıya vurduktan sonraki **3 saniye**, seni kovalayan ya da sana kızmış bir canlı ekrandayken ve ısırıldıktan sonraki 3 saniye boyunca hiçbir üzerine gelme etiketi (canlı, ağaç, eşya) görünmez.
-- **Sürüler:** sürü hayvanının birine vurunca ya da saldırgan sürüye yaklaşınca hepsi gelir; sırayla saldırırlar (6. seviyeden önce aynı anda 1, sonra 2; imza hamlesi de bir saldırı sayılır).
+- **Sürüler:** sürü hayvanının birine vurunca ya da saldırgan sürüye yaklaşınca hepsi gelir; sırayla saldırırlar (1–5. seviyede aynı anda 1, 6. seviyeden başlayarak 2; imza hamlesi de bir saldırı sayılır).
 - **Saldırı: önce uyarır, sonra atılır (27 Aralık 2026, Boğaç):** canavar atılmadan önce **0,3 sn** hazırlanır; büyükler (Reisler, mağara şefleri ve iri türler: Timsah, Yaban öküzü, Mağara ayısı, golemler, ejderler…) **0,5 sn**. Hazırlanırken küçük bir adım geri çekilir, çömelip başını geriye alır, sesini çıkarır ve başının üstünde büyük bir **"!"** durur. Sonra sana doğru **atılır** (0,3 sn) → ısırık. Menzilliler 0,6 sn hazırlanıp atar.
   - **İşaret okunur:** rengi baştan darbenin rengidir (beyaz, sarı, kırmızı "!!"; bkz. Darbe renkleri) ve **alttan yukarı dolar; dolduğu an canavar atılır**. Gecenin ve mağaranın karanlığı işareti örtmez: ışıksızken canavarı göremesen de "!" parlar. Savuşturmanın anı budur: 0,3 saniyelikte görür görmez, 0,5 saniyelikte işaret dolarken basılır. İmza hamlelerinde ve menzillilerde de aynı işaret hamlenin renginde dolar.
   - **Vurmak uyarıyı geri almaz:** hazırlanan canavara vurursan geri kayar, o sırada hazırlığı yavaşlar (%40 hız) ama baştan başlamaz; yalnız sersemletmek, savuşturmak, dondurmak ya da tam atılırken vurmak saldırısını keser.
@@ -1435,7 +1519,7 @@ Savaşçı Börü ile konuşup "Dövüş dersleri" (yalnızca ACT 1'de, öğreti
 - **Canlılar birbirinin de üstüne binmez:** seni kovalayan canlılar birbirini yumuşakça iter; yan yana dururken gövde genişliği kadar, alt alta dururken onun yarısı kadar aralık kalır. Böylece kimin saldırdığı görünür. Atılan ya da imza hamlesini yapan canlı itilmez.
 - **Atılış hep sana doğru, kaçarsan işlemez:** canavar atılmadan 0,1 sn (büyükler 0,16 sn) önce **bulunduğun yere** nişan alır ve oraya atılır; bundan sonra **yolu değişmez**, düz gider. ! görününce takla atarsan (ya da yolundan çekilirsen) kaçarsın, ısırık işlemez; sana değerse ısırık işler. Büyüklerden **yana** kaç: atılışları uzundur, dümdüz geriye atılan takla her zaman yetmez. İşaret çıkmadan atılan takla biter ve işe yaramaz. Üstüne atlayan **bütün canlılar** böyledir; Börü'nün alıştırma kereviti de (orada atılış 0,45 sn, daha yavaş). **Savuşturma** (sağ tık / E basılı, telefonda Savuş) da kaçırır: ısırık değmeden en çok 0,2 sn önce basılırsa beyaz ve sarı ! savuşturulur (kırmızı ! yalnızca taklayla kaçılır).
 - **Saldırırken yüzü hep sana dönük:** bir canavar saldırıya geçtiği andan bitene kadar (renkli işaret, ısırık ve atılıştan önceki geri çekiliş, hücum ve tekmenin geri adımı, menzillinin 0,6 sn hazırlığı, Reis hamlelerinin hazırlığı, kükreme, alev, kavrama, üçlü vuruş, hamleden sonraki yorgunluk) yüzünü hep karakterine çevirir; sen etrafında dönsen de sırtını dönmez. Geri geri kaçan menzilliler de sana bakarak çekilir. Yalnızca gövdesiyle hızla yol aldığı anlarda (atılış, sıçramada havadayken, hücumda koşarken) gittiği yöne bakar. Tam üstünde ya da altındayken (yatayda 3 pikselden yakın) yönünü değiştirmez, titremesin diye.
-- **Önce başını çevirir, sonra başının doğrultusunda atılır:** canlılar yandan çizilir; eskiden karakter üstte ya da alttayken canavar yan durup dikine atılıyordu ("yan saldırı"). Artık üstüne atlayan **bütün canlılar** (Börü'nün alıştırma kereviti de) saldırı menziline girince (menzil + 24 piksel) gövdesini **başı sana bakacak şekilde döndürür** (saniyede ~14 radyan, en çok 90°: tam üstündeysen başı yukarı, tam altındaysan aşağı bakar), ! ile atılırken başının gösterdiği doğrultuda gider; atılış boyunca başı gittiği yöne bakar. Saldırı bitince ya da uzaklaşınca yavaşça (saniyede ~8 radyan) yeniden yatay durur. Can çubuğu, ! işareti ve hedef çizgisi dönmez, eski yerinde çizilir. Sersemken, geri savrulurken ve Reis'in özel hamlelerinde (sıçrama, hücum…) dönmez. Dönmesi süreyi uzatmaz. **Reis dönmez ("tek bir can barı olsun"):** Reis'lerin çizimi hiç döndürülmez; dönünce Reis'in mor can çubuğu ve adı yan yatıyor, üstüne ikinci küçük bir can çubuğu çıkıyordu. Reis'in tek can çubuğu taçlı uzun mor çubuktur.
+- **Önce başını çevirir, sonra başının doğrultusunda atılır:** canlılar yandan çizilir; eskiden karakter üstte ya da alttayken canavar yan durup dikine atılıyordu ("yan saldırı"). Artık üstüne atlayan **bütün canlılar** (Börü'nün alıştırma kereviti de) saldırı menziline girince (menzil + 24 piksel) gövdesini **başı sana bakacak şekilde döndürür** (saniyede ~14 radyan, en çok 45°: üstündeysen başını yukarı, altındaysan aşağı eğer; 31 Aralık 2026'ya kadar 90°'ydi, dört ayaklı hayvan dimdik duruyordu), ! ile atılırken başının gösterdiği doğrultuda gider; atılış boyunca başı gittiği yöne bakar. Saldırı bitince ya da uzaklaşınca yavaşça (saniyede ~8 radyan) yeniden yatay durur. Can çubuğu, ! işareti ve hedef çizgisi dönmez, eski yerinde çizilir. Sersemken, geri savrulurken ve Reis'in özel hamlelerinde (sıçrama, hücum…) dönmez. Dönmesi süreyi uzatmaz. **Reis dönmez ("tek bir can barı olsun"):** Reis'lerin çizimi hiç döndürülmez; dönünce Reis'in mor can çubuğu ve adı yan yatıyor, üstüne ikinci küçük bir can çubuğu çıkıyordu. Reis'in tek can çubuğu taçlı uzun mor çubuktur.
 - **Sıkışan canlı yine saldırır:** bir canavar seni kovalarken bir engele (kaya, duvar, ağaç, su kenarı) takılıp sana yaklaşamazsa ve sen ona yakın dövüşle vurabiliyorsan, artık güvenle kesilemez. Kovalayan bir canlı **0,4 sn** yerinde sayar ve sen **44 piksel** içindeysen, bekleme süresi dolunca normal saldırısını yapar (başını çevirir, kırmızı/sarı/beyaz **!** ile atılır). Atılışı engele takılsa da kıskacı/dişi engelin üstünden yetişir: atılış sürerken 44 piksel içindeysen isabet eder (savuşturma ve atılmayla yine kaçınılır). Örnek: kumsalda iki kaya arasına sıkışan kerevit. Uzaktan silahlar (asa, tüfek) ve uzaktan saldıran canlılar etkilenmez.
 - **Canlılar canını yeniler:** hasar almış bir canlı (hayvan, canavar, Reis, boss) **6 saniye** hiç hasar almazsa ve **dövüşte değilse** canını yavaş yavaş yeniler: saniyede tam canının **%4**'ü (boştan doluya ~25 sn), tam cana kadar. Dövüşte sayılır: seni kovalarken 200 pikselden yakınsa, saldırıya hazırlanıyor ya da atılıyorsa. Yeni bir hasar 6 saniyeyi baştan başlatır. Yani kaçıp geri gelirsen ya da uzun ara verirsen yaraladığın canlı iyileşmiş olur; kesintisiz bir dövüşte iyileşmez. Yanma (meşale) da hasar sayılır.
 - **Doğma:** canlılar oyuncunun 330–470 piksel çevresinde doğar, 760 pikselden uzaklaşınca silinir. Bataklık, Kayalık Dağ, Kül Diyarı ve Mor Kristal'de doğacak noktanın **kuşağı** (Giriş/Orta/Derin) hangi canlının doğabileceğini belirler (kuşak kuralı: ACT 1 › Biyomlar › Bataklık). Gece canlıları gündüz uzaktaysa silinir.
@@ -1459,6 +1543,10 @@ Savaşçı Börü ile konuşup "Dövüş dersleri" (yalnızca ACT 1'de, öğreti
 - **Yakalama** yapanlar: Mağara ayısı, golemler, Lav golemi, Hurda devi, Gölge muhafız, Timsah, Yaban öküzü, Kızıl ejder, Gök bekçisi, Kristal golemcik, Devriye robotu. **Üçlü saldırı:** kurtlar, Gök tazısı, Vaşak, Goblin, Yaban domuzu, Mağara ayısı, Gölge muhafız, Devriye robotu, Kristal golemcik, Yavru ejder, Timsah, Ateş akrebi ve bütün Reisler.
 - Daha doğudaki (ve ACT 2'deki) canavarlar hamleleri daha sık yapar, mermilerden yana sıçrayabilir, ara sıra mavi parıltıyla kısa süre **bağışık** olur ("Etkisiz").
 
+### Aynı anda kaç canlı saldırır (2 Ocak 2027, Boğaç)
+
+Sürüsü ne olursa olsun aynı anda en çok **2** canlı (1–5. seviye), 6. seviyeden başlayarak **3** canlı saldırıya kalkar; öbürleri çevrede sırasını bekler. Aynı sürüden sınır eskisi gibidir (1–5. seviyede 1, sonra 2). Boss'lar ve Reisler sayılmaz ve beklemez.
+
 ### Hayvanların tutumu (13 Kasım 2026, Boğaç)
 
 Hayvanlar artık yalnızca "kaçar / vurulunca saldırır / görünce saldırır" diye davranmaz. Aşağıdakiler iki adada da geçerlidir; **Reisler, boss'lar, Yıldızsızlar, Börü'nün alıştırma canavarları, öğretici hayvanları ve arena** bunların dışındadır (arenada yalnızca imza hamleleri ve sürü taktiği vardır). Gece ve gündüz davranışı değişmedi (kurtlar zaten yalnızca gece çıkar), ateş ve meşale hayvanları uzak tutmaz (Boğaç: "gece meşale yakmak zorunlu, yaklaşmazlarsa gecenin anlamı kalmaz").
@@ -1476,15 +1564,26 @@ Her hayvan yalnızca ısırıp çekilmez; çoğunun **kendine özgü bir hamlesi
 
 | Hamle | Kim | Ne yapar, nasıl karşılanır |
 |---|---|---|
-| **Tekme** (sarı) | Geyik, Karaca, Yaban atı, Kristal geyik; Yaban kazı ve Turna kuşu **kanat çırpma** olarak | 0,45 sn hazırlanır, çevresine tekme atar (hasar ×1,1, 30 px iter), sonra 50 px geri sıçrar. Savuştur ya da uzak dur. |
+| **Tekme** (sarı) | Geyik, Karaca, Yaban atı, Kristal geyik, Muflon; Yaban kazı ve Turna kuşu **kanat çırpma** olarak | 0,45 sn hazırlanır, çevresine tekme atar (hasar ×1,1, 30 px iter), sonra 50 px geri sıçrar. Savuştur ya da uzak dur. |
 | **Vur-kaç** | Engerek, Kunduz, Su samuru, Işık tilkisi, Işık engereği | Her ısırıktan sonra 70 px hızla geri çekilir, sonra yeniden gelir. Çekilirken peşinden git ya da yay/mızrakla vur. |
-| **Geri çekilip hücum** (sarı; Yaban öküzünde kırmızı) | Yaban domuzu, Muflon, Dağ keçisi, Yaban öküzü | 0,5 sn geri geri gider, toynağıyla toz kaldırır, sonra kilitlediği çizgi boyunca 1 sn koşar (hasar ×1,3, uzağa iter). Çizginin dışına çık. |
-| **Ayağa kalkıp iki pençe** | Mağara ayısı, Porsuk | 0,6 sn şahlanır (uzar), önce **sarı** (×1,0), 0,4 sn sonra **kırmızı** (×1,4) pençe önündeki koniye. İlkini savuştur, ikincisinden takla at. |
-| **Dalış** (kırmızı) | Kartal, Kor yarasası | 0,5 sn yükselir; yerde senin olduğun yerde kırmızı halka çıkar; 0,3 sn'de dalar (çevreye ×1,5), sonra yükselip uzaklaşır. Halkadan takla ile çık. |
+| **Geri çekilip hücum** (sarı; Yaban öküzünde kırmızı) | Yaban domuzu, Muflon, Dağ keçisi, Yaban öküzü, Geyik, Kristal geyik | 0,5 sn geri geri gider, toynağıyla toz kaldırır, sonra kilitlediği çizgi boyunca 1 sn koşar (hasar ×1,3, uzağa iter). Çizginin dışına çık. |
+| **Ayağa kalkıp iki pençe** | Mağara ayısı, Porsuk, Ateş akrebi | 0,6 sn şahlanır (uzar), önce **sarı** (×1,0), 0,4 sn sonra **kırmızı** (×1,4) pençe önündeki koniye. İlkini savuştur, ikincisinden takla at. |
+| **Dalış** (kırmızı) | Kartal, Kor yarasası, Kaya yarasası, Kristal yarasa | 0,5 sn yükselir; yerde senin olduğun yerde kırmızı halka çıkar; 0,3 sn'de dalar (çevreye ×1,5), sonra yükselip uzaklaşır. Halkadan takla ile çık. |
 | **Çamura gömülme** (kırmızı) | Timsah | Çamura gömülür (soluklaşır, vurulamaz), 1,2 sn içinde altından sana yaklaşır, kırmızı halkayla çıkıp kapar (×1,5). Halka görününce takla at. |
 | **Yuvarlanma** (sarı) | Dikenli kirpi, Oklu kirpi, Kül böceği | 0,4 sn top olur, sonra sana doğru 0,7 sn yuvarlanır (×1,2, kanama). Yana çekil ya da savuştur. |
-| **Kuyruk süpürmesi** (sarı) | Lav kertenkelesi, Kara ejder, Kristal örümcek | 0,55 sn hazırlanır, çevresine (gövdesi + 30 px) kuyruğunu savurur (×1,2). Savuştur ya da çemberden çık. |
+| **Kuyruk süpürmesi** (sarı) | Lav kertenkelesi, Kara ejder, Kristal örümcek, Timsah, Mağara ayısı, Batak semenderi, Gölge semenderi | 0,55 sn hazırlanır, çevresine (gövdesi + 30 px) kuyruğunu savurur (×1,2). Savuştur ya da çemberden çık. |
 | **Zehirli iğne** (kırmızı) | Ateş akrebi | 0,5 sn kuyruğunu kaldırır, önüne uzun bir iğne saplar (×1,4, zehir). Takla ile kaç. |
+| **Yan adım** | Kerevit, Porsuk, Kör kertenkele, Batak semenderi, Lav yılanı | 0,4 sn yan yan dolanır, sonra başka açıdan atılır. Dönüp savuştur. |
+| **İkili atılış** (beyaz, ardından sarı) | Kurt, Bataklık kurdu, Kül kurdu, Gölge kurdu, Yaban domuzu, Vaşak, Mağara kurdu, Mağara vaşağı | Atılır, 0,36 sn sonra (iri canlıda daha geç) bir daha atılır. İlkini geçince gevşeme. Vurursan ya da savuşturursan ikincisi gelmez. |
+| **Sıçrama** (sarı) | Zehirli kurbağa, Engerek, Vaşak, Kristal örümcek, Taş örümceği, Mağara sülüğü, Tavan örümceği, Mağara vaşağı | 0,5 sn çömelir, konacağı yer halkayla çizilir, oraya sıçrar (×1,1). Dibindeyse önce geri sıçrar. Halkadan çık. |
+| **Gölgeye karışma** (sarı) | Kül cini, Işık tilkisi, Duman cini, Ayna örümceği, Gölge semenderi | 0,35 sn'de solar, arkanda belirir, 0,55 sn sonra vurur (×1,2). Dönüp savuştur ya da çık. |
+| **Zikzak** (sarı) | Kartal, Mağara yarasası, Kaya yarasası, Kristal yarasa | 0,4 sn sonra sağa sola savrularak üstüne uçar (×1,0). Yana çekil. |
+| **Yer yarığı** (sarı) | Kristal golem, Lav kertenkelesi, Kök böceği | 0,6 sn hazırlanır; önünde tek sıra beş yerden art arda kök, kristal ya da kor çıkar (×1,2). Çizgiden çık. |
+| **Halka atış** (beyaz) | Zehirli kurbağa, Balçık kurbağası, Duman cini, Ayna örümceği | 0,7 sn sonra her yöne dokuz mermi saçar. Aralarından geç ya da savuştur. |
+| **Patlama** (kırmızı) | Kül cini, Kül böceği, Kristal golem, Kor böceği | 0,8 sn içine ışık çeker, çevresine (gövdesi + 34 px) patlar (×1,3, iter). Çemberden çık. |
+| **Uzanma** (sarı) | Kök yılanı, Lav yılanı | 0,45 sn sonra dar bir çizgide gövdesi + 50 px uzağa uzanıp kapar (×1,2). Yana adım at ya da savuştur. |
+
+- **Birden çok hamlesi olan canlı** o an mesafesi uygun olanlardan birini rastgele seçer, aynısını üst üste yapmaz. ACT 1'in dövüşen bütün türlerinin en az bir kendi hamlesi vardır (1 Ocak 2027, Boğaç).
 
 - **Sürü taktiği:** kurtlar (Kurt, Bataklık kurdu, Kül kurdu, Gölge kurdu, Gök tazısı) artık sırayla önüne gelmez: sana en yakın kurt önünden oyalar, öbürleri **yanına ve arkana dolaşır** (sana 46 px + gövdesi kadar uzakta, öndekinin karşı tarafında; tek kurt tam arkana, daha çoğu yelpaze gibi en çok 52° iki yana açılır) ve oradan saldırır. Aynı anda saldıranların sayısı değişmedi (6. seviyeden önce 1, sonra 2).
 - **Arkadan uyarı:** bir canlı saldırmaya hazırlanırken (! ya da hamle hazırlığı) **arkandaysa** (baktığın yönün tersinde) ya da ekranın dışındaysa, karakterinin çevresinde o yöne bakan küçük bir **ok** işaretle aynı anda belirir ve yanıp söner: rengi saldırının rengidir (beyaz, sarı, kırmızı).
@@ -1525,7 +1624,8 @@ Belirli günlerde mor ışık, karakterin bulunduğu bölgeye **o dünyadan olma
 | Yıldızsız tükürücü | seviye 5 ya da 8. gün | sümüklü böcek gövdeli, saplı iki gözlü, karnında parlayan bir kesesi olan canlı; uzaktan mor top tükürür (kenara çekil) | 4 vuruş × 0,75 | %6 × 0,75 | 10–16 |
 | Yıldızsız dev | seviye 12 ya da 18. gün (saldırıda en çok 2) | iri kafalı, üç çekik kara gözlü, uzun pençeli kollu, göğsünde parlayan çekirdek; ağır vuruşundan önce durup kollarını kaldırır (kaç!) | 14 vuruş × 0,75 | %14 × 0,75 | 40–60 |
 
-  - **Can**, elindeki (ya da silah yuvandaki) silahın bir vuruşunun hasarıyla ölçülür (en az 6 sayılır) ve günle artar: her gün +%2, en çok +%80. **Hasar** tam canının yüzdesidir ve günle aynı oranda artar; zırhın bunu da azaltır. Yani güçlendikçe Yıldızsızlar da güçlenir. Hepsi saldırgandır, seni uzaktan görür ve kovalar. Bütün can ve hasarlar tablodaki değerin **0,75** katıdır (9 Kasım 2026, Boğaç).
+  - **Sığınmak bedelsiz değildir (31 Aralık 2026, PL-36):** saldırı saatinde evde, mağarada ya da yanan ateşin dibindeysen saldırı ertelenir, ama sıradaki saldırıya bir Yıldızsız daha katılır (en çok 2). Saldırı yaşanınca sayaç sıfırlanır.
+  - **Can**, üstünde taşıdığın en güçlü silahın bir vuruşunun hasarıyla ölçülür (en az 6 sayılır) ve günle artar: her gün +%2, en çok +%80. **Hasar** tam canının yüzdesidir ve günle aynı oranda artar; zırhın bunu da azaltır. Yani güçlendikçe Yıldızsızlar da güçlenir. Hepsi saldırgandır, seni uzaktan görür ve kovalar. Bütün can ve hasarlar tablodaki değerin **0,75** katıdır (9 Kasım 2026, Boğaç).
   - **XP:** türün vuruş sayısının 3 katı × (1 + seviye × 0,15).
 - **Vio düşürürler:** her Yıldızsız ölünce yerde altın parıltısı çıkar ve tablodaki kadar **Vio** doğrudan keseye eklenir ("+12 Vio"); sayı gün ve seviyeyle artar (× (1 + gün × 0,03) × (1 + seviye × 0,04)). Eşya düşürmezler.
 - **Reisleri yoktur:** kaç tane avlarsan avla Yıldızsız Reisi gelmez. "Avcıların avcısı" ve "Ganimet avcısı" başarımlarına sayılmazlar.
@@ -1624,6 +1724,25 @@ Karakter penceresinin (C) **İstatistikler** sekmesinde kartlar şöyle sıralan
 
 ## Biyomlar
 
+### Bölgelerin görünüşü (31 Aralık 2026, PL-47)
+
+Her bölge ilk bakışta tanınır: kendi zemini, kendi ağaçları, kendi taşları ve uzaktan görünen bir simge yeri vardır. Bunlar **süstür**: toplanmaz, kesilmez. Büyük taşların, kütüklerin ve devlerin gövdesinden geçilmez; çalı, çiçek ve otun içinden geçilir. Kahraman büyük birinin arkasına girince çizim yarı saydam olur.
+
+| Bölge | Doğası | Simge yeri |
+|---|---|---|
+| Çayır | çiçek öbekleri, çalı, tek tük kütük | yaşlı meşe, dikili taşlar |
+| Orman | sık ağaç, eğrelti, devrik gövde, yosunlu kaya | içi oyuk dev ağaç |
+| Bataklık | saz, kurumuş ağaç, su üstüne çıkan kök | yosun sarkan dev ağaç |
+| Kayalık Dağ | kaya duvarları, sivri kayalar, karlı çalı | taş kemer |
+| Kül Diyarı | yanmış gövdeler, kor çatlaklı kaya, tüten baca | küçük yanardağ |
+| Mor Kristal Vadisi | kristal kümeleri, ışıyan mantarlar, mor kökler | dev kristal |
+
+- **Yol kesmez:** kişilerin, kampların, ateşlerin, görev yerlerinin ve toplama noktalarının çevresi boş bırakılır; yerleştirme bittikten sonra her yere yürünebildiği hesapla denetlenir, yol kapatan taş kalkar. Kamp çevreleri seyrek kalır.
+- **Yapıya engel değildir:** üstüne yapı kurulmuş bir yerdeki süs kalkar; eski kayıtlardaki evler bozulmaz. Kahraman eski kaydında bir taşın içinde kalmışsa en yakın boş yere alınır.
+- Kor, kristal ve ışıyan mantarlar gündüz hafif, gece belirgin parlar.
+- **Yerin ayrıntısı:** toprağa serili küçük şeyler ayağın altında kalır, hiçbir şeyi engellemez: Çayır'da yonca, taç yaprağı ve çakıl; Orman'da kuru yaprak, kozalak, yosun; Bataklık'ta yosun, su birikintisi, kök; Kayalık'ta kar öbeği, taş kırığı; Kül'de kor çatlağı, kömür, kemik; Kristal'de kristal kırığı, ışıklı çiçek, mor taç yaprağı.
+- **Hava:** Kayalık Dağ'da kar taneleri savrulur, Orman'da gündüz yapraklar süzülür (sonbaharda çok ve kızıl).
+
 ### Biyomları okuma rehberi
 
 **Beklenen varış seviyesi (yaklaşık):** Çayır 1 (Çayır'da Seviye 10'a çıkılır), **Orman ~10** (Orman'da 14'e çıkılır; Orman'dan önce açılan 22 Çayır ana görevi Seviye 7, yan görevleriyle 8 eder, toplama, av, yeni tarif ve yeni eşya XP'siyle oyuncu Orman'a Seviye 10–11'de varır; Börü'nün "Kuzeye keşif" görevinin asgari şartı Seviye 3), **Bataklık 12–20** (köprü Seviye 12'de açılır, her şeyi yapan oyuncu ~18–20; 7 Kasım 2026, Boğaç), **Kayalık Dağ ~21** (köprüye Seviye 13–15 ile varılır; Bataklık'ın 21 ana görevi tek başına ~1 seviye verir, Seviye 16; Orman kişilerinin devam görevleri, Pazarcı Nilüfer, yan görevler ve Batık Mağara ile Çamur Ana'yla ~Seviye 18; av ve Bataklık Reisleriyle ~20–21), Kül Diyarı ~34, Mor Kristal Vadisi ~42 (son ikisi biyomun mağarasının önerilen seviyesine göre). Bu bir denge beklentisidir, giriş şartı değildir.
@@ -1638,6 +1757,22 @@ Aşağıdaki her biyom başlığında dört tablo var:
 - **Canlılar:** *zararsız* kaçar; *nötr* vurulunca karşılık verir, uzaklaşınca sakinleşir; *saldırgan* görünce saldırır. **Can** ve **Hasar** oyundaki gerçek değerlerdir (savunma ve zorluk hesaba katılmadan). Hız piksel/saniye cinsindendir. Düşürdükleri yüzde ihtimalle verilir.
 
 Her yerde ortak olan temel toplanabilirler (Dal, Taş, Lif, Yaprak) ve su kıyısındaki Nehir çakılı, Kum, Çakmaktaşı en çok yurtta bulunur. **Su** bir kapla (Yaprak kova vb.) suyun başında F ile alınır; **Nehir kili** kürekle kıyıdan kazılır.
+
+### Bölge tehlikeleri (2 Ocak 2027, Boğaç)
+
+Yalnız son dört bölgede, zeminin bir bölümünde. Çayır ve Orman'da, mağaralarda, evde, arenada ve Hikâye modunda yoktur. Yerler her oyunda aynıdır; kişilerin, tezgâhların, mağara ağızlarının ve enkazın çevresi (3 yama) temizdir. Tehlike gözle görülür: renkli yama ve tanecikler; durum satırında doluluk yazar. Gaz ve sıcak, çıkınca 5 sn'de boşalır.
+
+| Bölge | Pay | Ne olur | Kalıcı çözüm | Geçici çözüm |
+|---|---|---|---|---|
+| Bataklık | %35 | **Gaz:** enerji yarı hızla dolar; 10 sn'de dolunca 2 sn'de bir zehir (saniyede canın %5'i) | **Gaz maskesi** (baş, 6 savunma) | Panzehir |
+| Kayalık Dağ | %40 | **Yüksek yamaç:** her mevsim üşütür, 75 sn'de donma başlar; kışla üst üste gelirse iki hızın büyüğü işler. Çıkınca her zamanki gibi 60 sn'de (ateşte 20 sn'de) ısınırsın | **Kürk yelek** (burada +10 savunma: 18) | yanan meşale, ateş |
+| Kül Diyarı | %45 | **Kızgın zemin:** 12 sn'de dolunca 2 sn'de bir yanık (saniyede canın %6'sı) | **Serin pelerin** (gövde, 32 savunma) ya da Ejder zırhı | Ateş kalkanı |
+| Mor Kristal Vadisi | %50 | **Işık yutan sis:** gündüz de kararır, meşalenin halesi %70'e iner | **Golem feneri** | – |
+
+- Bedeli, o yuvadaki daha iyi zırhtan vazgeçmektir.
+- Gaz ya da sıcak doluyken can kendiliğinden yenilenmez. Yazılan zehir ve yanığı zırh ile dirençler azaltır.
+- Gaza ya da kızgın zemine ilk girişte o giysinin tarifi kendiliğinden öğrenilir. Gaz maskesini Avcı Doğan da ilk konuşmada yazar.
+- Oyuncunun ilk **Golem çekirdeği** kesin düşer.
 
 ### Çayır — Güvenli
 
@@ -1694,7 +1829,7 @@ Başladığın yer: hilalin batı ucunda, Çayır'ın Orman'a en uzak yerinde, g
 | Geyik | nötr | 110 | 15 | 62 | 11 | sürü 2–5 | Geyik eti %100 ×1–2; Geyik derisi %80; Geyik boynuzu %40; Sinir %50 ×1–2; Kemik %50 ×1–2; Hayvan yağı %30 |
 | Yaban atı | nötr | 150 | 17 | 72 | 16 | sürü 2–4 | Yaban atı eti %100 ×1–2; Yaban atı derisi %80; Kemik %50 ×1–2; Sinir %50 ×1–2 |
 | Kerevit | nötr | 60 | 11 | 14 | 11 | – | Kerevit eti %100 ×1–2 |
-| Kurt | saldırgan | 125 | 16 | 66 | 23 | gece, sürü 2–5 (Seviye 1–5'te sahada en çok 1) | Kurt eti %100; Kurt derisi %75; Kurt dişi %50; Kemik %50 ×1–2; Sinir %40 |
+| Kurt | saldırgan | 95 | 17 | 66 | 23 | gece, sürü 2–5 (Seviye 1–5'te sahada en çok 1) | Kurt eti %100; Kurt derisi %75; Kurt dişi %50; Kemik %50 ×1–2; Sinir %40 |
 | Porsuk | nötr | 115 | 18 | 40 | 21 | – | Hayvan yağı %100 ×1–2; Kemik %30 (kendi eti ve derisi yoktur; Deri parçası düşürür) |
 
 **Çayır canlılarının görünüşü (22 Kasım 2026, Boğaç: "çayırdaki tüm düşmanları (mağara dahil) comfy'da yeniden çiz"; aynı gün: "canlılar da olmamış tavşan tavşana hiç benzemiyor" → tarz karakterlerle aynı, basit ve tatlı):** Tavşan, Keklik, Bıldırcın, Geyik, Yaban atı, Kerevit, Kurt ve Porsuk ComfyUI'de basit, tatlı, kalın hatlı ve ilk bakışta tanınan resimlerdir (yandan; tavşanın uzun dik kulakları ve beyaz ponpon kuyruğu, keklikte kırmızı gaga ve yan çizgiler, Porsuk'ta siyah-beyaz çizgili yüz). Boyları okunaklı olsun diye gerçeğinden biraz büyüktür: Yaban atı ve boynuzlu Geyik oyuncu boyunda, Kurt oyuncunun beline, Tavşan, Porsuk ve kuşlar dizine yakın, Kerevit en küçüğüdür. Dört karelik yürüyüşle (bacaklar çapraz ikişer ikişer) yürür, saldırmadan önce başını indirip öne eğilir; durunca kıpırdamadan bekler. Yöne göre sağa ya da sola bakar. Vurulunca beyaz parlar, Reisleri aynı resmin büyüğüdür (mor parıltı), leşleri aynı resmin yana yatmış halidir. Mağara canlıları için: Mağaralar › Yankı Mağarası.
@@ -1814,10 +1949,10 @@ Adanın kuzeybatısı (Çayır'dan doğuya, büyük nehre doğru yürü). Gölge
 | Sincap | zararsız | 20 | – | 58 | 5 | – | Sincap eti %100; Sincap derisi %60; Ceviz %35 ×1–2; Fındık %35 ×1–2 |
 | Karaca | nötr | 150 | 19 | 66 | 12 | sürü 2–4 | Karaca eti %100 ×1–2; Karaca derisi %80; Kemik %50; Sinir %40 |
 | Kunduz | nötr | 120 | 15 | 40 | 10 | – | Kunduz eti %100; Kunduz derisi %75; Kemik %30 |
-| Yaban domuzu | saldırgan | 140 | 21 | 50 | 24 | gece, sürü 2–5 | Yaban domuzu eti %100 ×1–2; Yaban domuzu derisi %70; Yaban domuzu dişi %45; Kemik %50 ×1–2; Hayvan yağı %40 |
+| Yaban domuzu | saldırgan | 165 | 28 | 50 | 24 | gece, sürü 2–5 | Yaban domuzu eti %100 ×1–2; Yaban domuzu derisi %70; Yaban domuzu dişi %45; Kemik %50 ×1–2; Hayvan yağı %40 |
 | Dikenli kirpi | nötr | 130 | 15 | 30 | 16 | uzaktan atar (120 menzil, 3 atış), kanama etkisi | Kirpi dikeni %100 ×2–4; Kemik %30 |
-| Engerek | saldırgan | 160 | 24 | 40 | 26 | uzaktan atar (115 menzil, 1 atış), zehir etkisi | Zehir bezesi %90; Kemik %30 |
-| Oklu kirpi | saldırgan | 330 | 30 | 28 | 61 | uzaktan atar (150 menzil, 3 atış), kanama etkisi | İri diken %100 ×2–3; Kirpi dikeni %80 ×2–4; Kemik %40 |
+| Engerek | saldırgan | 145 | 23 | 40 | 26 | uzaktan atar (115 menzil, 1 atış), zehir etkisi | Zehir bezesi %90; Kemik %30 |
+| Oklu kirpi | saldırgan | 140 | 23 | 28 | 61 | uzaktan atar (150 menzil, 3 atış), kanama etkisi | İri diken %100 ×2–3; Kirpi dikeni %80 ×2–4; Kemik %40 |
 
 **Orman canlılarının ayrıntıları:**
 - **Deri parçası:** derisi olan canlılar avlanınca derisinin yanında Deri parçası da düşürür: Sincap %60, Karaca %80 ×1–2, Kunduz %75, Yaban domuzu %70 ×1–2.
@@ -1881,9 +2016,9 @@ Adanın kuzeyi, büyük nehrin doğusu: Orman'dan ana köprüyü onarıp karşı
 | Yaban kazı | nötr | 260 | 30 | 46 | 24 | – | Yaban kazı eti %100; Yaban kazı tüyü %85 ×1–3; Yaban kazı yumurtası %35 |
 | Turna kuşu | nötr | 300 | 32 | 50 | 32 | – | Turna kuşu eti %100; Turna kuşu tüyü %85 ×1–3; Turna kuşu yumurtası %30 |
 | Su samuru | nötr | 340 | 36 | 56 | 35 | – | Su samuru eti %100; Su samuru derisi %75 |
-| Zehirli kurbağa | saldırgan | 350 | 36 | 40 | 89 | uzaktan atar (140 menzil, 3 atış), zehir etkisi | Zehir bezesi %80; Kurbağa %60 |
-| Bataklık kurdu | saldırgan | 400 | 46 | 100 | 114 | kanama etkisi (gücü 2; Reisinde 3), sürü 2–4 | Bataklık kurdu postu %80; Kurt dişi %50; Kemik %50 ×1–2 |
-| Timsah | saldırgan | 1.000 | 66 | 36 | 194 | kanama etkisi | Timsah derisi %90; Timsah dişi %60 ×1–2; Timsah eti %100 ×1–2 |
+| Zehirli kurbağa | saldırgan | 355 | 34 | 40 | 89 | uzaktan atar (140 menzil, 3 atış), zehir etkisi | Zehir bezesi %80; Kurbağa %60 |
+| Bataklık kurdu | saldırgan | 400 | 42 | 100 | 114 | kanama etkisi (gücü 2; Reisinde 3), sürü 2–4 | Bataklık kurdu postu %80; Kurt dişi %50; Kemik %50 ×1–2 |
+| Timsah | saldırgan | 810 | 69 | 36 | 194 | kanama etkisi | Timsah derisi %90; Timsah dişi %60 ×1–2; Timsah eti %100 ×1–2 |
 
 **Deri parçası:** Su samuru %75 ×1–2, Bataklık kurdu %80 ×1–2, Timsah %90 ×1–2 (derisinin yanında).
 
@@ -1966,9 +2101,9 @@ Adanın doğusu, Bataklık'ın güneydoğusu; sıradağa kadar uzanır. Kartalla
 | Muflon | nötr | 430 | 43 | 58 | 72 | sürü 2–3 | Muflon eti %100 ×1–2; Muflon derisi %80; Kemik %50; Sinir %40 |
 | Yaban öküzü | nötr | 860 | 65 | 40 | 144 | sürü 2–3 | Yaban öküzü eti %100 ×2–3; Yaban öküzü derisi %100; Öküz boynuzu %50; Kemik %80 ×2–3; Sinir %60 ×1–2; Hayvan yağı %60 ×1–2 |
 | Ur kekliği | zararsız | 12 | – | 52 | 12 | sürü 2–4 | Ur kekliği eti %100; Ur kekliği tüyü %85 ×1–3; Ur kekliği yumurtası %35 |
-| Kartal | saldırgan | 820 | 90 | 96 | 262 | uçar, kanama etkisi | Kartal eti %100; Kartal tüyü %90 ×1–3; Kartal pençesi %50 ×1–2 |
-| Vaşak | saldırgan | 880 | 85 | 92 | 252 | kanama etkisi (gücü 3) | Vaşak eti %100 ×1–2; Vaşak derisi %85; Kemik %50 ×1–2 |
-| Mağara ayısı | saldırgan | 1.500 | 85 | 44 | 436 | kanama etkisi | Mağara ayısı eti %100 ×2–3; Mağara ayısı derisi %90; Ayı pençesi %60 ×1–2; Hayvan yağı %60 ×1–2; Kemik %50 ×1–2 |
+| Kartal | saldırgan | 635 | 54 | 96 | 262 | uçar, kanama etkisi | Kartal eti %100; Kartal tüyü %90 ×1–3; Kartal pençesi %50 ×1–2 |
+| Vaşak | saldırgan | 635 | 54 | 92 | 252 | kanama etkisi (gücü 3) | Vaşak eti %100 ×1–2; Vaşak derisi %85; Kemik %50 ×1–2 |
+| Mağara ayısı | saldırgan | 1.315 | 84 | 44 | 436 | kanama etkisi | Mağara ayısı eti %100 ×2–3; Mağara ayısı derisi %90; Ayı pençesi %60 ×1–2; Hayvan yağı %60 ×1–2; Kemik %50 ×1–2 |
 
 **Kayalık Dağ canlıları:** Yaban öküzü Seviye 4'ten önce doğmaz. **Deri parçası:** Dağ keçisi ve Muflon %80, Yaban öküzü %100, Vaşak %85, Mağara ayısı %90 (derisinin yanında). XP sütunu Kayalık Dağ'ın ×2 XP çarpanı uygulanmış değerdir (Sistemler › Gelişim).
 
@@ -2033,12 +2168,12 @@ Adanın güneydoğusu, sıradağın ardı: Kayalık Dağ'dan sıradağa yürü, 
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri (ihtimal) |
 |---|---|---|---|---|---|---|---|
 | Kül böceği | nötr | 640 | 83 | 30 | 69 | – | Kül böceği kabuğu %90 ×1–2; Kül %100 ×1–3 |
-| Kül kurdu | saldırgan | 1.075 | 140 | 100 | 308 | kanama etkisi, sürü 2–4 | Kül kurdu postu %80; Kül dişi %50 |
-| Lav kertenkelesi | saldırgan | 940 | 123 | 46 | 341 | uzaktan atar (175 menzil, 3 atış), yanık etkisi | Lav pulu %80 ×1–2; Ateş bezesi %50 |
-| Kül cini | saldırgan | 810 | 99 | 46 | 377 | uzaktan atar (195 menzil, 3 atış), yanık etkisi | Ateş bezesi %60; Kül %100 ×2–4 |
-| Kor yarasası | saldırgan | 830 | 115 | 120 | 377 | uçar, yanık etkisi | Yarasa kanadı %80 ×1–2; Ateş bezesi %50 |
-| Ateş akrebi | saldırgan | 1.140 | 148 | 52 | 444 | zehir etkisi | Akrep iğnesi %70; Akrep kabuğu %80 ×1–2 |
-| Kara ejder | saldırgan | 2.880 | 164 | 34 | 1.107 | uzaktan atar (210 menzil, 5 atış), yanık etkisi | Kara pul %100 ×1–2; Ejder kemiği %80 ×1–2 |
+| Kül kurdu | saldırgan | 1.015 | 60 | 100 | 308 | kanama etkisi, sürü 2–4 | Kül kurdu postu %80; Kül dişi %50 |
+| Lav kertenkelesi | saldırgan | 905 | 54 | 46 | 341 | uzaktan atar (175 menzil, 3 atış), yanık etkisi | Lav pulu %80 ×1–2; Ateş bezesi %50 |
+| Kül cini | saldırgan | 790 | 49 | 46 | 377 | uzaktan atar (195 menzil, 3 atış), yanık etkisi | Ateş bezesi %60; Kül %100 ×2–4 |
+| Kor yarasası | saldırgan | 790 | 49 | 120 | 377 | uçar, yanık etkisi | Yarasa kanadı %80 ×1–2; Ateş bezesi %50 |
+| Ateş akrebi | saldırgan | 1.015 | 65 | 52 | 444 | zehir etkisi | Akrep iğnesi %70; Akrep kabuğu %80 ×1–2 |
+| Kara ejder | saldırgan | 2.255 | 92 | 34 | 1.107 | uzaktan atar (210 menzil, 5 atış), yanık etkisi | Kara pul %100 ×1–2; Ejder kemiği %80 ×1–2 |
 
 XP sütunu bu biyomun ×1,5 XP çarpanı uygulanmış değerdir (Sistemler › Gelişim).
 
@@ -2103,12 +2238,12 @@ Hilalin güney ucu, Kül Diyarı'nın ardı; adanın en uzak yeri. Mor ışığ�
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri (ihtimal) |
 |---|---|---|---|---|---|---|---|
 | Mor güve | zararsız | 50 | – | 44 | 30 | uçar | Güve tozu %100 ×1–2 |
-| Işık tilkisi | nötr | 1.000 | 114 | 84 | 150 | – | Işık tilkisi eti %100; Işık tilkisi postu %80 |
-| Kristal geyik | nötr | 1.630 | 133 | 72 | 473 | sürü 1–2 | Kristal geyik eti %100 ×1–2; Kristal geyik derisi %80; Kristal boynuz %45 |
-| Gölge kurdu | saldırgan | 1.475 | 181 | 118 | 650 | kanama etkisi, sürü 2–3 | Gölge postu %80; Gölge dişi %60 ×1–2 |
-| Kristal örümcek | saldırgan | 1.320 | 157 | 60 | 621 | uzaktan atar (180 menzil, 3 atış), zehir etkisi | Kristal ipek %90 ×1–3; Örümcek gözü %50 |
-| Işık engereği | saldırgan | 1.085 | 169 | 64 | 591 | uzaktan atar (190 menzil, 3 atış), zehir etkisi | Mor zehir %70; Işık pulu %80 ×1–2 |
-| Kristal golem | saldırgan | 4.500 | 242 | 30 | 1.559 | – | Golem çekirdeği %60; Kristal %100 ×2–4; Ametist %80 ×1–3 |
+| Işık tilkisi | nötr | 1.000 | 77 | 84 | 150 | – | Işık tilkisi eti %100; Işık tilkisi postu %80 |
+| Kristal geyik | nötr | 1.630 | 77 | 72 | 473 | sürü 1–2 | Kristal geyik eti %100 ×1–2; Kristal geyik derisi %80; Kristal boynuz %45 |
+| Gölge kurdu | saldırgan | 1.405 | 73 | 118 | 650 | kanama etkisi, sürü 2–3 | Gölge postu %80; Gölge dişi %60 ×1–2 |
+| Kristal örümcek | saldırgan | 1.250 | 67 | 60 | 621 | uzaktan atar (180 menzil, 3 atış), zehir etkisi | Kristal ipek %90 ×1–3; Örümcek gözü %50 |
+| Işık engereği | saldırgan | 1.275 | 67 | 64 | 591 | uzaktan atar (190 menzil, 3 atış), zehir etkisi | Mor zehir %70; Işık pulu %80 ×1–2 |
+| Kristal golem | saldırgan | 3.125 | 103 | 30 | 1.559 | – | Golem çekirdeği %60; Kristal %100 ×2–4; Ametist %80 ×1–3 |
 
 XP sütunu bu biyomun ×1,5 XP çarpanı uygulanmış değerdir (Sistemler › Gelişim).
 
@@ -2150,9 +2285,10 @@ XP sütunu bu biyomun ×1,5 XP çarpanı uygulanmış değerdir (Sistemler › G
    - **Görev sahnesi (yalnızca betiği olmayan görevlerde):** görev, kişinin adadaki kendi yerinde kısa bir sahneyle verilir. Ekranın üstüne ve altına siyah sinema şeritleri kayar, kontrol alınır, karakterin kişiye döner ve uzaktaysa yanına (yaklaşık 1,5 karo) yürür. Sonra ikisi **konuşma balonlarıyla** konuşur: (1) karakterin selamı ("Selam Dursun! Bir işin mi var?" gibi), (2) kişi **o göreve özel** metnini cümle cümle, en çok 4 balonda anlatır (görevin kendi konuşma metni; balon başına en çok ~120 harf), (3) ilk balondan sonra karakterin kısa bir tepkisi ("Anlat bakalım.", "Dinliyorum." gibi), (4) karakterin kabulü ("Tamam, hallederim!", "Bana bırak." gibi). Her balon okuma süresi kadar (1,8–5,2 sn) kalır; tık/dokunuş ya da bir tuş sonraki balona geçer, Esc sahnenin kalanını geçer. Balonlar bitince şeritler kalkar ve kısa bir pencere açılır: görevin adı, 📍 yeri ve ödülü; "Tamam"a basınca görev başlar ve "Görev başladı: …" yazısı çıkar. Kişi yakında değilse (yaklaşık 14 karodan uzak), arenadayken ya da denizdeyken sahne atlanır ve görev eskisi gibi tam metinli konuşma penceresiyle verilir.
    - **Olay sahneleri (29 Aralık 2026, Boğaç: "ara sahneler"):** adada bir kez yaşanan büyük anlar da aynı siyah şeritlerle oynar. Sözleri oyunun kendi sözleridir. Bir tuş ya da tık sonraki adıma geçer, **Esc** kalanını geçer; geçilse de olay eksiksiz olur (köprü onarılır, boss gelir). Sahne sürerken zaman ve açlık durur, canlılar saldırmaz; düğmeler, çubuklar, kemer ve küçük harita gizlenir (görev veren sahnelerde de).
      - **Mağara boss'u geliyor:** yan görev kişisi boss'u çağırınca kamera mağaranın dibine kayar, orası loş bir ışıkla aydınlanır, bir hırlama duyulur ve boss belirir; oyuncunun üstünde değil, 80–110 piksel ötesinde. Altında adı ve mağarasının adı yazar. Kamera oyuncuya döner, dövüş ondan sonra başlar. Yenilip boss'u yeniden çağırınca sahne kısadır (adı yazmaz, kamera daha az durur).
+     - **Sahnede saldırı olmaz (1 Ocak 2027):** her sahnede oyuncu kilitlidir; canlılar durup bekler, darbe ve zehir işlemez. Sahne bitince canlılar en erken 0,8 sn sonra saldırır. Oyuncu sahne sırasında bayılırsa (gece, soğuk) sahne hemen kapanır.
      - **Köprü onarımı:** kamera köprüye kayar, çekiç sesleriyle köprü tamamlanır, kamera karşı yakaya bakıp döner. Kısayol köprülerinde kamera karşı yakaya gitmez.
      - **Sıradağ:** patlatıcılar yerleşir, kamera kaya yığınındadır, patlamayla sıradağ çöker; "Vay be!".
-     - **Barbaros'un gemisi:** ekran kararır, çekiç sesleri duyulur; açılınca kıyıda yeni gemi yüzer. "İşte ACT 1'in sonu… ya da başlangıcı."
+     - **Barbaros'un gemisi:** ekran kararır, çekiç sesleri duyulur; açılınca gemi kuruludur. Önce savunulur (Gemi savunması), fener yanınca denize iner (Hikâye modunda hemen). "İşte ACT 1'in sonu… ya da başlangıcı."
    - **Görev teslimi (29 Aralık 2026):** ana görev, sahibinin yanında teslim edilince teşekkür pencereyle değil **kısa bir sahneyle** gelir: kişi sevinir (zıplar ya da eğilip selamlar, başında ♥ ♪ ya da ✨), sözlerini balonlarla söyler (en çok 3 balon), sonunda altta büyük yazıyla "Görev tamamlandı" ve ödül görünür. Bir tuş ilerletir, Esc bitirir. Kemal'in ayak işlerinde, uzaktan biten görevlerde ve kişi yakında değilken eski pencere açılır.
    - **Sahnelerin sesi:** sahne betiğindeki sesler (çekiç, hırlama, savurma, büyü, Vio, yapım) kendi adımında çalar.
    - **Başka kişiye yönlendirme yok:** görev metinlerinde ve teşekkürlerde hiçbir kişi seni başka birine göndermez ("şuna git, ona selam söyle" yok); "X ile tanış" görevi yoktur. Kimin görevi olduğunu **harita** gösterir.
@@ -2174,7 +2310,7 @@ XP sütunu bu biyomun ×1,5 XP çarpanı uygulanmış değerdir (Sistemler › G
 
     - **Kişinin kendi işi önce (22 Kasım 2026, Boğaç):** E3'ü (Doğu geçidini aç) Kemal'in yanında verebilen kişinin (Cadı Firuze; T6 bitince Avcı Doğan) **kendi açık bir görevi** varsa önce o görevi verir, başında onun "!"i yanar; E3 o sırada Kemal'de (ya da kendi işi olmayan öbür kişide) durur. Kişinin verebileceği kendi işi yoksa E3 onda kalır; böylece Kayalık Dağ'a ilk varışta da en az bir "!" bulunur.
 
-7. **Görevsiz kalınmaz.** Hiç görev yoksa (bütün zincirler kilitliyse) ya da "!" yanan kişi 2'den azsa ve sıradaki görevlerden biri bulunmamış bir malzeme ya da bilinmeyen bir tarif yüzünden bekliyorsa (ör. N4 Tavşan derisi bulunmadan açılmaz) **Kemal'in başında ! çıkar** ve bir sonraki kilitli görevin eksik koşulunu tamamlatan bir iş verir ("Kemal'in ayak işleri", aşağıda); eksik olan bir **tarifse** "!" Kemal'de değil, oyuncunun bulunduğu biyomun **kazancısında** (cadısında) çıkar ve işi o verir. Oyuncu bunun bir eksiklikten doğduğunu anlamaz: işi veren gerçekten bir işi varmış gibi konuşur.
+7. **Görevsiz kalınmaz.** Hiç görev yoksa (bütün zincirler kilitliyse) ya da "!" yanan kişi 2'den azsa ve sıradaki görevlerden biri bulunmamış bir malzeme ya da bilinmeyen bir tarif yüzünden bekliyorsa (ör. N4 Tavşan derisi bulunmadan açılmaz) **Kemal'in başında ! çıkar** ve bir sonraki kilitli görevin eksik koşulunu tamamlatan bir iş verir ("Kemal'in ayak işleri", aşağıda); eksik olan bir **tarifse** "!" Kemal'de değil, oyuncunun bulunduğu biyomun **kazancısında** (cadısında) çıkar ve işi o verir. Oyuncu bunun bir eksiklikten doğduğunu anlamaz: işi veren gerçekten bir işi varmış gibi konuşur. **Seviye ödevi yoktur (2 Ocak 2027, Boğaç):** eksik olan yalnızca seviyeyse "Seviye N'e ulaş" denmez; Kemal bulunduğun bölgenin yırtıcısından **üç av** ister (Çayır Porsuk, Orman Yaban domuzu, Bataklık Bataklık kurdu, Kayalık Dağ Vaşak, Kül Diyarı Kül kurdu, Mor Kristal Vadisi Gölge kurdu; 20 Vio, avların tecrübesi kadar ek XP).
 
     - **Bulunduğun biyomda "!" yoksa malzemeyi cadı buldurur (22 Kasım 2026, Boğaç):** oyuncunun bulunduğu biyomda hiçbir kişide "!" yoksa ve o biyomun bir görevi **görülmemiş bir malzeme** yüzünden bekliyorsa (kural 5), o malzemenin "bul" ayak işini **o biyomun cadısı** (kazancısı; Kayalık Dağ'da Cadı Firuze) "!" ile verir. Başka biyomlardaki kişilerde "!" yansa da (2 dolu olsa da) bu iş çıkar ve onlardan önce gelir; ayak işi olduğu için "en çok 2 !" sayısına girmez. Malzeme görülünce bekleyen görevler (Kayalık Dağ'da kuzenlerin ilk görevleri: FI1 Kardelen ve Lavanta, KA1 Gümüş cevheri, KH1 Yaban öküzü derisi ve Öküz boynuzu) 6. maddenin sırasıyla açılır. İşin ödülü ve konuşması Kemal'in malzeme işiyle aynıdır.
 
@@ -2327,6 +2463,35 @@ Bir görev oyuncunun henüz bilmediği bir mekaniği istiyorsa, görev **önce k
 - Ana köprü (Orman ↔ Bataklık) onarıldıktan sonra iki kısayol köprüsü (Çayır ↔ Kayalık Dağ) görevsiz, istenen an onay penceresiyle onarılır. Patlama bütün sıradağı çökertir.
 - **Kayalık Dağ'ın halat yolları:** Kayalık Dağ'a varınca (T6 bitince; 22 Kasım 2026, Boğaç) kuzenlerin ocağının yanındaki Dağcı Tuncay'a Vio'yla üç halat kurdurulur (Bataklık girişi ↔ kuzenlerin ocağı ↔ Firuze'nin kazanı ve Doğu geçidi); halata asılan karakter öbür uca kayar (Mağaralar › Rüzgâr Mağarası).
 
+### Gemi savunması: ACT 1'in finali (2 Ocak 2027, Boğaç)
+
+Gemi malzemeleri verilince gemi kurulur ve **üç dalga** gelir. Hikâye modunda yoktur: gemi eskisi gibi doğrudan iner.
+
+| Dalga | Gelenler | İş (F basılı) |
+|---|---|---|
+| 1 | 2 Gölge kurdu | iki yelken bağını tut, 6'şar sn |
+| 2 | 2 Gölge kurdu, 1 Kristal örümcek | iki sızıntıyı kapat, 5'er sn; ikisi de kapanınca Barbaros 5 sn'de bir zıpkın atar (canın %6'sı) |
+| 3 | Büyük Gölge kurdu (can ×3, hasar ×1,25) | kurt düşünce feneri yak, 4 sn |
+
+- Dalga, işi bitip düşmanı kalmayınca biter; araya 2,5 sn soluk girer.
+- **İş ertelenemez:** ilk iki dalgada iş bitmeden düşen düşmanın yerine 8 sn'de bir yeni bir Gölge kurdu gelir; yenisi deneyim ve ganimet vermez.
+- Gemiye gelenler seviyene bakmaz: 57. seviyeden sonra da çekinmez.
+- Bayılan ya da gemiden 520 pikselden çok uzaklaşan **malzemeyi yeniden vermez**; enkazın başında F ile kaldığı dalgadan sürdürür. Kayıttan sonra da öyle.
+- Fener yanınca gemi denize iner: "Fener yanıyor. İşte ACT 1'in sonu… ya da başlangıcı."
+
+### Gizli kaynak yerleri (2 Ocak 2027, Boğaç)
+
+Her bölgede yol dışında **iki** yer, her birinde bir arada **altı** değerli kaynak. Yaklaşınca havada ışıltı görünür; haritada işareti yoktur. Kişilere, tezgâhlara ve mağara ağızlarına uzak durur. Toplanan yer **iki gün** sonra, sen uzaktayken yenilenir. İlk bulana deneyim verir (Hikâye modunda vermez).
+
+| Bölge | Kaynaklar | İlk bulanda XP |
+|---|---|---|
+| Çayır | Bakır cevheri, Çakmaktaşı | 30 |
+| Orman | Yabani bal, Kalay cevheri | 110 |
+| Bataklık | Demir cevheri, Tuz kayası | 170 |
+| Kayalık Dağ | Gümüş cevheri, Kuvars | 265 |
+| Kül Diyarı | Obsidyen, Lav camı | 450 |
+| Mor Kristal Vadisi | Altın cevheri, Ay taşı | 645 |
+
 ### Kemal'in ayak işleri (boşluk doldurma)
 
 Hiçbir kişide görev yoksa Kemal'in başında ! çıkar. Kemal, **bir sonraki kilitli görevin eksik koşulunu** tamamlatan bir iş verir (eksik bir tarifse işi biyomun kazancısı verir, aşağıda); konuşması sıradan bir görev gibidir, oyuncu bir şeyin eksik olduğunu sezmez. O görevin bulunmamış malzemeleri birden çoksa hepsini tek işte, birer tane ister. Kemal'in hikâyesi (6 parça) ilk beş görevine (E1–E5) bağlıdır: her biri bir parça, beşincisi son iki parçayı açar.
@@ -2334,9 +2499,10 @@ Hiçbir kişide görev yoksa Kemal'in başında ! çıkar. Kemal, **bir sonraki 
 | Eksik olan | Kemal'in işi (örnek söz) | Çember |
 |---|---|---|
 | Henüz bulunmamış bir malzeme | "Dün akşam çayırın doğusunda kırmızı çiçekler gördüm, **gelincik**. Bir tane getirir misin, kampa renk gelsin." | O malzemenin en zararsız kümesi |
-| Seviye | "Kollarına bir bak evlat; bu adada güçsüz yaşanmaz. Biraz avlan, biraz topla: **Seviye 5**'e gel, sonra konuşalım." | – |
+| Seviye | "Yol tekin değil evlat; geçen gün yine kıyıya kadar inmişler. **Üç porsuk** avla, patikalar rahatlasın. Dönünce yeni işlere bakarız." | – |
 | Bir alet | "Elinde bir **çakmaktaşı balta** olsa meşeleri de keserdin. Dursun'a bir uğra." | Ham maddeleri sırayla |
 | Bir yere gitmek | "Kuzeydeki ormanı hiç gördün mü? Bir **Orman**'a git, nasıl bir yer anlat bana." | O biyomun girişi |
+| Görevin kendi koşulu (2 Ocak 2027, Boğaç: gerçek eksiği söyler) | "Karanlıkta görülecek bir iş var evlat, **meşalesiz** olmaz. Bir tane yap da gel." · alet kademesi, örste dövülmüş balta, körelmiş alet, olta ve açık deniz hazırlığı için de ayrı sözü vardır | – |
 | Bilinmeyen bir tarif (işi **kazancı** verir, Kemal değil) | "Kazanım bir şey fısıldıyor: yakında biri senden **sapan** isteyecek, ama sen onu yapmayı bilmiyorsun. Malzemeleri kazanıma koy, **sapan** tarifini öğren; o iş sonra sana gelir." · bitince: "Kazan ısındı, tarif artık senin. O iş de yakında kapını çalar." | – |
 
 Ödülü küçüktür (10–40 Vio, biraz XP). Ayak işleri haritadaki "en çok 2 !" sınırına girmez.
@@ -2345,7 +2511,7 @@ Hiçbir kişide görev yoksa Kemal'in başında ! çıkar. Kemal, **bir sonraki 
 
 ### Kişiler ve görevler
 
-**Her kişinin 8 görevi var:** 26 kişi × 8 = 208 görev. Bunlara ek olarak Gemici Poyraz'ın 10 görevi (G1–G10) ve beş pazarcı kuzenin üçer görevi vardır; toplam **233 ana görev**. Örneğin Orman'ın **Pazarcı Fidan**'ı Orman'a varınca 3 görev verir (NF1 Mantar tezgâhı: 6 Kanlıca · 90 Vio, 60 XP → NF2 Fındık zamanı: 6 Fındık, 4 Ceviz · 120, 80 → NF3 Karaca kürkü: 3 Karaca derisi, 4 Ahududu · 150, 110; Kişiler › Pazarcılar). Yeni görevler zincirin sonuna eklenir (6.–8.; 6 görevi olanlarda 7.–8.); Barbaros'un yenileri (L6–L8) gemiden önce gelir, L5 artık L8'den sonra açılır. Yeni görevler bir önceki görevi ve artan bir **seviyeyi** ister (Çayır 5/7/9, Orman 8/10/12, Bataklık 12/14/16, Kayalık Dağ 16/19/22, Kül Diyarı 22/25/28, Mor Kristal Vadisi 28/32/36) ki erken bölgelerin ek görevleri "en çok 2 !" sırasını tıkamasın. Yalnızca **doğal** eşya (toplanan, kesilen, kazılan, avdan düşen) ve av isterler, kimi zaman o malzemeyle bir iş de yaptırırlar (bkz. Elle yapılan işler); 8. görev bir sonraki biyomun bol ve kolay bir şeyini isteyebilir. Ödülleri zincirdeki bir önceki görevin altına düşmez. Her görevin kendi **hikâyeli sahnesi** vardır (kural 2).
+**Her kişinin 8 görevi var:** 26 kişi × 8 = 208 görev. Bunlara ek olarak Gemici Poyraz'ın 10 görevi (G1–G10) ve beş pazarcı kuzenin üçer görevi vardır; toplam **233 ana görev**. Örneğin Orman'ın **Pazarcı Fidan**'ı Orman'a varınca 3 görev verir (NF1 Mantar tezgâhı: 6 Kanlıca · 90 Vio, 120 XP → NF2 Fındık zamanı: 6 Fındık, 4 Ceviz · 120, 160 → NF3 Karaca kürkü: 3 Karaca derisi, 4 Ahududu · 150, 220; Kişiler › Pazarcılar). Yeni görevler zincirin sonuna eklenir (6.–8.; 6 görevi olanlarda 7.–8.); Barbaros'un yenileri (L6–L8) gemiden önce gelir, L5 artık L8'den sonra açılır. Yeni görevler bir önceki görevi ve artan bir **seviyeyi** ister (Çayır 5/7/9, Orman 8/10/12, Bataklık 12/14/16, Kayalık Dağ 16/19/22, Kül Diyarı 22/25/28, Mor Kristal Vadisi 28/32/36) ki erken bölgelerin ek görevleri "en çok 2 !" sırasını tıkamasın. Yalnızca **doğal** eşya (toplanan, kesilen, kazılan, avdan düşen) ve av isterler, kimi zaman o malzemeyle bir iş de yaptırırlar (bkz. Elle yapılan işler); 8. görev bir sonraki biyomun bol ve kolay bir şeyini isteyebilir. Ödülleri zincirdeki bir önceki görevin altına düşmez. Her görevin kendi **hikâyeli sahnesi** vardır (kural 2).
 
 Tablolarda: **İstenen** = görevin istediği (getir / avla / yap / dövdür / kur / ulaş). **Kalın** yazılan işi sen yaparsın; adımları "Elle yapılan işler" bölümündedir. **Açılma** = ek koşullar (kural 5'teki "malzeme bulunmuş olmalı" her görev için ayrıca geçerli). **Açar** = tamamlanınca açılan görevler. Çember her görevde yukarıdaki kurala göre çizilir.
 
@@ -2428,7 +2594,7 @@ Neşeli, pazarlıkçı tüccar kızı.
 | N5 | Kış kurutmalığı | Yap: 3 Kurutulmuş elma | N4 | N6 | – | 70 · 45 XP |
 | N6 | Orman balı | **Elle yap:** kovanı Kuru ot dumanıyla uyut, 2 Yabani bal al (Orman) | N5 · Orman keşfedildi | N7 | – | 90 · 60 XP |
 | N7 | Bayram pazarı | **Taşı:** kırmadan tezgâha getir (6 Bıldırcın yumurtası, 4 Keklik yumurtası) | N6 · Seviye 7 | N8 | – | 110 · 70 XP |
-| N8 | Ormanın kokusu | Getir: 8 Ceviz, 5 Ahududu | N7 · Seviye 9 | – | – | 140 · 85 XP |
+| N8 | Ormanın kokusu | Getir: 8 Ceviz, 5 Ahududu | N7 · Seviye 9 | – | – | 150 · 85 XP |
 
 **Satış sayacı:** N3'ün (ve bütün "Vio’luk satış" görevlerinin) sayacı pazardaki **her satışı** sayar: tek tek ya da adetli satış, **"Aletler, zırhlar ve eşyalar hariç hepsini sat"** ve **"Kazanda işe yaramayanları sat"** toplu düğmeleri. Sayılan, satışın Vio değeridir (şanslı müşteri bonusu sayılmaz). Eskiden toplu düğmeler sayılmıyordu.
 
@@ -2457,7 +2623,7 @@ Dursun'un küçük kardeşi; korumayı her şeyden önemli sayar.
 |---|---|---|---|---|---|---|
 | M1 | Kemik yığını | Getir: 6 Kemik | D2 | M2 | – | 30 · 25 XP |
 | M2 | Sinir kirişi | **Elle yap:** kemikleri iki yerinden bağla (2 Sinir kirişi) | M1 | M3 | – | 40 · 30 XP |
-| M3 | Tunç levha | Yap: 1 Tunç levha | M2 · D5 | M4 | – | 120 · 90 XP |
+| M3 | Tunç levha | Yap: 1 Tunç levha | M2 · D5 | M4 | – | 450 · 90 XP |
 | M4 | Vur bakalım | **Dene:** miğferin astarını dik, başındayken üç kez vur (4 Tavşan derisi, 2 Geyik derisi) | M3 | M5 | – | 90 · 70 XP |
 | M5 | Tunç miğfer | Duran'a (Orman) dövdür ve giy: Tunç miğfer (içine Deri parçası; Tunç Orman'da dövülür) | M4 · Orman keşfedildi | M6, Duran 1 | Zırh giyme | 150 · 120 XP |
 | M6 | Unutulan kol | Getir: 2 Yaban atı derisi, 4 Sinir | M5 · Seviye 5 | M7 | – | 159 · 127 XP |
@@ -2524,53 +2690,53 @@ Kızı Zeynep'le ada ada ev yapan usta. **v3.39 (Boğaç):** Marangoz Çınar oy
 
 | # | Görev | İstenen | Açılma | Açar | Ders | Ödül |
 |---|---|---|---|---|---|---|
-| R2 | Yaprak barınağı | Barınak yaptır (8 Dal, 12 Yaprak, 4 Lif), gece içinde uyu | Orman'a varış | K1 | Barınak ve uyku | 40 · 30 XP |
-| K1 | Sert odun kalası | Getir: 6 Sert odun kalası | R2 | K2 | – | 60 · 40 XP |
-| K2 | Atölye | Kur: Atölye | K1 | K3 | Yapı kurma | 90 · 60 XP |
-| K3 | Çit | Kur: Çit (el yapımıyla yap, İnşa kipiyle koy) | K2 | R4, Duran 3 | – | 70 · 45 XP |
-| R4 | Kerpiç | Yap: 6 Nehir kerpici | K3 | R5 | Kil ve kürek | 80 · 50 XP |
-| R5 | Kalıcı bir ev | Sinan'dan ev al (Kulübe ya da çadır), kur, içine Sinan'ın yaptığı bir yatak koy | R4 · Seviye 4 | K6 | Ev ve yatak | 120 · 80 XP |
-| K6 | Taş temel | Getir: 10 Sert odun, 6 Granit; bitince evin iskeleti kampta durur | R5 · Seviye 8 | K8 | – | 140 · 90 XP |
-| K8 | Ocak başı | **Elle yap:** ocağı ör, ilk ateşi yak (10 Kum, 6 Kireçtaşı, 4 Sert odun) | K6 · Seviye 12 | – | – | 190 · 110 XP |
+| R2 | Yaprak barınağı | Barınak yaptır (8 Dal, 12 Yaprak, 4 Lif), gece içinde uyu | Orman'a varış | K1 | Barınak ve uyku | 40 · 60 XP |
+| K1 | Sert odun kalası | Getir: 6 Sert odun kalası | R2 | K2 | – | 230 · 80 XP |
+| K2 | Atölye | Kur: Atölye | K1 | K3 | Yapı kurma | 90 · 120 XP |
+| K3 | Çit | Kur: Çit (el yapımıyla yap, İnşa kipiyle koy) | K2 | R4, Duran 3 | – | 70 · 90 XP |
+| R4 | Kerpiç | Yap: 6 Nehir kerpici | K3 | R5 | Kil ve kürek | 150 · 100 XP |
+| R5 | Kalıcı bir ev | Sinan'dan ev al (Kulübe ya da çadır), kur, içine Sinan'ın yaptığı bir yatak koy | R4 · Seviye 4 | K6 | Ev ve yatak | 120 · 160 XP |
+| K6 | Taş temel | Getir: 10 Sert odun, 6 Granit; bitince evin iskeleti kampta durur | R5 · Seviye 8 | K8 | – | 180 · 180 XP |
+| K8 | Ocak başı | **Elle yap:** ocağı ör, ilk ateşi yak (10 Kum, 6 Kireçtaşı, 4 Sert odun) | K6 · Seviye 12 | – | – | 190 · 220 XP |
 
 #### Cadı Yakut · Orman
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| Y1 | Kırmızı demlik | Getir: 4 Eğrelti, 4 Isırgan | Orman'a varış | Y2 | 70 · 50 XP |
-| Y2 | Ormanın tatlısı | **İzle:** arının peşinden kovanına git (2 Yabani bal, 5 Yaban mersini) | Y1 | Y3 | 90 · 60 XP |
-| Y3 | Turuncu süt | **Bul:** turuncu mantarı kır, süt veren 4 Kanlıca'yı ayır | Y2 | Y4 | 100 · 70 XP |
-| Y4 | Engerek dili | Avla: 3 Engerek | Y3 | Y5 | 140 · 100 XP |
-| Y5 | Bataklık otu | Getir: 3 Bataklık otu (Bataklık) | Y4 · E2 | Y6, Safir 1 | 160 · 120 XP |
-| Y6 | Taşan kazan | **Elle yap:** zıplayan kapağın dört kulpunu bağla (6 Sarmaşık, 4 Yaban sarımsağı) | Y5 · Seviye 8 | Y7 | 170 · 127 XP |
-| Y7 | Dikenli kepçe | Avla: 3 Dikenli kirpi · Getir: 6 Ahududu | Y6 · Seviye 10 | Y8 | 185 · 135 XP |
-| Y8 | Kırmızıların kırmızısı | Getir: 8 Kızılcık, 5 Kuzukulağı | Y7 · Seviye 12 | – | 200 · 143 XP |
+| Y1 | Kırmızı demlik | Getir: 4 Eğrelti, 4 Isırgan | Orman'a varış | Y2 | 70 · 100 XP |
+| Y2 | Ormanın tatlısı | **İzle:** arının peşinden kovanına git (2 Yabani bal, 5 Yaban mersini) | Y1 | Y3 | 90 · 120 XP |
+| Y3 | Turuncu süt | **Bul:** turuncu mantarı kır, süt veren 4 Kanlıca'yı ayır | Y2 | Y4 | 100 · 140 XP |
+| Y4 | Engerek dili | Avla: 3 Engerek | Y3 | Y5 | 140 · 200 XP |
+| Y5 | Bataklık otu | Getir: 3 Bataklık otu (Bataklık) | Y4 · E2 | Y6, Safir 1 | 160 · 240 XP |
+| Y6 | Taşan kazan | **Elle yap:** zıplayan kapağın dört kulpunu bağla (6 Sarmaşık, 4 Yaban sarımsağı) | Y5 · Seviye 8 | Y7 | 170 · 254 XP |
+| Y7 | Dikenli kepçe | Avla: 3 Dikenli kirpi · Getir: 6 Ahududu | Y6 · Seviye 10 | Y8 | 185 · 270 XP |
+| Y8 | Kırmızıların kırmızısı | Getir: 8 Kızılcık, 5 Kuzukulağı | Y7 · Seviye 12 | – | 230 · 286 XP |
 
 #### Silahçı Durdu · Orman
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| DU1 | Granit yığını | Getir: 6 Granit, 4 Taş kömürü | D6 | DU2 | 90 · 60 XP |
-| DU2 | Domuz dişi | **Koru:** örsün sesine gelen domuzlara karşı ocağı koru (4 Yaban domuzu dişi) | DU1 · B6 | DU3 | 110 · 80 XP |
-| DU3 | Granit balta | Dövdür: Granit balta | DU2 | DU4 | 120 · 90 XP |
-| DU4 | Savaş çekicinin ağırlığı | Dövdür: Granit savaş çekici | DU3 | DU5 | 180 · 140 XP |
-| DU5 | Demir damarı | Getir: 3 Demir cevheri (Bataklık) | DU4 · E2 | DU6, Ali 1 | 180 · 150 XP |
-| DU6 | Çatlak sap | **Dene:** yeni sapı üç kütükte dene (4 Sert odun, 4 Sinir) | DU5 · Seviye 8 | DU7 | 191 · 159 XP |
-| DU7 | Bileğinin taşı | Getir: 8 Kumtaşı, 5 Meşe kabuğu | DU6 · Seviye 10 | DU8 | 202 · 169 XP |
-| DU8 | Ustalık işi | **Elle yap:** çekici Durdu'yla birlikte döv (6 İri diken, 5 Sert odun) | DU7 · Seviye 12 | – | 214 · 179 XP |
+| DU1 | Granit yığını | Getir: 6 Granit, 4 Taş kömürü | D6 | DU2 | 130 · 120 XP |
+| DU2 | Domuz dişi | **Koru:** örsün sesine gelen domuzlara karşı ocağı koru (4 Yaban domuzu dişi) | DU1 · B6 | DU3 | 110 · 160 XP |
+| DU3 | Granit balta | Dövdür: Granit balta | DU2 | DU4 | 120 · 180 XP |
+| DU4 | Savaş çekicinin ağırlığı | Dövdür: Granit savaş çekici | DU3 | DU5 | 180 · 280 XP |
+| DU5 | Durdu’nun demiri | Getir: 3 Demir cevheri (Bataklık) | DU4 · E2 | DU6, Ali 1 | 180 · 300 XP |
+| DU6 | Çatlak sap | **Dene:** yeni sapı üç kütükte dene (4 Sert odun, 4 Sinir) | DU5 · Seviye 8 | DU7 | 191 · 318 XP |
+| DU7 | Bileğinin taşı | Getir: 8 Kumtaşı, 5 Meşe kabuğu | DU6 · Seviye 10 | DU8 | 202 · 338 XP |
+| DU8 | Ustalık işi | **Elle yap:** çekici Durdu'yla birlikte döv (6 İri diken, 5 Sert odun) | DU7 · Seviye 12 | – | 214 · 358 XP |
 
 #### Zırhçı Duran · Orman
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| DR1 | Ceviz kabukları | **Kovala:** cevizleri kapan sincabı üç ağaç boyunca kovala (8 Ceviz) | M5 | DR2 | 80 · 60 XP |
-| DR2 | Karaca derisi | **Usulca:** uyuyan üç kirpinin dikenini al (3 Karaca derisi, 6 Kirpi dikeni) | DR1 | DR3 | 110 · 80 XP |
-| DR3 | Deri astar | Getir: 4 Deri parçası | DR2 · Sinan 4 | DR4 | 130 · 100 XP |
-| DR4 | Kabuk zırh | Dövdür: Meşe kabuk zırh | DR3 | DR5 | 450 · 140 XP |
-| DR5 | Samur postu | Getir: 2 Su samuru derisi (Bataklık) | DR4 · E2 | DR6, Veli 1 | 180 · 150 XP |
-| DR6 | Yağlı deri | **Eşlik et:** Duran'la yeni kayışları ormanda dene (4 Yaban domuzu derisi, 3 Hayvan yağı) | DR5 · Seviye 8 | DR7 | 191 · 159 XP |
-| DR7 | Sincap astarı | Getir: 6 Sincap derisi, 8 Lif | DR6 · Seviye 10 | DR8 | 202 · 169 XP |
-| DR8 | Dikenli miğfer | Avla: 2 Oklu kirpi | DR7 · Seviye 12 | – | 214 · 179 XP |
+| DR1 | Ceviz kabukları | **Kovala:** cevizleri kapan sincabı üç ağaç boyunca kovala (8 Ceviz) | M5 | DR2 | 90 · 120 XP |
+| DR2 | Karaca derisi | **Usulca:** uyuyan üç kirpinin dikenini al (3 Karaca derisi, 6 Kirpi dikeni) | DR1 | DR3 | 110 · 160 XP |
+| DR3 | Deri astar | Getir: 4 Deri parçası | DR2 · Sinan 4 | DR4 | 130 · 200 XP |
+| DR4 | Kabuk zırh | Dövdür: Meşe kabuk zırh | DR3 | DR5 | 450 · 280 XP |
+| DR5 | Samur postu | Getir: 2 Su samuru derisi (Bataklık) | DR4 · E2 | DR6, Veli 1 | 180 · 300 XP |
+| DR6 | Yağlı deri | **Eşlik et:** Duran'la yeni kayışları ormanda dene (4 Yaban domuzu derisi, 3 Hayvan yağı) | DR5 · Seviye 8 | DR7 | 191 · 318 XP |
+| DR7 | Sincap astarı | Getir: 6 Sincap derisi, 8 Lif | DR6 · Seviye 10 | DR8 | 202 · 338 XP |
+| DR8 | Dikenli miğfer | Avla: 2 Oklu kirpi | DR7 · Seviye 12 | – | 214 · 358 XP |
 
 #### Avcı Doğan · Bataklık
 
@@ -2593,7 +2759,7 @@ Yirmi yıldır bataklıkta oğlunu bekleyen avcı.
 |---|---|---|---|---|---|
 | SA1 | Mavi demlik | Getir: 4 Nilüfer, 4 Su teresi | Y5 | SA2 | 150 · 160 XP |
 | SA2 | Sinek mantarı | **Bul:** kabarcık çıkan yerden turba kes, ateşi maviye çevir (4 Sinek mantarı, 3 Turba) | SA1 | SA3 | 180 · 200 XP |
-| SA3 | Panzehir | **Bul:** sazlıktaki iki hasta turnayı iyileştir (2 Panzehir) | SA2 · T3 | SA4 | 200 · 230 XP |
+| SA3 | Panzehir | **Bul:** sazlıktaki iki hasta turnayı iyileştir (2 Panzehir) | SA2 · T3 | SA4 | 360 · 230 XP |
 | SA4 | Kurbağa gözü | Getir: 3 Kurbağa | SA3 | SA5 | 220 · 260 XP |
 | SA5 | Dağ kekiği | **İzle:** rüzgârın yapraklarını kekik tarlasına kadar (4 Kekik, Kayalık Dağ) | SA4 · Kayalık Dağ keşfedildi | SA6, Firuze 1 | 220 · 280 XP |
 | SA6 | Solan mavi | Getir: 6 Yosun, 5 Kızılcık | SA5 · Seviye 12 | SA7 | 233 · 297 XP |
@@ -2617,33 +2783,33 @@ Yirmi yıldır bataklıkta oğlunu bekleyen avcı.
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| VE1 | Arduvaz | Getir: 5 Arduvaz, 3 Tuz kayası | DR5 | VE2 | 150 · 160 XP |
-| VE2 | Demir halka | **Bul:** saçılan pulları şıngırtısından, halkayla bağla (4 Demir halka) | VE1 · AL1 | VE3 | 200 · 230 XP |
+| VE1 | Arduvaz | Getir: 5 Arduvaz, 3 Tuz kayası | DR5 | VE2 | 180 · 160 XP |
+| VE2 | Demir halka | **Bul:** saçılan pulları şıngırtısından, halkayla bağla (4 Demir halka) | VE1 · AL1 | VE3 | 1.240 · 230 XP |
 | VE3 | Su geçirmez astar | Getir: 3 Su samuru derisi, 2 Bataklık kurdu postu | VE2 | VE4 | 220 · 260 XP |
 | VE4 | Pullu zırh | Dövdür: Timsah pulu zırh | VE3 | VE5 | 500 · 340 XP |
 | VE5 | Beyaz kil | Getir: 4 Beyaz kil (Kayalık Dağ) | VE4 · Kayalık Dağ keşfedildi | VE6, Kayhan 1 | 240 · 300 XP |
 | VE6 | Killi pullar | **Elle yap:** zırhı sıva, giy, çamurda sessizce yürü (5 Göl kili, 8 Keten) | VE5 · Seviye 12 | VE7 | 254 · 318 XP |
 | VE7 | Tüy dolgusu | **Kovala:** kazı üç kez yakala, tüyünü al (8 Yaban kazı tüyü, 6 Kamış) | VE6 · Seviye 14 | VE8 | 269 · 337 XP |
-| VE8 | Timsahın sırtı | Getir: 3 Timsah derisi, 6 Demir cevheri | VE7 · Seviye 16 | – | 285 · 357 XP |
+| VE8 | Timsahın sırtı | Getir: 3 Timsah derisi, 6 Demir cevheri | VE7 · Seviye 16 | – | 310 · 357 XP |
 
 #### Cadı Firuze · Kayalık Dağ
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
 | FI1 | Turkuaz demlik | Getir: 3 Kardelen, 4 Lavanta | SA5 | FI2 | 220 · 260 XP |
-| FI2 | Liken ve kav | **Elle yap:** yamaç yolunun üç ocağını kavla yak (5 Liken, 4 Kayın mantarı) | FI1 | FI3 | 260 · 320 XP |
-| FI3 | Kardelen merhemi | Yap: 2 Kardelen merhemi | FI2 | FI4 | 280 · 360 XP |
+| FI2 | Liken ve kav | **Elle yap:** yamaç yolunun üç ocağını kavla yak (5 Liken, 4 Kayın mantarı) | FI1 | FI3 | 290 · 320 XP |
+| FI3 | Kardelen merhemi | Yap: 2 Kardelen merhemi | FI2 | FI4 | 330 · 360 XP |
 | FI4 | Kartalın tüyü | **Bul:** dağın dört ucundaki tüneklere çık (4 Kartal tüyü) | FI3 | FI5 | 320 · 420 XP |
 | FI5 | Ateş çiçeği | Getir: 4 Ateş çiçeği (Kül Diyarı) | FI4 · E3 | FI6, Mercan 1 | 300 · 420 XP |
 | FI6 | Rüzgâr çayı | **Elle yap:** çay demetlerini üç rüzgâr gediğine as (5 Dağ çayı, 4 Adaçayı) | FI5 · Seviye 16 | FI7 | 340 · 445 XP |
 | FI7 | Kuşburnu kışı | **Bekle:** macun kuruyana kadar gece ateşi besle (6 Kuşburnu, 3 Civanperçemi, 2 Sinirotu) | FI6 · Seviye 19 | FI8 | 390 · 472 XP |
-| FI8 | Külle ardıç | **Elle yap:** karışımı iki diyarın arasındaki geçitte yak (5 Ardıç meyvesi, 6 Kül) | FI7 · Seviye 22 | – | 440 · 500 XP |
+| FI8 | Külle ardıç | **Elle yap:** karışımı iki diyarın arasındaki geçitte yak (5 Ardıç meyvesi, 6 Kül) | FI7 · Seviye 22 | – | 490 · 500 XP |
 
 #### Silahçı Kaya · Kayalık Dağ
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| KA1 | Kuvars ve gümüş | Getir: 6 Kuvars, 4 Gümüş cevheri | AL5 | KA2 | 240 · 300 XP |
+| KA1 | Kuvars ve gümüş | Getir: 6 Kuvars, 4 Gümüş cevheri | AL5 | KA2 | 370 · 300 XP |
 | KA2 | Kuvars kazma | Dövdür: Kuvars kazma | KA1 | KA3 | 330 · 320 XP |
 | KA3 | Vaşak | Avla: 1 Vaşak | KA2 | KA4 | 320 · 420 XP |
 | KA4 | Gümüşün sesi | Dövdür: Gümüş kılıç | KA3 | KA5 | 450 · 500 XP |
@@ -2657,7 +2823,7 @@ Yirmi yıldır bataklıkta oğlunu bekleyen avcı.
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
 | KH1 | Öküz derisi | Getir: 2 Yaban öküzü derisi, 2 Öküz boynuzu | VE5 | KH2 | 240 · 300 XP |
-| KH2 | Gümüş külçesi | **Elle yap:** erimiş gümüşü üç kalıba dök (3 Gümüş külçesi) | KH1 | KH3 | 260 · 320 XP |
+| KH2 | Gümüş külçesi | **Elle yap:** erimiş gümüşü üç kalıba dök (3 Gümüş külçesi) | KH1 | KH3 | 710 · 320 XP |
 | KH3 | Ayı pençesi | **Yüzleş:** ini bul, uyanan iki ayıyı yen (3 Ayı pençesi) | KH2 | KH4 | 320 · 420 XP |
 | KH4 | Gümüş pullar | Dövdür: Gümüş pullu zırh | KH3 | KH5 | 610 · 500 XP |
 | KH5 | Böcek kabuğu | Getir: 3 Kül böceği kabuğu (Kül Diyarı) | KH4 · E3 | KH6, Tufan 1 | 320 · 440 XP |
@@ -2669,39 +2835,39 @@ Yirmi yıldır bataklıkta oğlunu bekleyen avcı.
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| ME1 | Mercan demlik | Getir: 5 Ateş çiçeği, 3 Kor otu | FI5 · Kül Diyarı keşfedildi | ME2 | 320 · 480 XP |
+| ME1 | Mercan demlik | Getir: 5 Ateş çiçeği, 3 Kor otu | FI5 · Kül Diyarı keşfedildi | ME2 | 390 · 480 XP |
 | ME2 | Duman ve kök | **Elle yap:** kökleri üç duman bacasına at, doğru kokuyu bul (3 Duman çiçeği, 3 Yanık kök) | ME1 | ME3 | 380 · 560 XP, Ateş çiçeği merhemi tarifi |
-| ME3 | Ateş merhemi | Yap: 2 Ateş çiçeği merhemi | ME2 | ME4 | 400 · 600 XP |
+| ME3 | Ateş merhemi | Yap: 2 Ateş çiçeği merhemi | ME2 | ME4 | 2.160 · 600 XP |
 | ME4 | Kül cini | Avla: 2 Kül cini | ME3 | ME5 | 460 · 700 XP |
-| ME5 | Ay otu | Getir: 3 Ay otu (Mor Kristal Vadisi) | ME4 | ME6, İnci 1 | 450 · 700 XP |
+| ME5 | Mercan’ın ay otu | Getir: 3 Ay otu (Mor Kristal Vadisi) | ME4 | ME6, İnci 1 | 450 · 700 XP |
 | ME6 | Biber ve kehribar | **Taşı:** lavdan kazanın altına üç kor (5 Ateş biberi, 2 Kehribar) | ME5 · Seviye 22 | ME7 | 477 · 742 XP |
 | ME7 | Kor hırsızları | Avla: 3 Kor yarasası · Getir: 4 Ateş narı | ME6 · Seviye 25 | ME8 | 530 · 787 XP |
-| ME8 | Gece zambağı | **İzle:** gece yere yatan dumanı (3 Gece zambağı, 5 Kor taşı; Kor Mağarası) | ME7 · Seviye 28 | – | 590 · 834 XP |
+| ME8 | Gece zambağı | **İzle:** gece yere yatan dumanı (3 Gece zambağı, 5 Kor taşı; Kor Mağarası) | ME7 · Seviye 28 | – | 620 · 834 XP |
 
 #### Silahçı Turan · Kül Diyarı
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| TU1 | Bazalt ve kükürt | Getir: 6 Bazalt, 4 Kükürt | KA5 · Kül Diyarı keşfedildi | TU2 | 340 · 500 XP |
+| TU1 | Bazalt ve kükürt | Getir: 6 Bazalt, 4 Kükürt | KA5 · Kül Diyarı keşfedildi | TU2 | 550 · 500 XP |
 | TU2 | Kara çelik kazma | Dövdür: Kara çelik kazma | TU1 | TU3 | 360 · 540 XP |
 | TU3 | Akrep ve kertenkele | Avla: 2 Ateş akrebi, 1 Lav kertenkelesi | TU2 | TU4 | 440 · 680 XP |
 | TU4 | Lavın kenarı | Dövdür: Kara çelik kılıç (eskiden Lav camı kılıcı) | TU3 | TU5 | 520 · 800 XP |
 | TU5 | Obsidyen | Getir: 4 Obsidyen (Kül Diyarı'nın lav kayaları; Turan bu görevde Kudret'ten de söz eder) | TU4 | TU6, Kudret 1 | 480 · 760 XP |
 | TU6 | Sedir sapı | **Dene:** üç sapı lavın kenarına tut (5 Kor odun, 2 Ateş bezesi) | TU5 · Seviye 22 | TU7 | 509 · 806 XP |
-| TU7 | Ejderin kemiği | **Yüzleş:** üç taşa vur, Kara ejderi uyandır (2 Ejder kemiği, 2 Kara pul) | TU6 · Seviye 25 | TU8 | 560 · 854 XP |
+| TU7 | Ejderin kemiği | **Yüzleş:** üç taşa vur, Kara ejderi uyandır (2 Ejder kemiği, 2 Kara pul) | TU6 · Seviye 25 | TU8 | 1.440 · 854 XP |
 | TU8 | Kristal tozu | Getir: 6 Kristal, 4 Pirit | TU7 · Seviye 28 | – | 600 · 905 XP |
 
 #### Zırhçı Tufan · Kül Diyarı
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| TF1 | Böcek kabuğu | Getir: 4 Kül böceği kabuğu | KH5 · Kül Diyarı keşfedildi | TF2 | 340 · 500 XP |
-| TF2 | Lav pulu | **Usulca:** kertenkeleye yem bırak, sürtündüğü taştan pulu al (3 Lav pulu) | TF1 | TF3 | 380 · 560 XP |
+| TF1 | Kabuktan zırh | Getir: 4 Kül böceği kabuğu | KH5 · Kül Diyarı keşfedildi | TF2 | 340 · 500 XP |
+| TF2 | Lav pulu | **Usulca:** kertenkeleye yem bırak, sürtündüğü taştan pulu al (3 Lav pulu) | TF1 | TF3 | 400 · 560 XP |
 | TF3 | Kül kurtları | Avla: 3 Kül kurdu | TF2 | TF4 | 440 · 680 XP |
 | TF4 | Kül zırhı | Dövdür: Kara çelik zırh (eskiden Kül böceği zırh) | TF3 | TF5 | 520 · 800 XP |
-| TF5 | Işığa gelenler | **Bul:** gece üç fenere toplanan güvelerin tozu (6 Güve tozu; Mor Kristal Vadisi) | TF4 | TF6, Kuvvet 1 | 480 · 760 XP |
+| TF5 | Işığa gelenler | **Bul:** gece üç fenere toplanan güvelerin tozu (6 Güve tozu; Mor Kristal Vadisi) | TF4 | TF6, Kuvvet 1 | 910 · 760 XP |
 | TF6 | Yanmaz taban | **Dene:** yeni tabanla üç kızgın taşın üstünde dur (4 Akrep kabuğu, 1 Akrep iğnesi) | TF5 · Seviye 22 | TF7 | 509 · 806 XP |
-| TF7 | Ninenin sözü | **Koru:** ejder pulu dövülürken ocağı kül kurtlarından (2 Kara pul, 1 Ejder kemiği) | TF6 · Seviye 25 | TF8 | 540 · 854 XP |
+| TF7 | Ninenin sözü | **Koru:** ejder pulu dövülürken ocağı kül kurtlarından (2 Kara pul, 1 Ejder kemiği) | TF6 · Seviye 25 | TF8 | 1.200 · 854 XP |
 | TF8 | Kopmayan kayış | Getir: 4 Mor sarmaşık, 3 Kehribar | TF7 · Seviye 28 | – | 580 · 905 XP |
 
 #### Denizci Barbaros · Mor Kristal Vadisi
@@ -2710,58 +2876,58 @@ Kızı Meltem'i arayan kaptan; ACT 1'in sonu onun gemisi.
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| L1 | Kazazedenin yarası | Getir: 3 Ay otu, 2 Işık mantarı | E5 | L2 | 400 · 600 XP |
-| L2 | Enkazın bekçileri | Avla: 2 Gölge kurdu | L1 | L3 | 600 · 1.000 XP |
-| L3 | Yıldızlarla yön | Getir: 2 Ay taşı, 4 Kristal (5. kademe kazmayla kazılır: Bazalt, Obsidyen ya da Kara çelik) | L2 · Kudret 2 | L4 | 500 · 800 XP |
-| L4 | Yelken ipi | **Elle yap:** yelkeni iki yerinden bağla (2 Mor ip) · teslimde (Ekin'in ilk görevi bittiyse) **Ekin olayı**: Ekin enkazın yanında belirir, Barbaros onu Bereket Adası'na götürür (tasarım; "Çiftçi Ekin") | L3 | L6 | 500 · 800 XP |
-| L6 | Kara omurga | Getir: 8 Kadim odun | L4 · Seviye 28 | L7 | 530 · 848 XP |
-| L7 | Su almayan tekne | **Elle yap:** su dök, sızan üç yeri bul, kapat (6 Mor yosun, 3 Kehribar) | L6 · Seviye 32 | L8 | 600 · 899 XP |
-| L8 | Pruvadaki fener | **Elle yap:** gece feneri pruvaya dik, yak, çanı çal (4 Kadim odun, 3 Yankı taşı) | L7 · Seviye 36 | L5 | 700 · 953 XP |
-| L5 | Yeni bir gemi | Gemi malzemeleri enkaza (Barbaros'la ya da enkazla konuşunca onay penceresi). Malzemeler yalnızca burada harcanır: Gemi tarifini kazanda öğrenirken çantada bulunmaları yeter | L8 · **Ekin olayı yaşandı** (Ekin bulunup adasına götürüldü; tasarım, Boğaç) | ACT 2 | 0 · 2.000 XP |
+| L1 | Kazazedenin yarası | Getir: 3 Ay otu, 2 Işık mantarı | E5 | L2 | 500 · 950 XP |
+| L2 | Enkazın bekçileri | Avla: 2 Gölge kurdu | L1 | L3 | 600 · 1.590 XP |
+| L3 | Yıldızlarla yön | Getir: 2 Ay taşı, 4 Kristal (5. kademe kazmayla kazılır: Bazalt, Obsidyen ya da Kara çelik) | L2 · Kudret 2 | L4 | 510 · 1.280 XP |
+| L4 | Yelken ipi | **Elle yap:** yelkeni iki yerinden bağla (2 Mor ip) · teslimde (Ekin'in ilk görevi bittiyse) **Ekin olayı**: Ekin enkazın yanında belirir, Barbaros onu Bereket Adası'na götürür (tasarım; "Çiftçi Ekin") | L3 | L6 | 640 · 1.280 XP |
+| L6 | Kara omurga | Getir: 8 Kadim odun | L4 · Seviye 28 | L7 | 530 · 1.350 XP |
+| L7 | Su almayan tekne | **Elle yap:** su dök, sızan üç yeri bul, kapat (6 Mor yosun, 3 Kehribar) | L6 · Seviye 32 | L8 | 610 · 1.430 XP |
+| L8 | Pruvadaki fener | **Elle yap:** gece feneri pruvaya dik, yak, çanı çal (4 Kadim odun, 3 Yankı taşı) | L7 · Seviye 36 | L5 | 700 · 1.520 XP |
+| L5 | Yeni bir gemi | Gemi malzemeleri enkaza (Barbaros'la ya da enkazla konuşunca onay penceresi). Malzemeler yalnızca burada harcanır: Gemi tarifini kazanda öğrenirken çantada bulunmaları yeter | L8 · **Ekin olayı yaşandı** (Ekin bulunup adasına götürüldü; tasarım, Boğaç) | ACT 2 | 0 · 3.180 XP |
 
 #### Cadı İnci · Mor Kristal Vadisi
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| IN1 | İnci demlik | Getir: 3 Ay otu, 3 Yıldız çiçeği | ME5 | IN2 | 450 · 700 XP |
-| IN2 | Güve tozu | **Usulca:** güvelerin arasında koşmadan dur, omzuna konsunlar (6 Güve tozu) | IN1 | IN3 | 520 · 800 XP |
-| IN3 | Mor sarmaşık | Getir: 3 Mor sarmaşık, 2 Kristal çiçeği | IN2 | IN4 | 600 · 950 XP |
-| IN4 | Ay otu iksiri | **Koru:** sızı dinene kadar İnci'yi gölge kurtlarından (1 Ay otu iksiri) | IN3 | IN5 | 650 · 1.000 XP |
-| IN5 | Işık engereği | Avla: 2 Işık engereği | IN4 | IN6 | 700 · 1.100 XP |
-| IN6 | Uyku şurubu | Getir: 4 Gece zambağı, 3 Gölge otu | IN5 · Seviye 28 | IN7 | 742 · 1166 XP |
-| IN7 | Kazandaki yıldızlar | **Bul:** gece yıldız tozunun düştüğü beş ot (5 Yıldız tozu, 2 Mor kök) | IN6 · Seviye 32 | IN8 | 787 · 1236 XP |
-| IN8 | Ninenin kepçesi | Getir: 1 Kristal boynuz, 3 Ay elması | IN7 · Seviye 36 | – | 840 · 1310 XP |
+| IN1 | İnci demlik | Getir: 3 Ay otu, 3 Yıldız çiçeği | ME5 | IN2 | 550 · 1.110 XP |
+| IN2 | Güve tozu | **Usulca:** güvelerin arasında koşmadan dur, omzuna konsunlar (6 Güve tozu) | IN1 | IN3 | 910 · 1.280 XP |
+| IN3 | Mor sarmaşık | Getir: 3 Mor sarmaşık, 2 Kristal çiçeği | IN2 | IN4 | 600 · 1.510 XP |
+| IN4 | Ay otu iksiri | **Koru:** sızı dinene kadar İnci'yi gölge kurtlarından (1 Ay otu iksiri) | IN3 | IN5 | 790 · 1.590 XP |
+| IN5 | Işık engereği | Avla: 2 Işık engereği | IN4 | IN6 | 700 · 1.750 XP |
+| IN6 | Uyku şurubu | Getir: 4 Gece zambağı, 3 Gölge otu | IN5 · Seviye 28 | IN7 | 742 · 1.850 XP |
+| IN7 | Kazandaki yıldızlar | **Bul:** gece yıldız tozunun düştüğü beş ot (5 Yıldız tozu, 2 Mor kök) | IN6 · Seviye 32 | IN8 | 787 · 1.960 XP |
+| IN8 | Ninenin kepçesi | Getir: 1 Kristal boynuz, 3 Ay elması | IN7 · Seviye 36 | – | 840 · 2.080 XP |
 
 #### Silahçı Kudret · Mor Kristal Vadisi
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| KU1 | Obsidyen ve ametist | Getir: 6 Obsidyen, 3 Ametist | TU5 | KU2 | 480 · 750 XP |
-| KU2 | Obsidyen kazma | Dövdür: Obsidyen kazma (kristal için 5. kademe gerekir) | KU1 | KU3, Barbaros 3 | 520 · 800 XP |
-| KU3 | Gölgenin dişi | Getir: 3 Gölge dişi | KU2 | KU4 | 560 · 900 XP |
-| KU4 | Kristal golem | Avla: 1 Kristal golem | KU3 | KU5 | 700 · 1.100 XP |
-| KU5 | Mor kılıç | Dövdür: Ametist kılıcı | KU4 | KU6 | 700 · 1.100 XP |
-| KU6 | Parlayan kabza | Getir: 6 Kadim odun, 3 Sinir | KU5 · Seviye 28 | KU7 | 742 · 1166 XP |
-| KU7 | Geceyi gören mızrak | **Dene:** karanlıkta yalnız gözleri parlayan iki gölge kurdunda (6 Kristal, 2 Örümcek gözü) | KU6 · Seviye 32 | KU8 | 787 · 1236 XP |
-| KU8 | Çınlayan çekiç | **Dene:** üç yankı taşına vur, karşılığını dinle (8 Ay taşı, 3 Yankı taşı) | KU7 · Seviye 36 | – | 840 · 1310 XP |
+| KU1 | Obsidyen ve ametist | Getir: 6 Obsidyen, 3 Ametist | TU5 | KU2 | 600 · 1.190 XP |
+| KU2 | Obsidyen kazma | Dövdür: Obsidyen kazma (kristal için 5. kademe gerekir) | KU1 | KU3, Barbaros 3 | 520 · 1.280 XP |
+| KU3 | Gölgenin dişi | Getir: 3 Gölge dişi | KU2 | KU4 | 560 · 1.430 XP |
+| KU4 | Kristal golem | Avla: 1 Kristal golem | KU3 | KU5 | 700 · 1.750 XP |
+| KU5 | Mor kılıç | Dövdür: Ametist kılıcı | KU4 | KU6 | 700 · 1.750 XP |
+| KU6 | Parlayan kabza | Getir: 6 Kadim odun, 3 Sinir | KU5 · Seviye 28 | KU7 | 742 · 1.850 XP |
+| KU7 | Geceyi gören mızrak | **Dene:** karanlıkta yalnız gözleri parlayan iki gölge kurdunda (6 Kristal, 2 Örümcek gözü) | KU6 · Seviye 32 | KU8 | 787 · 1.960 XP |
+| KU8 | Çınlayan çekiç | **Dene:** üç yankı taşına vur, karşılığını dinle (8 Ay taşı, 3 Yankı taşı) | KU7 · Seviye 36 | – | 1.140 · 2.080 XP |
 
 #### Zırhçı Kuvvet · Mor Kristal Vadisi
 
 | # | Görev | İstenen | Açılma | Açar | Ödül |
 |---|---|---|---|---|---|
-| KV1 | Örümcek ağı | Avla: 2 Kristal örümcek | TF5 | KV2 | 520 · 800 XP |
-| KV2 | Işık pulları | **Bul:** kristal diplerinde dört engerek gömleği (4 Işık pulu) | KV1 | KV3 | 560 · 900 XP |
-| KV3 | Gölge postu | Getir: 2 Gölge postu | KV2 | KV4 | 600 · 950 XP |
-| KV4 | Kristal zırh | Dövdür: Kristal ipek zırh | KV3 | KV5 | 700 · 1.100 XP |
-| KV5 | Işık eldiveni | Dövdür: Işık pulu eldiven | KV4 | KV6 | 700 · 1.100 XP |
-| KV6 | Nöbet pelerini | Getir: 3 Işık tilkisi postu, 6 Lif | KV5 · Seviye 28 | KV7 | 742 · 1166 XP |
-| KV7 | Sessiz adımlar | **İzle:** kristal geyik sürüsünü ürkütmeden üç durak (3 Kristal geyik derisi, 4 Kristal ipek) | KV6 · Seviye 32 | KV8 | 787 · 1236 XP |
-| KV8 | Zehir sınavı | **Dene:** zırhla engerek yuvasının içinden geç (3 Mor zehir, 4 Ametist) | KV7 · Seviye 36 | – | 840 · 1310 XP |
+| KV1 | Örümcek ağı | Avla: 2 Kristal örümcek | TF5 | KV2 | 520 · 1.280 XP |
+| KV2 | Işık pulları | **Bul:** kristal diplerinde dört engerek gömleği (4 Işık pulu) | KV1 | KV3 | 580 · 1.430 XP |
+| KV3 | Gölge postu | Getir: 2 Gölge postu | KV2 | KV4 | 600 · 1.510 XP |
+| KV4 | Kristal zırh | Dövdür: Kristal ipek zırh | KV3 | KV5 | 700 · 1.750 XP |
+| KV5 | Işık eldiveni | Dövdür: Işık pulu eldiven | KV4 | KV6 | 700 · 1.750 XP |
+| KV6 | Nöbet pelerini | Getir: 3 Işık tilkisi postu, 6 Lif | KV5 · Seviye 28 | KV7 | 742 · 1.850 XP |
+| KV7 | Sessiz adımlar | **İzle:** kristal geyik sürüsünü ürkütmeden üç durak (3 Kristal geyik derisi, 4 Kristal ipek) | KV6 · Seviye 32 | KV8 | 900 · 1.960 XP |
+| KV8 | Zehir sınavı | **Dene:** zırhla engerek yuvasının içinden geç (3 Mor zehir, 4 Ametist) | KV7 · Seviye 36 | – | 840 · 2.080 XP |
 
 ### Hikâyeler ve sahneler
 
 - Her kişinin hikâye parçaları yeni görevlerine **eşit aralıklarla** bağlanır; son parça her zaman kişinin son göreviyle açılır (örnek: 3 parçalı bir kuzen, 5 görevden 2., 3. ve 5.'siyle).
-- Elmas Nine'nin ortak sahnesi: Zümrüt, Dursun, Durmuş ve 15 kuzenin **bütün** görevleri bitince (yeni sayıyla 18 kişi × 5–6 görev).
+- Elmas Nine'nin ortak sahnesi: Zümrüt, Dursun, Durmuş ve 15 kuzenin **bütün** görevleri bitince (18 kişi × 8 görev).
 - Görev teslim edince %30 ihtimalle sıradaki anı gelir (Kemal'inki dahil; Sistemler › İzler ve anılar); izler aynen kalır.
 
 ### Toplam
@@ -3063,6 +3229,19 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 11. **Yan görev.** Her mağaranın en derin odasında bir **yan görev kişisi** vardır (yan görev kuralları geçerlidir: ana görevle birlikte yapılır, bayılınca yalnızca yan görev iptal olur). Kişi başında mavi "?" ile görünür; yalnızca mağaranın içinden ulaşılır (dış haritada işaret yoktur). Görev bir hikâyeyle başlar, mağarada toplanan bir malzemeyi ister, sonra boss'u çağırır. Boss'la karşılaşıp bayıldıysan ve kişiye **ikinci kez** gidersen, görev en baştan başlamaz: kişi doğrudan "Hazır mısın?" diye sorar ve boss hemen çağrılır. Boss yenilince kişiye dönülür; görev biter.
 12. **Malzemeler.** Mağaranın ağzının önünde **Sarkıt** ve **Yarasa gübresi** (7'şer) çıkar; adada başka yerde yoktur. Mağarada **2 toplanabilir** malzeme (duvar diplerinde, her girişte yeniden dizilir; içerideyken yeniden çıkmaz) ve canlılardan düşen malzemeler vardır. **Hepsinin bir satış fiyatı vardır** (Nazlı'ya satılır) ve her biri **en az bir tarifte** kullanılır. Bu tarifler **kazandan öğrenilir** (malzemeler bir kez bulununca Normal modda açık görünür); çoğu tarif kitabında az tarif olan kategorilerdendir (Büyü, Müzik, Boya, Şifa, Av ve hayvan) ve iki tanesi yemektir.
 
+### Her mağaranın kendi işi (2 Ocak 2027, Boğaç)
+
+Boss'lar değişmedi. Yankı, Kök, Kor ve Ayna'da iş bitmeden dipteki kişi boss'u uyandırmaz ve eksik işi söyler; bitince yan görevin deneyiminin %30'u kadar **ek** deneyim verilir (görevin kendi ödülü azalmaz) ve bir daha istenmez. Boss'la daha önce karşılaşan eski kayıtlarda iş yapılmış sayılır. Hikâye modunda yoktur.
+
+| Mağara | İş |
+|---|---|
+| Yankı | Üç taşın sesini F ile dinle, üçünü aynı sırayla tekrarla. Yanlışta yankı bozulur, yakındaki saldırgan canlılar gelir, sıra yeniden çalar. |
+| Kök | Yol üstündeki üç kökün yanında F'yi basılı tut (2,4 sn). Kopan kökün gürültüsüne 320 pikseldeki saldırganlar gelir. |
+| Batık | Su 24 sn'de bir nefes alır: 11 sn alçak, 3 yükselir, 7 yüksek, 3 alçalır. Yüksek suda hız ×0,55, enerji saniyede 7 azalır. Tümsekler kurudur. Engellemez, yalnız zorlar. |
+| Rüzgâr | 7–10 sn'de bir 3,2 sn esinti; 1,3 sn önce uğuldar. Açıktakini saniyede 46 piksel sürükler, sırtını kayaya veren kalır. |
+| Kor | Üç ocağı meşaleyle 45 sn içinde yak; süre biterse söner. |
+| Ayna | Üç aynayı F ile çevir (altı yön), ışığı uçtaki kristale ulaştır. |
+
 ### 1 · Yankı Mağarası (Çayır · Sv 5)
 
 Çayır'ın kayalık bir köşesinde, ağzından serin hava ve damla sesleri gelen alçak tavanlı bir mağara. Duvarlarda mavi parlayan mantarlar, tavandan sarkan damla taşları.
@@ -3080,6 +3259,27 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 **Kör kertenkele ve Taş örümceği (10 Kasım 2026, Boğaç: "kör kertenkele de kertenkeleye benzer bir canlı olsun", "taş örümceği de örümceğe benzemiyor"):** ikisi de üstten görünür, başı yürüdüğü yöne bakar ve iki kareyle yürür. **Kör kertenkele:** soluk pembe, uzun gövde, yanlara açılan dört pençeli bacak, sırtında açık bir şerit, uzun ve sallanan kuyruk, süt beyazı kör gözler. **Taş örümceği:** gri, iri karın (sırtında koyu bir haç işareti) ve küçük baş, iki yana dörder **eklemli bacak**, kırmızı gözler (kovalarken daha parlak) ve iki beyaz diş. Leşleri yuvarlanmaz; durdukları gibi yere yatar, gözleri söner.
 
 **Yankı Mağarası canlılarının resmi (22 Kasım 2026, Boğaç: "çayırdaki tüm düşmanları (mağara dahil) comfy'da yeniden çiz"; aynı gün tarz karakterlerle aynı, basit ve tatlı):** Mağara yarasası, Kör kertenkele, Taş örümceği ve Yankı Kraliçesi ComfyUI'de basit, tatlı ve kalın hatlı çizilmiş resimlerdir; yukarıdaki duruşlar aynen kalır: yarasa önden görülür ve kanatlarını üç kareyle çırpar, leşi kanatları açık, gölgesinin üstünde yatar; kertenkele ve örümcek üstten görülür, iki kareyle yürür, leşleri durdukları gibi yatar ve donuklaşır. Kovalarken gözleri kırmızı yanar. Yankı Kraliçesi mor, altın taçlı büyük yarasadır (kanat açıklığı oyuncu boyunun iki katına yakın: ~58 piksel). Bu resimleri ödünç alan öbür mağara canlıları (Kaya yarasası, Kristal yarasa ve Taş örümceği soyundan gelenler) aynı resmi kendi renk tonlarıyla kullanır.
+
+**Öbür beş boss nasıl savaşır (1 Ocak 2027, Boğaç: "Evet, başla"):** her birinin üç kendi hamlesi vardır. Hamleler arasında her canlı gibi yaklaşıp atılır. Hamle 3 sn'de bir gelir, aynısı üst üste gelmez. Vurulacak yer önceden yerde çizilir ve dolar: **sarı** savuşturulur, **kırmızı**dan kaçılır. Yakın hamleyi savuşturursan boss sersemler; uzağa vuran hamlede yalnız o darbe boşa gider. Can, hasar ve hız sayıları değişmedi; ekran sallanmaz.
+- **2. evre (canı yarıya inince):** mor bir ışık saçar, hamle arası 2,2 sn'ye iner, uyarılar %15 kısalır, kimi hamleler büyür (tabloda "2. evre").
+
+| Boss | Hamle | Ne yapar | 2. evre |
+|---|---|---|---|
+| **Yaşlı Kök** | Kökler (sarı) | Ayağının altından art arda 4 kez kök fışkırır (×1,0). Yürümeyi bırakma. | 6 kez |
+| | Dal kolu (sarı) | Önündeki geniş koniye kolunu savurur (×1,2). | |
+| | Kök halkası (kırmızı) | Çevresinde bir halka fışkırır (×1,2); dibi ve halkanın dışı güvenlidir. | Ardından dibi de vurur |
+| **Çamur Ana** | Zıplama (kırmızı) | Üstüne zıplar (34 px, ×1,3); indiği yerden 8 çamur saçılır. | 12 çamur |
+| | Tükürük (beyaz) | Yelpaze hâlinde balçık, iki kez (×0,7). | Üç kez |
+| | Dil (sarı) | 128 px uzağa dar bir çizgi (×1,0); değerse seni 46 px kendine çeker. | |
+| **Dağ Devi** | Yarıklar (kırmızı) | Yere vurur, üç koldan taş diken çıkar (×1,2). Kolların arasına gir. | Beş kol |
+| | Kaya yağmuru (sarı) | Tavandan 7 kaya düşer (×1,0); üçte biri senin üstüne. | 11 kaya |
+| | İki yumruk (sarı, sonra kırmızı) | Önüne iki kez vurur (×1,0 ve ×1,3). İlkini savuştur, ikincisinden kaç. | |
+| **Kor Kral** | Alev süpürme (sarı) | Önündeki geniş koniyi alevle süpürür (×1,1). | Geri de savurur |
+| | Kor sütunları (kırmızı) | Çevresinden önce artı, sonra çarpı biçiminde kor fışkırır (×1,2). | |
+| | Hücum (sarı) | Çizdiği yolda 180 px koşar (×1,3). | |
+| **Işık Yutan** | Işığa karışma (sarı) | Solar, arkanda belirir, 0,7 sn sonra çevresine vurur (×1,2). | Bazen iki kez üst üste |
+| | Ayna kırıkları (beyaz) | Her yöne 11 kırık, iki kez; ikincisi öncekinin aralarından gelir (×0,8). | Üç kez |
+| | Yutma (kırmızı) | 1,35 sn seni kendine çeker, sonra çevresini (gövdesi + 48 px) kapar (×1,4). Yürüyerek ya da taklayla çık. | |
 
 **Boss'ların görünüşü (10 Kasım 2026, Boğaç: "boss da hiç bossa benzememiş"):** mağara boss'ları başka bir canlının resmini ödünç almaz; her birinin kendi büyük resmi vardır, ekranda oyuncudan büyüktür; boyu her boss'ta kendine göredir (27 Kasım 2026, Boğaç: "her boss kendince boyutta olabilir, önemli olan boyut değil, zorluğu her biyomda daha zor olmalı"). Her biyomun boss'u bir öncekinden zordur: can, hasar ve XP mağaradan mağaraya artar (Yankı Kraliçesi 350/18 → Yaşlı Kök 1.200/24 → Çamur Ana 2.000/32 → Dağ Devi 4.000/70 → Kor Kral 8.500/165 → Işık Yutan 12.000/250), iki kareyle kıpırdar, çevresinde mor parıltı ve başının üstünde uzun can çubuğu durur. Leşleri de aynı resmin yana yatmış halidir; Almanak'ta da bu resim görünür.
 
@@ -3158,7 +3358,7 @@ Orman'ın derininde, yaşlı ağaçların köklerinin tavandan sarktığı geni�
 | Kök yılanı | saldırgan | 130 | 20 | 58 | 22 | ısırığı zehirler | Kök yılanı derisi (%70) |
 | Mağara kurdu | saldırgan | 200 | 26 | 66 | 30 | 2–3'lü sürü | Mağara kurdu eti (her zaman), Mağara kurdu postu (%60) |
 
-**Boss · Yaşlı Kök** (yürüyen yaşlı ağaç kütüğü): can 1.200, hasar 24, hız 40, XP 900, ölünce **500 Vio**; düşürdükleri: Yaşlı Kök özü (her zaman), Kök reçinesi 3–5.
+**Boss · Yaşlı Kök** (yürüyen yaşlı ağaç kütüğü): can 1.200, hasar 41, hız 40, XP 900, ölünce **500 Vio**; düşürdükleri: Yaşlı Kök özü (her zaman), Kök reçinesi 3–5.
 
 **Toplanabilenler:** Kök reçinesi (amber parlar; elle). Orman'ın mantarı Kanlıca dışarıda, ağaçların dibinde çıkar.
 
@@ -3210,7 +3410,7 @@ Bataklığın altında, tavanından su sızan, yerleri balçıklı bir mağara. 
 | Balçık kurbağası | saldırgan | 420 | 34 | 38 | 75 | uzaktan atar (140 menzil, 2 atış), zehir | Balçık bezesi (%70) |
 | Batak semenderi | saldırgan | 520 | 40 | 50 | 85 | – | Semender derisi (%70) |
 
-**Boss · Çamur Ana** (dev kurbağa): can 2.000, hasar 32, hız 34, XP 1.500, zehirler (gücü 2), ölünce **700 Vio**; düşürdükleri: Çamur Ana gözü (her zaman), Balçık bezesi 3–5.
+**Boss · Çamur Ana** (dev kurbağa): can 2.600, hasar 63, hız 34, XP 1.500, zehirler (gücü 2), ölünce **700 Vio**; düşürdükleri: Çamur Ana gözü (her zaman), Balçık bezesi 3–5.
 
 **Toplanabilenler:** Parıltı yosunu (yeşil parlar), Siyah balçık, Batık kök, Sazlı inci.
 
@@ -3245,7 +3445,7 @@ Dağın içinde, rüzgârın uğuldayarak geçtiği soğuk bir mağara. Duvarlar
 | Tavan örümceği | saldırgan | 700 | 58 | 56 | 130 | zehir | Tavan ağı 1–2 (%80) |
 | Mağara vaşağı | saldırgan | 1.000 | 66 | 84 | 160 | kanama | Gri vaşak postu (%70) |
 
-**Boss · Dağ Devi** (mor ışığın taşları birbirine yapıştırdığı dev; Mağara ayısı biçiminde): can 4.000, hasar 70, hız 36, XP 2.400, ölünce **1.000 Vio**; düşürdükleri: Dev yüreği (her zaman), Gümüş filizi 3–5.
+**Boss · Dağ Devi** (mor ışığın taşları birbirine yapıştırdığı dev; Mağara ayısı biçiminde): can 4.000, hasar 73, hız 36, XP 2.400, ölünce **1.000 Vio**; düşürdükleri: Dev yüreği (her zaman), Gümüş filizi 3–5.
 
 **Kapı ve güç (21 Kasım 2026 ölçümü):** kapı Seviye 24'tür: Kayalık Dağ'a ~21 ile varılır, kuzenlerin işleriyle ~23–25'e çıkılır. Dağ Devi Çelik ve Gümüş setiyle 2–4 yemekle yenilir (Kayalık Dağ'ın öbür Reisleri gibi); Bataklık'ın Çamur Ana'sı ile Kül Diyarı'nın Kor Kral'ı arasındaki eğride durur.
 
@@ -3290,11 +3490,11 @@ Kül Diyarı'nın altında, yarıklarından kor ışığı sızan sıcak bir ma�
 
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri |
 |---|---|---|---|---|---|---|---|
-| Kor böceği | saldırgan | 1.300 | 92 | 34 | 220 | yanık | Kor kabuğu 1–2 (%80) |
-| Lav yılanı | saldırgan | 1.100 | 105 | 60 | 240 | yanık | Lav yılanı pulu (%70) |
-| Duman cini | saldırgan | 1.000 | 98 | 46 | 260 | uzaktan atar (190 menzil, 3 atış), yanık | Duman özü (%60) |
+| Kor böceği | saldırgan | 1.300 | 66 | 34 | 220 | yanık | Kor kabuğu 1–2 (%80) |
+| Lav yılanı | saldırgan | 1.100 | 66 | 60 | 240 | yanık | Lav yılanı pulu (%70) |
+| Duman cini | saldırgan | 1.000 | 66 | 46 | 260 | uzaktan atar (190 menzil, 3 atış), yanık | Duman özü (%60) |
 
-**Boss · Kor Kral** (ocakların ateşini yutan dev kertenkele): can 8.500, hasar 165, hız 38, XP 3.400, yakar, ölünce **1.400 Vio**; düşürdükleri: Kor Kral tacı (her zaman), Kor kabuğu 3–5.
+**Boss · Kor Kral** (ocakların ateşini yutan dev kertenkele): can 8.500, hasar 74, hız 38, XP 3.400, yakar, ölünce **1.400 Vio**; düşürdükleri: Kor Kral tacı (her zaman), Kor kabuğu 3–5.
 
 **Toplanabilenler:** Kükürt kristali (parlar), Kor taşı (parlar), **Kül mantarı** (Kül Diyarı'nın tek mantarı), Volkan camı.
 
@@ -3324,11 +3524,11 @@ Vadinin altında, duvarları ayna gibi parlayan ama ışığı yutan bir mağara
 
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri |
 |---|---|---|---|---|---|---|---|
-| Kristal yarasa | saldırgan | 1.200 | 135 | 86 | 330 | uçar, 2–4'lü sürü | Kristal kanat (%80) |
-| Ayna örümceği | saldırgan | 1.500 | 160 | 58 | 380 | uzaktan atar (180 menzil, 3 atış), zehir | Ayna ipeği 1–2 (%80) |
-| Gölge semenderi | saldırgan | 2.000 | 185 | 64 | 420 | kanama | Gölge pulu (%70) |
+| Kristal yarasa | saldırgan | 1.200 | 77 | 86 | 330 | uçar, 2–4'lü sürü | Kristal kanat (%80) |
+| Ayna örümceği | saldırgan | 1.500 | 73 | 58 | 380 | uzaktan atar (180 menzil, 3 atış), zehir | Ayna ipeği 1–2 (%80) |
+| Gölge semenderi | saldırgan | 2.000 | 75 | 64 | 420 | kanama | Gölge pulu (%70) |
 
-**Boss · Işık Yutan** (ışıkla beslenen, Kara ejder biçiminde dev bir gölge): can 12.000, hasar 250, hız 32, XP 5.000, ölünce **2.000 Vio**; düşürdükleri: Işık Yutan kalbi (her zaman), Mor damar taşı 3–5.
+**Boss · Işık Yutan** (ışıkla beslenen, Kara ejder biçiminde dev bir gölge): can 12.000, hasar 82, hız 32, XP 5.000, ölünce **2.000 Vio**; düşürdükleri: Işık Yutan kalbi (her zaman), Mor damar taşı 3–5.
 
 **Toplanabilenler:** Mor damar taşı (parlar), Işık sporu (parlar), Ayna taşı (parlar), Yıldız tozu (parlar).
 
@@ -3570,7 +3770,7 @@ Kumsalda seni bulan yaşlı denizci. Kampı uyandığın kumsalın hemen yanınd
 **Yer:** Kemal'in yaklaşık 30 karo doğusu, 51 karo kuzeyi, Çayır'da tezgâhının başında. **Tanışma:** öğreticinin 9. adımı.
 
 - **Silah, zırh, takı ve aletler dışında her şeyi satın alır** (tek parça eşyalar satılmaz; Sistemler › Ekonomi). Fiyat sabittir, çok satmak düşürmez. "Aletler, zırhlar, eşyalar hariç hepsini sat" ve "Kazandaki açık tariflere yeteni bırak" ve "Bütün tariflere yeteni bırak" düğmeleri vardır (v3.33; Sistemler › Ekonomi).
-- **Doğal malzeme ve tarifini öğrendiğin eşyaları satar:** doğal malzemeleri en az bir kez eline geçmişse; ayrıca **tarifini öğrendiğin her eşyayı** (Uzun sopa, İp, Sopa, yemekler…; yapılar, aletler, silahlar ve zırhlar hariç) değerinin **1,5 katına** satar (hiçbir zaman sana ödediği fiyatın altına inmez). Tohumları ve tarla ürünlerini de bir kez eline geçtikten sonra satar (tohumun ucuzu Çiftçi Ekin'dedir). Alış fiyatı malzemenin değerinin kabaca 2,6–5,6 katıdır (pahalı ve tehlikeli bölgelerin malzemesi daha pahalı). 1'li ya da 10'lu alınır.
+- **Doğal malzeme ve tarifini öğrendiğin eşyaları satar:** doğal malzemeleri en az bir kez eline geçmişse; ayrıca **tarifini öğrendiğin her eşyayı** (Uzun sopa, İp, Sopa, yemekler…; yapılar, aletler, silahlar ve zırhlar hariç) değerinin **2,5 katından** pahalıya satar (alıp geri satmak hiçbir yetenekle kâr bırakmaz). Tohumları ve tarla ürünlerini de bir kez eline geçtikten sonra satar (tohumun ucuzu Çiftçi Ekin'dedir). Alış fiyatı malzemenin değerinin kabaca 3,2–5,6 katıdır (pahalı ve tehlikeli bölgelerin malzemesi daha pahalı). 1'li ya da 10'lu alınır.
 - Satış fiyatın bütün yeteneklerle en çok temel fiyatın 2,3 katına çıkar.
 - Hikâyesi: kardeşi Cem.
 
@@ -3723,6 +3923,7 @@ Hepsi kazanda öğrenilir (tarifi tanışınca kitaba yazılır) ve yalnızca o 
 **Yer:** Bataklık'ta, köprünün doğu ucundan yaklaşık 26 karo doğuda, kulübesinin yanında. **Tanışma:** köprüyü onarıp karşıya geçince.
 
 - İlk konuşmada **Kamış çizme** (6 Kamış + 3 İp + 2 Yosun, el yapımı; bataklık çamurunda yavaşlamayı önler) ve **Panzehir** (3 Bataklık otu + 1 Zehir bezesi + 2 Su) tariflerini yazar.
+- Aynı konuşmada **Gaz maskesi** (4 Kamış + 3 Odun kömürü + 3 Deri parçası + 2 İp, el yapımı) tarifini de yazar (2 Ocak 2027).
 - Demir madeni, Kara ejder ve mor ışık hakkında bilgi verir; eşinin kaçırılışını gördüğünü anlatır.
 - T6 (Dağ yolu) sözünde uyarır: "Bataklığı gece geçme; kurtlar da timsahlar da karanlıkta çıkar."
 - Hikâyesi: oğlu Ayaz.
@@ -3752,11 +3953,11 @@ Son görev (Yeni bir gemi) bitince Barbaros'la konuş: hikâye sahnesi, ardında
 
 | Biyom | Kuzen | Yemeni | Görevler (sırayla; ilki biyom keşfedilince açılır) |
 |---|---|---|---|
-| Orman | Pazarcı Fidan | yeşil | NF1 Mantar tezgâhı (6 Kanlıca · 90 Vio, 60 XP) → NF2 Fındık zamanı (6 Fındık, 4 Ceviz · 120, 80) → NF3 Karaca kürkü (3 Karaca derisi, 4 Ahududu · 150, 110) |
-| Bataklık | Pazarcı Nilüfer | su yeşili | NN1 Nilüfer çiçeği (5 Nilüfer, 3 Su kestanesi · 140, 100) → **NN2 Ördek pazarı** (bul: dört yuvadan birer yumurta; 4 Ördek yumurtası, 6 Ördek tüyü · 170, 130) → NN3 Su samuru (2 Su samuru derisi, 6 Kızılcık · 200, 160) |
-| Kayalık Dağ | Pazarcı Kardelen | kar beyazı | NK1 Dağ çayı (4 Dağ çayı, 4 Kekik · 200, 150) → **NK2 Kardelen buketi** (bul: rüzgârın kesildiği üç kuytu; 3 Kardelen, 4 Lavanta · 240, 190) → NK3 Kartal tüyü (4 Kartal tüyü, 3 Dağ keçisi derisi · 280, 230) |
-| Kül Diyarı | Pazarcı Lale | kırmızı | NL1 Ateş biberi (4 Ateş biberi, 3 Ateş çiçeği · 300, 250) → **NL2 Kehribar** (bul: gün batarken parlayan üç damar; 5 Kehribar, 3 Kara tuz · 350, 300) → NL3 Kül kurdu (2 Kül kurdu postu, 3 Kül dişi · 420, 360) |
-| Mor Kristal Vadisi | Pazarcı Menekşe | pembe | NM1 Ay otu (3 Ay otu, 3 Mor yosun · 450, 400) → **NM2 Işık mantarı** (elle yap: vadi yoluna üç fener; 4 Işık mantarı, 3 Gece zambağı · 520, 460) → NM3 Işık tilkisi (2 Işık tilkisi postu, 3 Kristal · 600, 540) |
+| Orman | Pazarcı Fidan | yeşil | NF1 Mantar tezgâhı (6 Kanlıca · 90 Vio, 120 XP) → NF2 Fındık zamanı (6 Fındık, 4 Ceviz · 120, 160) → NF3 Karaca kürkü (3 Karaca derisi, 4 Ahududu · 150, 220) |
+| Bataklık | Pazarcı Nilüfer | su yeşili | NN1 Nilüfer çiçeği (5 Nilüfer, 3 Su kestanesi · 150, 100) → **NN2 Ördek pazarı** (bul: dört yuvadan birer yumurta; 4 Ördek yumurtası, 6 Ördek tüyü · 170, 130) → NN3 Su samuru (2 Su samuru derisi, 6 Kızılcık · 200, 160) |
+| Kayalık Dağ | Pazarcı Kardelen | kar beyazı | NK1 Dağ çayı (4 Dağ çayı, 4 Kekik · 220, 150) → **NK2 Kardelen buketi** (bul: rüzgârın kesildiği üç kuytu; 3 Kardelen, 4 Lavanta · 240, 190) → NK3 Kartal tüyü (4 Kartal tüyü, 3 Dağ keçisi derisi · 280, 230) |
+| Kül Diyarı | Pazarcı Lale | kırmızı | NL1 Ateş biberi (4 Ateş biberi, 3 Ateş çiçeği · 380, 250) → **NL2 Kehribar** (bul: gün batarken parlayan üç damar; 5 Kehribar, 3 Kara tuz · 420, 300) → NL3 Kül kurdu (2 Kül kurdu postu, 3 Kül dişi · 580, 360) |
+| Mor Kristal Vadisi | Pazarcı Menekşe | pembe | NM1 Ay otu (3 Ay otu, 3 Mor yosun · 510, 640) → **NM2 Işık mantarı** (elle yap: vadi yoluna üç fener; 4 Işık mantarı, 3 Gece zambağı · 700, 740) → NM3 Işık tilkisi (2 Işık tilkisi postu, 3 Kristal · 600, 860) |
 
 - **Satış aynı:** kuzenin yanında Nazlı'nın pazarı açılır (aynı satış ve satın alma listeleri, aynı fiyatlar, toplu satış düğmeleri, envanterde "Sat"). Pencere başlığında kuzenin adı yazar.
 - **Tanışma:** ilk konuşmada "tıpatıp Nazlı, yalnızca yemenisi …" der, kendini tanıtır; tanışmadan önce başında yemeni renginde ünlem durur.
@@ -4254,11 +4455,11 @@ Her canlı türünün bir **Reisi** vardır (ör. *Kurt Reisi*). Bir türden yet
 | Geyik Reisi | ACT 1 · Çayır | 15 | 440 | 15 | 86 | Geyik eti ×2; Geyik derisi ×2; Geyik boynuzu ×2; Sinir ×2; Kemik ×2; Hayvan yağı ×2 |
 | Keklik Reisi | ACT 1 · Çayır | 9 | 100 | 10 | 38 | Keklik eti ×2; Keklik tüyü ×2; Keklik yumurtası ×2 |
 | Kerevit Reisi | ACT 1 · Çayır | 10 | 240 | 11 | 86 | Kerevit eti ×2 |
-| Kurt Reisi | ACT 1 · Çayır | 15 | 500 | 16 | 158 | Kurt eti ×2; Kurt derisi ×2; Kurt dişi ×2; Kemik ×2; Sinir ×2 |
+| Kurt Reisi | ACT 1 · Çayır | 15 | 380 | 17 | 158 | Kurt eti ×2; Kurt derisi ×2; Kurt dişi ×2; Kemik ×2; Sinir ×2 |
 | Tavşan Reisi | ACT 1 · Çayır | 12 | 100 | 10 | 44 | Tavşan eti ×2; Tavşan derisi ×2; Kemik ×2; Sinir ×2 |
 | Yaban Atı Reisi | ACT 1 · Çayır | 12 | 600 | 17 | 116 | Yaban atı eti ×2; Yaban atı derisi ×2; Kemik ×2; Sinir ×2 |
 | Dikenli Kirpi Reisi | ACT 1 · Orman | 7 | 520 | 15 | 116 | Kirpi dikeni ×2; Kemik ×2 |
-| Engerek Reisi | ACT 1 · Orman | 7 | 640 | 24 | 176 | Zehir bezesi ×2; Kemik ×2 |
+| Engerek Reisi | ACT 1 · Orman | 7 | 580 | 23 | 176 | Zehir bezesi ×2; Kemik ×2 |
 | Karaca Reisi | ACT 1 · Orman | 12 | 600 | 19 | 92 | Karaca eti ×2; Karaca derisi ×2; Kemik ×2; Sinir ×2 |
 | Kunduz Reisi | ACT 1 · Orman | 7 | 480 | 15 | 80 | Kunduz eti ×2; Kunduz derisi ×2; Kemik ×2 |
 | Oklu Kirpi Reisi | ACT 1 · Orman | 5 | 1.320 | 30 | 386 | İri diken ×2; Kirpi dikeni ×2; Kemik ×2 |
@@ -4267,16 +4468,16 @@ Her canlı türünün bir **Reisi** vardır (ör. *Kurt Reisi*). Bir türden yet
 | Bataklık Kurdu Reisi | ACT 1 · Bataklık | 10 | 1.200 | 46 | 422 | Bataklık kurdu postu ×2; Kurt dişi ×2; Kemik ×2 |
 | Ördek Reisi | ACT 1 · Bataklık | 12 | 120 | 10 | 38 | Ördek eti ×2; Ördek tüyü ×2; Ördek yumurtası ×2 |
 | Su Samuru Reisi | ACT 1 · Bataklık | 5 | 1.360 | 36 | 158 | Su samuru eti ×2; Su samuru derisi ×2 |
-| Timsah Reisi | ACT 1 · Bataklık | 7 | 3.000 | 66 | 794 | Timsah derisi ×2; Timsah dişi ×2; Timsah eti ×2 |
+| Timsah Reisi | ACT 1 · Bataklık | 7 | 2.430 | 69 | 794 | Timsah derisi ×2; Timsah dişi ×2; Timsah eti ×2 |
 | Turna Kuşu Reisi | ACT 1 · Bataklık | 7 | 1.200 | 32 | 146 | Turna kuşu eti ×2; Turna kuşu tüyü ×2; Turna kuşu yumurtası ×2 |
 | Yaban Kazı Reisi | ACT 1 · Bataklık | 7 | 1.040 | 30 | 116 | Yaban kazı eti ×2; Yaban kazı tüyü ×2; Yaban kazı yumurtası ×2 |
 | Zehirli Kurbağa Reisi | ACT 1 · Bataklık | 10 | 1.400 | 36 | 374 | Zehir bezesi ×2; Kurbağa ×2 |
 | Dağ Keçisi Reisi | ACT 1 · Kayalık Dağ | 10 | 1.460 | 42 | 218 | Dağ keçisi eti ×2; Dağ keçisi derisi ×2; Kemik ×2 |
-| Kartal Reisi | ACT 1 · Kayalık Dağ | 6 | 2.460 | 90 | 806 | Kartal eti ×2; Kartal tüyü ×2; Kartal pençesi ×2 |
+| Kartal Reisi | ACT 1 · Kayalık Dağ | 6 | 1.905 | 54 | 806 | Kartal eti ×2; Kartal tüyü ×2; Kartal pençesi ×2 |
 | Mağara Ayısı Reisi | ACT 1 · Kayalık Dağ | 5 | 4.500 | 85 | 1.328 | Mağara ayısı eti ×2; Mağara ayısı derisi ×2; Ayı pençesi ×2; Hayvan yağı ×2; Kemik ×2 |
 | Muflon Reisi | ACT 1 · Kayalık Dağ | 9 | 1.720 | 43 | 236 | Muflon eti ×2; Muflon derisi ×2; Kemik ×2; Sinir ×2 |
 | Ur Kekliği Reisi | ACT 1 · Kayalık Dağ | 8 | 100 | 10 | 56 | Ur kekliği eti ×2; Ur kekliği tüyü ×2; Ur kekliği yumurtası ×2 |
-| Vaşak Reisi | ACT 1 · Kayalık Dağ | 6 | 2.640 | 85 | 776 | Vaşak eti ×2; Vaşak derisi ×2; Kemik ×2 |
+| Vaşak Reisi | ACT 1 · Kayalık Dağ | 6 | 1.905 | 54 | 776 | Vaşak eti ×2; Vaşak derisi ×2; Kemik ×2 |
 | Yaban Öküzü Reisi | ACT 1 · Kayalık Dağ | 9 | 2.580 | 65 | 452 | Yaban öküzü eti ×2; Yaban öküzü derisi ×2; Öküz boynuzu ×2; Kemik ×2; Sinir ×2; Hayvan yağı ×2 |
 | Ateş Akrebi Reisi | ACT 1 · Kül Diyarı | 6 | 4.560 | 148 | 1.796 | Akrep iğnesi ×2; Akrep kabuğu ×2 |
 | Kor Yarasası Reisi | ACT 1 · Kül Diyarı | 6 | 2.490 | 115 | 1.526 | Yarasa kanadı ×2; Ateş bezesi ×2 |
@@ -4410,7 +4611,7 @@ ACT 2'de hiçbir tarifte kullanılmayan 36 malzemenin hepsi bir tarifte: her biy
 | Bulut özü şerbeti | 2 Bulut özü, 2 Su, 1 Nehir çömleği | El yapımı (Tab) | 156 |
 
 
-Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
+Toplam **768 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 
 #### Yiyecek (216)
 
@@ -4445,8 +4646,8 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Çöl inciri ezmesi | 3 Çöl inciri, 1 Su | Taş havan | El yapımı (Tab) | 72 |
 | Dağ çayı demi | 3 Dağ çayı, 2 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 252 |
 | Dut ezmesi | 3 Dut, 1 Su | Taş havan | El yapımı (Tab) | 72 |
-| Ejder meyvesi şerbeti ² | 3 Ejder meyvesi, 2 Su, 1 Nehir çömleği | – | El yapımı (Tab) | 312 |
-| Ekmek | 2 Buğday unu, 1 Su | – | El yapımı (Tab) | 153 |
+| Ejder meyvesi şerbeti ² | 3 Ejder meyvesi, 2 Su, 1 Nehir çömleği | – | El yapımı (Tab) | 250 |
+| Ekmek | 2 Buğday unu, 1 Su | – | El yapımı (Tab) | 130 |
 | Et şişi | 3 Tavşan eti, 1 Sopa, 2 Su, 1 Yaprak | – | Ateşte (pişirme menüsü) | 23 |
 | Goblin eriği reçeli ² | 3 Goblin eriği, 1 Nehir çömleği | – | El yapımı (Tab) | 221 |
 | Gök üzümü suyu ² | 3 Gök üzümü, 2 Su | – | El yapımı (Tab) | 163 |
@@ -4459,8 +4660,8 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Haşlanmış ur kekliği yumurtası | 2 Ur kekliği yumurtası, 2 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 68 |
 | Haşlanmış yaban kazı yumurtası | 2 Yaban kazı yumurtası, 1 Sıcak su, 3 Su, 2 Yaprak | – | Ateşte (pişirme menüsü) | 64 |
 | Haşlanmış ördek yumurtası | 2 Ördek yumurtası, 1 Sıcak su, 3 Su, 2 Yaprak | – | Ateşte (pişirme menüsü) | 64 |
-| Hurma ezmesi ² | 3 Hurma, 1 Nehir çömleği | – | El yapımı (Tab) | 221 |
-| Isırgan çorbası | 3 Isırgan, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 150 |
+| Hurma ezmesi ² | 3 Hurma, 1 Nehir çömleği | – | El yapımı (Tab) | 143 |
+| Isırgan çorbası | 3 Isırgan, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 122 |
 | İncir ezmesi | 3 İncir, 1 Su | Taş havan | El yapımı (Tab) | 236 |
 | İstavrit ızgara | 2 İstavrit, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 30 |
 | İstiridye çorbası | 2 İstiridye, 2 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 109 |
@@ -4477,7 +4678,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Kavrulmuş yabani nohut | 3 Yabani nohut, Ateş (ateş sağlar), 2 Su, 1 Yaprak | – | Ateşte (pişirme menüsü) | 70 |
 | Kefal pilakisi | 2 Kefal, 1 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 65 |
 | Kekikli balık | 1 Pişmiş kurbağa, 3 Kekik, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 175 |
-| Kemik ilikli çorba | 3 Kemik, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 114 |
+| Kemik ilikli çorba | 3 Kemik, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 77 |
 | Kristal armut kompostosu ² | 3 Kristal armut, 2 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 167 |
 | Kurutulmuş böğürtlen | 3 Böğürtlen, 3 Kuru ot | – | El yapımı (Tab) | 11 |
 | Kurutulmuş meyve keki | 1 Yabani buğday unu, 1 Kurutulmuş böğürtlen, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 36 |
@@ -4498,13 +4699,13 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Lav narı ezmesi | 3 Lav narı, 1 Su | Taş havan | El yapımı (Tab) | 94 |
 | Levrek şiş | 1 Levrek, 2 Dal, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 65 |
 | Lüfer ızgara | 1 Lüfer, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 87 |
-| Mantar çorbası | 2 Kanlıca, 1 Sıcak su, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 141 |
+| Mantar çorbası | 2 Kanlıca, 1 Sıcak su, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 110 |
 | Meyve karışımı | 3 Böğürtlen, 3 Ahududu | – | El yapımı (Tab) | 44 |
-| Meyveli pemmikan | 1 Pemmikan, 1 Kurutulmuş böğürtlen, 4 Su, 3 Yaprak | – | El yapımı (Tab) | 226 |
+| Meyveli pemmikan | 1 Pemmikan, 1 Kurutulmuş böğürtlen, 4 Su, 3 Yaprak | – | El yapımı (Tab) | 198 |
 | Mürver ezmesi | 3 Mürver, 1 Su | Taş havan | El yapımı (Tab) | 79 |
 | Mürver suyu | 3 Mürver, 1 Göl çömleği, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 230 |
 | Nilüfer kökü unu | 2 Nilüfer, 2 Su, 1 Yaprak | Öğütme taşı | El yapımı (Tab) | 74 |
-| Nilüfer çorbası | 2 Nilüfer, 1 Sıcak su, 1 Su teresi | – | El yapımı (Tab) | 207 |
+| Nilüfer çorbası | 2 Nilüfer, 1 Sıcak su, 1 Su teresi | – | El yapımı (Tab) | 194 |
 | Orkinos biftek | 1 Orkinos, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 266 |
 | Ot salatası | 3 Kuzukulağı, 3 Su teresi | – | El yapımı (Tab) | 93 |
 | Palamut buğulama | 1 Palamut, 1 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 120 |
@@ -4618,11 +4819,11 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Çilek suyu | 3 Çilek, 1 Nehir çömleği, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 81 |
 | Armut ezmesi | 3 Armut, 1 Su | Taş havan | El yapımı (Tab) | 14 |
 | Armut suyu | 3 Armut, 1 Nehir çömleği, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 81 |
-| Yabani bira mayası | 1 Yabani buğday lapası, 1 Nehir çömleği, 4 Su, 4 Yaprak | – | El yapımı (Tab) | 312 |
+| Yabani bira mayası | 1 Yabani buğday lapası, 1 Nehir çömleği, 4 Su, 4 Yaprak | – | El yapımı (Tab) | 170 |
 | Yabani buğday hamuru | 1 Yabani buğday unu, 4 Su, 1 Yaprak | – | El yapımı (Tab) | 26 |
-| Yabani buğday lapası | 3 Yabani buğday, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 114 |
+| Yabani buğday lapası | 3 Yabani buğday, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 77 |
 | Yabani buğday unu | 3 Yabani buğday, 1 Su | Öğütme taşı | El yapımı (Tab) | 14 |
-| Yabani buğday yassı ekmeği | 1 Yabani buğday hamuru, 3 Su, 3 Yaprak | Pişirme taşı | El yapımı (Tab) | 52 |
+| Yabani buğday yassı ekmeği | 1 Yabani buğday hamuru, 3 Su, 3 Yaprak | Pişirme taşı | El yapımı (Tab) | 47 |
 | Elma ezmesi | 3 Elma, 1 Su | Taş havan | El yapımı (Tab) | 14 |
 | Elma suyu | 3 Elma, 1 Nehir çömleği, 3 Su, 2 Yaprak | – | El yapımı (Tab) | 81 |
 | Yabani nohut hamuru | 1 Yabani nohut unu, 4 Su, 1 Yaprak | – | El yapımı (Tab) | 57 |
@@ -4631,7 +4832,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Yabani nohut yassı ekmeği | 1 Yabani nohut hamuru, 3 Su, 3 Yaprak | Pişirme taşı | El yapımı (Tab) | 91 |
 | Yankı çorbası | 2 Yankı mantarı, 1 Kör kertenkele eti, 2 Su, Ateş (ateş sağlar) | – | Ateşte (pişirme menüsü) | 91 |
 | Yıldız kirazı ezmesi | 3 Yıldız kirazı, 1 Su | Taş havan | El yapımı (Tab) | 102 |
-| Ziyafet sofrası | 1 Avcı yahnisi, 1 Yabani buğday yassı ekmeği, 4 Su, 4 Yaprak | – | El yapımı (Tab) | 198 |
+| Ziyafet sofrası | 1 Avcı yahnisi, 1 Yabani buğday yassı ekmeği, 4 Su, 4 Yaprak | – | El yapımı (Tab) | 153 |
 
 #### Ağaç (23)
 
@@ -4671,8 +4872,8 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Barut ² | 2 Barut kayası, 1 Kükürt tozu | – | El yapımı (Tab) | 84 |
 | Bileme macunu | 2 Kumtaşı, 1 Çam reçinesi | – | El yapımı (Tab) | 43 |
 | Bulut yünü ip ² | 2 Bulut yünü, 1 Bulut pamuğu | – | El yapımı (Tab) | 67 |
-| Deri çanta | 1 Deri parçası, 1 Kenevir halatı, 5 Lif, 1 Mor ip | – | El yapımı (Tab) | 1.110 |
-| Deri tulum | 1 Huş katranı, 5 Lif, 4 İp, 1 Mağara kurdu postu | – | El yapımı (Tab) | 370 |
+| Deri çanta | 1 Deri parçası, 1 Kenevir halatı, 5 Lif, 1 Mor ip | – | El yapımı (Tab) | 1.080 |
+| Deri tulum | 1 Huş katranı, 5 Lif, 4 İp, 1 Mağara kurdu postu | – | El yapımı (Tab) | 296 |
 | Diken iğnesi | 3 Kirpi dikeni, 1 Kemik | – | El yapımı (Tab) | 17 |
 | Duman tütsüsü | 2 Duman çiçeği, 2 Kuru ot | – | El yapımı (Tab) | 127 |
 | Enerji hücresi ² | 2 Enerji taşı, 2 Bakır tel, 1 Pil | – | El yapımı (Tab) | 221 |
@@ -4688,7 +4889,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Keten ipliği | 1 Keten lifi, 3 Lif, 3 İp | Kirmen | El yapımı (Tab) | 83 |
 | Keten kumaş | 1 Keten ipliği, 4 Lif, 3 İp | Dokuma tezgâhı | El yapımı (Tab) | 141 |
 | Mor ip | 3 Mor sarmaşık | – | El yapımı (Tab) | 266 |
-| Ok kılıfı | 1 Deri parçası, 4 İp, 2 Dal | – | El yapımı (Tab) | 235 |
+| Ok kılıfı | 1 Deri parçası, 4 İp, 2 Dal | – | El yapımı (Tab) | 85 |
 | Plazma hücresi ² | 2 Plazma taşı, 1 Enerji hücresi, 2 Magma camı | – | El yapımı (Tab) | 539 |
 | Sarmaşık ipi | 4 Sarmaşık | – | El yapımı (Tab) | 36 |
 | Söğüt sepeti | 4 Söğüt dalı | – | El yapımı (Tab) | 50 |
@@ -4706,11 +4907,11 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Ay çayı | 2 Gece sefası, 2 Su, 1 Nane | – | El yapımı (Tab) | 30 |
 | Ay ışığı iksiri | 3 Gece sefası, 1 Mor kıymık, 2 Su | – | El yapımı (Tab) | 82 |
 | Ay otu iksiri | 3 Ay otu, 1 Su, 1 Işık mantarı, 1 Kristal çiçeği | – | El yapımı (Tab) | 655 |
-| Bataklık otu çayı | 2 Bataklık otu, 1 Sıcak su, 1 Su | – | El yapımı (Tab) | 165 |
+| Bataklık otu çayı | 2 Bataklık otu, 1 Sıcak su, 1 Su | – | El yapımı (Tab) | 158 |
 | Civanperçemi çayı | 3 Civanperçemi, 1 Sıcak su, 3 Su, 3 Yaprak | – | El yapımı (Tab) | 239 |
 | Gelincik çayı | 3 Gelincik, 1 Sıcak su, 3 Su, 3 Yaprak | – | El yapımı (Tab) | 69 |
 | Gölge iksiri | 2 Gölge otu, 1 Örümcek gözü, 1 Su, 1 Yıldız çiçeği | – | El yapımı (Tab) | 744 |
-| Ihlamur çayı | 3 Ihlamur çiçeği, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 114 |
+| Ihlamur çayı | 3 Ihlamur çiçeği, 1 Sıcak su, 2 Su, 2 Yaprak | – | El yapımı (Tab) | 84 |
 | Kardelen merhemi | 2 Kardelen, 1 Hayvan yağı | – | El yapımı (Tab) | 137 |
 | Kekik çayı | 3 Kekik, 1 Sıcak su, 3 Su, 3 Yaprak | – | El yapımı (Tab) | 239 |
 | Kertenkele merhemi ² | 2 Kertenkele pulu, 1 Damla taşı, 1 Tüy yosunu | – | El yapımı (Tab) | 155 |
@@ -4727,7 +4928,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Panzehir | 3 Bataklık otu, 1 Zehir bezesi, 2 Su | – | El yapımı (Tab) | 148 |
 | Papatya çayı | 3 Papatya, 1 Sıcak su, 3 Su, 3 Yaprak | – | El yapımı (Tab) | 65 |
 | Sinirotu çayı | 1 Kurutulmuş sinirotu, 1 Sıcak su, 3 Su, 3 Yaprak | – | El yapımı (Tab) | 239 |
-| Söğüt kabuğu çayı | 1 Söğüt kabuğu, 1 Sıcak su, 4 Su, 3 Yaprak | – | El yapımı (Tab) | 154 |
+| Söğüt kabuğu çayı | 1 Söğüt kabuğu, 1 Sıcak su, 4 Su, 3 Yaprak | – | El yapımı (Tab) | 129 |
 | Şifalı merhem | 3 Civanperçemi, 2 Hayvan yağı, 1 Su | – | El yapımı (Tab) | 184 |
 | Yanık kök çayı | 2 Yanık kök, 2 Su, 1 Ateş | – | El yapımı (Tab) | 337 |
 
@@ -4744,7 +4945,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Çakmaktaşı bıçak | 1 Çakmaktaşı pulu, 1 Odun sapı, 2 İp, 2 Dal, 2 Taş | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 103 |
 | Çakmaktaşı kazma | 1 Bakır kazma, 1 Çakmaktaşı sivri ucu, 1 Odun sapı, 3 İp | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 306 |
 | Çakmaktaşı mızrak | 1 Bakır mızrak, 1 Çakmaktaşı sivri ucu, 1 Uzun sopa, 3 İp, 1 Bileme macunu | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 349 |
-| Çakmaktaşı ok ucu | 2 Çakmaktaşı pulu | – | El yapımı (Tab) | 90 |
+| Çakmaktaşı ok ucu | 2 Çakmaktaşı pulu | – | El yapımı (Tab) | 83 |
 | Çakmaktaşı pulu | 1 Yontulmuş çakmaktaşı, 2 İp, 2 Dal, 1 Taş | Çekiç taşı | El yapımı (Tab) | 33 |
 | Çakmaktaşı sivri ucu | 7 Yontulmuş çakmaktaşı | – | El yapımı (Tab) | 128 |
 | Diken ok ucu | 3 İri diken, 1 İp | – | El yapımı (Tab) | 49 |
@@ -4763,7 +4964,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Obsidyen bıçak | 1 Obsidyen pulu, 1 Kor odun sapı, 3 İp, 3 Dal, 2 Taş | – | Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | 354 |
 | Obsidyen kazma | 1 Mor kristal kazma, 1 Obsidyen sivri ucu, 1 Kadim odun sapı, 3 İp, 1 Ametist | – | Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | 11.774 |
 | Obsidyen mızrak | 1 Mor kristal mızrak, 1 Obsidyen sivri ucu, 1 Uzun sopa, 3 İp, 1 Zehir yağı | – | Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | 7.719 |
-| Obsidyen ok ucu | 2 Obsidyen pulu | – | El yapımı (Tab) | 351 |
+| Obsidyen ok ucu | 2 Obsidyen pulu | – | El yapımı (Tab) | 325 |
 | Obsidyen pulu | 1 Yontulmuş obsidyen, 3 İp, 3 Dal, 2 Taş | Çekiç taşı | El yapımı (Tab) | 132 |
 | Obsidyen sivri ucu | 10 Yontulmuş obsidyen | – | El yapımı (Tab) | 1.092 |
 | Yontulmuş bazalt | 2 Bazalt, 2 İp, 1 Dal, 1 Taş | Çekiç taşı | El yapımı (Tab) | 129 |
@@ -4950,11 +5151,11 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 
 | Ürün | Malzemeler | Gereken alet (harcanmaz) | Nerede yapılır | Fiyat |
 |---|---|---|---|---|
-| Ahşap parke | 1 Sert odun kalası (→ 4) | – | El yapımı (Tab), İnşa kipiyle kurulur | 10 |
+| Ahşap parke | 1 Sert odun kalası (→ 4) | – | El yapımı (Tab), İnşa kipiyle kurulur | 8 |
 | Çakıl yol | 3 Nehir çakılı, 1 Kum (→ 4) | – | El yapımı (Tab), İnşa kipiyle kurulur | 1 |
 | Dal çit | 4 Dal, 2 Lif (→ 2) | – | El yapımı (Tab), İnşa kipiyle kurulur | 4 |
 | Direk feneri | 1 Sopa, 1 Kil lamba, 1 Balçık bezesi | – | Usta Sinan yapar, İnşa kipiyle kurulur | 301 |
-| Tahta kapı | 2 Çit, 1 İp | – | El yapımı (Tab), İnşa kipiyle kurulur | 227 |
+| Tahta kapı | 2 Çit, 1 İp | – | El yapımı (Tab), İnşa kipiyle kurulur | 212 |
 | Taş duvar | 4 Taş, 1 Kireçtaşı, 1 Kum | – | El yapımı (Tab), İnşa kipiyle kurulur | 8 |
 | Toprak yol | 2 Taş, 1 Kum (→ 4) | – | El yapımı (Tab), İnşa kipiyle kurulur | 1 |
 
@@ -4963,6 +5164,8 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 | Ürün | Malzemeler | Gereken alet (harcanmaz) | Nerede yapılır | Fiyat |
 |---|---|---|---|---|
 | Deri çarık | 1 Deri parçası, 2 Sinir, 3 Yaprak | – | El yapımı (Tab) | 201 |
+| Gaz maskesi | 4 Kamış, 3 Odun kömürü, 3 Deri parçası, 2 İp | – | El yapımı (Tab) | 110 |
+| Serin pelerin | 3 Vaşak derisi, 4 Kartal tüyü, 6 Yosun, 4 İp | – | El yapımı (Tab) | 520 |
 | Kamış çizme | 6 Kamış, 3 İp, 2 Yosun | – | El yapımı (Tab) | 151 |
 | Kemik çizme | 1 Bakır çizme, 4 Kemik, 1 Deri parçası, 3 Yaprak | – | El yapımı (Tab) | 465 |
 | Kemik eldiven | 1 Bakır eldiven, 4 Kemik, 2 Sinir, 1 Deri parçası, 3 Lif | – | El yapımı (Tab) | 480 |
@@ -4979,7 +5182,7 @@ Toplam **766 tarif**, her eşyanın tek tarifi (oyun verisiyle sayıldı).
 |---|---|---|---|---|
 | Balık yağı | 1 Yayın, 3 Su, 3 Lif | Taş havan | El yapımı (Tab) | 21 |
 | Duman fişeği | 1 Duman özü, 1 Kükürt kristali, 1 Kül mantarı | – | El yapımı (Tab) | 420 |
-| Sinir kirişi | 2 Sinir (su, lif ve Taş bıçak istemez) | – | El yapımı (Tab) | 16 |
+| Sinir kirişi | 2 Sinir (su, lif ve Taş bıçak istemez) | – | El yapımı (Tab) | 12 |
 | Sülük yemi | 2 Sülük, 1 Siyah balçık | – | El yapımı (Tab) | 160 |
 | Yıldız tozu yemi | 2 Yıldız tozu, 1 Işık sporu | – | El yapımı (Tab) | 504 |
 
@@ -5062,7 +5265,7 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 
 | Ürün | Malzemeler | Gereken alet (harcanmaz) | Nerede yapılır | Fiyat |
 |---|---|---|---|---|
-| Ahşap karyola | 4 Odun kalası, 2 Deri parçası, 6 Kuru ot, 1 Kükürt sarısı boya | – | Usta Sinan yapar (ev içine konur) | 738 |
+| Ahşap karyola | 4 Odun kalası, 2 Deri parçası, 6 Kuru ot, 1 Kükürt sarısı boya | – | Usta Sinan yapar (ev içine konur) | 578 |
 | Asma fener | 1 Balmumu mumu, 1 Sert odun kalası, 1 Halat, 1 Işıltılı boya | – | Usta Sinan yapar (ev içine konur) | 1.009 |
 | Dolap | 5 Odun kalası, 1 Halat, 1 Gelincik boyası, 1 Liken boyası | – | Usta Sinan yapar (ev içine konur) | 277 |
 | Duvar halısı | 2 Keten kumaş, 2 Mürver boyası, 1 Sopa, 1 Yosun yeşili boya | – | Usta Sinan yapar (ev içine konur) | 742 |
@@ -5070,8 +5273,8 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 | Kilim | 3 Keten ipliği, 1 Mürver boyası, 6 Lif, 1 Sarı boya | – | Usta Sinan yapar (ev içine konur) | 599 |
 | Masa | 3 Odun kalası, 4 Sopa, 2 İp, 1 Damla akı boyası | – | Usta Sinan yapar (ev içine konur) | 163 |
 | Mor yosun yastığı | 4 Mor yosun, 3 Lif, 1 Mor damar boyası | – | Usta Sinan yapar (ev içine konur) | 735 |
-| Perde | 2 Keten kumaş, 1 Sopa, 2 İp, 1 Beyaz boya | – | Usta Sinan yapar (ev içine konur) | 459 |
-| Kupa panosu | 2 Odun kalası, 1 Tunç levha, 2 İp, 1 Sopa | – | Usta Sinan yapar (ev içine konur) | 603 |
+| Perde | 2 Keten kumaş, 1 Sopa, 2 İp, 1 Beyaz boya | – | Usta Sinan yapar (ev içine konur) | 420 |
+| Kupa panosu | 2 Odun kalası, 1 Tunç levha, 2 İp, 1 Sopa | – | Usta Sinan yapar (ev içine konur) | 467 |
 | Raf | 2 Odun kalası, 2 İp, 1 Sopa | – | Usta Sinan yapar (ev içine konur) | 62 |
 | Saksı | 1 Nehir çömleği, 2 Kum, 2 Papatya | – | Usta Sinan yapar (ev içine konur) | 72 |
 | Sandalye | 2 Odun kalası, 2 Sopa, 2 İp | – | Usta Sinan yapar (ev içine konur) | 73 |
@@ -5106,12 +5309,12 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 | Ürün | Malzemeler | Gereken alet (harcanmaz) | Nerede yapılır | Fiyat |
 |---|---|---|---|---|
 | Gemi | 8 Kadim odun kalası, 4 Halat, 3 Demir levha, 6 Hasır, 2 Kristal ipek | Taş balta | El yapımı (Tab) | 3.401 |
-| Roket ² | 1 Roket gövdesi, 1 Roket motoru, 4 Uzaylı devresi, 6 Gök ipeği | – | Astronot Gökay yapar (2000 Vio işçilik) | 30.243 |
-| Roket gövdesi ² | 4 Meteor demiri külçesi, 4 Titanyum külçesi, 3 Gök camı | – | Astronot Gökay yapar (1000 Vio işçilik) | 9.187 |
+| Roket ² | 1 Roket gövdesi, 1 Roket motoru, 4 Uzaylı devresi, 6 Gök ipeği | – | Astronot Gökay yapar (2000 Vio işçilik) | 25.228 |
+| Roket gövdesi ² | 4 Meteor demiri külçesi, 4 Titanyum külçesi, 3 Gök camı | – | Astronot Gökay yapar (1000 Vio işçilik) | 5.630 |
 | Roket motoru ² | 2 Yıldız külçesi, 3 Plazma hücresi, 1 Ejder kalbi, 1 Yakıt hücresi | – | Astronot Gökay yapar (1500 Vio işçilik) | 14.000 |
 | Sal | 1 Odun kalası, 1 Halat, 3 İp, 3 Dal | – | El yapımı (Tab) | 78 |
 | Sandal küreği | 1 Odun kalası, 3 İp, 3 Dal | – | El yapımı (Tab) | 48 |
-| Yelkenli sal | 1 Sal, 3 Hasır, 2 Halat, 2 Uzun sopa, 1 Sandal küreği | Taş balta | El yapımı (Tab) | 569 |
+| Yelkenli sal | 1 Sal, 3 Hasır, 2 Halat, 2 Uzun sopa, 1 Sandal küreği | Taş balta | El yapımı (Tab) | 422 |
 
 #### Metal (12)
 
@@ -5255,8 +5458,8 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 | Ürün | Malzemeler | Gereken alet (harcanmaz) | Nerede yapılır | Fiyat |
 |---|---|---|---|---|
 | Buğday unu | 3 Buğday | – | El yapımı (Tab) | 48 |
-| Hasat sepeti | 6 Lif, 2 Söğüt dalı | – | El yapımı (Tab) | 144 |
-| Korkuluk | 2 Sopa, 4 Kuru ot, 1 İp | – | El yapımı (Tab) | 74 |
+| Hasat sepeti | 6 Lif, 2 Söğüt dalı | – | El yapımı (Tab) | 70 |
+| Korkuluk | 2 Sopa, 4 Kuru ot, 1 İp | – | El yapımı (Tab) | 48 |
 | Sulama kabı | 1 Nehir çömleği, 2 İp, 1 Sopa | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 88 |
 | Tırmık | 2 Sopa, 1 İp, 1 Bağlı uç | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 58 |
 | Tırpan | 1 Uzun sopa, 2 Çakmaktaşı pulu, 2 İp, 1 Dal | – | Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | 132 |
@@ -5267,9 +5470,9 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 |---|---|---|---|---|
 | Işın kılıcı ² | 1 Titanyum külçesi, 2 Plazma hücresi, 2 Ejder dişi, 2 Kristal lifi, 1 Bulut yünü ip, 1 Kızıl ejder pulu | – | Ejder Avcısı Tomris yapar (800 Vio işçilik) | 6.447 |
 | Pompalı ² | 1 Ağır plaka, 4 Dişli, 2 Yüce odun kalası, 6 Vida, 1 Motor | – | Silahçı Tufan yapar (400 Vio işçilik) | 2.626 |
-| Pompalı fişeği ² | 1 Pirinç külçesi, 4 Medüz jölesi | – | El yapımı (Tab) | 139 |
+| Pompalı fişeği ² | 1 Pirinç külçesi, 4 Medüz jölesi | – | El yapımı (Tab) | 114 |
 | Tabanca ² | 2 Gök demiri külçesi, 2 Dişli, 1 Odun sapı, 1 Lens, 1 Yağ birikintisi | – | Silahçı Tufan yapar (200 Vio işçilik) | 1.447 |
-| Tabanca mermisi ² | 1 Pirinç külçesi, 1 Barut | – | El yapımı (Tab) | 95 |
+| Tabanca mermisi ² | 1 Pirinç külçesi, 1 Barut | – | El yapımı (Tab) | 29 |
 
 #### Temel (4)
 
@@ -5309,7 +5512,7 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 - **Kalkanlar** (hiçbir tarifte yeri olmayan): Kavak, Kayın, Ihlamur, Dişbudak, Kızılağaç, Porsuk, Akçaağaç, Kestane ve Ardıç **kabuğu** (bu ağaçlar artık kabuk düşürmez; kabuk yalnız Meşe, Ceviz, Söğüt ve Huş'tan düşer), **Bazalt ok ucu**, **Meyve fidanı**, **Ağ kapanı** , **Goblin oku** (goblin okçusu artık yalnız Goblin kulağı düşürür) ve **Cüruf tuğlası**. Durdu'nun DU7 görevi Kayın kabuğu yerine **5 Meşe kabuğu** ister.
 - **Fiyatlar:** girdisi pahalılaşan eşyanın fiyatı farkın 1,3 katı arttı (fark fiyatın %5'inden azsa değişmedi); onu kullananlar da bir adım: Ateş çiçeği merhemi 398 → 898, Ballı kestane 248 → 351, Barut 75 → 84, Deri tulum 338 → 370, Deri çanta 785 → 1.110, Direk feneri 203 → 301, Duvar halısı 690 → 742, Golem feneri 1.188 → 1.321, Gök demiri külçesi 149 → 184, Kemik zıpkın 48 → 62, Kertenkele merhemi 143 → 155, Kil lamba 129 → 178, Kobalt külçesi 202 → 225, Kor merhemi 288 → 393, Kurutma rafı 66 → 87, Mürver boyası 63 → 83, Pişmiş bulut koyunu eti 99 → 125, Pompalı fişeği 126 → 139, Spor yahnisi 219 → 237, Tabakhane 635 → 768, Tabanca mermisi 83 → 95, Tuz havuzu 259 → 397, Tütsühane 234 → 307, Tırmık 38 → 58, Çömlek fırını 331 → 417.
 - **Eski kayıtlar:** kayıt açılınca bilinen bir varyant eşyanın tek tarifine döner (zaten biliniyorsa silinir); kalkan eşyalar çantadan, sandıktan ve yerden kalkar, son fiyatlarıyla Vio olarak ödenir; bir kez bildirim çıkar.
-- **Sayılar:** 1.236 eşya, 766 tarif; her tarif kazanda öğrenilir, her eşyanın fiyatı var, kullanılmayan malzeme yok (oyun verisiyle sayıldı).
+- **Sayılar:** 1.238 eşya, 768 tarif; her tarif kazanda öğrenilir, her eşyanın fiyatı var, kullanılmayan malzeme yok (oyun verisiyle sayıldı).
 
 | Malzeme | Girdiği tarif | Tarif (bugün) | Ne yerine |
 |---|---|---|---|
@@ -5403,7 +5606,7 @@ Boyalı ev eşyalarında (her birinde 1 boya) fiyat tarif fiyat kuralıyla (malz
 - **Her toplanan malzeme işe yarar bir tarifte:** yalnız kalkanlarda kullanılan 13 malzeme, kendi biyomunda işe yarayan bir eşyanın tarifine anlamlı bir yerden girer (tablo); her biri biyomuna uygun sette ya da iksirde. Geri kalan girdiler (Deri parçası, İp, Kum, Hayvan yağı, killer, kemikler…) başka tariflerde kullanılmaya devam eder. Hiçbir malzemenin kendisini değiştirmek gerekmedi: hepsine mantıklı bir yer bulundu. ACT 2'nin 8 cevheri ve 3 düşmesi sonra ele alınacak.
 - **Fiyat:** Pençe kolyenin fiyatı Aletler › Fiyat düzeninden gelir.
 - **Eski kayıtlar:** kalkan eşyalar çantadan, sandıktan, kemerden ve yerden kalkar; elindekiler son fiyatlarıyla Vio olarak ödenir (bir kez bildirim). Kalkan eşyaların tarifleri kitaptan silinir.
-- **Sayılar:** 1.236 eşya, 766 tarif.
+- **Sayılar:** 1.238 eşya, 768 tarif.
 
 | Malzeme | Girdiği tarif | Tarif (bugün) | Ne yerine | Neden |
 |---|---|---|---|---|
@@ -5434,7 +5637,7 @@ Neyin kalkacağı önce Boğaç'la konuşulur (kalkanlar: Ayıklama). Yapılıp 
 |---|---|
 | Kraliçe tılsımı | +%4 hasar |
 | Çamur Ana muskası | +%25 can yenilenmesi |
-| Dev yüreği tılsımı | +80 can |
+| Dev yüreği tılsımı | +35 can |
 | Kor tacı tılsımı | +%6 hasar, +4 zırh |
 | Işık Yutan kalbi tılsımı | +40 mana, +%3 şans |
 
@@ -5961,7 +6164,7 @@ Her silah, alet ve zırh türünde **düz set parçası** (13 setin her birinin 
 
 ## Zırhlar
 
-Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Özellikler penceresinden (C) ve envanterdeki figürden giyilir; kolye ve yüzükler için bkz. Kolye ve yüzükler. Canavar hasarı **25 / (25 + toplam savunma)** katına iner: 25 savunma hasarı yarıya, 75 savunma dörtte bire indirir.
+Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Özellikler penceresinden (C) ve envanterdeki figürden giyilir; kolye ve yüzükler için bkz. Kolye ve yüzükler. Canavar hasarı **K / (K + toplam savunma)** katına iner; K bölgeye göre büyür (Çayır 30, Mor Kristal Vadisi 235; Sistemler › Savunma). K kadar savunma hasarı yarıya indirir.
 
 | Zırh | Yuva | Savunma | Nerede yapılır | Not |
 |---|---|---|---|---|
@@ -6011,6 +6214,8 @@ Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Ö
 | Tunç çizme | Ayak | 7 | Örs · Zırhçı Durmuş ve bütün zırhçı kuzenleri döver | metal |
 | Meşe kabuk çizme | Ayak | 8 | Örs · Zırhçı Duran (Orman) ve üstü döver | direnç: kanama %10 |
 | Demir çizme | Ayak | 12 | Örs · Zırhçı Veli (Bataklık) ve üstü döver | çamur, metal |
+| Gaz maskesi | Baş | 6 | El yapımı (Tab) | bataklık gazını süzer; direnç: zehir %10 |
+| Serin pelerin | Gövde | 32 | El yapımı (Tab) | kızgın zemin yakmaz; direnç: yanık %20 |
 | Kamış çizme | Ayak | 9 | El yapımı (Tab) | direnç: zehir %15, çamur |
 | Çelik çizme | Ayak | 16 | Örs · Zırhçı Kayhan (Kayalık Dağ) ve üstü döver | çamur, metal |
 | Gümüş çizme | Ayak | 18 | Örs · Zırhçı Kayhan (Kayalık Dağ) ve üstü döver | direnç: kanama %15, metal |
@@ -6044,11 +6249,11 @@ Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Ö
 | Usta: Meşe ve granit | Orman | **Palamut kolyesi** · +%20 can yenilenmesi · +%10 enerji yenilenmesi · 6 Meşe palamudu, 2 İp, 1 Meşe kabuğu · 75 | **Granit yüzük** · +%10 toplama hızı · +2 savunma · 3 Granit, 1 Kumtaşı · 171 |
 | Demir | Bataklık | **İnci kolye** · zehir direnci %12 · çamurda yavaşlamaz · 1 Sazlı inci, 1 Batık kök · 105 | **Demir yüzük** · +5 savunma · kanama direnci %5 · 1 Demir halka · 335 |
 | Usta: Timsah | Bataklık | **Timsah dişi kolye** · +%4 hasar · zehir direnci %15 · 2 Timsah dişi, 2 İp, 1 Kemik · 121 | **Timsah yüzüğü** · +%2 şans · zehir direnci %8 · 2 Timsah derisi, 1 Demir külçesi · 385 |
-| Çelik | Kayalık Dağ | **Pençe kolye** · +90 can · +4 zırh · 2 Ayı pençesi, 5 İp, 1 Pirit · 172 | **Kristal yüzük** · +30 mana · +%20 enerji yenilenmesi · 3 Dağ kristali, 1 Tavan ağı · 452 |
+| Çelik | Kayalık Dağ | **Pençe kolye** · +40 can · +4 zırh · 2 Ayı pençesi, 5 İp, 1 Pirit · 172 | **Kristal yüzük** · +30 mana · +%20 enerji yenilenmesi · 3 Dağ kristali, 1 Tavan ağı · 452 |
 | Usta: Gümüş ve kuvars | Kayalık Dağ | **Kartal pençesi kolyesi** · +60 enerji · +%3 hız · 2 Kartal pençesi, 2 İp · 198 | **Gümüş yüzük** · +%8 satış fiyatı · +%2 şans · 1 Gümüş külçesi, 1 Yontulmuş kuvars · 520 |
 | Kara çelik | Kül Diyarı | **Kehribar kolye** · +%30 can yenilenmesi · yanık direnci %15 · 2 Kehribar boncuk, 2 İp · 214 | **Kehribar yüzük** · +%8 hasar · +6 zırh · 4 Kehribar, 1 Demir halka · 543 |
 | Usta: Ejder | Kül Diyarı | **Kül dişi muska** · +%6 hasar · yanık direnci %20 · 2 Kül dişi, 1 Halat, 1 Kehribar · 300 | **Ejder yüzüğü** · +%8 hasar · yanık direnci %12 · 1 Kara pul, 1 Lav pulu · 663 |
-| Mor kristal | Mor Kristal Vadisi | **Ay taşı kolyesi** · +120 can · +50 mana · 3 Ay taşı, 2 İp · 362 | **Altın yüzük** · +%12 satış fiyatı · +%4 şans · 2 Altın külçesi, 1 Kehribar · 1.315 |
+| Mor kristal | Mor Kristal Vadisi | **Ay taşı kolyesi** · +50 can · +50 mana · 3 Ay taşı, 2 İp · 362 | **Altın yüzük** · +%12 satış fiyatı · +%4 şans · 2 Altın külçesi, 1 Kehribar · 1.315 |
 | Usta: Ametist ve obsidyen | Mor Kristal Vadisi | **Gölge dişi kolyesi** · +6 savunma · kanama, yanık ve zehir direnci %8 · 3 Gölge dişi, 1 Kristal ipek · 598 | **Ametist yüzük** · +%10 hasar · +%4 hız · 2 Ametist, 1 Gümüş külçesi · 1.512 |
 
 ## Evler ve barınaklar (Usta Sinan; v3.39'a kadar Marangoz Çınar)
@@ -6121,8 +6326,8 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Ahududu ezmesi | 43 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Ahududu suyu | 120 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Ahşap ev | 900 | – | Usta Sinan yapar (1.500 Vio) | – |
-| Ahşap karyola | 738 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
-| Ahşap parke | 10 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) (→ 4), İnşa kipiyle kurulur | – |
+| Ahşap karyola | 578 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
+| Ahşap parke | 8 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) (→ 4), İnşa kipiyle kurulur | – |
 | Akrep iğnesi | 55 | – | Av: Ateş akrebi düşürür %70 (ACT 1 · Kül Diyarı) | Akrep ok ucu |
 | Akrep kabuğu | 45 | – | Av: Ateş akrebi düşürür %80 (ACT 1 · Kül Diyarı) | Kara çelik eldiven |
 | Akrep ok ucu | 153 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
@@ -6236,7 +6441,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Basit yay | 90 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Odun yayı |
 | Bataklık kurdu postu | 30 | – | Av: Bataklık kurdu düşürür %80 (ACT 1 · Bataklık) | Timsah pulu zırh |
 | Bataklık otu | 15 | – | Yerden toplanır: Bataklık (ACT 1) | Bataklık otu çayı, Panzehir |
-| Bataklık otu çayı | 165 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Bataklık otu çayı | 158 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Batık kök | 32 | – | Mağarada yerden toplanır: Batık Mağara (Bataklık, giriş Sv 18) | İnci kolye, Semender derisi tef |
 | Bazalt | 45 | – | Kazmayla kazılır: Kül Diyarı (ACT 1) | Yontulmuş bazalt |
 | Bazalt bıçak | 420 | çantada: deri/et %35 fazla | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Turan (Kül Diyarı) ve üstü döver | – |
@@ -6318,14 +6523,14 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Deniz oltası | 210 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Makaralı olta |
 | Deri davul | 337 | çalınır | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Deri parçası | 15 | – | Av: derisi ya da postu olan her hayvan düşürür (büyükler 1–2; tabaklamanın yerine) | Ahşap karyola, Ametist miğfer, Bakır kılıç, Bakır zırh, Bakır çizme, Ceviz kabuğu miğfer … (+33) |
-| Deri tulum | 370 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Tabakhane |
+| Deri tulum | 296 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Tabakhane |
 | Deri çadır | 410 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur · Usta Sinan yapar (300 Vio) | – |
-| Deri çanta | 1.110 | çantada: bayılınca %10 kayıp | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Deri çanta | 1.080 | çantada: bayılınca %10 kayıp | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Deri çarık | 201 | giyilir +3 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Bakır çizme |
 | Derin su oltası | 2.223 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Fırtına oltası |
 | Dev spor ² | 28 | – | Yerden toplanır: Dev Mantar Ormanı (ACT 2) | – |
 | Dev yüreği | 1.300 | – | Mağara reisi Dağ Devi düşürür (Rüzgâr Mağarası, Kayalık Dağ) %100 ×1 | Dev yüreği tılsımı |
-| Dev yüreği tılsımı | 2.000 | Kupa panosuna asılır: +80 can | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Dev yüreği tılsımı | 2.000 | Kupa panosuna asılır: +35 can | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Diken iğnesi | 17 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Kemik zıpkın |
 | Diken ok ucu | 49 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
 | Direk feneri | 301 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, İnşa kipiyle kurulur | – |
@@ -6354,7 +6559,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Ejder kristali ² | 70 | – | Kazmayla kazılır: Ejder Volkanı (ACT 2) | Plazma hücresi, Yıldırım asası |
 | Ejder kılıcı | 9.425 | alet, silah 65 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Turan (Kül Diyarı) ve üstü döver | Mor kristal kılıç |
 | Ejder meyvesi ² | 18 | – | Ejder meyvesi ağacından toplanır: Ejder Volkanı (ACT 2) | Ejder meyvesi şerbeti |
-| Ejder meyvesi şerbeti ² | 312 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
+| Ejder meyvesi şerbeti ² | 250 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
 | Ejder miğferi | 5.322 | giyilir +40 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Zırhçı Tufan (Kül Diyarı) ve üstü döver | Mor kristal miğfer |
 | Ejder mızrağı | 4.571 | alet, silah 58 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Turan (Kül Diyarı) ve üstü döver | Mor kristal mızrak |
 | Ejder otu ² | 28 | – | Yerden toplanır: Ejder Volkanı (ACT 2) | – |
@@ -6365,7 +6570,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Ejder yüzüğü | 663 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Ejder zırhı | 13.314 | giyilir +60 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Zırhçı Tufan (Kül Diyarı) ve üstü döver | Mor kristal zırh |
 | Ejder çizmesi | 5.296 | giyilir +24 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Zırhçı Tufan (Kül Diyarı) ve üstü döver | Mor kristal çizme |
-| Ekmek | 153 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Ekmek | 130 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | El izi resmi | 144 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Elma | 2 | yenir +7 | Meyve ağacı (Elma): eli boşken F ile silkele, 2–3 tane düşer; ağaç kesilince de 1–2 tane · Elma ağacından toplanır: Çayır (ACT 1) | Kurutulmuş elma, Elma ezmesi, Elma suyu |
 | Elma ezmesi | 14 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
@@ -6465,7 +6670,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Hamsi tava | 52 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Ateşte (pişirme menüsü) | – |
 | Hardal ezmesi | 18 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Hardal otu | 2 | – | Yerden toplanır: Çayır (ACT 1) | Ateş yağı, Hardal ezmesi |
-| Hasat sepeti | 144 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Hasat sepeti | 70 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Hasır | 14 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Gemi, Hasır yatak, Kulübe, Kurutma rafı, Sepet, Yelkenli sal |
 | Hasır yatak | 65 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur | – |
 | Hasırotu yatak | 287 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur | – |
@@ -6482,19 +6687,19 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Hurda parçası ² | 10 | – | Yerden toplanır: Hurda Çölü (ACT 2) | – |
 | Hurda yığını ² | 10 | – | Kazmayla kazılır: Hurda Çölü (ACT 2) | – |
 | Hurda çizme ² | 1.597 | giyilir +15 savunma | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Örs · Zırhçı Durmuş ve bütün zırhçı kuzenleri döver | Meka çizme |
-| Hurma ezmesi ² | 221 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
+| Hurma ezmesi ² | 143 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
 | Hurma ² | 10 | – | Hurma ağacından toplanır: Hurda Çölü (ACT 2) | Hurma ezmesi |
 | Huş kabuğu | 27 | – | Balta ile Huş ağacı kesilince 1 tane düşer: Kayalık Dağ (ACT 1) | Huş kabuğu kabı, Huş katranı |
 | Huş kabuğu kabı | 58 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Huş katranı | 70 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Derin su oltası, Deri tulum |
-| Ihlamur çayı | 114 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Ihlamur çayı | 84 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Ihlamur çiçeği | 3 | – | Ihlamur ağacı kesilince 2 tane düşer | Ihlamur çayı |
 | Islak beyaz kil | 36 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Beyaz çömlek, Beyaz kerpiç, Kil figürin |
 | Islak göl kili | 40 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Göl çömleği, Göl kerpici |
 | Islak kırmızı kil | 62 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Kırmızı çömlek, Kırmızı kerpiç |
 | Islak nehir kili | 11 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Nehir çömleği, Nehir kerpici, Pişmiş kil düdük, Yosun yalıtım |
 | Isırgan | 7 | – | Yerden toplanır: Orman (ACT 1) | Isırgan çorbası |
-| Isırgan çorbası | 150 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Isırgan çorbası | 122 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Işık Yutan kalbi | 2.600 | – | Mağara reisi Işık Yutan düşürür (Ayna Mağarası, Mor Kristal Vadisi) %100 ×1 | Işık Yutan kalbi tılsımı |
 | Işık Yutan kalbi tılsımı | 4.314 | Kupa panosuna asılır: +40 mana, +%3 şans | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Işık fitili | 216 | meşaleyi tazeler | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
@@ -6533,6 +6738,8 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Kamış hasır | 67 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Kamış kulübe çatısı |
 | Kamış kulübe | 858 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur · Usta Sinan yapar (650 Vio) | – |
 | Kamış kulübe çatısı | 522 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur | Kamış kulübe, Kerpiç ev |
+| Gaz maskesi | 110 | giyilir +6 savunma | Tarif: Avcı Doğan ilk konuşmada yazar ya da gaza ilk girişte → El yapımı (Tab) | – |
+| Serin pelerin | 520 | giyilir +32 savunma | Tarif: kızgın zemine ilk girişte → El yapımı (Tab) | – |
 | Kamış çizme | 151 | giyilir +9 savunma | Tarif: Avcı Doğan ilk konuşmada yazar (Zümrüt'ün kazanında da öğrenilir) → El yapımı (Tab) | – |
 | Kanlıca | 8 | – | Yerden toplanır: Orman (ACT 1) | Kızarmış kanlıca, Mantar çorbası |
 | Kanlıcalı güveç | 160 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Ateşte (pişirme menüsü) | – |
@@ -6590,7 +6797,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Kemik | 2 | – | Av: Tavşan düşürür %30 (ACT 1 · Çayır) · Av: Geyik düşürür %50 (ACT 1 · Çayır) · Av: Karaca düşürür %50 (ACT 1 · Orman) · Av: Yaban öküzü düşürür %80 (ACT 1 · Kayalık Dağ) · Av: Yaban domuzu düşürür %50 (ACT 1 · Orman) · Av: Kurt düşürür %50 (ACT 1 · Çayır) · Av: Dikenli kirpi düşürür %30 (ACT 1 · Orman) · Av: Bataklık kurdu düşürür %50 (ACT 1 · Bataklık) · Av: Engerek düşürür %30 (ACT 1 · Orman) · Av: Oklu kirpi düşürür %40 (ACT 1 · Orman) · Av: Kunduz düşürür %30 (ACT 1 · Orman) · Av: Yaban atı düşürür %50 (ACT 1 · Çayır) · Av: Dağ keçisi düşürür %50 (ACT 1 · Kayalık Dağ) · Av: Muflon düşürür %50 (ACT 1 · Kayalık Dağ) · Av: Mağara ayısı düşürür %50 (ACT 1 · Kayalık Dağ) · Av: Vaşak düşürür %50 (ACT 1 · Kayalık Dağ) · Av: Porsuk düşürür %30 (ACT 1 · Çayır) · Av: Mantar geyiği düşürür %50 (ACT 2 · Dev Mantar Ormanı) · Av: Pas kirpisi düşürür %30 (ACT 2 · Hurda Çölü) · Av: Buz karacası düşürür %50 (ACT 2 · Kristal Golem Ocağı) · Av: Kor domuzu düşürür %50 (ACT 2 · Ejder Volkanı) · Av: Yıldız geyiği düşürür %50 (ACT 2 · Gök Rıhtımı) | Diken iğnesi, Kemik eldiven, Kemik flüt, Kemik ilikli çorba, Kemik iğne … (+8) |
 | Kemik eldiven | 480 | giyilir +6 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Tunç eldiven |
 | Kemik flüt | 21 | çalınır | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
-| Kemik ilikli çorba | 114 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Kemik ilikli çorba | 77 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Kemik iğne | 9 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Durdu (Orman) ve üstü döver | Dağ keçisi postu giysi (alet), Geyik postu giysi (alet), Kamış flüt (alet), Karaca postu giysi (alet) … (+10) |
 | Kemik kolye | 55 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Kemik miğfer | 470 | giyilir +6 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Tunç miğfer |
@@ -6656,7 +6863,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Kor taşı | 60 | – | Mağarada yerden toplanır: Kor Mağarası (Kül Diyarı, giriş Sv 34) | Kor tacı tılsımı, Kor zurnası |
 | Kor yahnisi | 194 | – | Tarif: Yıldız'ın kazanı öğrenilir → Ateşte (pişirme menüsü) | – |
 | Kor zurnası | 500 | çalınır | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
-| Korkuluk | 74 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Korkuluk | 48 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Kraliçe pençesi | 260 | – | Mağara reisi Yankı Kraliçesi düşürür (Yankı Mağarası, Çayır) %100 ×1 | Kraliçe tılsımı |
 | Kraliçe tılsımı | 420 | Kupa panosuna asılır: +%4 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Kristal | 62 | – | Kazmayla kazılır: Mor Kristal Vadisi (ACT 1) · Av: Kristal golem düşürür %100 (ACT 1 · Mor Kristal Vadisi) | Işık pulu eldiven, Kristal cam, Mor kristal eldiven, Mor kristal levhası … (+3) |
@@ -6685,7 +6892,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Kumtaşı | 3 | – | Kazmayla kazılır: Çayır (ACT 1) | Bileme macunu, Bileği taşı, Granit yüzük, Taş levha, Öğütme taşı |
 | Kunduz derisi | 5 | – | Av: Kunduz düşürür %75 (ACT 1 · Orman) | Bakır eldiven |
 | Kunduz eti | 6 | – | Av: Kunduz düşürür %100 (ACT 1 · Orman) | Avcı yahnisi, Et şişi, Kara tuzlu et, Pişmiş kunduz eti, Turba ateşinde tütsü … (+1) |
-| Kupa panosu | 603 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
+| Kupa panosu | 467 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
 | Kurbağa | 9 | yenir +3, zehirli | Av: Zehirli kurbağa düşürür %60 (ACT 1 · Bataklık) | Balık çorbası, Pişmiş kurbağa, Taşta kurbağa, Tütsülenmiş kurbağa |
 | Kurt derisi | 9 | – | Av: Kurt düşürür %75 (ACT 1 · Çayır) | Bakır miğfer |
 | Kurt dişi | 10 | – | Av: Kurt düşürür %50 (ACT 1 · Çayır) · Av: Bataklık kurdu düşürür %50 (ACT 1 · Bataklık) | Diş kolye |
@@ -6818,7 +7025,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Makaralı olta | 773 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Derin su oltası |
 | Mana iksiri ² | 306 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Büyücü Efsun yapar (10 Vio işçilik) | – |
 | Mantar lifi eldiven ² | 1.486 | giyilir +14 savunma | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Örs · Zırhçı Durmuş ve bütün zırhçı kuzenleri döver | Ejder pulu eldiven |
-| Mantar çorbası | 141 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Mantar çorbası | 110 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Masa | 163 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
 | Mavi yosun ² | 14 | – | Yerden toplanır: Kristal Golem Ocağı (ACT 2) | – |
 | Mağara ayısı derisi | 36 | – | Av: Mağara ayısı düşürür %90 (ACT 1 · Kayalık Dağ) | Gümüş pullu zırh |
@@ -6835,7 +7042,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Meteor demiri ² | 70 | – | Kazmayla kazılır: Gök Rıhtımı (ACT 2) | Meteor demiri külçesi |
 | Meteor parçası ² | 50 | – | Yerden toplanır: Gök Rıhtımı (ACT 2) | – |
 | Meyve karışımı | 44 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
-| Meyveli pemmikan | 226 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Meyveli pemmikan | 198 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Meşale | 56 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | – |
 | Meşe kabuk eldiven | 1.420 | giyilir +8 savunma | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Zırhçı Duran (Orman) ve üstü döver | Demir eldiven |
 | Meşe kabuk zırh | 3.791 | giyilir +30 savunma | Tarif: kazanda öğrenilir (Zümrüt ya da kuzen cadılar; tanışınca kitaba yazılır) → Örs · Zırhçı Duran (Orman) ve üstü döver | Demir zırh |
@@ -6886,14 +7093,14 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Nehir çömleği | 49 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ahududu suyu, Bal şarabı, Boyalı çömlek, Bulut özü şerbeti, Böğürtlen suyu, Ejder meyvesi şerbeti … (+12) |
 | Nilüfer | 14 | – | Yerden toplanır: Bataklık (ACT 1) | Nilüfer çorbası, Nilüfer kökü unu |
 | Nilüfer kökü unu | 74 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Kurutulmuş meyve keki, Kül ekmeği |
-| Nilüfer çorbası | 207 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Nilüfer çorbası | 194 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Obsidyen | 49 | – | Kazmayla kazılır: Kül Diyarı (ACT 1) | Ametist savaş çekici, Ametist topuz, Kara çelik çizme, Kara çelik eldiven, Kara çelik külçesi … (+3) |
 | Obsidyen balta | 11.759 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | – |
 | Obsidyen bıçak | 354 | çantada: deri/et %30 fazla | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | – |
 | Obsidyen kazma | 11.774 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | – |
 | Obsidyen kırığı ² | 30 | – | Yerden toplanır: Ejder Volkanı (ACT 2) | – |
 | Obsidyen mızrak | 7.719 | alet, silah 72 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Silahçı Kudret (Mor Kristal Vadisi) ve üstü döver | – |
-| Obsidyen ok ucu | 351 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
+| Obsidyen ok ucu | 325 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
 | Obsidyen pulu | 132 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Obsidyen bıçak, Obsidyen ok ucu |
 | Obsidyen sivri ucu | 1.092 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Obsidyen kazma, Obsidyen mızrak |
 | Odun | 3 | – | Balta ile Çam, Kavak, Elma, Armut ağaçlarından: Çayır (ACT 1) | Odun kalası, Odun kömürü, Odun yayı |
@@ -6901,7 +7108,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Odun kömürü | 39 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ateş yağı, Bakır külçesi, Çömlek fırını, Kara boya, Kor, Demir külçesi |
 | Odun sapı | 31 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Bakır balta, Bakır kazma, Bakır kılıç, Bakır savaş çekici, Bakır topuz, Boynuz kazma … (+9) |
 | Odun yayı | 157 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Kemik yay |
-| Ok kılıfı | 235 | çantada: yay %15 hızlı | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Ok kılıfı | 85 | çantada: yay %15 hızlı | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Olta | 56 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Deniz oltası |
 | Orkinos | 124 | – | Deniz avı: Fırtına Denizi (Gemici Poyraz'ın teknesiyle, Sv 18+, Fırtına oltası) %17 | Orkinos biftek |
 | Orkinos biftek | 266 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Ateşte (pişirme menüsü) | – |
@@ -6920,7 +7127,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Patates tohumu | 5 | – | Çiftçi Ekin alet getirdikçe verir; bir kez görüldükten sonra Nazlı satar · Hasatta %45 ihtimalle 1 tane (Patates) | – |
 | Pemmikan | 149 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Meyveli pemmikan |
 | Pençe kolye | 172 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
-| Perde | 459 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
+| Perde | 420 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
 | Pil ² | 50 | – | Av: Lazer dronu düşürür %70 (ACT 2 · Hurda Çölü) | Enerji hücresi |
 | Pirinç cevheri ² | 24 | – | Kazmayla kazılır: Hurda Çölü (ACT 2) | Pirinç külçesi |
 | Pirinç külçesi ² | 111 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | Pompalı fişeği, Tabanca mermisi |
@@ -6973,13 +7180,13 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Pişmiş ördek eti | 69 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Ateşte (pişirme menüsü) | Sarımsaklı et |
 | Plazma hücresi ² | 539 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | Işın kılıcı, Roket motoru, Yıldız külçesi |
 | Plazma taşı ² | 60 | – | Yerden toplanır: Ejder Volkanı (ACT 2) | Plazma hücresi, Yıldırım asası |
-| Pompalı fişeği ² | 139 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
+| Pompalı fişeği ² | 114 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
 | Pompalı ² | 2.626 | alet | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Silahçı Tufan yapar (400 Vio işçilik) | – |
 | Raf | 62 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
 | Robot çekirdeği ² | 90 | – | Av: Devriye robotu düşürür %70 (ACT 2 · Hurda Çölü) | – |
-| Roket gövdesi ² | 9.187 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Astronot Gökay yapar (1000 Vio işçilik) | Roket |
+| Roket gövdesi ² | 5.630 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Astronot Gökay yapar (1000 Vio işçilik) | Roket |
 | Roket motoru ² | 14.000 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Astronot Gökay yapar (1500 Vio işçilik) | Roket |
-| Roket ² | 30.243 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Astronot Gökay yapar (2000 Vio işçilik) | – |
+| Roket ² | 25.228 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Astronot Gökay yapar (2000 Vio işçilik) | – |
 | Rüzgâr eriği | 23 | yenir +26 | Meyve ağacı (Rüzgâr eriği): eli boşken F ile silkele, 2–3 tane düşer · Rüzgâr eriği ağacından toplanır: Yüzen Kayalar (ACT 2) | Rüzgâr eriği ezmesi |
 | Rüzgâr eriği ezmesi | 90 | – | Tarif: Yıldız'ın kazanı öğrenilir → El yapımı (Tab) | – |
 | Rüzgâr kristali ² | 40 | – | Yerden toplanır: Yüzen Kayalar (ACT 2) | – |
@@ -7022,7 +7229,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Sincap eti | 4 | – | Av: Sincap düşürür %100 (ACT 1 · Orman) | Avcı yahnisi, Et şişi, Kara tuzlu et, Kurutulmuş sincap eti, Pişmiş sincap eti, Turba ateşinde tütsü … (+1) |
 | Sinek mantarı | 20 | yenir +11, zehirli | Yerden toplanır: Bataklık (ACT 1) | Zehir yağı |
 | Sinir | 3 | – | Av: Tavşan düşürür %15 (ACT 1 · Çayır) · Av: Geyik düşürür %50 (ACT 1 · Çayır) · Av: Karaca düşürür %40 (ACT 1 · Orman) · Av: Yaban öküzü düşürür %60 (ACT 1 · Kayalık Dağ) · Av: Kurt düşürür %40 (ACT 1 · Çayır) · Av: Yaban atı düşürür %50 (ACT 1 · Çayır) · Av: Muflon düşürür %40 (ACT 1 · Kayalık Dağ) · Av: Mantar geyiği düşürür %50 (ACT 2 · Dev Mantar Ormanı) · Av: Buz karacası düşürür %40 (ACT 2 · Kristal Golem Ocağı) · Av: Yıldız geyiği düşürür %50 (ACT 2 · Gök Rıhtımı) | Bakır miğfer, Bakır zırh, Demir zırh, Deri çarık, Kara çelik miğfer, Kara çelik zırh … (+17) |
-| Sinir kirişi | 16 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ametist yayı, Bakır savaş çekici, Demir balta, Demir kazma, Demir kılıç, Demir savaş çekici … (+21) |
+| Sinir kirişi | 12 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ametist yayı, Bakır savaş çekici, Demir balta, Demir kazma, Demir kılıç, Demir savaş çekici … (+21) |
 | Sinirotu | 21 | – | Yerden toplanır: Kayalık Dağ (ACT 1) | Kurutulmuş sinirotu |
 | Sinirotu çayı | 239 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Sivri taş | 15 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Taş bıçak, Taş kazma |
@@ -7046,17 +7253,17 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Sönmemiş kireç | 36 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Kireç harcı |
 | Söğüt dalı | 10 | – | Söğüt ağacı kesilince 2 tane düşer | Hasat sepeti, Söğüt sepeti |
 | Söğüt kabuğu | 19 | – | Balta ile Söğüt ağacı kesilince 1 tane düşer: Bataklık (ACT 1) | Söğüt kabuğu çayı |
-| Söğüt kabuğu çayı | 154 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Söğüt kabuğu çayı | 129 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Söğüt sepeti | 50 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Arı kovanı |
 | Sülük | 62 | – | Mağara canlısı Mağara sülüğü düşürür (Batık Mağara, Bataklık) %80 ×1–2 | Sülük yemi |
 | Sülük yemi | 160 | olta yemi: iki çekilişten nadiri | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Sümük yosunu ² | 14 | – | Yerden toplanır: Dev Mantar Ormanı (ACT 2) | – |
 | Sıcak su | 34 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Adaçayı çayı, Avcı yahnisi, Balık çorbası, Balmumu, Bataklık otu çayı, Buhar … (+26) |
 | Tabakhane | 768 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar, yere kurulur | – |
-| Tabanca mermisi ² | 95 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
+| Tabanca mermisi ² | 29 | – | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → El yapımı (Tab) | – |
 | Tabanca ² | 1.447 | alet | Tarif: Yıldız'ın kazanı (ACT 2) öğrenilir → Silahçı Tufan yapar (200 Vio işçilik) | – |
 | Tabure | 59 | – | Tarif: Zümrüt'ün kazanı öğrenilir → Usta Sinan yapar (ev içine konur) | – |
-| Tahta kapı | 227 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab), İnşa kipiyle kurulur | – |
+| Tahta kapı | 212 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab), İnşa kipiyle kurulur | – |
 | Taş yüzük | 25 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Tatlısu kefali | 4 | – | Balık: Çayır/Orman suları (deniz), olta/ağ/zıpkın ile %32; balık kapanına da girer | Balık çorbası, Pişmiş tatlısu kefali, Taşta tatlısu kefali, Tütsülenmiş tatlısu kefali |
 | Tatlısu levreği | 5 | – | Balık: Çayır/Orman suları (nehir/göl), olta/ağ/zıpkın ile %17; balık kapanına da girer | Balık çorbası, Pişmiş tatlısu levreği, Taşta tatlısu levreği, Tütsülenmiş tatlısu levreği |
@@ -7215,12 +7422,12 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Yaban öküzü derisi | 36 | – | Av: Yaban öküzü düşürür %100 (ACT 1 · Kayalık Dağ) | Çelik zırh |
 | Yaban öküzü eti | 15 | – | Av: Yaban öküzü düşürür %100 (ACT 1 · Kayalık Dağ) | Avcı yahnisi, Et şişi, Kara tuzlu et, Pişmiş yaban öküzü eti, Turba ateşinde tütsü … (+1) |
 | Yabani bal | 12 | yenir +12 | Yerden toplanır: Orman (ACT 1) | Ateş çiçeği balı, Ay elması reçeli, Ballı ekmek, Ballı fındık, Ballı kestane, Balmumu … (+1) |
-| Yabani bira mayası | 312 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Yabani bira mayası | 170 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Yabani buğday | 2 | – | Yerden toplanır: Çayır (ACT 1) | Kavrulmuş yabani buğday, Yabani buğday lapası, Yabani buğday unu |
 | Yabani buğday hamuru | 26 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Yabani buğday yassı ekmeği |
-| Yabani buğday lapası | 114 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Yabani buğday lapası | 77 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Yabani buğday unu | 14 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Barbunya tava, Hamsi tava, Kalamar tava, Kalkan tava, Kurutulmuş meyve keki, Tekir tava … (+1) |
-| Yabani buğday yassı ekmeği | 52 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ballı ekmek, Ziyafet sofrası |
+| Yabani buğday yassı ekmeği | 47 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ballı ekmek, Ziyafet sofrası |
 | Yabani nohut | 9 | yenir +7 | Yerden toplanır: Orman (ACT 1) | Kavrulmuş yabani nohut, Yabani nohut lapası, Yabani nohut unu |
 | Yabani nohut hamuru | 57 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Yabani nohut yassı ekmeği |
 | Yabani nohut lapası | 95 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
@@ -7244,7 +7451,7 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Yayın | 8 | – | Balık: Bataklık/Kayalık Dağ suları, olta/ağ/zıpkın ile %20; balık kapanına da girer · Balık: Kül Diyarı/Mor Kristal Vadisi suları, olta/ağ/zıpkın ile %34; balık kapanına da girer | Balık çorbası, Balık yağı, Pişmiş yayın, Taşta yayın … (+1) |
 | Yağ birikintisi ² | 14 | – | Yerden toplanır: Hurda Çölü (ACT 2) | – |
 | Yaşlı Kök özü | 480 | – | Mağara reisi Yaşlı Kök düşürür (Kök Mağarası, Orman) %100 ×1 | Kök özü iksiri |
-| Yelkenli sal | 569 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Yelkenli sal | 422 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Yontulmuş bazalt | 129 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Bazalt pulu, Bazalt sivri ucu |
 | Yontulmuş kuvars | 88 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Gümüş yüzük, Kuvars balta, Kuvars pulu, Kuvars savaş çekici, Kuvars sivri ucu, Kuvars topuz |
 | Yontulmuş obsidyen | 84 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Obsidyen balta, Obsidyen pulu, Obsidyen sivri ucu |
@@ -7285,14 +7492,14 @@ Oyundaki bütün eşyalar alfabetik sırada. **Nereden gelir** sütunu bir eşya
 | Zehirli Taş topuz | 114 | alet, silah 9 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | – |
 | Zehirli Tunç ok | 47 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Zehirli Çelik ok | 87 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
-| Ziyafet sofrası | 198 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
+| Ziyafet sofrası | 153 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | – |
 | Çakmaktaşı | 2 | – | Yerden toplanır: Orman, Çayır, Mor Kristal Vadisi, Kayalık Dağ, Bataklık, Kül Diyarı (ACT 1) | Kamp ateşi, Kıvılcım, Taş kılıç, Yontulmuş çakmaktaşı |
 | Çakmaktaşı balta | 244 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Tunç balta |
 | Çakmaktaşı bıçak | 103 | çantada: deri/et %20 fazla | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Kemik flüt (alet), Sandal küreği (alet) |
 | Çakmaktaşı kazma | 306 | alet | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Tunç kazma |
 | Çakmaktaşı kılıç | 581 | alet, silah 18 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Tunç kılıç |
 | Çakmaktaşı mızrak | 349 | alet, silah 17 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Tunç mızrak |
-| Çakmaktaşı ok ucu | 90 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
+| Çakmaktaşı ok ucu | 83 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Ok |
 | Çakmaktaşı pulu | 33 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Çakmaktaşı bıçak, Çakmaktaşı ok ucu, Tırpan |
 | Çakmaktaşı savaş çekici | 357 | alet, silah 20 hasar | Tarif: Zümrüt'ün kazanı öğrenilir → Örs · Demirci Dursun ve bütün silahçı kuzenleri döver | Tunç savaş çekici |
 | Çakmaktaşı sivri ucu | 128 | – | Tarif: Zümrüt'ün kazanı öğrenilir → El yapımı (Tab) | Çakmaktaşı kazma, Çakmaktaşı mızrak |
@@ -7365,8 +7572,9 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 
 ## Kurallar
 
-- **Başta her ağacın yalnızca kök yeteneği görünür** (Koşu, Usta tüccar I, Güçlü beden).
-- **Bir yetenek alınınca yalnızca ona bağlı, hemen üstündeki yetenekler** görünür olur (tablodaki "Alınınca açılanlar"). Başka hiçbir yetenek açılmaz; alınmayan bir yeteneğin üstündekiler **görünmez** (dalı da çizilmez).
+- **Başta her ağacın yalnızca kök yeteneği parlak görünür** (Koşu, Usta tüccar I, Güçlü beden).
+- **Bir yetenek alınınca yalnızca ona bağlı, hemen üstündeki yetenekler** parlak görünür olur (tablodaki "Alınınca açılanlar"). Başka hiçbir yetenek açılmaz.
+- **Kilitli yetenekler soluk durur** (2 Ocak 2027, Boğaç): ağacın henüz ulaşılmayan bütün yetenekleri soluk siluet olarak çizilir, altında seviye şartı ("Sv 6") yazar. Dokununca kartta adı, etkisi, önce alınması gereken yetenek ve fiyatı görünür; alınamaz. Oyuncu neye para biriktirdiğini baştan bilir.
 - Bu kural **sınırsız Vio (tanrı modu) açıkken de** aynıdır.
 - Fiyat ve seviye şartı yeteneğin **katına** (kökten kaçıncı basamak olduğuna) göredir; yukarı çıktıkça pahalı ve güçlü:
 
@@ -7407,30 +7615,30 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 6 | W3 | Güçlü kol III | kılıç | Hasar toplam +%40 | Güçlü kol II | Güçlü kol IV | 1.800 | Sv 8 |
 | 6 | V2 | Savuşturma ustası II | kalkan | Savuşturma penceresi toplam %60 daha uzun | Savuşturma ustası I | Sıyrılma ustası | 1.800 | Sv 8 |
 | 6 | A3 | Kemer III | kemer | Alet yuvası 8 → 10 (9 ve 0 tuşları da çalışır) | Kemer II | Kemer IV, Çabuk toparlanma II | 1.800 | Sv 8 |
-| 6 | S2 | Çevik atılma I | hız çizgili ok | Atılma 9 enerji (14 yerine), takladan sonra bekleme 0,19 sn (0,30 yerine) | Kemer II | Çevik atılma II | 1.800 | Sv 8 |
+| 6 | S2 | Çevik atılma I | hız çizgili ok | Atılma 9 enerji (14 yerine), takladan sonra bekleme 0,24 sn (0,30 yerine) | Kemer II | Çevik atılma II | 1.800 | Sv 8 |
 | 7 | H7 | Hızlı adımlar IV | ileri okları | Hareket hızı toplam +%40 | Hızlı adımlar III | – | 3.000 | Sv 11 |
 | 7 | H6 | **Keskin göz I** (eskiden Kâşif gözü) | pusula | Kritik vuruş ihtimali +%3 (kritik vurabilen silahlarla) | Hızlı adımlar III | – | 3.000 | Sv 11 |
 | 7 | K9 | Hafif adım II | tüy | Koşarken toplam %50 daha az enerji harcarsın | Hafif adım I | Rüzgâr gibi, Baykuş gözü | 3.000 | Sv 11 |
 | 7 | K7 | Derin nefes III | nefes (ciğer) | En yüksek enerji toplam +%75 | Derin nefes II | – | 3.000 | Sv 11 |
 | 7 | W4 | Güçlü kol IV | kılıç | Hasar toplam +%55 | Güçlü kol III | – | 3.000 | Sv 11 |
-| 7 | V3 | Sıyrılma ustası | kıvılcım | Bir saldırının içinden taklayla geçince +6 yerine +14 enerji | Savuşturma ustası II | – | 3.000 | Sv 11 |
+| 7 | V3 | Sıyrılma ustası | kıvılcım | Bir saldırının içinden taklayla geçince +4 yerine +8 enerji | Savuşturma ustası II | – | 3.000 | Sv 11 |
 | 7 | A4 | Kemer IV | kemer | Alet yuvası 10 → 12 (son ikisi tıklanır) | Kemer III | – | 3.000 | Sv 11 |
 | 7 | K8 | Çabuk toparlanma II | şimşek | Enerji iki kat hızlı dolar | Kemer III | – | 3.000 | Sv 11 |
-| 7 | S3 | Çevik atılma II | hız çizgili ok | Atılma 7 enerji, takladan sonra bekleme 0,10 sn | Çevik atılma I | Çevik atılma III, Uzun atılma | 3.000 | Sv 11 |
+| 7 | S3 | Çevik atılma II | hız çizgili ok | Atılma 7 enerji, takladan sonra bekleme 0,20 sn | Çevik atılma I | Çevik atılma III, Uzun atılma | 3.000 | Sv 11 |
 | 8 | K4 | **Keskin göz II** (eskiden Rüzgâr gibi) | rüzgâr | Kritik vuruş ihtimali toplam +%6 | Keskin göz I | – | 5.000 | Sv 14 |
 | 8 | H8 | **Ölümcül vuruş** (eskiden Baykuş gözü) | hilal | Kritik vuruş %50 yerine %80 fazla vurur | Keskin göz II | – | 5.000 | Sv 14 |
-| 8 | S4 | Çevik atılma III | hız çizgili ok | Atılma 5 enerji, takladan sonra bekleme 0,02 sn | Çevik atılma II | – | 5.000 | Sv 14 |
+| 8 | S4 | Çevik atılma III | hız çizgili ok | Atılma 5 enerji, takladan sonra bekleme 0,16 sn | Çevik atılma II | – | 5.000 | Sv 14 |
 | 8 | S5 | Uzun atılma | uzun ok | Takla %25 daha uzağa götürür | Çevik atılma II | – | 5.000 | Sv 14 |
 
 ## Ekonomi (altın sarısı)
 
 | Kat | Kimlik | Yetenek | İkon | Etki | Bağlı olduğu | Alınınca açılanlar | Fiyat | Seviye |
 |---|---|---|---|---|---|---|---|---|
-| 1 | E1 | Usta tüccar I | Vio | Pazarda satış fiyatları +%50 | kök (baştan görünür) | Çevik eller I | 100 | – |
+| 1 | E1 | Usta tüccar I | Vio | Topladığın ve avladığın her şey pazarda +%50 | kök (baştan görünür) | Çevik eller I | 100 | – |
 | 2 | G1 | Çevik eller I | el | Toplama süresi −%15 | Usta tüccar I | Tutumlu usta I | 250 | Sv 2 |
 | 3 | Z1 | Tutumlu usta I | kutu | Elde, ateşte ya da örste yaparken %10 ihtimalle bir malzeme elde kalır | Çevik eller I | Çevik eller II, Şanslı müşteri I, Tutumlu usta II | 400 | Sv 3 |
 | 4 | G2 | Çevik eller II | el | Toplama süresi toplam −%30 | Tutumlu usta I | Çevik eller III | 600 | Sv 4 |
-| 4 | T3 | Şanslı müşteri I | zar | Her satışta %5 ihtimalle çift ödeme | Tutumlu usta I | Hızlı öğrenen I, Şanslı müşteri II | 600 | Sv 4 |
+| 4 | T3 | Şanslı müşteri I | zar | Topladığını ve avladığını satarken %5 ihtimalle çift ödeme | Tutumlu usta I | Hızlı öğrenen I, Şanslı müşteri II | 600 | Sv 4 |
 | 4 | Z2 | Tutumlu usta II | kutu | Malzeme kalma ihtimali toplam %20 | Tutumlu usta I | Tutumlu usta III | 600 | Sv 4 |
 | 5 | G3 | Çevik eller III | el | Toplama süresi toplam −%45 | Çevik eller II | Bereket I, Verimli toprak I | 1.000 | Sv 6 |
 | 5 | B4 | Hızlı öğrenen I | kitap | Kazandığın bütün XP +%10 | Şanslı müşteri I | Hızlı öğrenen II, İlk keşif ödülü | 1.000 | Sv 6 |
@@ -7441,40 +7649,40 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 6 | B5 | Hızlı öğrenen II | kitap | Bütün XP toplam +%20 | Hızlı öğrenen I | Hızlı öğrenen III | 1.800 | Sv 8 |
 | 6 | T4 | Toptancı | sandık | "Hepsini sat" ile ek +%5 | Şanslı müşteri II | Usta tüccar II | 1.800 | Sv 8 |
 | 6 | T6 | İlk keşif ödülü | yıldız | Yeni malzeme ilk bulunduğunda fiyatının 5 katı Vio | Hızlı öğrenen I | Bilmece ustası | 1.800 | Sv 8 |
-| 6 | Z4 | Değerli işçilik I | mücevher | Birleştirilerek yapılan eşyalar +%15 değerli | Tutumlu usta III | Değerli işçilik II, Kazan bilgesi | 1.800 | Sv 8 |
+| 6 | Z4 | Değerli işçilik I | mücevher | Ustaların işçilik ücreti %15 azalır | Tutumlu usta III | Değerli işçilik II, Kazan bilgesi | 1.800 | Sv 8 |
 | 6 | Z3 | Usta işi I | çekiç | Elde ya da ateşte yaparken %5 ihtimalle iki ürün (alet hariç) | Tutumlu usta III | Usta işi II | 1.800 | Sv 8 |
 | 7 | G9 | Bereket II | başak | İki malzeme ihtimali toplam %20 | Bereket I | – | 3.000 | Sv 11 |
 | 7 | G5 | Oduncu | balta | Odun %50 daha hızlı | Bereket I | – | 3.000 | Sv 11 |
 | 7 | G10 | Verimli toprak II | filiz | Malzemeler toplam %60 daha çabuk yeniden çıkar | Verimli toprak I | Taşçı, Su taşıyıcı | 3.000 | Sv 11 |
 | 7 | B6 | Hızlı öğrenen III | kitap | Bütün XP toplam +%35 | Hızlı öğrenen II | – | 3.000 | Sv 11 |
-| 7 | E2 | Usta tüccar II | Vio | Satış fiyatları toplam +%60 (en çok 2,3 kat sınırı sürer) | Toptancı | – | 3.000 | Sv 11 |
+| 7 | E2 | Usta tüccar II | Vio | Topladığın ve avladığın her şey pazarda toplam +%60 (en çok 2,3 kat) | Toptancı | – | 3.000 | Sv 11 |
 | 7 | B8 | Bilmece ustası | soru işareti | Zümrüt'ün bilmece ödülleri iki katı | İlk keşif ödülü | – | 3.000 | Sv 11 |
-| 7 | Z6 | Değerli işçilik II | mücevher | Yapılan eşyalar toplam +%30 değerli | Değerli işçilik I | – | 3.000 | Sv 11 |
+| 7 | Z6 | Değerli işçilik II | mücevher | Ustaların işçilik ücreti toplam %30 azalır | Değerli işçilik I | – | 3.000 | Sv 11 |
 | 7 | Z8 | Kazan bilgesi | kazan | Kazanda tarif öğrenince +10 XP daha | Değerli işçilik I | – | 3.000 | Sv 11 |
-| 7 | Z7 | Usta işi II | çekiç | İki ürün ihtimali toplam %12 | Usta işi I | Keskin göz, Uzun kol | 3.000 | Sv 11 |
+| 7 | Z7 | Usta işi II | çekiç | İki ürün ihtimali toplam %12 | Usta işi I | Toplayıcı gözü, Uzun kol | 3.000 | Sv 11 |
 | 8 | G6 | Taşçı | kazma | Taş, çakmaktaşı, çakıl, kum, kil %50 daha hızlı | Verimli toprak II | – | 5.000 | Sv 14 |
 | 8 | G7 | Su taşıyıcı | su damlası | Su %50 daha hızlı | Verimli toprak II | – | 5.000 | Sv 14 |
-| 8 | H5 | Keskin göz | göz | Yerdeki çakmaktaşı ve böğürtlen çalısı parlar (arkasında sıcak bir hale, üstünde göz kırpan küçük ışık; kendi rengi kapanmaz), uzaktan seçilir | Usta işi II | – | 5.000 | Sv 14 |
+| 8 | H5 | Toplayıcı gözü | göz | Yerdeki çakmaktaşı ve böğürtlen çalısı parlar (arkasında sıcak bir hale, üstünde göz kırpan küçük ışık; kendi rengi kapanmaz), uzaktan seçilir | Usta işi II | – | 5.000 | Sv 14 |
 | 8 | H4 | Uzun kol | uzanan ok | F ile %50 daha uzaktan toplama | Usta işi II | – | 5.000 | Sv 14 |
 
 ## Dayanıklılık (yeşil)
 
 | Kat | Kimlik | Yetenek | İkon | Etki | Bağlı olduğu | Alınınca açılanlar | Fiyat | Seviye |
 |---|---|---|---|---|---|---|---|---|
-| 1 | D1 | Güçlü beden | yumruk | En yüksek can +50 | kök (baştan görünür) | Sağlam yapı I | 100 | – |
-| 2 | C3 | Sağlam yapı I | kalp | En yüksek can toplam +100 | Güçlü beden | Hızlı iyileşme I | 250 | Sv 2 |
+| 1 | D1 | Güçlü beden | yumruk | En yüksek can +20 | kök (baştan görünür) | Sağlam yapı I | 100 | – |
+| 2 | C3 | Sağlam yapı I | kalp | En yüksek can toplam +40 | Güçlü beden | Hızlı iyileşme I | 250 | Sv 2 |
 | 3 | C2 | Hızlı iyileşme I | artılı kalp | Can iki kat hızlı yenilenir | Sağlam yapı I | Zırh I, Sağlam yapı II, Kalın deri I | 400 | Sv 3 |
 | 4 | D2 | Zırh I | zırh | Zırh +5 | Hızlı iyileşme I | Zırh II | 600 | Sv 4 |
-| 4 | C5 | Sağlam yapı II | kalp | En yüksek can toplam +175 | Hızlı iyileşme I | Hızlı iyileşme II, Sağlam yapı III | 600 | Sv 4 |
+| 4 | C5 | Sağlam yapı II | kalp | En yüksek can toplam +60 | Hızlı iyileşme I | Hızlı iyileşme II, Sağlam yapı III | 600 | Sv 4 |
 | 4 | C4 | Kalın deri I | katmanlar (deri) | Çiğ etin verdiği zarar %40 daha az | Hızlı iyileşme I | Zehre dayanıklı | 600 | Sv 4 |
 | 5 | D5 | Zırh II | zırh | Zırh toplam +12 | Zırh I | Zırh III, Sağlam aletler I | 1.000 | Sv 6 |
 | 5 | C6 | Hızlı iyileşme II | artılı kalp | Can üç kat hızlı yenilenir | Sağlam yapı II | Hızlı iyileşme III, Doyurucu sofra | 1.000 | Sv 6 |
-| 5 | C8 | Sağlam yapı III | kalp | En yüksek can toplam +250 | Sağlam yapı II | Sağlam yapı IV | 1.000 | Sv 6 |
+| 5 | C8 | Sağlam yapı III | kalp | En yüksek can toplam +80 | Sağlam yapı II | Sağlam yapı IV | 1.000 | Sv 6 |
 | 5 | D3 | Zehre dayanıklı | zehir şişesi | Zehir hasarı −%40 | Kalın deri I | Ateşe dayanıklı, Kalın deri II | 1.000 | Sv 6 |
 | 6 | D7 | Zırh III | zırh | Zırh toplam +20 | Zırh II | Zırh IV, Son nefes | 1.800 | Sv 8 |
 | 6 | A5 | Sağlam aletler I | İngiliz anahtarı | Aletler %20 daha geç körelir | Zırh II | Sağlam aletler II | 1.800 | Sv 8 |
 | 6 | C9 | Hızlı iyileşme III | artılı kalp | Can dört kat hızlı yenilenir | Hızlı iyileşme II | Hızlı iyileşme IV | 1.800 | Sv 8 |
-| 6 | C10 | Sağlam yapı IV | kalp | En yüksek can toplam +350 | Sağlam yapı III | Kamp ateşi ustası | 1.800 | Sv 8 |
+| 6 | C10 | Sağlam yapı IV | kalp | En yüksek can toplam +100 | Sağlam yapı III | Kamp ateşi ustası | 1.800 | Sv 8 |
 | 6 | D12 | Doyurucu sofra | yemek kâsesi | Yemeklerin can doldurması %50 daha fazla | Hızlı iyileşme II | Tok karın | 1.800 | Sv 8 |
 | 6 | D4 | Ateşe dayanıklı | alev | Yanık hasarı −%40 | Zehre dayanıklı | Kanamaya dayanıklı, Dirençli beden | 1.800 | Sv 8 |
 | 6 | C12 | Kalın deri II | katmanlar (deri) | Çiğ etin verdiği zarar toplam %55 daha az | Zehre dayanıklı | Demir mide I | 1.800 | Sv 8 |
@@ -7484,7 +7692,7 @@ Yetenekler üç ağaçtadır: **Savaş** (kırmızı), **Ekonomi** (altın sarı
 | 7 | C11 | Hızlı iyileşme IV | artılı kalp | Can beş kat hızlı yenilenir | Hızlı iyileşme III | – | 3.000 | Sv 11 |
 | 7 | D11 | Kamp ateşi ustası | kamp ateşi | Kamp ateşinin yanında can iki kat hızlı dolar | Sağlam yapı IV | – | 3.000 | Sv 11 |
 | 7 | D13 | Tok karın | elma | Tokluk %25 daha yavaş azalır | Doyurucu sofra | – | 3.000 | Sv 11 |
-| 7 | D6 | Kanamaya dayanıklı | kan damlası | Kanama hasarı −%40 | Ateşe dayanıklı | – | 3.000 | Sv 11 |
+| 7 | D6 | Kanamaya dayanıklı | kan damlası | Kanama hasarı −%40 | Ateşe dayanıklı | – | 1.000 | Sv 8 |
 | 7 | D14 | Dirençli beden | artılı kalkan | Zehir, yanık ve kanama hasarı −%60 (üçü birden) | Ateşe dayanıklı | – | 3.000 | Sv 11 |
 | 7 | C7 | Demir mide I | et | Zehirli yiyecek ve çiğ et %60 daha az dokunur | Kalın deri II | Demir mide II, Kalın deri III | 3.000 | Sv 11 |
 | 8 | A7 | Sağlam aletler III | İngiliz anahtarı | Aletler toplam %60 daha geç körelir | Sağlam aletler II | – | 5.000 | Sv 14 |
@@ -7538,7 +7746,7 @@ Direnç yetenekleri eşya dirençleriyle; Dirençli beden ayrı yeteneklerin yer
 | Reis yiyen | 20 farklı reis öldür. | – |
 | Bütün reisler | Oyunda öldürülebilecek bütün reisleri öldür. | Her türün Reisi o türden yeterince avlayınca çıkar. |
 | Yol açıcı 🔒 | Doğu geçidindeki kayaları patlat. | Doğu geçidindeki kaya yığını Kül Diyarı yolunu kapatır. |
-| Her şeyi bilen | Bütün tarifleri bul. | 766 tarifin hepsi; ACT 2 tarifleri dahil. |
+| Her şeyi bilen | Bütün tarifleri bul. | 768 tarifin hepsi; ACT 2 tarifleri dahil. |
 | Toplayıcı | İki adada yerden toplanabilen her çeşitten en az birini topla. | İki adadaki bütün toplanabilir çeşitleri. |
 | Yeniden birlikte 🔒 | Oyunu iyi sonla bitir. | Roket fırlatılıp kavuşma sahnesi bitince verilir (koşulu kendi kendine değil, sahnenin sonunda elle verilir). |
 | Yalnız dönüş 🔒 | Oyunu kötü sonla bitir. | **Şu an kazanılamaz:** oyunda kötü son yok; koşul hiçbir yerde gerçekleşmiyor. |
@@ -7801,7 +8009,7 @@ Adım 1 küçük parçalar halinde gider; her parçanın sonunda deneme linki (`
 | Son-x · Balta dersinde El yapımı kilidi (yapıldı) | Web'deki gibi (belge Akış › Börü'nün balta dersinde El yapımı yalnızca gösterilen düğmeye izin verir): 12. adımda sıradaki parça (Keskin taş, Sopa, İp) yapılabiliyorsa o tarif seçili gelir, satırı ve Yap düğmesi mavi yanar, öbür tarifler soluk ve tıklanamaz; malzeme eksikse ya da iki taş toplanacaksa pencere 0,7 sn sonra kapanır ve "Önce malzemeleri topla: …" der. |
 | Son-y · Öğretici kartını küçültme ve Görevler'de ders (yapıldı) | Web'deki gibi: öğretici kartının başlığındaki ▾/▸ kartı başlık satırına katlar ya da açar (bu cihazda hatırlanır); katlıyken yeni adım gelince başlık kısa bir an parlar. Kart sağ üstteki düğme sütununun soluna oturur. Öğretici sürerken Görevler penceresinin (G) en üstünde "Ders" başlığıyla o anki adımın kartı yazar. |
 | Son-z · Silahların kademe kimliği (yapıldı, resimler hariç) | Web'deki gibi (belge Aletler › Silahların kademe kimliği): kılıç, savaş çekici, topuz, mızrak, balta, kazma ve yayın 7 kademesinin her birinin kendi savuruş, vuruş ve kiriş sesi (web'in kendi sentezinden kaydedildi), vuruşta kademeye göre çoğalan kıvılcımlar ve halka (Demir ve üstü), Çelik ve üstü silahta elde parıltı; oklar kendi kademesinin resmi ve iziyle uçar (Alevli/Zehirli/Keskin ok kendi renginde iz bırakır). Bir türde ilk kez daha yüksek kademe alınınca kart "Yeni kademe! · %N daha güçlü/hızlı (öncekin: …)" yazar, kısa bir kutlama sesi ve halka çıkar; en iyiler kayıtta tutulur. Elde tutulan yay da web'deki gibi çizilir: kademesinin boyu, kalınlığı ve kavsiyle; atınca kiriş titrer ve yay geri teper, yeniden çekilince sıradaki ok kirişte görünür; son atıştan 1,4 sn sonra yay yine baktığın yöne döner. |
-| Son-aa · Takla (yapıldı) | Web'deki gibi: takla 0,46 sn sürer ve her yöne 50 piksel götürür (Usta takla ×1,25); başta hızlı (×1,7), sonda yavaş (×0,3), yürümek ve koşmak bir şey eklemez; bitince 0,30 sn beklenir (Çevik atılma I/II/III ile 0,19/0,10/0,02 sn). Bir saldırının içinden geçince "Sıyrıldın!" ve enerji ödülü gelir. İçindeyken hiçbir şey dokunmaz. Görüntü: kahramanın kendi çiziminden kesilmiş 16 gerçek takla pozu (çömelme, atılma, top olma, baş aşağı, açılma, doğrulma; top olurken gözler kapalı), arkasında bir önceki pozun soluk izi ve ayaktan kalkan toz. Ekranda yukarı/aşağı taklada kahraman önden ya da arkadan görünür. Pozlar web'in çiziminden `tools/disa_aktar_takla.js` ile alınır. |
+| Son-aa · Takla (yapıldı) | Web'deki gibi: takla 0,46 sn sürer ve her yöne 50 piksel götürür (Usta takla ×1,25); başta hızlı (×1,7), sonda yavaş (×0,3), yürümek ve koşmak bir şey eklemez; bitince 0,30 sn beklenir (Çevik atılma I/II/III ile 0,24/0,20/0,16 sn). Bir saldırının içinden geçince "Sıyrıldın!" ve enerji ödülü gelir. İçindeyken hiçbir şey dokunmaz. Görüntü: kahramanın kendi çiziminden kesilmiş 16 gerçek takla pozu (çömelme, atılma, top olma, baş aşağı, açılma, doğrulma; top olurken gözler kapalı), arkasında bir önceki pozun soluk izi ve ayaktan kalkan toz. Ekranda yukarı/aşağı taklada kahraman önden ya da arkadan görünür. Pozlar web'in çiziminden `tools/disa_aktar_takla.js` ile alınır. |
 | Son-ab · Onay kutusu (yapıldı) | Web'deki gibi: köprü onarma, kaya yığınını patlatma ve Barbaros'un gemisini kurma soruları ekranın ortasında krem kâğıt bir kutuda sorulur (arkası hafif kararır): sarı ana düğme işi yapar ("Onar", "Patlat", "Kur"), yanında "Vazgeç". Enter evet demektir; Esc ya da kutunun dışına basmak Vazgeç sayılır. Yan görevi bırakma Görevler penceresinin içinde iki basışla sorulur ("Emin misin? Bırak"). |
 | Son-ac · Börü B5 eşyası (yapıldı) | Web'deki gibi (belge ACT 1 › Börü B5): "Kuzeye keşif" Orman'a yürümeden önce herhangi bir Çakmaktaşı silahı (kılıç, topuz, savaş çekici, mızrak, balta) ve herhangi bir zırh parçası (baş, gövde, el, ayak; giyili olan da sayılır) ister; kartta "bir Çakmaktaşı silahı (dövdür)", "bir zırh parçası (yap)" yazar. |
 | Son-ad · Farenin altındakinin adı (yapıldı) | Web'deki gibi: bilgisayarda fare bir ağacın, madenin, toplanacak bir şeyin, yerdeki eşyanın, kişinin, canlının ya da kamp ateşinin üstüne gelince imlecin sağ üstünde küçük bir kutu adını (kalın) ve altında ne işe yaradığını yazar: "F ile topla", maden için hangi kazma gerektiği, çalıda kaç kez daha toplanacağı, ağaç için "baltayla kesilir" ya da "silkelenir", canlı için "saldırgan · sol tık ya da Q ile vur" / "zararsız" / "kızdırırsan saldırır", kişi için "F ile konuş". Pencere açıkken ve dokunmatik ekranda yok. |
@@ -7822,7 +8030,7 @@ Adım 1 küçük parçalar halinde gider; her parçanın sonunda deneme linki (`
 | Grafik yenileme · karar (5 Aralık 2026, Boğaç) | Yön: **daha ayrıntılı piksel sanatı** (resimler bugünkünün iki katı çözünürlükte çizilir, dünyada aynı boyda durur; bir dünya pikseline 2×2 resim pikseli düşer). Kaynak: **Boğaç'ın ComfyUI'si** (en çok 2 iş, durdurulabilir; bkz. çalışma kuralları). İlk adım **aynı anda iki iş**: (1) Çayır baştan sona (zemin dokuları ve karolar arası yumuşak geçişler, ağaçlar, otlar ve yerdeki şeyler, maden kayaları), (2) kahraman ve kişiler. **Kahraman parçalı çizilir (5 Aralık 2026, Boğaç; 22 Kasım'daki "tek parça" kararının yerine):** gövde, kollar ve baş ayrı; kol eldeki alete ve silaha uzanır, saldırı ve toplama pozları gerçek olur; saç her yönde düzgün otursun diye baş her saç biçimiyle ayrı çizilir. Her adım bitince eskisiyle yan yana gösterilir, yön ona göre seçilir. Godot'ta resimler yarı ölçekle çizilir; yakınlık çift sayıya (2, 4, 6) yuvarlanır ki pikseller eşit görünsün. |
 | Grafik yenileme-1 · Çayır zemini, ağaçlar, geçişler (yapıldı) | Çayır'ın açık ve koyu çimi ile kumu iki kat ayrıntılı dokularla döşenir (256 px = 8 karo, karo başına 32 px; dünyada yine 16 px). Çim dokuları ComfyUI'de çizilmiş ot öbeklerinin düz bir tabana kenarlardan dolanarak serpiştirilmesiyle dikişsizdir; taban renkleri eski karolarınki. Su karoları eski dokularıyla kalır (dalga, parıltı ve köpük zaten üstüne çizilir). Çimle kumun ve koyu çimle açık çimin buluştuğu yerde düz karo kenarı yerine çim, komşu karoya 2–5 piksel dişli bir saçakla taşar (ucunda bir sıra koyu ton). Elma, Armut, Çam ve Kavak iki kat ayrıntılı yeni çizimlerdir (her biri 3 çeşit; yaprak renkleri eski ağaçlarınkine yaklaştırılır, gövde kendi renginde); yarı ölçekte durur, dünyada aynı boyda. Işık haritaları (kabartmalı ışık) bu resimler için de vardır. |
 | Arayüz teması (yapıldı) | Bütün pencereler (envanter, ayarlar, el yapımı, konuşma, yetenekler, pazar, karakter, oyun içi menü, kartlar) tek bir görünüşte: koyu ahşap çerçeveli, perçinli, sıcak koyu deri zeminli pano (ComfyUI çizimi, dokuz parçalı esner); düğmeler ahşap tahta (üstüne gelince aydınlanır, basınca kararır); yazılar krem, başlık ve vurgular altın; kaydırma çubukları, sürgüler, sekmeler ve ipucu kutuları aynı renklerde. Renkli ve anlamı olan düğme ve işaretler (seçili yuva, renk seçenekleri, sekme renkleri) kendi rengini korur; küçük kutular (yuva, kart) çerçevesini korur, zemini ahşap tonuna döner. Ana menü bu temanın dışındadır, web'deki görünüşünü korur (alt satır). |
-| Ana menü web'deki gibi (yapıldı) | Ana menü web'in ana menüsüyle aynıdır (belge Oyun akışı › Açılış › Ana menü görünümü): piksel **PURPLE LIGHT** logosu ve menü vurgusu renginde neon parıltısı; hep gece olan sahne (ay, yıldızlar, kuzey ışığı, kayan yıldız, bulutlar, kayıklı ada, kamp ateşi, rastgele düşen mor ışık ve sudaki yansıması, sis, karanlıkta gözler, ateş böcekleri) web'in kendi çizim kuralları ve sayılarıyla. **Solda** mor çerçeveli, yarı saydam düğme sütunu: Devam et · Seviye N (kayıt varsa), Yeni oyun, Yükle (kayıt yoksa soluk), ⚔ Arena (kilitliyse altında "Kilitli · oyunu bitir ya da hile modunu aç"), Hakkında; altında sürüm ve **Güncelleme notları** (yalnız son sürümün notu). Aynı tarayıcıda web kaydı varsa "Web oyunundaki kaydı aç" da sütundadır. **Sağ üstte** simgeler: Başarımlar (yeni başarım sayısıyla), Ayarlar, Çıkış. Çıkış Windows'ta oyunu kapatır, tarayıcıda "Purple Light kapandı" ekranını gösterir. Alçak ya da dar pencerede düğmeler küçülür, logo düğmelerle sağdaki simgelerin arasında kalan yere ortalanır, simgeler logoyu örtmez. Ayarlar'daki Menü vurgusu logonun parıltısını ve sahnenin ışıklarını boyar. |
+| Ana menü web'deki gibi (yapıldı) | **Windows'ta arkadaki sahne üç boyutludur (Oyun akışı › Açılış › Üç boyutlu açılış ekranı); telefonda iki boyutlu sahne sürer.** Ana menü web'in ana menüsüyle aynıdır (belge Oyun akışı › Açılış › Ana menü görünümü): piksel **PURPLE LIGHT** logosu ve menü vurgusu renginde neon parıltısı; hep gece olan sahne (ay, yıldızlar, kuzey ışığı, kayan yıldız, bulutlar, kayıklı ada, kamp ateşi, rastgele düşen mor ışık ve sudaki yansıması, sis, karanlıkta gözler, ateş böcekleri) web'in kendi çizim kuralları ve sayılarıyla. **Solda** mor çerçeveli, yarı saydam düğme sütunu: Devam et · Seviye N (kayıt varsa), Yeni oyun, Yükle (kayıt yoksa soluk), ⚔ Arena (kilitliyse altında "Kilitli · oyunu bitir ya da hile modunu aç"), Hakkında; altında sürüm ve **Güncelleme notları** (yalnız son sürümün notu). Aynı tarayıcıda web kaydı varsa "Web oyunundaki kaydı aç" da sütundadır. **Sağ üstte** simgeler: Başarımlar (yeni başarım sayısıyla), Ayarlar, Çıkış. Çıkış Windows'ta oyunu kapatır, tarayıcıda "Purple Light kapandı" ekranını gösterir. Alçak ya da dar pencerede düğmeler küçülür, logo düğmelerle sağdaki simgelerin arasında kalan yere ortalanır, simgeler logoyu örtmez. Ayarlar'daki Menü vurgusu logonun parıltısını ve sahnenin ışıklarını boyar. |
 | İndirme · Windows | Godot sürümü Windows için tek parça indirilir: https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip (içinde PurpleLight.exe; açıp çalıştırmak yeter, kurulum yok). Her pakette yenilenir. |
 | Son · Eksikler | ComfyUI çizimleri Godot taşımasının dışında: taşıma bitince oyunun tam görsel yenilemesi olarak ayrıca konuşulacak (27 Kasım 2026, Boğaç). |
 
@@ -7841,9 +8049,11 @@ Adım 1 küçük parçalar halinde gider; her parçanın sonunda deneme linki (`
 - **Hikâye modunda gece** ay ışığıyla mavi ve aydınlıktır (karanlık orada tehlike değildir). Normal oyunda gecenin karanlığı aynıdır.
 - **Grafik-10 · Mağaralar ve meşale:** mağaranın zemini karo karo ayrışmaz, duvar kenarları kıvrılır, kuzey duvarının yüzü görünür, duvar dibine gölge düşer; resim mağaranın kendi resmidir, yürünen kareler değişmez. Meşale, Golem feneri ve kafa lambası gece dışarıda da Işık kaynakları tablosundaki yarıçapı aydınlatır (Godot'da yalnız mağarada ışık veriyordu). Işıkların kenarı yumuşak söner, üst üste binen ışıklar yüzleri yakmaz: bir ateşin yanında duran meşale kısılır, toplam ışık 0,85'i geçmez.
 - **Grafik-11 · Modeller (23 Aralık 2026, Boğaç: "oyundaki her bir modeli iyileştir"):** Çayır dışındaki bütün canlılar, kutu gibi duran maden kayaları ve küçük bitkiler (iki ada), hep aynı kulübe resmiyle gösterilen yapılar ve kutu tarzındaki 14 kişi (Davut, Poyraz, Barbaros, beş pazarcı, ACT 2 ustaları; saç, şapka ve giysi renkleri aynı kalır) ComfyUI'de Çayır canlılarının tarzıyla yeniden çizilir: basit, tatlı, tek koyu çerçeveli, ilk bakışta tanınan. İri canlılar iridir (Kristal golem oyuncudan uzun, ejderler ve Büyük golem iki katına yakın). Uçanlar kanat çırpar ve gölgesinin üstünde süzülür, dört ayaklılar bacaklarını çapraz atar, kısa bacaklılar ve oturanlar sekerek ilerler, yılan ve salyangoz dalgalanır. Can, hasar, vuruş uzaklığı ve yürünen yerler değişmez.
+- **Grafik-12 · Kahraman (31 Aralık 2026, Boğaç):** oyuncunun ve sevdiği kişinin çizimi yenilenir (Sistemler › Oyuncunun karakteri, yeni çizim). Sayfalar `art/kahraman2x`, üretimi `karakter3d/yap.py` ve `son.py`; pikselde renk değil bölüm ve ton yazar, `karakter.gd` seçilen renklerle boyar. Ekran büyütmesi çizime tam kat gelmediğinde pikseller eşit genişlikte kalır (`Karakter.denge()`). Işık kabartması modelin kendisinden gelir.
 - **Telefonda hız:** kare hızı 5 saniye boyunca 40'ın altında kalırsa Işık katı (Grafik-8) o oturumda kendiliğinden kapanır; zemin, su, gölge ve gece ışıkları kalır. Bilgisayarda kapanmaz.
 - **Telefonda yerleşim:** dar (dikey) ekranda küçük harita alet kemerinin üstüne çıkar, Vur ve Savuş düğmeleri de haritanın üstünde durur; Normal modda görev kartı can çubukları ile kare düğmelerin altına iner. Alet kemeri ve "Otur" düğmesi her ekranda ortadadır. Dokunmatik cihazda düğme adlarında klavye harfi yazmaz ("Tarif kitabı", "Almanak").
 - **Grafik-9 · Hız:** yalnız oyuncunun çevresindeki ağaç, ot ve kayalar çizilir ve sıralanır; uzaktakilerin kuralları (yeniden çıkma, meyve süresi) aynen işler.
+- **Bölgelerin görünüşü (31 Aralık 2026, PL-47):** süsler `scripts/doga.gd` ile oyuncunun çevresinde sahneye girer, yerleri `data/doga.json`da durur (üreten `act1_31ara/yerlestir.py`). Bölge ağaçları `art/agaclar2x`, zeminler `art/zemin2x_0…19` (dağ taşlı gri; tonlar bulanık geçiş değil keskin piksel basamağıdır: `act1_31ara/zemin_dag.py`, `zemin_keskin.py`). Yere serili ayrıntılar `<bölge>_yer_<harf>` adını taşır, gölgesiz ve engelsiz çizilir (`yer_serp.py`). Fare, ipucu ve toplama yalnız yakındaki düğümleri okur (`dugum_yakin`, `agac_yakin`).
 
 
 ## PlayStation 5 sürümü (hedef, henüz başlanmadı)

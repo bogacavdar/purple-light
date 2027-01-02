@@ -8,6 +8,61 @@ En yeni sürüm en üstte. Her sürümde **bütün** değişiklikler yazılır: 
 
 ---
 
+## Versiyon 5.60 · 2 Ocak 2027
+
+Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.github.io/purple-light/godot-deneme/ · Windows için https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
+
+### Yeni sistemler
+- **Seviye güçleri:** 20, 30, 40 ve 50. seviyede Savaşçı Börü'de iki güçten birini seçiyorsun: yakın dövüşçü ya da avcı yolu. İlk seçim ücretsiz, değiştirmek Vio istiyor.
+- **Bölge tehlikeleri:** Bataklık'ta gaz, Kayalık Dağ'da buz gibi yamaç, Kül Diyarı'nda kızgın zemin, Mor Kristal Vadisi'nde ışık yutan sis var. Her birinin bir çözümü var; **Gaz maskesi** ve **Serin pelerin** bunun için geldi.
+- **Gemi savunması:** ACT 1'in sonunda gemi üç dalgada savunuluyor; savaşırken yelkeni bağlıyor, sızıntıları kapatıyor, feneri yakıyorsun.
+- **Her mağaranın kendi işi:** yankıyı tekrarlamak, kökleri kesmek, yükselip alçalan su, sürükleyen rüzgâr, süreyle yakılan ocaklar, ışığı taşıyan aynalar.
+- **Gizli kaynak yerleri:** her bölgede yol dışında iki yer. Havadaki ışıltıyı ara; haritada görünmezler.
+- Gemi savunması, mağara işleri ve bölge tehlikeleri Hikâye modunda yok.
+
+### Dövüş
+- **Beş mağara boss'unun kendi dövüşü:** Yaşlı Kök, Çamur Ana, Dağ Devi, Kor Kral ve Işık Yutan'ın üçer hamlesi ve canı yarıya inince başlayan ikinci evresi var. Vuracakları yer önceden yerde çiziliyor: sarı savuşturulur, kırmızıdan kaçılır.
+- **ACT 1'in dövüşen bütün canlılarının kendi hamlesi var:** tekme, hücum, dalış, kuyruk süpürmesi, sıçrama, yer yarığı ve daha fazlası.
+- Her silahın art arda üç ayrı vuruş hareketi var. Ritim anında silah parlıyor ve kısa bir tık sesi geliyor.
+- Vuruş tuşuna biraz erken basınca vuruş kaybolmuyor, sırası gelince iniyor.
+- Aynı anda en çok 2, 6. seviyeden sonra en çok 3 canlı saldırıyor.
+
+### Denge
+- **Tehlike ayarı:** Ayarlar'da Rahat, Normal ve Zor.
+- Zırh ileri bölgelerde eskisi kadar koruyamıyor, canavarlar hep tehlikeli kalıyor. 17. seviyeden sonra seviye atlamak iki kat hızlı.
+- Satış bonusları yalnız topladığın ve avladığın eşyaya işliyor; tarifle yapılan eşya düz fiyatına satılıyor.
+- Art arda yenen yemek birikmiyor. Yemek, çay ve merhemin anlık canı 5 saniyede bir geliyor.
+- Görev ödülleri harcadığın malzemeyi karşılıyor. Kaba meşale 110 saniye yanıyor.
+- Seviye puanlarını Vio ile sıfırlayabilirsin.
+
+### Görsel
+- **Yeni kahraman ve sevdiği kişi:** sekiz yönden ayrı ayrı çizildi.
+- **ACT 1'in 67 canlısı ve 74 kişisi baştan çizildi;** canlılar nefes alıyor, adım atıyor, saldırmadan önce çömeliyor.
+- **Altı bölge ilk bakışta tanınıyor:** her birinin kendi zemini, ağacı, taşı ve uzaktan görünen simge yeri var.
+- Ağaçlar, toplanabilirler ve bütün eşya simgeleri daha ayrıntılı.
+- **Windows'ta üç boyutlu açılış ekranı.**
+
+### Arayüz
+- **Bütün pencereler yenilendi:** arama, süzgeç, "sende / gerekli" sayıları ve her pencerede ✕. El yapımı penceresinde şimdi yapabildiklerin en üstte.
+- Ulaşmadığın yetenekler soluk görünüyor; neye para biriktirdiğini baştan biliyorsun.
+- Yeni oyun ekranları, konuşma kutuları ve bildirimler aynı mor ailede.
+- **Oyun kolu:** oyunun tamamı kolla oynanıyor. Ayarlar'da "Televizyonda büyük yazı" var.
+- Öğretici kısaldı; yakın hedefin üstünde küçük bir ok zıplıyor.
+
+### Düzeltmeler
+- "İlk silah" görevi bazı oyuncularda bitmiyordu; düzeldi.
+- Haritayı kapatan Esc artık menüyü de açmıyor.
+- Kemal, yapamadığın görev için gerçekten eksik olan şeyi söylüyor.
+
+### Kayıtlar
+- Eski kayıtlar açılır. Mağaranın boss'uyla daha önce karşılaştıysan o mağaranın işi yapılmış sayılır.
+
+### Tasarım belgesi
+- Yeni sistemler, tehlikeler, gemi savunması, mağara işleri, canlı hamleleri, pencere kalıbı ve kol düzeni yazıldı; fiyat, seviye ve zırh tabloları yeni sayılarla eşitlendi.
+
+### Proje
+- Çalışma kuralları sadeleştirildi; yeni sistemler için penceresiz denemeler eklendi.
+
 ## Versiyon 5.59 · 30 Aralık 2026
 
 Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.github.io/purple-light/godot-deneme/ · Windows için https://bogacavdar.github.io/purple-light/godot-deneme/indir/PurpleLight_Windows.zip
@@ -238,9 +293,3 @@ Bu değişiklikler oyunun Godot sürümünde: tarayıcıda https://bogacavdar.gi
 
 ### Godot denemesi
 - **Onay kutusu:** köprü onarma, kayaları patlatma ve gemiyi kurma soruları artık web'deki gibi ekranın ortasında krem renkli bir kutuda soruluyor. Sarı düğme işi yapıyor, Enter da "evet" demek; dışına basmak ya da Esc vazgeçiyor.
-
-## Versiyon 5.40 · 28 Kasım 2026
-
-### Godot denemesi
-- **Gerçek takla:** atılma artık yarı saydam bir kayma değil; kahraman 16 pozla takla atıyor (çömelir, top olur, baş aşağı döner, doğrulur), arkasında soluk bir iz ve toz kalıyor. Yukarı ya da aşağı taklada önden/arkadan görünüyor.
-- **Takla süresi web'le aynı:** 0,46 sn, her yöne 50 piksel; başta hızlı, sonda yavaş.

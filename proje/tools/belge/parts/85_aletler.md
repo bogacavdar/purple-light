@@ -499,7 +499,7 @@ Her silah, alet ve zırh türünde **düz set parçası** (13 setin her birinin 
 
 ## Zırhlar
 
-Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Özellikler penceresinden (C) ve envanterdeki figürden giyilir; kolye ve yüzükler için bkz. Kolye ve yüzükler. Canavar hasarı **25 / (25 + toplam savunma)** katına iner: 25 savunma hasarı yarıya, 75 savunma dörtte bire indirir.
+Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Özellikler penceresinden (C) ve envanterdeki figürden giyilir; kolye ve yüzükler için bkz. Kolye ve yüzükler. Canavar hasarı **K / (K + toplam savunma)** katına iner; K bölgeye göre büyür (Çayır 30, Mor Kristal Vadisi 235; Sistemler › Savunma). K kadar savunma hasarı yarıya indirir.
 
 | Zırh | Yuva | Savunma | Nerede yapılır | Not |
 |---|---|---|---|---|
@@ -549,6 +549,8 @@ Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Ö
 | Tunç çizme | Ayak | 7 | Örs · Zırhçı Durmuş ve bütün zırhçı kuzenleri döver | metal |
 | Meşe kabuk çizme | Ayak | 8 | Örs · Zırhçı Duran (Orman) ve üstü döver | direnç: kanama %10 |
 | Demir çizme | Ayak | 12 | Örs · Zırhçı Veli (Bataklık) ve üstü döver | çamur, metal |
+| Gaz maskesi | Baş | 6 | El yapımı (Tab) | bataklık gazını süzer; direnç: zehir %10 |
+| Serin pelerin | Gövde | 32 | El yapımı (Tab) | kızgın zemin yakmaz; direnç: yanık %20 |
 | Kamış çizme | Ayak | 9 | El yapımı (Tab) | direnç: zehir %15, çamur |
 | Çelik çizme | Ayak | 16 | Örs · Zırhçı Kayhan (Kayalık Dağ) ve üstü döver | çamur, metal |
 | Gümüş çizme | Ayak | 18 | Örs · Zırhçı Kayhan (Kayalık Dağ) ve üstü döver | direnç: kanama %15, metal |
@@ -582,11 +584,11 @@ Yedi yuva vardır: **baş, gövde, el, ayak, silah, boyun (kolye), yüzük**. Ö
 | Usta: Meşe ve granit | Orman | **Palamut kolyesi** · +%20 can yenilenmesi · +%10 enerji yenilenmesi · 6 Meşe palamudu, 2 İp, 1 Meşe kabuğu · 75 | **Granit yüzük** · +%10 toplama hızı · +2 savunma · 3 Granit, 1 Kumtaşı · 171 |
 | Demir | Bataklık | **İnci kolye** · zehir direnci %12 · çamurda yavaşlamaz · 1 Sazlı inci, 1 Batık kök · 105 | **Demir yüzük** · +5 savunma · kanama direnci %5 · 1 Demir halka · 335 |
 | Usta: Timsah | Bataklık | **Timsah dişi kolye** · +%4 hasar · zehir direnci %15 · 2 Timsah dişi, 2 İp, 1 Kemik · 121 | **Timsah yüzüğü** · +%2 şans · zehir direnci %8 · 2 Timsah derisi, 1 Demir külçesi · 385 |
-| Çelik | Kayalık Dağ | **Pençe kolye** · +90 can · +4 zırh · 2 Ayı pençesi, 5 İp, 1 Pirit · 172 | **Kristal yüzük** · +30 mana · +%20 enerji yenilenmesi · 3 Dağ kristali, 1 Tavan ağı · 452 |
+| Çelik | Kayalık Dağ | **Pençe kolye** · +40 can · +4 zırh · 2 Ayı pençesi, 5 İp, 1 Pirit · 172 | **Kristal yüzük** · +30 mana · +%20 enerji yenilenmesi · 3 Dağ kristali, 1 Tavan ağı · 452 |
 | Usta: Gümüş ve kuvars | Kayalık Dağ | **Kartal pençesi kolyesi** · +60 enerji · +%3 hız · 2 Kartal pençesi, 2 İp · 198 | **Gümüş yüzük** · +%8 satış fiyatı · +%2 şans · 1 Gümüş külçesi, 1 Yontulmuş kuvars · 520 |
 | Kara çelik | Kül Diyarı | **Kehribar kolye** · +%30 can yenilenmesi · yanık direnci %15 · 2 Kehribar boncuk, 2 İp · 214 | **Kehribar yüzük** · +%8 hasar · +6 zırh · 4 Kehribar, 1 Demir halka · 543 |
 | Usta: Ejder | Kül Diyarı | **Kül dişi muska** · +%6 hasar · yanık direnci %20 · 2 Kül dişi, 1 Halat, 1 Kehribar · 300 | **Ejder yüzüğü** · +%8 hasar · yanık direnci %12 · 1 Kara pul, 1 Lav pulu · 663 |
-| Mor kristal | Mor Kristal Vadisi | **Ay taşı kolyesi** · +120 can · +50 mana · 3 Ay taşı, 2 İp · 362 | **Altın yüzük** · +%12 satış fiyatı · +%4 şans · 2 Altın külçesi, 1 Kehribar · 1.315 |
+| Mor kristal | Mor Kristal Vadisi | **Ay taşı kolyesi** · +50 can · +50 mana · 3 Ay taşı, 2 İp · 362 | **Altın yüzük** · +%12 satış fiyatı · +%4 şans · 2 Altın külçesi, 1 Kehribar · 1.315 |
 | Usta: Ametist ve obsidyen | Mor Kristal Vadisi | **Gölge dişi kolyesi** · +6 savunma · kanama, yanık ve zehir direnci %8 · 3 Gölge dişi, 1 Kristal ipek · 598 | **Ametist yüzük** · +%10 hasar · +%4 hız · 2 Ametist, 1 Gümüş külçesi · 1.512 |
 
 ## Evler ve barınaklar (Usta Sinan; v3.39'a kadar Marangoz Çınar)

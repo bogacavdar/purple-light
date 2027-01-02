@@ -1,3 +1,11 @@
+## v5.60 (2 Ocak 2027) · Godot: yeni sistemler, yeni çizimler, yeni pencereler
+- Yeni sistemler: `guc.gd` (seviye güçleri), `bolge.gd` (tehlikeler), `gemi_sav.gd` (üç dalga), `magara_is.gd` (mağara işleri), `ozel_kaynak.gd` (gizli yerler). Kayda `guc`, `bolge`, `ozk` ve mağaraya `mek` eklendi; yoksa boş sayılır. Veri: `kusanma.json`, `pazar.json`, `toplama.json` (Gaz maskesi, Serin pelerin).
+- Dövüş: `sef_magara.gd` (beş boss), `canli.gd` (hamleler, saldırgan sınırı), `oyuncu.gd`, `ozel.gd`, `vurus.gd`. Denge: zırh K = 25 + 5 × bölge seviyesi, 17 sonrası deneyim yarı, satış bonusu yalnız doğal eşyaya.
+- Çizim: `art/kahraman2x`, `art/kisiler2x`, `art/agaclar2x`, `art/esyalar` (32 × 32), `canli_resim.gd`, `doga.gd` + `data/doga.json`. Anılar eski çizim sayfasını kullanır.
+- Arayüz: `pencere.gd` (ortak kalıp), `kol.gd` (oyun kolu), `menu_3b.gd` + `data/menu_ada.bin` (Windows açılışı; `include_filter` içinde `data/*.bin`).
+- Denendi (penceresiz): `akistest` 257/257 görev, `sistemtest`, `gemitest` (üç dalga ve son sahne), `yoltest` Hikâye yolu. Elle oynanmadı.
+- Geri almak: bu commit'i `git revert` et (iki depoda; yeni kayıt alanlarını eski sürüm okumaz).
+
 ## v5.59 (30 Aralık 2026) · Godot: elle yapılan görevler, ara sahneler, dövüş
 - Görev işleri: yeni `isler.gd`, `is_adim.gd`, `is_adim2.gd`, `is_adim3.gd`, `data/isler.json`; `gorev.gd` işi bitmeyen görevi kapatmaz. Kayda `isler` eklendi, yoksa boş sayılır. Deneme (yalnız "Web Deneme"): `istest=K8.0@X,Y,720`.
 - Ara sahneler: `sahne.gd` `film()`, `tesekkur()`, `_arayuz_gizle()` (visibility_layer); adımların `sfx` ve `wait` alanları işler, geçilen sahnenin olayı yine olur. `magara.gd` `_boss_cagir`, `_boss_yeri`; `_cik` yenilmemiş boss'ta `kaya_durum` 2 → 1. `kopru.gd`, `gecit.gd`, `kuzen.gd`. Deneme: `istest=olay.boss0…5|kopru|dag|gemi|teslim`.
@@ -76,6 +84,3 @@
 
 ## v5.41 (28 Kasım 2026) · Godot: onay kutusu
 - Godot `konusma.gd`: `onay(metin, f, evet, hayir)` (web confirmBox #q2cf; `onay_kat`, `onay_kutu`, Enter = evet, dışarı/Esc = Vazgeç). kopru.gd, gecit.gd, kuzen.gd (gemi) bunu çağırır. Test kancası `onaytest`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).
-
-## v5.40 (28 Kasım 2026) · Godot: takla
-- Godot `oyuncu.gd`: `TAKLA_T` 0,46, `TAKLA_D` 50, kesin integralle hareket (F(k)=1,7k−0,7k²), bekleme en az 0,76; `_takla_kur/_takla_poz/_takla_ciz` (art/takla.png 16×3, data/takla.json; `tools/disa_aktar_takla.js` web v315roll'dan). Test kancası `taklatest`. Geri almak: bu commit'i `git revert` et (kayıt alanı yok).

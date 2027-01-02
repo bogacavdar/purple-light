@@ -33,6 +33,19 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 11. **Yan görev.** Her mağaranın en derin odasında bir **yan görev kişisi** vardır (yan görev kuralları geçerlidir: ana görevle birlikte yapılır, bayılınca yalnızca yan görev iptal olur). Kişi başında mavi "?" ile görünür; yalnızca mağaranın içinden ulaşılır (dış haritada işaret yoktur). Görev bir hikâyeyle başlar, mağarada toplanan bir malzemeyi ister, sonra boss'u çağırır. Boss'la karşılaşıp bayıldıysan ve kişiye **ikinci kez** gidersen, görev en baştan başlamaz: kişi doğrudan "Hazır mısın?" diye sorar ve boss hemen çağrılır. Boss yenilince kişiye dönülür; görev biter.
 12. **Malzemeler.** Mağaranın ağzının önünde **Sarkıt** ve **Yarasa gübresi** (7'şer) çıkar; adada başka yerde yoktur. Mağarada **2 toplanabilir** malzeme (duvar diplerinde, her girişte yeniden dizilir; içerideyken yeniden çıkmaz) ve canlılardan düşen malzemeler vardır. **Hepsinin bir satış fiyatı vardır** (Nazlı'ya satılır) ve her biri **en az bir tarifte** kullanılır. Bu tarifler **kazandan öğrenilir** (malzemeler bir kez bulununca Normal modda açık görünür); çoğu tarif kitabında az tarif olan kategorilerdendir (Büyü, Müzik, Boya, Şifa, Av ve hayvan) ve iki tanesi yemektir.
 
+### Her mağaranın kendi işi (2 Ocak 2027, Boğaç)
+
+Boss'lar değişmedi. Yankı, Kök, Kor ve Ayna'da iş bitmeden dipteki kişi boss'u uyandırmaz ve eksik işi söyler; bitince yan görevin deneyiminin %30'u kadar **ek** deneyim verilir (görevin kendi ödülü azalmaz) ve bir daha istenmez. Boss'la daha önce karşılaşan eski kayıtlarda iş yapılmış sayılır. Hikâye modunda yoktur.
+
+| Mağara | İş |
+|---|---|
+| Yankı | Üç taşın sesini F ile dinle, üçünü aynı sırayla tekrarla. Yanlışta yankı bozulur, yakındaki saldırgan canlılar gelir, sıra yeniden çalar. |
+| Kök | Yol üstündeki üç kökün yanında F'yi basılı tut (2,4 sn). Kopan kökün gürültüsüne 320 pikseldeki saldırganlar gelir. |
+| Batık | Su 24 sn'de bir nefes alır: 11 sn alçak, 3 yükselir, 7 yüksek, 3 alçalır. Yüksek suda hız ×0,55, enerji saniyede 7 azalır. Tümsekler kurudur. Engellemez, yalnız zorlar. |
+| Rüzgâr | 7–10 sn'de bir 3,2 sn esinti; 1,3 sn önce uğuldar. Açıktakini saniyede 46 piksel sürükler, sırtını kayaya veren kalır. |
+| Kor | Üç ocağı meşaleyle 45 sn içinde yak; süre biterse söner. |
+| Ayna | Üç aynayı F ile çevir (altı yön), ışığı uçtaki kristale ulaştır. |
+
 ### 1 · Yankı Mağarası (Çayır · Sv 5)
 
 Çayır'ın kayalık bir köşesinde, ağzından serin hava ve damla sesleri gelen alçak tavanlı bir mağara. Duvarlarda mavi parlayan mantarlar, tavandan sarkan damla taşları.
@@ -50,6 +63,27 @@ Her mağaranın dışarıdaki girişi kendi biyomuna göre çizilmiş, düzensiz
 **Kör kertenkele ve Taş örümceği (10 Kasım 2026, Boğaç: "kör kertenkele de kertenkeleye benzer bir canlı olsun", "taş örümceği de örümceğe benzemiyor"):** ikisi de üstten görünür, başı yürüdüğü yöne bakar ve iki kareyle yürür. **Kör kertenkele:** soluk pembe, uzun gövde, yanlara açılan dört pençeli bacak, sırtında açık bir şerit, uzun ve sallanan kuyruk, süt beyazı kör gözler. **Taş örümceği:** gri, iri karın (sırtında koyu bir haç işareti) ve küçük baş, iki yana dörder **eklemli bacak**, kırmızı gözler (kovalarken daha parlak) ve iki beyaz diş. Leşleri yuvarlanmaz; durdukları gibi yere yatar, gözleri söner.
 
 **Yankı Mağarası canlılarının resmi (22 Kasım 2026, Boğaç: "çayırdaki tüm düşmanları (mağara dahil) comfy'da yeniden çiz"; aynı gün tarz karakterlerle aynı, basit ve tatlı):** Mağara yarasası, Kör kertenkele, Taş örümceği ve Yankı Kraliçesi ComfyUI'de basit, tatlı ve kalın hatlı çizilmiş resimlerdir; yukarıdaki duruşlar aynen kalır: yarasa önden görülür ve kanatlarını üç kareyle çırpar, leşi kanatları açık, gölgesinin üstünde yatar; kertenkele ve örümcek üstten görülür, iki kareyle yürür, leşleri durdukları gibi yatar ve donuklaşır. Kovalarken gözleri kırmızı yanar. Yankı Kraliçesi mor, altın taçlı büyük yarasadır (kanat açıklığı oyuncu boyunun iki katına yakın: ~58 piksel). Bu resimleri ödünç alan öbür mağara canlıları (Kaya yarasası, Kristal yarasa ve Taş örümceği soyundan gelenler) aynı resmi kendi renk tonlarıyla kullanır.
+
+**Öbür beş boss nasıl savaşır (1 Ocak 2027, Boğaç: "Evet, başla"):** her birinin üç kendi hamlesi vardır. Hamleler arasında her canlı gibi yaklaşıp atılır. Hamle 3 sn'de bir gelir, aynısı üst üste gelmez. Vurulacak yer önceden yerde çizilir ve dolar: **sarı** savuşturulur, **kırmızı**dan kaçılır. Yakın hamleyi savuşturursan boss sersemler; uzağa vuran hamlede yalnız o darbe boşa gider. Can, hasar ve hız sayıları değişmedi; ekran sallanmaz.
+- **2. evre (canı yarıya inince):** mor bir ışık saçar, hamle arası 2,2 sn'ye iner, uyarılar %15 kısalır, kimi hamleler büyür (tabloda "2. evre").
+
+| Boss | Hamle | Ne yapar | 2. evre |
+|---|---|---|---|
+| **Yaşlı Kök** | Kökler (sarı) | Ayağının altından art arda 4 kez kök fışkırır (×1,0). Yürümeyi bırakma. | 6 kez |
+| | Dal kolu (sarı) | Önündeki geniş koniye kolunu savurur (×1,2). | |
+| | Kök halkası (kırmızı) | Çevresinde bir halka fışkırır (×1,2); dibi ve halkanın dışı güvenlidir. | Ardından dibi de vurur |
+| **Çamur Ana** | Zıplama (kırmızı) | Üstüne zıplar (34 px, ×1,3); indiği yerden 8 çamur saçılır. | 12 çamur |
+| | Tükürük (beyaz) | Yelpaze hâlinde balçık, iki kez (×0,7). | Üç kez |
+| | Dil (sarı) | 128 px uzağa dar bir çizgi (×1,0); değerse seni 46 px kendine çeker. | |
+| **Dağ Devi** | Yarıklar (kırmızı) | Yere vurur, üç koldan taş diken çıkar (×1,2). Kolların arasına gir. | Beş kol |
+| | Kaya yağmuru (sarı) | Tavandan 7 kaya düşer (×1,0); üçte biri senin üstüne. | 11 kaya |
+| | İki yumruk (sarı, sonra kırmızı) | Önüne iki kez vurur (×1,0 ve ×1,3). İlkini savuştur, ikincisinden kaç. | |
+| **Kor Kral** | Alev süpürme (sarı) | Önündeki geniş koniyi alevle süpürür (×1,1). | Geri de savurur |
+| | Kor sütunları (kırmızı) | Çevresinden önce artı, sonra çarpı biçiminde kor fışkırır (×1,2). | |
+| | Hücum (sarı) | Çizdiği yolda 180 px koşar (×1,3). | |
+| **Işık Yutan** | Işığa karışma (sarı) | Solar, arkanda belirir, 0,7 sn sonra çevresine vurur (×1,2). | Bazen iki kez üst üste |
+| | Ayna kırıkları (beyaz) | Her yöne 11 kırık, iki kez; ikincisi öncekinin aralarından gelir (×0,8). | Üç kez |
+| | Yutma (kırmızı) | 1,35 sn seni kendine çeker, sonra çevresini (gövdesi + 48 px) kapar (×1,4). Yürüyerek ya da taklayla çık. | |
 
 **Boss'ların görünüşü (10 Kasım 2026, Boğaç: "boss da hiç bossa benzememiş"):** mağara boss'ları başka bir canlının resmini ödünç almaz; her birinin kendi büyük resmi vardır, ekranda oyuncudan büyüktür; boyu her boss'ta kendine göredir (27 Kasım 2026, Boğaç: "her boss kendince boyutta olabilir, önemli olan boyut değil, zorluğu her biyomda daha zor olmalı"). Her biyomun boss'u bir öncekinden zordur: can, hasar ve XP mağaradan mağaraya artar (Yankı Kraliçesi 350/18 → Yaşlı Kök 1.200/24 → Çamur Ana 2.000/32 → Dağ Devi 4.000/70 → Kor Kral 8.500/165 → Işık Yutan 12.000/250), iki kareyle kıpırdar, çevresinde mor parıltı ve başının üstünde uzun can çubuğu durur. Leşleri de aynı resmin yana yatmış halidir; Almanak'ta da bu resim görünür.
 
@@ -128,7 +162,7 @@ Orman'ın derininde, yaşlı ağaçların köklerinin tavandan sarktığı geni�
 | Kök yılanı | saldırgan | 130 | 20 | 58 | 22 | ısırığı zehirler | Kök yılanı derisi (%70) |
 | Mağara kurdu | saldırgan | 200 | 26 | 66 | 30 | 2–3'lü sürü | Mağara kurdu eti (her zaman), Mağara kurdu postu (%60) |
 
-**Boss · Yaşlı Kök** (yürüyen yaşlı ağaç kütüğü): can 1.200, hasar 24, hız 40, XP 900, ölünce **500 Vio**; düşürdükleri: Yaşlı Kök özü (her zaman), Kök reçinesi 3–5.
+**Boss · Yaşlı Kök** (yürüyen yaşlı ağaç kütüğü): can 1.200, hasar 41, hız 40, XP 900, ölünce **500 Vio**; düşürdükleri: Yaşlı Kök özü (her zaman), Kök reçinesi 3–5.
 
 **Toplanabilenler:** Kök reçinesi (amber parlar; elle). Orman'ın mantarı Kanlıca dışarıda, ağaçların dibinde çıkar.
 
@@ -180,7 +214,7 @@ Bataklığın altında, tavanından su sızan, yerleri balçıklı bir mağara. 
 | Balçık kurbağası | saldırgan | 420 | 34 | 38 | 75 | uzaktan atar (140 menzil, 2 atış), zehir | Balçık bezesi (%70) |
 | Batak semenderi | saldırgan | 520 | 40 | 50 | 85 | – | Semender derisi (%70) |
 
-**Boss · Çamur Ana** (dev kurbağa): can 2.000, hasar 32, hız 34, XP 1.500, zehirler (gücü 2), ölünce **700 Vio**; düşürdükleri: Çamur Ana gözü (her zaman), Balçık bezesi 3–5.
+**Boss · Çamur Ana** (dev kurbağa): can 2.600, hasar 63, hız 34, XP 1.500, zehirler (gücü 2), ölünce **700 Vio**; düşürdükleri: Çamur Ana gözü (her zaman), Balçık bezesi 3–5.
 
 **Toplanabilenler:** Parıltı yosunu (yeşil parlar), Siyah balçık, Batık kök, Sazlı inci.
 
@@ -215,7 +249,7 @@ Dağın içinde, rüzgârın uğuldayarak geçtiği soğuk bir mağara. Duvarlar
 | Tavan örümceği | saldırgan | 700 | 58 | 56 | 130 | zehir | Tavan ağı 1–2 (%80) |
 | Mağara vaşağı | saldırgan | 1.000 | 66 | 84 | 160 | kanama | Gri vaşak postu (%70) |
 
-**Boss · Dağ Devi** (mor ışığın taşları birbirine yapıştırdığı dev; Mağara ayısı biçiminde): can 4.000, hasar 70, hız 36, XP 2.400, ölünce **1.000 Vio**; düşürdükleri: Dev yüreği (her zaman), Gümüş filizi 3–5.
+**Boss · Dağ Devi** (mor ışığın taşları birbirine yapıştırdığı dev; Mağara ayısı biçiminde): can 4.000, hasar 73, hız 36, XP 2.400, ölünce **1.000 Vio**; düşürdükleri: Dev yüreği (her zaman), Gümüş filizi 3–5.
 
 **Kapı ve güç (21 Kasım 2026 ölçümü):** kapı Seviye 24'tür: Kayalık Dağ'a ~21 ile varılır, kuzenlerin işleriyle ~23–25'e çıkılır. Dağ Devi Çelik ve Gümüş setiyle 2–4 yemekle yenilir (Kayalık Dağ'ın öbür Reisleri gibi); Bataklık'ın Çamur Ana'sı ile Kül Diyarı'nın Kor Kral'ı arasındaki eğride durur.
 
@@ -260,11 +294,11 @@ Kül Diyarı'nın altında, yarıklarından kor ışığı sızan sıcak bir ma�
 
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri |
 |---|---|---|---|---|---|---|---|
-| Kor böceği | saldırgan | 1.300 | 92 | 34 | 220 | yanık | Kor kabuğu 1–2 (%80) |
-| Lav yılanı | saldırgan | 1.100 | 105 | 60 | 240 | yanık | Lav yılanı pulu (%70) |
-| Duman cini | saldırgan | 1.000 | 98 | 46 | 260 | uzaktan atar (190 menzil, 3 atış), yanık | Duman özü (%60) |
+| Kor böceği | saldırgan | 1.300 | 66 | 34 | 220 | yanık | Kor kabuğu 1–2 (%80) |
+| Lav yılanı | saldırgan | 1.100 | 66 | 60 | 240 | yanık | Lav yılanı pulu (%70) |
+| Duman cini | saldırgan | 1.000 | 66 | 46 | 260 | uzaktan atar (190 menzil, 3 atış), yanık | Duman özü (%60) |
 
-**Boss · Kor Kral** (ocakların ateşini yutan dev kertenkele): can 8.500, hasar 165, hız 38, XP 3.400, yakar, ölünce **1.400 Vio**; düşürdükleri: Kor Kral tacı (her zaman), Kor kabuğu 3–5.
+**Boss · Kor Kral** (ocakların ateşini yutan dev kertenkele): can 8.500, hasar 74, hız 38, XP 3.400, yakar, ölünce **1.400 Vio**; düşürdükleri: Kor Kral tacı (her zaman), Kor kabuğu 3–5.
 
 **Toplanabilenler:** Kükürt kristali (parlar), Kor taşı (parlar), **Kül mantarı** (Kül Diyarı'nın tek mantarı), Volkan camı.
 
@@ -294,11 +328,11 @@ Vadinin altında, duvarları ayna gibi parlayan ama ışığı yutan bir mağara
 
 | Canlı | Mizaç | Can | Hasar | Hız | XP | Özellik | Düşürdükleri |
 |---|---|---|---|---|---|---|---|
-| Kristal yarasa | saldırgan | 1.200 | 135 | 86 | 330 | uçar, 2–4'lü sürü | Kristal kanat (%80) |
-| Ayna örümceği | saldırgan | 1.500 | 160 | 58 | 380 | uzaktan atar (180 menzil, 3 atış), zehir | Ayna ipeği 1–2 (%80) |
-| Gölge semenderi | saldırgan | 2.000 | 185 | 64 | 420 | kanama | Gölge pulu (%70) |
+| Kristal yarasa | saldırgan | 1.200 | 77 | 86 | 330 | uçar, 2–4'lü sürü | Kristal kanat (%80) |
+| Ayna örümceği | saldırgan | 1.500 | 73 | 58 | 380 | uzaktan atar (180 menzil, 3 atış), zehir | Ayna ipeği 1–2 (%80) |
+| Gölge semenderi | saldırgan | 2.000 | 75 | 64 | 420 | kanama | Gölge pulu (%70) |
 
-**Boss · Işık Yutan** (ışıkla beslenen, Kara ejder biçiminde dev bir gölge): can 12.000, hasar 250, hız 32, XP 5.000, ölünce **2.000 Vio**; düşürdükleri: Işık Yutan kalbi (her zaman), Mor damar taşı 3–5.
+**Boss · Işık Yutan** (ışıkla beslenen, Kara ejder biçiminde dev bir gölge): can 12.000, hasar 82, hız 32, XP 5.000, ölünce **2.000 Vio**; düşürdükleri: Işık Yutan kalbi (her zaman), Mor damar taşı 3–5.
 
 **Toplanabilenler:** Mor damar taşı (parlar), Işık sporu (parlar), Ayna taşı (parlar), Yıldız tozu (parlar).
 
